@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_gradient">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="36dp"
+        android:paddingBottom="24dp">
+
+        <!-- Верхняя панель -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <View
+                android:layout_width="40dp"
+                android:layout_height="40dp" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="КАРТОЧКА ОТКРЫТА"
+                android:textColor="#B9A5E8"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.2" />
+
+            <TextView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:gravity="center"
+                android:text="✦"
+                android:textColor="#B9A5E8"
+                android:textSize="20sp"
+                android:background="@drawable/bg_player_row" />
+
+        </LinearLayout>
+
+        <!-- Информация об игроке -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:layout_marginBottom="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Ход игрока"
+                android:textColor="#80FFFFFF"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/tvCurrentPlayer"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="end"
+                android:text="Алексей"
+                android:textColor="#C9B8F5"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                tools:text="Алексей" />
+
+        </LinearLayout>
+
+        <!-- Основная карточка. Здесь будут три режима -->
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardContent"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:minHeight="300dp"
+            app:cardBackgroundColor="#191A30"
+            app:cardCornerRadius="28dp"
+            app:cardElevation="12dp"
+            app:strokeColor="#407E6BBD"
+            app:strokeWidth="1dp">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="24dp">
+
+                <!-- РЕЖИМ ДЕЙСТВИЕ -->
+
+                <LinearLayout
+                    android:id="@+id/layoutAction"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:visibility="visible">
+
+                    <TextView
+                        android:id="@+id/tvActionPackName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="ИМПРОВИЗАЦИЯ"
+                        android:textColor="#C9B8F5"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.15"
+                        tools:text="ИМПРОВИЗАЦИЯ" />
+
+                    <TextView
+                        android:id="@+id/tvActionDescription"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:text="Выполни задание, используя актёрство, юмор и фантазию."
+                        android:textColor="#B8A9D8"
+                        android:textSize="13sp"
+                        android:lineSpacingExtra="3dp"
+                        android:visibility="gone"
+                        tools:visibility="visible"
+                        tools:text="Выполни задание, используя актёрство, юмор и фантазию." />
+
+                    <TextView
+                        android:id="@+id/tvActionTask"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:text="Текст задания будет отображаться здесь."
+                        android:textColor="#FFFFFF"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:lineSpacingExtra="5dp"
+                        tools:text="Пригласи выбранного игрока на свидание самым нелепым образом и проведи самое короткое свидание в своей жизни." />
+
+                </LinearLayout>
+
+                <!-- РЕЖИМ ПРАВДА -->
+
+                <LinearLayout
+                    android:id="@+id/layoutTruth"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/tvTruthPackName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="НАЗВАНИЕ НАБОРА"
+                        android:textColor="#C9B8F5"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.15" />
+
+                    <TextView
+                        android:id="@+id/tvTruthTask"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="24dp"
+                        android:text="Текст вопроса будет отображаться здесь."
+                        android:textColor="#FFFFFF"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:lineSpacingExtra="5dp" />
+
+                </LinearLayout>
+
+                <!-- РЕЖИМ ШТРАФ -->
+
+                <LinearLayout
+                    android:id="@+id/layoutPenalty"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/tvPenaltyPackName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="НАЗВАНИЕ НАБОРА"
+                        android:textColor="#C9B8F5"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.15" />
+
+                    <TextView
+                        android:id="@+id/tvPenaltyTask"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="24dp"
+                        android:text="Текст штрафного задания будет отображаться здесь."
+                        android:textColor="#FFFFFF"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:lineSpacingExtra="5dp" />
+
+                </LinearLayout>
+
+            </FrameLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- КНОПКИ РЕЖИМОВ -->
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp">
+
+            <!-- Кнопки действия -->
+
+            <LinearLayout
+                android:id="@+id/layoutActionButtons"
+                android:layout_width="match_parent"
+                android:layout_height="64dp"
+                android:orientation="horizontal"
+                android:weightSum="2"
+                android:visibility="visible">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnCompleteAction"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="6dp"
+                    android:text="ВЫПОЛНИТЬ"
+                    android:textColor="#FFFFFF"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    app:backgroundTint="#7652C5"
+                    app:cornerRadius="18dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnRefuseAction"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginStart="6dp"
+                    android:text="ОТКАЗАТЬСЯ"
+                    android:textColor="#FFF0C2"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    app:backgroundTint="#9B702A"
+                    app:cornerRadius="18dp" />
+
+            </LinearLayout>
+
+            <!-- Кнопки правды -->
+
+            <LinearLayout
+                android:id="@+id/layoutTruthButtons"
+                android:layout_width="match_parent"
+                android:layout_height="64dp"
+                android:orientation="horizontal"
+                android:weightSum="2"
+                android:visibility="gone">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnAnswer"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="6dp"
+                    android:text="ОТВЕТИТЬ"
+                    android:textColor="#FFFFFF"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    app:backgroundTint="#7652C5"
+                    app:cornerRadius="18dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnRefuse"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginStart="6dp"
+                    android:text="ОТКАЗАТЬСЯ"
+                    android:textColor="#FFF0C2"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    app:backgroundTint="#9B702A"
+                    app:cornerRadius="18dp" />
+
+            </LinearLayout>
+
+            <!-- Кнопка штрафа -->
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPenaltyComplete"
+                android:layout_width="match_parent"
+                android:layout_height="64dp"
+                android:text="ШТРАФ ВЫПОЛНЕН"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.06"
+                app:backgroundTint="#9B702A"
+                app:cornerRadius="18dp"
+                app:strokeColor="#D4AE65"
+                app:strokeWidth="1dp"
+                android:visibility="gone" />
+
+        </FrameLayout>
+
+    </LinearLayout>
+
+</FrameLayout>

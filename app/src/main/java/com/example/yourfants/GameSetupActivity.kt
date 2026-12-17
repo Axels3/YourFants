@@ -1,0 +1,499 @@
+package com.example.yourfants
+
+import android.content.Intent
+import android.content.SharedPreferences
+import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
+import android.view.LayoutInflater
+import android.widget.CheckBox
+import android.widget.EditText
+import android.widget.ImageButton
+import android.widget.LinearLayout
+import android.widget.RadioButton
+import android.widget.RadioGroup
+import android.widget.TextView
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.content.edit
+import com.google.android.material.switchmaterial.SwitchMaterial
+
+class GameSetupActivity : AppCompatActivity() {
+
+    private lateinit var playerList: LinearLayout
+    private lateinit var tvPlayerCount: TextView
+    private lateinit var sharedPreferences: SharedPreferences
+
+    private lateinit var boardSizeGroup: RadioGroup
+    private lateinit var tvAvailableCards: TextView
+
+    // Настройки допустимых пар.
+    private lateinit var switchPairMM: SwitchMaterial
+    private lateinit var switchPairMF: SwitchMaterial
+    private lateinit var switchPairFF: SwitchMaterial
+
+    // Режим игры.
+    private lateinit var gameModeGroup: RadioGroup
+
+    // Переключатель штрафов.
+    // Пока его нет в XML, поэтому используем nullable.
+    private var switchPenalties: SwitchMaterial? = null
+
+    private var isRestoring = false
+
+    private val boardSizes = listOf(
+        BoardSize(R.id.size3x3, 3, 3, 9),
+        BoardSize(R.id.size3x4, 3, 4, 12),
+        BoardSize(R.id.size5x3, 5, 3, 15),
+        BoardSize(R.id.size4x4, 4, 4, 16),
+        BoardSize(R.id.size5x4, 5, 4, 20),
+        BoardSize(R.id.size5x5, 5, 5, 25)
+    )
+
+    private val setIds = listOf(
+        R.id.setCompany,
+        R.id.setHumor,
+        R.id.setBravery,
+        R.id.setOpen,
+        R.id.setFlirt,
+        R.id.setAwkward,
+        R.id.setBigCompany,
+        R.id.setMixed
+    )
+
+    private data class BoardSize(
+        val id: Int,
+        val columns: Int,
+        val rows: Int,
+        val cards: Int
+    )
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        enableEdgeToEdge()
+        setContentView(R.layout.activity_game_setup)
+
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+
+            v.setPadding(
+                systemBars.left,
+                systemBars.top,
+                systemBars.right,
+                systemBars.bottom
+            )
+
+            insets
+        }
+
+        sharedPreferences = getSharedPreferences(
+            "YourFantsPrefs",
+            MODE_PRIVATE
+        )
+
+        playerList = findViewById(R.id.playerList)
+        tvPlayerCount = findViewById(R.id.tvPlayerCount)
+        boardSizeGroup = findViewById(R.id.boardSizeGroup)
+        tvAvailableCards = findViewById(R.id.tvAvailableCards)
+
+        switchPairMM = findViewById(R.id.switchPairMM)
+        switchPairMF = findViewById(R.id.switchPairMF)
+        switchPairFF = findViewById(R.id.switchPairFF)
+
+        gameModeGroup = findViewById(R.id.gameModeGroup)
+
+        // Ищем переключатель штрафов по имени ID.
+        // Это позволяет пока не добавлять его в XML.
+        val penaltiesSwitchId = resources.getIdentifier(
+            "switchPenalties",
+            "id",
+            packageName
+        )
+
+        if (penaltiesSwitchId != 0) {
+            switchPenalties = findViewById(penaltiesSwitchId)
+        }
+
+        findViewById<ImageButton>(R.id.btnBack).setOnClickListener {
+            finish()
+        }
+
+        restoreState()
+
+        findViewById<ImageButton>(R.id.btnAddPlayer).setOnClickListener {
+            addPlayer()
+            saveState()
+        }
+
+        // Изменение выбранных наборов.
+        setIds.forEach { id ->
+            findViewById<CheckBox>(id).setOnCheckedChangeListener { _, _ ->
+                updateAvailableBoardSizes()
+                saveState()
+            }
+        }
+
+        // Изменение размера поля.
+        boardSizeGroup.setOnCheckedChangeListener { _, _ ->
+            saveState()
+        }
+
+        // Изменение допустимых пар.
+        val pairSwitches = listOf(
+            switchPairMM,
+            switchPairMF,
+            switchPairFF
+        )
+
+        pairSwitches.forEach { switch ->
+            switch.setOnCheckedChangeListener { _, _ ->
+                saveState()
+            }
+        }
+
+        // Изменение режима игры.
+        gameModeGroup.setOnCheckedChangeListener { _, _ ->
+            updateAvailableBoardSizes()
+            saveState()
+        }
+
+        // Изменение настройки штрафов.
+        switchPenalties?.setOnCheckedChangeListener { _, _ ->
+            saveState()
+        }
+
+        updateAvailableBoardSizes()
+
+        findViewById<android.widget.Button>(R.id.btnStartGame).setOnClickListener {
+            startGame()
+        }
+    }
+
+    private fun addPlayer(name: String = "", gender: String = "") {
+
+        val playerNumber = playerList.childCount + 1
+
+        val playerView = LayoutInflater.from(this)
+            .inflate(R.layout.item_player, playerList, false)
+
+        val tvNumber = playerView.findViewById<TextView>(R.id.tvPlayerNumber)
+        val etName = playerView.findViewById<EditText>(R.id.etPlayerName)
+        val btnRemove = playerView.findViewById<ImageButton>(R.id.btnRemovePlayer)
+        val genderGroup = playerView.findViewById<RadioGroup>(R.id.genderGroup)
+
+        tvNumber.text = playerNumber.toString()
+        etName.hint = "Игрок $playerNumber"
+        etName.setText(name)
+
+        when (gender) {
+            "M" -> genderGroup.check(R.id.maleOption)
+            "F" -> genderGroup.check(R.id.femaleOption)
+        }
+
+        etName.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(
+                s: CharSequence?, start: Int, count: Int, after: Int
+            ) {}
+
+            override fun onTextChanged(
+                s: CharSequence?, start: Int, before: Int, count: Int
+            ) {}
+
+            override fun afterTextChanged(s: Editable?) {
+                saveState()
+            }
+        })
+
+        genderGroup.setOnCheckedChangeListener { _, _ ->
+            saveState()
+        }
+
+        btnRemove.setOnClickListener {
+            if (playerList.childCount > 2) {
+                playerList.removeView(playerView)
+                updatePlayerNumbers()
+                updatePlayerCount()
+                saveState()
+            }
+        }
+
+        playerList.addView(playerView)
+        updatePlayerCount()
+    }
+
+    private fun updatePlayerNumbers() {
+        for (i in 0 until playerList.childCount) {
+            val playerView = playerList.getChildAt(i)
+
+            playerView.findViewById<TextView>(R.id.tvPlayerNumber).text =
+                (i + 1).toString()
+
+            playerView.findViewById<EditText>(R.id.etPlayerName).hint =
+                "Игрок ${i + 1}"
+        }
+    }
+
+    private fun updatePlayerCount() {
+        tvPlayerCount.text = playerList.childCount.toString()
+    }
+
+    private fun getSelectedSets(): ArrayList<String> {
+        val selectedSets = ArrayList<String>()
+
+        setIds.forEach { id ->
+            if (findViewById<CheckBox>(id).isChecked) {
+                selectedSets.add(id.toString())
+            }
+        }
+
+        return selectedSets
+    }
+
+    private fun getSelectedGameMode(): String {
+        return when (gameModeGroup.checkedRadioButtonId) {
+            R.id.modeTruth -> "truth"
+            R.id.modeAction -> "action"
+            else -> "both"
+        }
+    }
+
+    private fun getPenaltiesEnabled(): Boolean {
+        return switchPenalties?.isChecked
+            ?: sharedPreferences.getBoolean("penalties_enabled", true)
+    }
+
+    private fun getAvailableCardCount(): Int {
+
+        val sections = CardPackLoader.loadSelectedCardSections(
+            this,
+            getSelectedSets()
+        )
+
+        return when (getSelectedGameMode()) {
+            "truth" -> sections.truth.size
+            "action" -> sections.action.size
+            else -> minOf(
+                sections.action.size,
+                sections.truth.size
+            )
+        }
+    }
+
+    private fun updateAvailableBoardSizes() {
+
+        if (!::boardSizeGroup.isInitialized) return
+
+        val availableCards = getAvailableCardCount()
+
+        tvAvailableCards.text = "Доступно карточек: $availableCards"
+
+        val previousSelection = boardSizeGroup.checkedRadioButtonId
+
+        boardSizes.forEach { size ->
+            val radioButton = findViewById<RadioButton>(size.id)
+            radioButton.isEnabled = availableCards >= size.cards
+        }
+
+        val currentSize = boardSizes.find {
+            it.id == previousSelection
+        }
+
+        if (currentSize == null || availableCards < currentSize.cards) {
+
+            val largestAvailable = boardSizes
+                .filter { availableCards >= it.cards }
+                .maxByOrNull { it.cards }
+
+            if (largestAvailable != null) {
+                boardSizeGroup.check(largestAvailable.id)
+            } else {
+                boardSizeGroup.clearCheck()
+            }
+        }
+    }
+
+    // Сохранение настроек.
+    private fun saveState() {
+
+        if (isRestoring) return
+
+        sharedPreferences.edit {
+
+            putInt("player_count", playerList.childCount)
+
+            for (i in 0 until playerList.childCount) {
+                val playerView = playerList.getChildAt(i)
+
+                val name = playerView.findViewById<EditText>(
+                    R.id.etPlayerName
+                ).text.toString()
+
+                val genderGroup = playerView.findViewById<RadioGroup>(
+                    R.id.genderGroup
+                )
+
+                val gender = when (genderGroup.checkedRadioButtonId) {
+                    R.id.maleOption -> "M"
+                    R.id.femaleOption -> "F"
+                    else -> ""
+                }
+
+                putString("player_name_$i", name)
+                putString("player_gender_$i", gender)
+            }
+
+            putStringSet("selected_sets", getSelectedSets().toSet())
+
+            putInt(
+                "board_size",
+                boardSizeGroup.checkedRadioButtonId
+            )
+
+            // Допустимые пары.
+            putBoolean("allow_pair_mm", switchPairMM.isChecked)
+            putBoolean("allow_pair_mf", switchPairMF.isChecked)
+            putBoolean("allow_pair_ff", switchPairFF.isChecked)
+
+            // Режим игры.
+            putString("game_mode", getSelectedGameMode())
+
+            // Настройка штрафов.
+            putBoolean("penalties_enabled", getPenaltiesEnabled())
+        }
+    }
+
+    // Восстановление настроек.
+    private fun restoreState() {
+
+        isRestoring = true
+
+        val playerCount = sharedPreferences.getInt("player_count", 2)
+
+        for (i in 0 until playerCount) {
+            val name = sharedPreferences.getString("player_name_$i", "") ?: ""
+            val gender = sharedPreferences.getString("player_gender_$i", "") ?: ""
+
+            addPlayer(name, gender)
+        }
+
+        val savedSets = sharedPreferences.getStringSet(
+            "selected_sets",
+            null
+        )
+
+        if (savedSets != null) {
+            setIds.forEach { id ->
+                findViewById<CheckBox>(id).isChecked =
+                    savedSets.contains(id.toString())
+            }
+        }
+
+        val savedBoardSize = sharedPreferences.getInt(
+            "board_size",
+            R.id.size5x3
+        )
+
+        findViewById<RadioButton>(savedBoardSize)?.let {
+            boardSizeGroup.check(savedBoardSize)
+        } ?: run {
+            boardSizeGroup.check(R.id.size5x3)
+        }
+
+        // Восстановление допустимых пар.
+        switchPairMM.isChecked =
+            sharedPreferences.getBoolean("allow_pair_mm", false)
+
+        switchPairMF.isChecked =
+            sharedPreferences.getBoolean("allow_pair_mf", true)
+
+        switchPairFF.isChecked =
+            sharedPreferences.getBoolean("allow_pair_ff", false)
+
+        // Восстановление режима игры.
+        when (sharedPreferences.getString("game_mode", "both")) {
+            "truth" -> gameModeGroup.check(R.id.modeTruth)
+            "action" -> gameModeGroup.check(R.id.modeAction)
+            else -> gameModeGroup.check(R.id.modeBoth)
+        }
+
+        // Восстановление настройки штрафов.
+        switchPenalties?.isChecked =
+            sharedPreferences.getBoolean("penalties_enabled", true)
+
+        updatePlayerCount()
+
+        isRestoring = false
+    }
+
+    // Передача настроек следующему экрану.
+    private fun startGame() {
+
+        updateAvailableBoardSizes()
+
+        val selectedSize = boardSizes.find {
+            it.id == boardSizeGroup.checkedRadioButtonId
+        } ?: return
+
+        val players = ArrayList<String>()
+        val genders = ArrayList<String>()
+
+        for (i in 0 until playerList.childCount) {
+            val playerView = playerList.getChildAt(i)
+
+            players.add(
+                playerView.findViewById<EditText>(
+                    R.id.etPlayerName
+                ).text.toString()
+            )
+
+            val genderGroup = playerView.findViewById<RadioGroup>(
+                R.id.genderGroup
+            )
+
+            genders.add(
+                when (genderGroup.checkedRadioButtonId) {
+                    R.id.maleOption -> "M"
+                    R.id.femaleOption -> "F"
+                    else -> ""
+                }
+            )
+        }
+
+        val selectedSets = getSelectedSets()
+        val gameMode = getSelectedGameMode()
+        val penaltiesEnabled = getPenaltiesEnabled()
+
+        val intent = Intent(this, GameActivity::class.java).apply {
+
+            putStringArrayListExtra("players", players)
+            putStringArrayListExtra("genders", genders)
+            putStringArrayListExtra("selected_sets", selectedSets)
+
+            putExtra("board_columns", selectedSize.columns)
+            putExtra("board_rows", selectedSize.rows)
+            putExtra("board_cards", selectedSize.cards)
+
+            // Допустимые пары.
+            putExtra("allow_pair_mm", switchPairMM.isChecked)
+            putExtra("allow_pair_mf", switchPairMF.isChecked)
+            putExtra("allow_pair_ff", switchPairFF.isChecked)
+
+            // Режим игры.
+            putExtra("game_mode", gameMode)
+
+            // Использовать ли штрафы.
+            putExtra("penalties_enabled", penaltiesEnabled)
+        }
+
+        saveState()
+        startActivity(intent)
+    }
+
+    override fun onPause() {
+        super.onPause()
+        saveState()
+    }
+}

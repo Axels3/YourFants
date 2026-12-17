@@ -1,0 +1,175 @@
+
+{
+  "id": "improvisation",
+  "name": "Импровизация",
+  "description": "Актёрство, юмор и импровизация.",
+  "sections": [
+    {
+      "id": "action",
+      "name": "Действие",
+      "type": "action",
+      "description": "Выполни задание, используя актёрство, юмор и фантазию.",
+      "cards": [
+        {
+          "id": "improvisation_action_001",
+          "text": "Спой припев любой песни оперным голосом.",
+          "description": "",
+          "forbidden": [],
+          "required": []
+        },
+        {
+          "id": "improvisation_action_002",
+          "text": "Покажи, как ты танцуешь, когда думаешь, что тебя никто не видит.",
+          "description": "",
+          "forbidden": [],
+          "required": []
+        },
+        {
+          "id": "improvisation_action_003",
+          "text": "Изобрази утро понедельника одним выражением лица.",
+          "description": "",
+          "forbidden": [],
+          "required": []
+        },
+        {
+          "id": "improvisation_action_004",
+          "text": "Расскажи анекдот, но постоянно забывай его продолжение и пытайся вспомнить по ходу рассказа.",
+          "description": "",
+          "forbidden": [],
+          "required": []
+        },
+        {
+          "id": "improvisation_action_005",
+          "text": "Изобрази любое животное: покажи его походку и передай характерный звук. Животное выбирает компания.",
+          "description": "",
+          "forbidden": [],
+          "required": []
+        },
+        {
+          "id": "improvisation_action_006",
+          "text": "Прочитай состав любого продукта с кухни так, будто признаёшься в любви.",
+          "description": "",
+          "forbidden": [],
+          "required": []
+        },
+        {
+          "id": "improvisation_action_007",
+          "text": "Произнеси обычную фразу так, будто объявляешь победителя международного конкурса.",
+          "description": "",
+          "forbidden": [],
+          "required": []
+        },
+        {
+          "id": "improvisation_action_008",
+          "text": "Изобрази человека, который пытается выглядеть бодрым после бессонной ночи.",
+          "description": "",
+          "forbidden": [],
+          "required": []
+        },
+        {
+          "id": "improvisation_action_009",
+          "text": "Спой припев любой известной песни голосом оперного злодея.",
+          "description": "",
+          "forbidden": [],
+          "required": []
+        },
+        {
+          "id": "improvisation_action_010",
+          "text": "Покажи, как человек пытается незаметно пробраться на кухню и что-нибудь съесть ночью.",
+          "description": "",
+          "forbidden": [],
+          "required": []
+        },
+        {
+          "id": "improvisation_action_011",
+          "text": "Изобрази разговор двух людей, которые совершенно не понимают друг друга.",
+          "description": "",
+          "forbidden": [],
+          "required": []
+        },
+        {
+          "id": "improvisation_action_012",
+          "text": "Произнеси фразу «Я всё контролирую» так, будто вокруг происходит катастрофа.",
+          "description": "",
+          "forbidden": [],
+          "required": []
+        },
+        {
+          "id": "improvisation_action_013",
+          "text": "Покажи свою реакцию на неожиданную встречу со старым знакомым, которого ты не видел много лет.",
+          "description": "",
+          "forbidden": [],
+          "required": []
+        },
+        {
+          "id": "improvisation_action_014",
+          "text": "Расскажи о любом предмете на столе голосом экскурсовода, представляющего экспонат знаменитого музея.",
+          "description": "",
+          "forbidden": [],
+          "required": []
+        },
+        {
+          "id": "improvisation_action_015",
+          "text": "Прочитай любое короткое сообщение голосом драматического актёра.",
+          "description": "",
+          "forbidden": [],
+          "required": []
+        }
+      ]
+    },
+    {
+      "id": "truth",
+      "name": "Правда",
+      "type": "truth",
+      "description": "Неудобные вопросы, забавные признания и неожиданные истории.",
+      "cards": [
+        {"id": "improvisation_truth_001", "text": "Вспомни самую бесполезную покупку в своей жизни.", "description": "", "forbidden": [], "required": []},
+        {"id": "improvisation_truth_002", "text": "Вспомни самую глупую причину своего опоздания.", "description": "", "forbidden": [], "required": []},
+        {"id": "improvisation_truth_003", "text": "Расскажи случай, за который тебе до сих пор стыдно.", "description": "", "forbidden": [], "required": []},
+        {"id": "improvisation_truth_004", "text": "Перескажи самую нелепую сплетню о себе.", "description": "", "forbidden": [], "required": []},
+        {"id": "improvisation_truth_005", "text": "У тебя есть какое-то странное или неловкое прозвище? Или было раньше?", "description": "", "forbidden": [], "required": []},
+        {"id": "improvisation_truth_006", "text": "Какой фильм тебе нравится, но в этом стыдно признаться?", "description": "", "forbidden": [], "required": []},
+        {"id": "improvisation_truth_007", "text": "Какую знаменитость ты считаешь переоцененной?", "description": "", "forbidden": [], "required": []},
+        {"id": "improvisation_truth_008", "text": "Назови музыкальную группу или исполнителя, которые тебе на самом деле не нравятся, но ты притворяешься.", "description": "", "forbidden": [], "required": []},
+        {"id": "improvisation_truth_009", "text": "Какая песня тебе нравится, но ты стыдишься этого?", "description": "", "forbidden": [], "required": []},
+        {"id": "improvisation_truth_010", "text": "Какая самая детская вещь, которую ты до сих пор делаешь?", "description": "", "forbidden": [], "required": []},
+        {"id": "improvisation_truth_011", "text": "Какой самый бесполезный навык тебе бы хотелось освоить?", "description": "", "forbidden": [], "required": []},
+        {"id": "improvisation_truth_012", "text": "Есть ли у тебя таланты, о которых никто в этой комнате не знает? Расскажи о них.", "description": "", "forbidden": [], "required": []},
+        {"id": "improvisation_truth_013", "text": "Какой самый странный поступок ты совершал перед зеркалом?", "description": "", "forbidden": [], "required": []},
+        {"id": "improvisation_truth_014", "text": "Что самое странное, неловкое или сумасшедшее ты делал в общественном транспорте?", "description": "", "forbidden": [], "required": []},
+        {"id": "improvisation_truth_015", "text": "Что самое стремное, странное или безумное ты делал в кинотеатре?", "description": "", "forbidden": [], "required": []},
+        {"id": "improvisation_truth_016", "text": "Что самое стремное ты делал в машине, пока никто не видел?", "description": "", "forbidden": [], "required": []},
+        {"id": "improvisation_truth_017", "text": "Какой самый неуместный момент, когда тебя пробивало на смех?", "description": "", "forbidden": [], "required": []},
+        {"id": "improvisation_truth_018", "text": "Какое самое неловкое сообщение ты когда-либо отправлял?", "description": "", "forbidden": [], "required": []},
+        {"id": "improvisation_truth_019", "text": "Какое самое неловкое фото ты публиковал в социальных сетях?", "description": "", "forbidden": [], "required": []},
+        {"id": "improvisation_truth_020", "text": "Какой самый странный или ложный слух ты когда-нибудь слышал о себе?", "description": "", "forbidden": [], "required": []},
+        {"id": "improvisation_truth_021", "text": "Какая самая нелепая вещь, к которой у тебя есть эмоциональная привязанность?", "description": "", "forbidden": [], "required": []},
+        {"id": "improvisation_truth_022", "text": "Ты когда-нибудь пукал и обвинял в этом кого-то другого?", "description": "", "forbidden": [], "required": []},
+        {"id": "improvisation_truth_023", "text": "Каким неприятным запахом ты втайне наслаждаешься?", "description": "", "forbidden": [], "required": []},
+        {"id": "improvisation_truth_024", "text": "Какое слово тебе кажется противным по звучанию?", "description": "", "forbidden": [], "required": []},
+        {"id": "improvisation_truth_025", "text": "Какой звук ты просто не можешь слышать — настолько он тебя бесит?", "description": "", "forbidden": [], "required": []},
+        {"id": "improvisation_truth_026", "text": "Самая странная мысль, которая посещала тебя, пока ты сидел на унитазе.", "description": "", "forbidden": [], "required": []},
+        {"id": "improvisation_truth_027", "text": "Откуда исходит большинство твоих неприятных запахов?", "description": "", "forbidden": [], "required": []},
+        {"id": "improvisation_truth_028", "text": "Уронив кусок еды на пол, сколько времени ты можешь оставить его лежать там, прежде чем съесть?", "description": "", "forbidden": [], "required": []},
+        {"id": "improvisation_truth_029", "text": "Ты когда-нибудь ковырял в носу на публике?", "description": "", "forbidden": [], "required": []},
+        {"id": "improvisation_truth_030", "text": "Ты когда-нибудь мочился в штаны? Когда это было?", "description": "", "forbidden": [], "required": []},
+        {"id": "improvisation_truth_031", "text": "Когда-нибудь испражнялся в штаны во взрослом возрасте?", "description": "", "forbidden": [], "required": []},
+        {"id": "improvisation_truth_032", "text": "Ты когда-нибудь видел себя в настолько нелепой ситуации, что хотелось провалиться сквозь землю? Расскажи.", "description": "", "forbidden": [], "required": []}
+      ]
+    },
+    {
+      "id": "penalty",
+      "name": "Штрафы",
+      "type": "penalty",
+      "description": "Импровизация, актёрство и необычные испытания.",
+      "cards": [
+        {"id": "improvisation_penalty_001", "text": "Реклама провала. Выбери любой предмет на столе и продай его компании так, будто это самое дорогое изобретение века.", "description": "", "forbidden": [], "required": []},
+        {"id": "improvisation_penalty_002", "text": "Звезда мелодрамы. Изобрази сцену расставания с выбранным участником так, будто вы герои сериала.", "description": "", "forbidden": [], "required": []},
+        {"id": "improvisation_penalty_003", "text": "Слепой стилист. Выбери добровольца, завяжи ему глаза и попроси сделать тебе причёску из того, что найдётся под рукой.", "description": "", "forbidden": [], "required": []},
+        {"id": "improvisation_penalty_004", "text": "Немой дубляж. Один участник беззвучно изображает сцену, а ты озвучиваешь её от его имени.", "description": "", "forbidden": [], "required": []},
+        {"id": "improvisation_penalty_005", "text": "Торжественное признание. Признайся в любви любому предмету на столе, как будто это любовь всей твоей жизни.", "description": "", "forbidden": [], "required": []}
+      ]
+    }
+  ]
+}
+

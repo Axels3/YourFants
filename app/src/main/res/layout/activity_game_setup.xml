@@ -1,0 +1,634 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_gradient"
+    tools:context=".GameSetupActivity">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:paddingTop="28dp"
+            android:paddingBottom="28dp">
+
+            <!-- Верхняя панель -->
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="48dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_centerInParent="true"
+                    android:gravity="center"
+                    android:text="НОВАЯ ИГРА"
+                    android:textColor="#BDB0E8"
+                    android:textSize="11sp"
+                    android:letterSpacing="0.2"
+                    android:textStyle="bold"/>
+
+                <ImageButton
+                    android:id="@+id/btnBack"
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:layout_alignParentStart="true"
+                    android:background="@drawable/bg_player_row"
+                    android:src="@android:drawable/ic_media_previous"
+                    android:contentDescription="Назад"
+                    app:tint="#C8C0D9"/>
+            </RelativeLayout>
+
+            <!-- Заголовок -->
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="ПОДГОТОВКА"
+                android:textColor="#BDB0E8"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.2"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="7dp"
+                android:text="Собираем компанию"
+                android:textColor="#FFFFFF"
+                android:textSize="28sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="7dp"
+                android:text="Настрой игроков и выбери, во что играем."
+                android:textColor="#9993AA"
+                android:textSize="14sp"/>
+
+            <!-- Игроки -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Игроки"
+                        android:textColor="#FFFFFF"
+                        android:textSize="16sp"
+                        android:textStyle="bold"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Кто участвует в игре?"
+                        android:textColor="#9993AA"
+                        android:textSize="12sp"/>
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvPlayerCount"
+                    android:layout_width="36dp"
+                    android:layout_height="40dp"
+                    android:gravity="center"
+                    android:text="2"
+                    android:textColor="#FFFFFF"
+                    android:textSize="17sp"
+                    android:textStyle="bold"/>
+
+                <ImageButton
+                    android:id="@+id/btnAddPlayer"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="@drawable/bg_add_button"
+                    android:src="@android:drawable/ic_input_add"
+                    android:contentDescription="Добавить игрока"
+                    app:tint="#E6DFFF"/>
+            </LinearLayout>
+
+            <!-- Список игроков -->
+
+            <LinearLayout
+                android:id="@+id/playerList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="vertical">
+
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Пол необязателен — можно не выбирать."
+                android:textColor="#777185"
+                android:textSize="11sp"/>
+
+            <!-- Режим игры -->
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="Режим игры"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Выбери, какие карточки будут доступны."
+                android:textColor="#9993AA"
+                android:textSize="12sp"/>
+
+            <RadioGroup
+                android:id="@+id/gameModeGroup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/modeTruth"
+                    android:layout_width="0dp"
+                    android:layout_height="56dp"
+                    android:layout_weight="1"
+                    android:button="@null"
+                    android:background="@drawable/bg_gender_button"
+                    android:gravity="center"
+                    android:minWidth="0dp"
+                    android:text="Правда"
+                    android:textColor="#C9B9F5"
+                    android:textSize="12sp"/>
+
+                <RadioButton
+                    android:id="@+id/modeAction"
+                    android:layout_width="0dp"
+                    android:layout_height="56dp"
+                    android:layout_weight="1"
+                    android:button="@null"
+                    android:background="@drawable/bg_gender_button"
+                    android:gravity="center"
+                    android:minWidth="0dp"
+                    android:text="Действие"
+                    android:textColor="#C9B9F5"
+                    android:textSize="12sp"/>
+
+                <RadioButton
+                    android:id="@+id/modeBoth"
+                    android:layout_width="0dp"
+                    android:layout_height="56dp"
+                    android:layout_weight="1"
+                    android:button="@null"
+                    android:background="@drawable/bg_gender_button"
+                    android:gravity="center"
+                    android:minWidth="0dp"
+                    android:text="Оба"
+                    android:textColor="#C9B9F5"
+                    android:textSize="12sp"
+                    android:checked="true"/>
+
+            </RadioGroup>
+
+            <!-- Штрафы -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="vertical"
+                android:padding="14dp"
+                android:background="@drawable/bg_player_row">
+
+                <com.google.android.material.switchmaterial.SwitchMaterial
+                    android:id="@+id/switchPenalties"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="Использовать штрафы"
+                    android:textColor="#E4D9FF"
+                    android:textSize="13sp"
+                    android:checked="true"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:text="При отказе от ответа игрок получает штрафное задание."
+                    android:textColor="#9993AA"
+                    android:textSize="11sp"/>
+
+            </LinearLayout>
+
+            <!-- Допустимые пары -->
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="Допустимые пары"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Кто может участвовать в парных заданиях?"
+                android:textColor="#9993AA"
+                android:textSize="12sp"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="vertical"
+                android:padding="14dp"
+                android:background="@drawable/bg_player_row">
+
+                <com.google.android.material.switchmaterial.SwitchMaterial
+                    android:id="@+id/switchPairMM"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="Мужчина / мужчина"
+                    android:textColor="#E4D9FF"
+                    android:textSize="13sp"
+                    app:buttonTint="#B69AFB"/>
+
+                <com.google.android.material.switchmaterial.SwitchMaterial
+                    android:id="@+id/switchPairMF"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="Мужчина / женщина"
+                    android:textColor="#E4D9FF"
+                    android:textSize="13sp"
+                    android:checked="true"/>
+
+                <com.google.android.material.switchmaterial.SwitchMaterial
+                    android:id="@+id/switchPairFF"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="Женщина / женщина"
+                    android:textColor="#E4D9FF"
+                    android:textSize="13sp"/>
+
+            </LinearLayout>
+
+            <!-- Наборы заданий -->
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:text="Наборы заданий и вопросов"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Можно выбрать несколько"
+                android:textColor="#9993AA"
+                android:textSize="12sp"/>
+
+            <GridLayout
+                android:id="@+id/setsGrid"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:columnCount="2"
+                android:rowCount="4"
+                android:useDefaultMargins="true">
+
+                <CheckBox
+                    android:id="@+id/setCompany"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_columnWeight="1"
+                    android:text="Импровизация"
+                    android:textColor="#E4D9FF"
+                    android:buttonTint="#B69AFB"
+                    android:textSize="12sp"
+                    android:checked="true"/>
+
+                <CheckBox
+                    android:id="@+id/setHumor"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_columnWeight="1"
+                    android:text="Телефон"
+                    android:textColor="#E4D9FF"
+                    android:buttonTint="#B69AFB"
+                    android:textSize="12sp"
+                    android:checked="true"/>
+
+                <CheckBox
+                    android:id="@+id/setBravery"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_columnWeight="1"
+                    android:text="Актёрство"
+                    android:textColor="#E4D9FF"
+                    android:buttonTint="#B69AFB"
+                    android:textSize="12sp"/>
+
+                <CheckBox
+                    android:id="@+id/setOpen"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_columnWeight="1"
+                    android:text="Застольные"
+                    android:textColor="#E4D9FF"
+                    android:buttonTint="#B69AFB"
+                    android:textSize="12sp"/>
+
+                <CheckBox
+                    android:id="@+id/setFlirt"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_columnWeight="1"
+                    android:text="Компания"
+                    android:textColor="#E4D9FF"
+                    android:buttonTint="#B69AFB"
+                    android:textSize="12sp"/>
+
+                <CheckBox
+                    android:id="@+id/setAwkward"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_columnWeight="1"
+                    android:text="Пикантные"
+                    android:textColor="#E4D9FF"
+                    android:buttonTint="#B69AFB"
+                    android:textSize="12sp"/>
+
+                <CheckBox
+                    android:id="@+id/setBigCompany"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_columnWeight="1"
+                    android:text="Крокодил"
+                    android:textColor="#E4D9FF"
+                    android:buttonTint="#B69AFB"
+                    android:textSize="12sp"/>
+
+                <CheckBox
+                    android:id="@+id/setMixed"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_columnWeight="1"
+                    android:text="Крокодилия"
+                    android:textColor="#E4D9FF"
+                    android:buttonTint="#B69AFB"
+                    android:textSize="12sp"/>
+            </GridLayout>
+
+            <!-- Добавление собственных наборов -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:weightSum="2">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/btnAddGame"
+                    android:layout_width="0dp"
+                    android:layout_height="58dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="6dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardBackgroundColor="#29263D"
+                    app:cardCornerRadius="14dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="#806C4AA1"
+                    app:strokeWidth="1dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:text="＋ Добавить игру"
+                        android:textColor="#E4D9FF"
+                        android:textSize="12sp"
+                        android:textStyle="bold"/>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/btnImportGame"
+                    android:layout_width="0dp"
+                    android:layout_height="58dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="6dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardBackgroundColor="#29263D"
+                    app:cardCornerRadius="14dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="#806C4AA1"
+                    app:strokeWidth="1dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:text="⇧ Добавить из файла"
+                        android:textColor="#E4D9FF"
+                        android:textSize="12sp"
+                        android:textStyle="bold"/>
+                </com.google.android.material.card.MaterialCardView>
+
+            </LinearLayout>
+
+
+            <!-- Размер поля -->
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="Размер игрового поля"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:id="@+id/tvAvailableCards"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Доступно карточек: 30"
+                android:textColor="#9993AA"
+                android:textSize="12sp"/>
+
+
+            <RadioGroup
+                android:id="@+id/boardSizeGroup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/size3x3"
+                    android:layout_width="0dp"
+                    android:layout_height="60dp"
+                    android:layout_weight="1"
+                    android:button="@null"
+                    android:background="@drawable/bg_gender_button"
+                    android:gravity="center"
+                    android:minWidth="0dp"
+                    android:text="3 × 3\n9"
+                    android:textColor="#C9B9F5"
+                    android:textSize="11sp"/>
+
+                <RadioButton
+                    android:id="@+id/size3x4"
+                    android:layout_width="0dp"
+                    android:layout_height="60dp"
+                    android:layout_weight="1"
+                    android:button="@null"
+                    android:background="@drawable/bg_gender_button"
+                    android:gravity="center"
+                    android:minWidth="0dp"
+                    android:text="3 × 4\n12"
+                    android:textColor="#C9B9F5"
+                    android:textSize="11sp"/>
+
+                <RadioButton
+                    android:id="@+id/size5x3"
+                    android:layout_width="0dp"
+                    android:layout_height="60dp"
+                    android:layout_weight="1"
+                    android:button="@null"
+                    android:background="@drawable/bg_gender_button"
+                    android:gravity="center"
+                    android:minWidth="0dp"
+                    android:text="5 × 3\n15"
+                    android:textColor="#C9B9F5"
+                    android:textSize="11sp"
+                    android:checked="true"/>
+
+                <RadioButton
+                    android:id="@+id/size4x4"
+                    android:layout_width="0dp"
+                    android:layout_height="60dp"
+                    android:layout_weight="1"
+                    android:button="@null"
+                    android:background="@drawable/bg_gender_button"
+                    android:gravity="center"
+                    android:minWidth="0dp"
+                    android:text="4 × 4\n16"
+                    android:textColor="#C9B9F5"
+                    android:textSize="11sp"/>
+
+                <RadioButton
+                    android:id="@+id/size5x4"
+                    android:layout_width="0dp"
+                    android:layout_height="60dp"
+                    android:layout_weight="1"
+                    android:button="@null"
+                    android:background="@drawable/bg_gender_button"
+                    android:gravity="center"
+                    android:minWidth="0dp"
+                    android:text="5 × 4\n20"
+                    android:textColor="#C9B9F5"
+                    android:textSize="11sp"/>
+
+                <RadioButton
+                    android:id="@+id/size5x5"
+                    android:layout_width="0dp"
+                    android:layout_height="60dp"
+                    android:layout_weight="1"
+                    android:button="@null"
+                    android:background="@drawable/bg_gender_button"
+                    android:gravity="center"
+                    android:minWidth="0dp"
+                    android:text="5 × 5\n25"
+                    android:textColor="#C9B9F5"
+                    android:textSize="11sp"/>
+
+            </RadioGroup>
+
+
+            <!-- Ориентация -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="12dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:background="@drawable/bg_player_row">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Ориентация экрана"
+                    android:textColor="#9993AA"
+                    android:textSize="12sp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="▯ Вертикальная"
+                    android:textColor="#D1C1FF"
+                    android:textSize="12sp"
+                    android:textStyle="bold"/>
+            </LinearLayout>
+
+            <!-- Начало игры -->
+
+            <Button
+                android:id="@+id/btnStartGame"
+                android:layout_width="match_parent"
+                android:layout_height="58dp"
+                android:layout_marginTop="28dp"
+                android:text="НАЧАТЬ ИГРУ  →"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:background="@drawable/bg_start_button"/>
+
+        </LinearLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
