@@ -1,0 +1,573 @@
+{
+  "id": "company",
+  "name": "Компания",
+  "description": "Общие задания для компании, откровенные вопросы и весёлые испытания.",
+  "sections": {
+    "action": [
+      {
+        "id": "company_action_001",
+        "text": "Устрой мини-опрос: задай всем один и тот же вопрос, а затем озвучь результаты.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_action_002",
+        "text": "Организуй за минуту общее фото в самой нелепой позе, какую придумаешь.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_action_003",
+        "text": "Выбери трёх игроков и устрой конкурс на самое убедительное изображение робота — с движениями и звуками.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_action_004",
+        "text": "Предложи всем придумать по одному слову, а затем составь из них короткую историю.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_action_005",
+        "text": "Назначь компанию жюри и проведи конкурс на самый торжественный поклон.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_action_006",
+        "text": "Начни хлопать в определённом ритме и добейся, чтобы вся компания повторила его.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_action_007",
+        "text": "Попроси каждого придумать название для вымышленного фильма, а затем выбери победителя.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_action_008",
+        "text": "Организуй цепочку комплиментов: каждый говорит что-нибудь хорошее следующему игроку, пока очередь не дойдёт до всех.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_action_009",
+        "text": "Выбери добровольцев для немой сценки «Потерянный багаж в аэропорту». Остальные должны угадать, что происходит.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_action_010",
+        "text": "Придумай новое коллективное приветствие и научи ему всех за минуту.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_action_011",
+        "text": "Предложи всем одновременно изобразить одну эмоцию: кто-то едва заметно, а кто-то максимально выразительно.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_action_012",
+        "text": "Проведи голосование за самое необычное блюдо, которое компания согласилась бы попробовать.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_action_013",
+        "text": "Начни рассказывать историю одним предложением и передавай ход каждому игроку, чтобы он добавил по одному предложению.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_action_014",
+        "text": "Назначь трёх игроков комментаторами происходящего за столом: один комментирует как спортивный ведущий, второй — как диктор новостей, третий — как ведущий светской хроники.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_action_015",
+        "text": "Попроси всех придумать себе сценическое имя и представиться так, будто они выходят на большую сцену.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      }
+    ],
+    "truth": [
+      {
+        "id": "company_truth_001",
+        "text": "С кем из присутствующих в этой комнате ты бы поменялся телами и почему?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_002",
+        "text": "Кого в этой комнате ты считаешь самым умным?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_003",
+        "text": "Что тебя больше всего раздражает в {player}?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_004",
+        "text": "Назови по одной вещи, которую ты бы изменил в каждом из этой комнаты.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_005",
+        "text": "Если бы тебе нужно было выбрать любого человека в этой комнате, чтобы отправиться на необитаемый остров, кого бы ты выбрал?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_006",
+        "text": "Кого в этой комнате ты бы поставил на экстренный вызов?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_007",
+        "text": "Кому из сидящих здесь ты бы позвонил из тюрьмы?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_008",
+        "text": "Кому в этой комнате ты меньше всего доверяешь?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_009",
+        "text": "Кого ты бы добровольно заменил собой на «Голодных играх» из этой комнаты?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_010",
+        "text": "Если бы тебе пришлось спасти из горящего здания одного человека из этой комнаты, кого бы ты выбрал?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_011",
+        "text": "Если бы тебе осталось жить 24 часа, что бы ты делал?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_012",
+        "text": "Если бы тебе осталось жить неделю, что бы ты делал?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_013",
+        "text": "Если бы ты мог на день стать невидимкой, что бы ты делал?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_014",
+        "text": "Если бы ты мог на день остановить время для всех, кроме себя, что бы ты делал?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_015",
+        "text": "Если бы ты встретил джина, какие три желания ты бы ему загадал?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_016",
+        "text": "Если бы ты мог выбрать, где родиться, то кем бы ты сейчас был?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_017",
+        "text": "Если бы ты мог сделать всё что угодно и никто бы об этом не узнал, что бы ты сделал?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_018",
+        "text": "Что бы ты сделал, если бы точно знал, что у поступка не будет никаких последствий?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_019",
+        "text": "Что бы ты никогда не сделал даже за все деньги мира?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_020",
+        "text": "Что бы ты сделал сам, но осудил бы за это кого-то другого?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_021",
+        "text": "Что ты знаешь, что тебе надо сделать, но совершенно этого не хочешь?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_022",
+        "text": "Какую ответственность или обязательство ты бы хотел сбросить со своих плеч?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_023",
+        "text": "Какую работу ты бы не стал делать даже за очень большие деньги?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_024",
+        "text": "Что ты больше всего боишься рассказать партнёру?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_025",
+        "text": "Что твои родители никогда не узнают?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_026",
+        "text": "Что бы ты не рассказал своей матери о себе даже под страхом смерти?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_027",
+        "text": "Какой самый большой секрет ты скрывал от родителей?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_028",
+        "text": "Кто твой самый любимый ближайший родственник?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_029",
+        "text": "Кто из членов твоей семьи раздражает тебя больше всего и почему?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_030",
+        "text": "Кто был твоей первой любовью?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_031",
+        "text": "Какой человек был твоим первым партнёром?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_032",
+        "text": "Кто последним сказал тебе «Я люблю тебя»?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_033",
+        "text": "Кто был твоим самым старшим по возрасту партнёром?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_034",
+        "text": "Сколько было твоему самому молодому по возрасту партнёру?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_035",
+        "text": "Скольких людей ты целовал?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_036",
+        "text": "Какой ты по счёту у своего партнёра?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_037",
+        "text": "Как долго длились твои самые длительные отношения?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_038",
+        "text": "Какой самый дешёвый подарок ты делал кому-то?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_039",
+        "text": "Какой худший подарок тебе когда-либо дарили?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_040",
+        "text": "Какой самый худший подарок ты дарил кому-то? Как понял, что он оказался неудачным?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_041",
+        "text": "Когда ты в последний раз извинялся и за что?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_042",
+        "text": "Когда в последний раз ты был по-настоящему зол и почему? Что ты с этим сделал?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_043",
+        "text": "Когда в последний раз тебе хотелось кого-нибудь ударить?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_044",
+        "text": "Ты когда-нибудь дрался?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_045",
+        "text": "Ты когда-нибудь позволял другому человеку взять на себя вину за то, что сделал ты? А бывало наоборот?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_046",
+        "text": "Ты когда-нибудь ранил чувства другого человека?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_047",
+        "text": "Какое самое подлое ты совершал в жизни?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_048",
+        "text": "Что самое подлое ты когда-нибудь говорил у кого-то за спиной?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_049",
+        "text": "Ты когда-нибудь выдавал чужой секрет?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_050",
+        "text": "Ты когда-нибудь лгал другу? Как это было?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_051",
+        "text": "Кого ты обманул в последний раз?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_052",
+        "text": "Как ты в последний раз попался на лжи?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_053",
+        "text": "Ты когда-нибудь лгал своему начальнику?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_054",
+        "text": "Ты когда-нибудь воровал что-то с работы?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_055",
+        "text": "Ты когда-нибудь использовал поддельные документы?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_056",
+        "text": "Ты когда-нибудь попадал под арест?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_057",
+        "text": "Ты хоть раз делал что-то противозаконное?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_058",
+        "text": "Ты когда-нибудь списывал?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_059",
+        "text": "Ты когда-нибудь притворялся больным, чтобы уйти откуда-то или не идти туда?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_truth_060",
+        "text": "Ты когда-нибудь врезался во что-то или кого-то на машине?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      }
+    ],
+    "penalty": [
+      {
+        "id": "company_penalty_001",
+        "text": "Без помощи рук надень носки на ноги выбранного тобой участника. Носки надевает именно провинившийся.",
+        "description": "Носочный сервис",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_penalty_002",
+        "text": "Выбери добровольца и создай ему нелепый образ из доступных вещей. Компания оценивает результат.",
+        "description": "Модный приговор",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_penalty_003",
+        "text": "Выбери участника и повторяй все его движения в течение одной минуты.",
+        "description": "Зеркало",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_penalty_004",
+        "text": "Выбери добровольца. Смотрите друг другу в глаза, пока один из вас не рассмеётся.",
+        "description": "Не рассмеяться",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "company_penalty_005",
+        "text": "Выбери добровольца, завяжи ему глаза и попроси сделать тебе причёску. Результат должен увидеть весь стол.",
+        "description": "Парикмахер вслепую",
+        "forbidden": [],
+        "required": []
+      }
+    ]
+  }
+}

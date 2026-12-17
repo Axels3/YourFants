@@ -1,3 +1,4 @@
+
 package com.example.yourfants
 
 import android.os.Bundle
@@ -23,6 +24,10 @@ class OpenedCardActivity : AppCompatActivity() {
         const val EXTRA_GAME_MODE = "game_mode"
         const val EXTRA_PENALTIES_ENABLED = "penalties_enabled"
 
+        const val EXTRA_PLAYERS = "players"
+        const val EXTRA_GENDERS = "genders"
+        const val EXTRA_CURRENT_PLAYER_INDEX = "current_player_index"
+
         const val RESULT_OUTCOME = "outcome"
         const val RESULT_PENALTY_SWIPE_USED = "penalty_swipe_used"
 
@@ -45,6 +50,14 @@ class OpenedCardActivity : AppCompatActivity() {
     private var startY = 0f
 
     private var penaltyOptions = arrayListOf<String>()
+    private var playerNames = arrayListOf<String>()
+    private var playerGenders = arrayListOf<String>()
+
+    private var currentPlayerIndex = 0
+
+    private var allowPairMM = false
+    private var allowPairMF = true
+    private var allowPairFF = false
 
     private lateinit var cardContent: View
 
@@ -63,6 +76,7 @@ class OpenedCardActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
         setContentView(R.layout.activity_opened_card)
 
         penaltySwipeUsed = intent.getBooleanExtra(
@@ -73,6 +87,23 @@ class OpenedCardActivity : AppCompatActivity() {
         penaltyOptions = intent.getStringArrayListExtra(
             EXTRA_PENALTY_OPTIONS
         ) ?: arrayListOf()
+
+        playerNames = intent.getStringArrayListExtra(
+            EXTRA_PLAYERS
+        ) ?: arrayListOf()
+
+        playerGenders = intent.getStringArrayListExtra(
+            EXTRA_GENDERS
+        ) ?: arrayListOf()
+
+        currentPlayerIndex = intent.getIntExtra(
+            EXTRA_CURRENT_PLAYER_INDEX,
+            0
+        )
+
+        allowPairMM = intent.getBooleanExtra("allow_pair_mm", false)
+        allowPairMF = intent.getBooleanExtra("allow_pair_mf", true)
+        allowPairFF = intent.getBooleanExtra("allow_pair_ff", false)
 
         gameMode = intent.getStringExtra(EXTRA_GAME_MODE) ?: "both"
 
@@ -94,6 +125,7 @@ class OpenedCardActivity : AppCompatActivity() {
     }
 
     private fun bindViews() {
+
         cardContent = findViewById(R.id.cardContent)
 
         layoutAction = findViewById(R.id.layoutAction)
@@ -111,6 +143,7 @@ class OpenedCardActivity : AppCompatActivity() {
     }
 
     private fun fillCardData() {
+
         findViewById<TextView>(R.id.tvCurrentPlayer).text =
             intent.getStringExtra(EXTRA_PLAYER_NAME).orEmpty()
 
@@ -125,22 +158,39 @@ class OpenedCardActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.tvPenaltyPackName).text =
             packName.uppercase()
 
-        findViewById<TextView>(R.id.tvActionTask).text =
-            intent.getStringExtra(EXTRA_ACTION_TEXT).orEmpty()
-
+        val actionText = intent.getStringExtra(EXTRA_ACTION_TEXT).orEmpty()
+        val truthText = intent.getStringExtra(EXTRA_TRUTH_TEXT).orEmpty()
         val description = intent.getStringExtra(EXTRA_DESCRIPTION).orEmpty()
+
+        // Общие имена для задания, вопроса и описания.
+        val substitutions = CardTargetRules.createSubstitutions(
+            listOf(actionText, truthText, description),
+            currentPlayerIndex,
+            playerNames,
+            playerGenders,
+            allowPairMM,
+            allowPairMF,
+            allowPairFF
+        ) ?: emptyMap()
+
+        findViewById<TextView>(R.id.tvActionTask).text =
+            CardTargetRules.applySubstitutions(actionText, substitutions)
+
+        findViewById<TextView>(R.id.tvTruthTask).text =
+            CardTargetRules.applySubstitutions(truthText, substitutions)
+
         val descriptionView =
             findViewById<TextView>(R.id.tvActionDescription)
 
-        if (description.isBlank()) {
+        val resolvedDescription =
+            CardTargetRules.applySubstitutions(description, substitutions)
+
+        if (resolvedDescription.isBlank()) {
             descriptionView.visibility = View.GONE
         } else {
-            descriptionView.text = description
+            descriptionView.text = resolvedDescription
             descriptionView.visibility = View.VISIBLE
         }
-
-        findViewById<TextView>(R.id.tvTruthTask).text =
-            intent.getStringExtra(EXTRA_TRUTH_TEXT).orEmpty()
 
         findViewById<TextView>(R.id.tvPenaltyTask).text =
             intent.getStringExtra(EXTRA_PENALTY_TEXT).orEmpty()
@@ -148,33 +198,27 @@ class OpenedCardActivity : AppCompatActivity() {
 
     private fun setupButtons() {
 
-        // Действие выполнено
         btnCompleteAction.setOnClickListener {
             finishWithResult(OUTCOME_ACTION)
         }
 
-        // Отказ от действия
         btnRefuseAction.setOnClickListener {
             handleRefusal()
         }
 
-        // На вопрос отвечено
         btnAnswer.setOnClickListener {
             finishWithResult(OUTCOME_ANSWER)
         }
 
-        // Отказ от ответа
         btnRefuse.setOnClickListener {
             handleRefusal()
         }
 
-        // Штраф выполнен
         btnPenaltyComplete.setOnClickListener {
             finishWithResult(OUTCOME_PASS)
         }
     }
 
-    // Общая логика отказа от действия или вопроса
     private fun handleRefusal() {
         if (penaltiesEnabled) {
             showRandomPenalty()
@@ -183,22 +227,62 @@ class OpenedCardActivity : AppCompatActivity() {
         }
     }
 
-    // Штраф выбирается в момент отказа
     private fun showRandomPenalty() {
-        val penaltyText = penaltyOptions.randomOrNull()
+
+        // Оставляем только штрафы, подходящие текущему игроку.
+        val eligiblePenalties = penaltyOptions.filter { text ->
+
+            CardTargetRules.isEligibleForPlayer(
+                text,
+                currentPlayerIndex,
+                playerNames,
+                playerGenders,
+                allowPairMM,
+                allowPairMF,
+                allowPairFF
+            )
+        }
+
+        val penaltyText = eligiblePenalties.randomOrNull()
             ?: intent.getStringExtra(EXTRA_PENALTY_TEXT).orEmpty()
 
-        if (penaltyText.isBlank()) {
+        if (
+            penaltyText.isBlank() ||
+            !CardTargetRules.isEligibleForPlayer(
+                penaltyText,
+                currentPlayerIndex,
+                playerNames,
+                playerGenders,
+                allowPairMM,
+                allowPairMF,
+                allowPairFF
+            )
+        ) {
             finishWithResult(OUTCOME_PASS)
             return
         }
 
-        findViewById<TextView>(R.id.tvPenaltyTask).text = penaltyText
+        val substitutions = CardTargetRules.createSubstitutions(
+            listOf(penaltyText),
+            currentPlayerIndex,
+            playerNames,
+            playerGenders,
+            allowPairMM,
+            allowPairMF,
+            allowPairFF
+        ) ?: emptyMap()
+
+        findViewById<TextView>(R.id.tvPenaltyTask).text =
+            CardTargetRules.applySubstitutions(
+                penaltyText,
+                substitutions
+            )
 
         showMode(Mode.PENALTY)
     }
 
     private fun setupSwipe() {
+
         cardContent.setOnTouchListener { _, event ->
 
             when (event.action) {
@@ -210,6 +294,7 @@ class OpenedCardActivity : AppCompatActivity() {
                 }
 
                 MotionEvent.ACTION_UP -> {
+
                     val deltaX = event.x - startX
                     val deltaY = event.y - startY
 
@@ -230,8 +315,6 @@ class OpenedCardActivity : AppCompatActivity() {
 
     private fun handleSwipe(deltaX: Float) {
 
-        // В режимах «Правда» и «Действие»
-        // переход между сторонами карточки запрещён
         if (gameMode != "both") return
 
         when (currentMode) {
@@ -249,7 +332,9 @@ class OpenedCardActivity : AppCompatActivity() {
             }
 
             Mode.PENALTY -> {
+
                 if (!penaltySwipeUsed) {
+
                     penaltySwipeUsed = true
 
                     if (deltaX > 0) {
@@ -263,6 +348,7 @@ class OpenedCardActivity : AppCompatActivity() {
     }
 
     private fun showMode(mode: Mode) {
+
         currentMode = mode
 
         layoutAction.visibility =
@@ -285,10 +371,12 @@ class OpenedCardActivity : AppCompatActivity() {
     }
 
     private fun finishWithResult(outcome: String) {
+
         setResult(
             RESULT_OK,
             intent.apply {
                 putExtra(RESULT_OUTCOME, outcome)
+
                 putExtra(
                     RESULT_PENALTY_SWIPE_USED,
                     penaltySwipeUsed

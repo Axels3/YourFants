@@ -1,0 +1,489 @@
+{
+  "id": "spicy",
+  "name": "Пикантные",
+  "description": "Флирт, отношения, откровенные вопросы и пикантные испытания.",
+  "sections": {
+    "action": [
+      {
+        "id": "spicy_action_001",
+        "text": "Посмотри на {partner} и произнеси фразу «Ты сегодня особенно обворожительно выглядишь» максимально соблазнительным голосом.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_action_002",
+        "text": "Придумай двусмысленный комплимент {partner}.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_action_003",
+        "text": "Произнеси фразу «Может, останешься ещё немного?» трём игрокам с разной интонацией.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_action_004",
+        "text": "Пригласи {partner} на свидание самым нелепым образом, а затем разыграй сцену самого короткого свидания.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_action_005",
+        "text": "Посмотри в глаза {partner} и произнеси фразу «Я знаю, чего ты хочешь» максимально загадочно.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_action_006",
+        "text": "Произнеси {partner} фразу «Это было неожиданно» с таким видом, будто произошло нечто очень пикантное.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_action_007",
+        "text": "Пошли воздушный поцелуй {partner} так, чтобы он заметил, а остальные не сразу поняли, кому он предназначен.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_action_008",
+        "text": "Подмигни {partner} так, будто вы только что договорились о чём-то секретном.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_action_009",
+        "text": "Посмотри на {partner} и скажи: «А ты умеешь удивлять» — с лёгкой улыбкой и загадочной интонацией.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_action_010",
+        "text": "Попробуй привлечь внимание {partner} одним только взглядом, не произнося ни слова.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_action_011",
+        "text": "Произнеси {partner} фразу «Я давно хотел тебе кое-что сказать», а затем придумай совершенно неожиданное продолжение.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_action_012",
+        "text": "Изобрази, как ты пытаешься флиртовать с {partner}, но постоянно теряешься.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_action_013",
+        "text": "Посмотри на {partner} и произнеси: «А ты всегда такой привлекательный или сегодня особенный случай?»",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_action_014",
+        "text": "Скажи {partner}: «У меня есть для тебя одно интересное предложение», а затем придумай смешное продолжение.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_action_015",
+        "text": "Произнеси {partner} тост, будто вы на романтическом ужине при свечах.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      }
+    ],
+    "truth": [
+      {
+        "id": "spicy_truth_001",
+        "text": "Расскажи фантазию, которой ты ни с кем не делился.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_truth_002",
+        "text": "Вспомни самое странное место, где ты занимался сексом.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_truth_003",
+        "text": "Расскажи свой последний эротический сон. О ком он был?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_truth_004",
+        "text": "Ты когда-нибудь изменял?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_truth_005",
+        "text": "Ты когда-нибудь думал об измене партнёру?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_truth_006",
+        "text": "Тебе когда-нибудь изменяли?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_truth_007",
+        "text": "Как ты думаешь, можно ли простить измену? Ты бы простил, если бы тебе изменили?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_truth_008",
+        "text": "Что ты думаешь о свободных отношениях?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_truth_009",
+        "text": "Ты встречался одновременно с несколькими людьми?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_truth_010",
+        "text": "Если бы ты мог встречаться сразу с двумя людьми, ты бы это сделал?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_truth_011",
+        "text": "У тебя был секс на одну ночь?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_truth_012",
+        "text": "Какой самый прекрасный поцелуй был в твоей жизни?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_truth_013",
+        "text": "Расскажи историю своего самого худшего и противного поцелуя.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_truth_014",
+        "text": "Где, с кем и как был твой первый поцелуй?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_truth_015",
+        "text": "Было такое, чтобы ты признался в любви, а тебя отвергли?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_truth_016",
+        "text": "Ты когда-нибудь говорил «Я люблю тебя», хотя это было ложью? Кому и зачем?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_truth_017",
+        "text": "Ты когда-нибудь разбивал кому-то сердце?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_truth_018",
+        "text": "Ты когда-нибудь сожалел о том, что сделал, чтобы заполучить внимание или любовь партнёра?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_truth_019",
+        "text": "Какое самое жестокое ты когда-нибудь делал или говорил романтическому партнёру?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_truth_020",
+        "text": "Что в твоём партнёре кажется тебе наименее привлекательным — физически или эмоционально?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_truth_021",
+        "text": "Чего ты больше всего боишься в отношениях?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_truth_022",
+        "text": "Ты бы расстался со своим партнёром за миллион долларов?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_truth_023",
+        "text": "У тебя ещё есть чувства к кому-то из бывших?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_truth_024",
+        "text": "Есть ли бывший, с которым ты хотел бы снова вступить в отношения?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_truth_025",
+        "text": "Как думаешь, можно ли снова начать отношения с бывшим?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_truth_026",
+        "text": "Ты бы сегодня согласился встречаться с тем, с кем встречался в школе?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_truth_027",
+        "text": "Ты когда-нибудь был влюблён в коллегу?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_truth_028",
+        "text": "Ты когда-нибудь был влюблён в начальника или учителя?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_truth_029",
+        "text": "Ты встречался с человеком ниже тебя ростом? (Для мужчин — с девушкой выше тебя.)",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_truth_030",
+        "text": "На сколько лет тебя был старше твой самый старший партнёр?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_truth_031",
+        "text": "Какой самый молодой по возрасту человек был твоим партнёром?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_truth_032",
+        "text": "Ты когда-нибудь был обнажённым на публике?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_truth_033",
+        "text": "Ты когда-нибудь хотел сходить на нудистский пляж? Или, может, уже был там?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_truth_034",
+        "text": "Кого ты бы точно не хотел увидеть обнажённым?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_truth_035",
+        "text": "Какую часть своего тела ты любишь больше всего и почему?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_truth_036",
+        "text": "Какие части своего тела ты любишь больше всего и меньше всего?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_truth_037",
+        "text": "Ты бы хотел сделать пластическую операцию? Какую именно?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_truth_038",
+        "text": "Если бы ты на день сменил пол, что бы ты делал?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_truth_039",
+        "text": "Что самое странное ты делал в машине, пока никто не видел?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_truth_040",
+        "text": "Что ты любишь делать со своими друзьями, чего никогда не сделал бы в присутствии партнёра?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_truth_041",
+        "text": "Как ты относишься к тому, чтобы партнёр знал все твои секреты?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_truth_042",
+        "text": "Какой самый странный поступок ты совершал ради внимания или любви?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_truth_043",
+        "text": "Ты когда-нибудь был влюблён в человека, с которым не мог быть?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_truth_044",
+        "text": "Какой самый неловкий момент был у тебя на свидании?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_truth_045",
+        "text": "Как прошло твоё худшее свидание?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_truth_046",
+        "text": "Какое свидание ты считаешь лучшим в своей жизни и почему?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_truth_047",
+        "text": "Ты когда-нибудь сбегал со свидания?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_truth_048",
+        "text": "Какой самый худший поступок ты совершал по отношению к романтическому партнёру?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      }
+    ],
+    "penalty": [
+      {
+        "id": "spicy_penalty_001",
+        "text": "попроси {partner}, накрасить тебе губы помадой с завязанными глазами, не используя руки.",
+        "description": "Накрась меня!",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_penalty_002",
+        "text": "Позволь выбранному добровольцу нарисовать тебе усы или бороду косметическим карандашом, не используя руки.",
+        "description": "Смелый портрет",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_penalty_003",
+        "text": "Сделай {partner} три максимально смелых комплимента, не смеясь.",
+        "description": "Комплимент на грани",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_penalty_004",
+        "text": "Съешь небольшой кусочек торта или десерта максимально театрально, будто снимаешься в романтической рекламе.",
+        "description": "Соблазнительная дегустация",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "spicy_penalty_005",
+        "text": "Вместе с {partner} разыграй с сцену соблазнения, используя только взгляды и жесты. Без прикосновений.",
+        "description": "Романтическая сцена",
+        "forbidden": [],
+        "required": []
+      }
+    ]
+  }
+}

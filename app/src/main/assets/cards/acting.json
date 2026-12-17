@@ -1,0 +1,209 @@
+{
+  "id": "acting",
+  "name": "Актёрство",
+  "description": "Актёрские задания, необычные роли, голоса и импровизация.",
+  "sections": {
+    "action": [
+      {
+        "id": "acting_action_001",
+        "text": "Расскажи, как ты провёл день, голосом диктора новостей.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "acting_action_002",
+        "text": "Произнеси торжественный тост в честь любого предмета в комнате.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "acting_action_003",
+        "text": "Изобрази спортивного комментатора, который описывает, как кто-то пьёт чай.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "acting_action_004",
+        "text": "Спой припев любой песни, заменив все слова на «ля».",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "acting_action_005",
+        "text": "Прочитай короткое стихотворение, будто раскрываешь страшную тайну.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "acting_action_006",
+        "text": "Объясни, почему ты опоздал на работу, голосом сказочного волшебника.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "acting_action_007",
+        "text": "Произнеси фразу «Передайте соль» так, будто объявляешь чрезвычайное положение.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "acting_action_008",
+        "text": "Объясни, как приготовить бутерброд, голосом ведущего кулинарного шоу.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "acting_action_009",
+        "text": "Изобрази ведущего прогноза погоды, который сообщает о приближении нашествия пингвинов.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "acting_action_010",
+        "text": "Поздравь {player} с днём рождения так, будто выступаешь на церемонии вручения международной премии.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "acting_action_011",
+        "text": "Расскажи страшную историю, в которой главным героем будет обычная ложка.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "acting_action_012",
+        "text": "Изобрази человека, который пытается убедить всех, что он совершенно не волнуется.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "acting_action_013",
+        "text": "Расскажи о своём любимом блюде голосом продавца из телемагазина.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "acting_action_014",
+        "text": "Произнеси фразу «Кажется, мы забыли что-то важное» с пятью разными эмоциями.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "acting_action_015",
+        "text": "Объяви любой предмет в комнате главным открытием года, как ведущий научно-популярной передачи.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      }
+    ],
+    "truth": [
+      {
+        "id": "acting_truth_001",
+        "text": "Какие песни ты поёшь, когда никто не слышит?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "acting_truth_002",
+        "text": "Какую песню ты чаще всего поёшь в душе? Ну хотя бы мысленно.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "acting_truth_003",
+        "text": "Если бы ты мог всю оставшуюся жизнь слушать одну-единственную песню, какую бы выбрал?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "acting_truth_004",
+        "text": "Над какой песней ты в последний раз плакал?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "acting_truth_005",
+        "text": "Назови обладателя самого приятного и самого неприятного в мире голоса.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "acting_truth_006",
+        "text": "Какой совет из тех, что тебе давали, был лучшим?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "acting_truth_007",
+        "text": "Какой самый худший совет ты давал кому-то? А какой худший совет давали тебе?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "acting_truth_008",
+        "text": "Если бы тебе пришлось выбрать пять слов, которые сможешь говорить остаток жизни, какие бы это были слова?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      }
+    ],
+    "penalty": [
+      {
+        "id": "acting_penalty_001",
+        "text": "Спой название любого блюда на столе так, будто исполняешь оперную арию.",
+        "description": "Оперная закуска",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "acting_penalty_002",
+        "text": "Объяви присутствующих и происходящее за столом голосом ведущего новостей.",
+        "description": "Голос диктора",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "acting_penalty_003",
+        "text": "Спойте вместе с {player} припев любой известной песни, меняясь словами через строчку.",
+        "description": "Дуэт поневоле",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "acting_penalty_004",
+        "text": "{player} произносит обычную фразу, а ты переводишь её на язык выбранного животного.",
+        "description": "Переводчик животных",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "acting_penalty_005",
+        "text": "Произнеси комплимент {partner} голосом разгневанного начальника.",
+        "description": "Серьёзный разговор",
+        "forbidden": [],
+        "required": []
+      }
+    ]
+  }
+}

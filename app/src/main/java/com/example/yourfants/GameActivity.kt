@@ -1,4 +1,3 @@
-
 package com.example.yourfants
 
 import android.content.Intent
@@ -20,13 +19,18 @@ class GameActivity : AppCompatActivity() {
     private lateinit var cards: MutableList<GameCard>
     private lateinit var tvOpenedCards: TextView
 
-    // Состояние свайпа хранится отдельно для каждой карточки.
     private val penaltySwipeStates = mutableMapOf<String, Boolean>()
 
     private var playerNames = arrayListOf<String>()
+    private var playerGenders = arrayListOf<String>()
+
     private var playerScores = mutableListOf<Int>()
     private var currentPlayerIndex = 0
     private var openingCard = false
+
+    private var allowPairMM = false
+    private var allowPairMF = true
+    private var allowPairFF = false
 
     private var gameMode = "both"
     private var penaltiesEnabled = true
@@ -72,8 +76,6 @@ class GameActivity : AppCompatActivity() {
                 }
 
                 OpenedCardActivity.OUTCOME_PASS -> {
-                    // Отказ или выполненный штраф:
-                    // 0 очков, карточка остаётся неиспользованной.
                     moveToNextPlayer()
                     shuffleUnusedCards()
                 }
@@ -110,6 +112,7 @@ class GameActivity : AppCompatActivity() {
     }
 
     private fun setupGameBoard() {
+
         val recyclerView = findViewById<RecyclerView>(R.id.rvGameBoard)
         tvOpenedCards = findViewById(R.id.tvOpenedCards)
 
@@ -119,10 +122,35 @@ class GameActivity : AppCompatActivity() {
         gameMode = intent.getStringExtra("game_mode") ?: "both"
         penaltiesEnabled = intent.getBooleanExtra("penalties_enabled", true)
 
+        allowPairMM = intent.getBooleanExtra("allow_pair_mm", false)
+        allowPairMF = intent.getBooleanExtra("allow_pair_mf", true)
+        allowPairFF = intent.getBooleanExtra("allow_pair_ff", false)
+
+        playerNames = intent.getStringArrayListExtra("players")
+            ?: arrayListOf()
+
+        if (playerNames.isEmpty()) {
+            playerNames.add("Игрок 1")
+        }
+
+        playerNames = ArrayList(
+            playerNames.mapIndexed { index, name ->
+                name.trim().ifEmpty { "Игрок ${index + 1}" }
+            }
+        )
+
+        playerGenders = intent.getStringArrayListExtra("genders")
+            ?: arrayListOf()
+
+        while (playerGenders.size < playerNames.size) {
+            playerGenders.add("")
+        }
+
+        playerScores = MutableList(playerNames.size) { 0 }
+
         val selectedSets = intent.getStringArrayListExtra("selected_sets")
             ?: arrayListOf()
 
-        // Загружаем все три типа карточек.
         val loadedSections = CardPackLoader.loadSelectedCardSections(
             this,
             selectedSets
@@ -132,10 +160,29 @@ class GameActivity : AppCompatActivity() {
             loadedSections.penalty.map { it.text }
         )
 
-        val loadedActions = loadedSections.action.shuffled()
-        val loadedTruths = loadedSections.truth.shuffled()
+        // Оставляем только карточки, подходящие всем игрокам.
+        val loadedActions = loadedSections.action.filter { card ->
+            CardTargetRules.isEligibleForAllPlayers(
+                listOf(card.text, card.description),
+                playerNames,
+                playerGenders,
+                allowPairMM,
+                allowPairMF,
+                allowPairFF
+            )
+        }.shuffled()
 
-        // Проверяем достаточное количество карточек для выбранного режима.
+        val loadedTruths = loadedSections.truth.filter { card ->
+            CardTargetRules.isEligibleForAllPlayers(
+                listOf(card.text, card.description),
+                playerNames,
+                playerGenders,
+                allowPairMM,
+                allowPairMF,
+                allowPairFF
+            )
+        }.shuffled()
+
         val enoughCards = when (gameMode) {
             "truth" -> loadedTruths.size >= cardCount
             "action" -> loadedActions.size >= cardCount
@@ -144,10 +191,11 @@ class GameActivity : AppCompatActivity() {
         }
 
         if (!enoughCards) {
+
             val message = when (gameMode) {
-                "truth" -> "Недостаточно вопросов в выбранных наборах"
-                "action" -> "Недостаточно заданий в выбранных наборах"
-                else -> "Недостаточно заданий или вопросов для выбранного размера поля"
+                "truth" -> "Недостаточно подходящих вопросов в выбранных наборах"
+                "action" -> "Недостаточно подходящих заданий в выбранных наборах"
+                else -> "Недостаточно подходящих заданий или вопросов для выбранного размера поля"
             }
 
             Toast.makeText(
@@ -159,15 +207,6 @@ class GameActivity : AppCompatActivity() {
             finish()
             return
         }
-
-        playerNames = intent.getStringArrayListExtra("players")
-            ?: arrayListOf("Игрок 1")
-
-        if (playerNames.isEmpty()) {
-            playerNames.add("Игрок 1")
-        }
-
-        playerScores = MutableList(playerNames.size) { 0 }
 
         val colors = listOf(
             "#7652B5",
@@ -181,7 +220,6 @@ class GameActivity : AppCompatActivity() {
 
         cards = when (gameMode) {
 
-            // Только вопросы.
             "truth" -> {
                 loadedTruths.take(cardCount).mapIndexed { index, truth ->
                     GameCard(
@@ -192,7 +230,6 @@ class GameActivity : AppCompatActivity() {
                 }.toMutableList()
             }
 
-            // Только задания.
             "action" -> {
                 loadedActions.take(cardCount).mapIndexed { index, action ->
                     GameCard(
@@ -203,7 +240,6 @@ class GameActivity : AppCompatActivity() {
                 }.toMutableList()
             }
 
-            // Задание и вопрос на одной карточке.
             else -> {
                 val selectedActions = loadedActions.take(cardCount)
                 val selectedTruths = loadedTruths.take(cardCount)
@@ -232,6 +268,7 @@ class GameActivity : AppCompatActivity() {
     }
 
     private fun openCard(position: Int, recyclerView: RecyclerView) {
+
         openingCard = true
 
         val holder = recyclerView.findViewHolderForAdapterPosition(position)
@@ -242,7 +279,6 @@ class GameActivity : AppCompatActivity() {
         }
 
         val cardView = holder.itemView
-
         cardView.cameraDistance = 12000 * resources.displayMetrics.density
 
         cardView.animate()
@@ -263,6 +299,7 @@ class GameActivity : AppCompatActivity() {
     }
 
     private fun launchOpenedCard(position: Int) {
+
         val card = cards[position]
         val task = card.task
 
@@ -324,9 +361,28 @@ class GameActivity : AppCompatActivity() {
             )
 
             putStringArrayListExtra(
-                "penalty_options",
+                OpenedCardActivity.EXTRA_PENALTY_OPTIONS,
                 penaltyOptions
             )
+
+            putStringArrayListExtra(
+                OpenedCardActivity.EXTRA_PLAYERS,
+                playerNames
+            )
+
+            putStringArrayListExtra(
+                OpenedCardActivity.EXTRA_GENDERS,
+                playerGenders
+            )
+
+            putExtra(
+                OpenedCardActivity.EXTRA_CURRENT_PLAYER_INDEX,
+                currentPlayerIndex
+            )
+
+            putExtra("allow_pair_mm", allowPairMM)
+            putExtra("allow_pair_mf", allowPairMF)
+            putExtra("allow_pair_ff", allowPairFF)
 
             putExtra("card_position", position)
         }
@@ -340,6 +396,7 @@ class GameActivity : AppCompatActivity() {
     }
 
     private fun shuffleUnusedCards() {
+
         val unusedPositions = cards.indices.filter {
             !cards[it].isOpened
         }
@@ -354,6 +411,7 @@ class GameActivity : AppCompatActivity() {
     }
 
     private fun updateBoardInfo() {
+
         val usedCount = cards.count { it.isOpened }
         val currentName = playerNames[currentPlayerIndex]
         val currentScore = playerScores[currentPlayerIndex]
@@ -362,4 +420,3 @@ class GameActivity : AppCompatActivity() {
             "$usedCount / ${cards.size} использовано · $currentName: $currentScore очков"
     }
 }
-

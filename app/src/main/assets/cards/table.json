@@ -1,0 +1,251 @@
+{
+  "id": "table",
+  "name": "Застольные",
+  "description": "Задания, вопросы и небольшие испытания за общим столом.",
+  "sections": {
+    "action": [
+      {
+        "id": "table_action_001",
+        "text": "Съешь что-нибудь, не используя руки.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_002",
+        "text": "Смешай напиток из трёх доступных ингредиентов и попробуй его.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_003",
+        "text": "Опиши вкус того, что перед тобой, не называя сам продукт.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_004",
+        "text": "Придумай рекламный слоган для любого блюда на столе.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_005",
+        "text": "Попробуй с закрытыми глазами угадать ингредиенты блюда.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_006",
+        "text": "Сделай комплимент блюду так, будто оно приготовлено знаменитым шеф-поваром.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_007",
+        "text": "Объясни, почему обычный кусок хлеба достоин отдельного места в меню дорогого ресторана.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_008",
+        "text": "Выбери любой продукт на столе и прорекламируй его за 15 секунд.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_009",
+        "text": "Произнеси скороговорку, прижав язык к нёбу.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_010",
+        "text": "Придумай необычное сочетание двух продуктов, которое ты хотел бы попробовать.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_011",
+        "text": "Назови три блюда, которые можно приготовить из продуктов, стоящих сейчас на столе.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_012",
+        "text": "Попроси передать тебе любой предмет так, будто это самая важная просьба в твоей жизни.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_013",
+        "text": "Придумай тост из трёх предложений, в котором обязательно должны быть слова «огурец», «космос» и «победа».",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_014",
+        "text": "Выбери блюдо на столе и расскажи его историю происхождения, полностью выдумав её.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_015",
+        "text": "Попробуй описать вкус воды так, будто дегустируешь редкий напиток.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      }
+    ],
+    "truth": [
+      {
+        "id": "table_truth_001",
+        "text": "В каком возрасте ты впервые попробовал алкоголь?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_truth_002",
+        "text": "Расскажи самую постыдную историю, в которой есть ты и алкоголь.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_truth_003",
+        "text": "Опиши свой самый странный и неловкий поступок, совершённый в нетрезвом виде.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_truth_004",
+        "text": "Ты когда-нибудь напивался до потери сознания?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_truth_005",
+        "text": "Ты когда-нибудь мочился в бассейне или водоёме?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_truth_006",
+        "text": "Ты когда-нибудь купался обнажённым?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_truth_007",
+        "text": "Ты когда-нибудь пользовался чужой зубной щёткой? А твоей кто-то пользовался?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_truth_008",
+        "text": "Сколько дней подряд ты однажды не принимал душ? Расскажи про свой рекорд.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_truth_009",
+        "text": "Сколько дней ты не чистил зубы? Расскажи про свой рекорд.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_truth_010",
+        "text": "Как часто ты стираешь и гладишь простыни?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_truth_011",
+        "text": "Ты мочишься в ванну, когда принимаешь её?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_truth_012",
+        "text": "Что самое отвратительное из того, что ты делаешь в одиночестве?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_truth_013",
+        "text": "Как ты ведёшь себя во сне? Делаешь что-то странное?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_truth_014",
+        "text": "Ты когда-нибудь пробовал есть что-то необычное или отвратительное?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      }
+    ],
+    "penalty": [
+      {
+        "id": "table_penalty_001",
+        "text": "Съешь небольшой кусочек торта или другой мягкой еды без помощи рук.",
+        "description": "Безрукий гурман",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_penalty_002",
+        "text": "С закрытыми глазами попробуй три небольших кусочка разных блюд и угадай их.",
+        "description": "Слепой дегустатор",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_penalty_003",
+        "text": "Выбери добровольца, который с закрытыми глазами должен накормить тебя небольшим кусочком еды с ложки.",
+        "description": "Обслуживание VIP",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_penalty_004",
+        "text": "Съешь небольшую порцию салата без вилки и ложки.",
+        "description": "Непростая сервировка",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_penalty_005",
+        "text": "Выбери любое блюдо на столе и устрой ему ресторанную дегустацию с максимально серьёзными комментариями.",
+        "description": "Поварская критика",
+        "forbidden": [],
+        "required": []
+      }
+    ]
+  }
+}
