@@ -213,7 +213,7 @@
                     android:background="@drawable/bg_gender_button"
                     android:gravity="center"
                     android:minWidth="0dp"
-                    android:text="Оба"
+                    android:text="Правда или действие"
                     android:textColor="#C9B9F5"
                     android:textSize="12sp"
                     android:checked="true"/>
@@ -409,7 +409,7 @@
                     android:layout_width="0dp"
                     android:layout_height="48dp"
                     android:layout_columnWeight="1"
-                    android:text="Крокодилия"
+                    android:text="Табу"
                     android:textColor="#E4D9FF"
                     android:buttonTint="#B69AFB"
                     android:textSize="12sp"/>
@@ -476,26 +476,18 @@
             </LinearLayout>
 
 
-            <!-- Размер поля -->
+
+
+            <!-- Размер игрового поля -->
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
-                android:text="Размер игрового поля"
+                android:text="Карточек на экране"
                 android:textColor="#FFFFFF"
                 android:textSize="16sp"
                 android:textStyle="bold"/>
-
-            <TextView
-                android:id="@+id/tvAvailableCards"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="Доступно карточек: 30"
-                android:textColor="#9993AA"
-                android:textSize="12sp"/>
-
 
             <RadioGroup
                 android:id="@+id/boardSizeGroup"
@@ -584,6 +576,99 @@
                     android:textSize="11sp"/>
 
             </RadioGroup>
+
+            <!-- Количество карточек в игре -->
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="Количество карточек в игре"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:id="@+id/tvAvailableCards"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Доступно карточек: 30"
+                android:textColor="#9993AA"
+                android:textSize="12sp"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="10dp"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/btnDecreaseCards"
+                    android:layout_width="52dp"
+                    android:layout_height="match_parent"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardBackgroundColor="#29263D"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="#806C4AA1"
+                    app:strokeWidth="1dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:text="−"
+                        android:textColor="#E4D9FF"
+                        android:textSize="26sp"
+                        android:textStyle="bold"/>
+                </com.google.android.material.card.MaterialCardView>
+
+                <EditText
+                    android:id="@+id/etGameCardCount"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginEnd="10dp"
+                    android:background="@drawable/bg_player_row"
+                    android:gravity="center"
+                    android:inputType="number"
+                    android:digits="0123456789"
+                    android:maxLength="4"
+                    android:singleLine="true"
+                    android:text="30"
+                    android:textColor="#FFFFFF"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:hint="Количество карточек"
+                    android:textColorHint="#777185"/>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/btnIncreaseCards"
+                    android:layout_width="52dp"
+                    android:layout_height="match_parent"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardBackgroundColor="#29263D"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="#806C4AA1"
+                    app:strokeWidth="1dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:text="+"
+                        android:textColor="#E4D9FF"
+                        android:textSize="26sp"
+                        android:textStyle="bold"/>
+                </com.google.android.material.card.MaterialCardView>
+
+            </LinearLayout>
 
 
             <!-- Ориентация -->

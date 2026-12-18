@@ -125,7 +125,6 @@ class OpenedCardActivity : AppCompatActivity() {
     }
 
     private fun bindViews() {
-
         cardContent = findViewById(R.id.cardContent)
 
         layoutAction = findViewById(R.id.layoutAction)
@@ -143,7 +142,6 @@ class OpenedCardActivity : AppCompatActivity() {
     }
 
     private fun fillCardData() {
-
         findViewById<TextView>(R.id.tvCurrentPlayer).text =
             intent.getStringExtra(EXTRA_PLAYER_NAME).orEmpty()
 
@@ -162,7 +160,6 @@ class OpenedCardActivity : AppCompatActivity() {
         val truthText = intent.getStringExtra(EXTRA_TRUTH_TEXT).orEmpty()
         val description = intent.getStringExtra(EXTRA_DESCRIPTION).orEmpty()
 
-        // Общие имена для задания, вопроса и описания.
         val substitutions = CardTargetRules.createSubstitutions(
             listOf(actionText, truthText, description),
             currentPlayerIndex,
@@ -197,7 +194,6 @@ class OpenedCardActivity : AppCompatActivity() {
     }
 
     private fun setupButtons() {
-
         btnCompleteAction.setOnClickListener {
             finishWithResult(OUTCOME_ACTION)
         }
@@ -228,10 +224,7 @@ class OpenedCardActivity : AppCompatActivity() {
     }
 
     private fun showRandomPenalty() {
-
-        // Оставляем только штрафы, подходящие текущему игроку.
         val eligiblePenalties = penaltyOptions.filter { text ->
-
             CardTargetRules.isEligibleForPlayer(
                 text,
                 currentPlayerIndex,
@@ -282,11 +275,12 @@ class OpenedCardActivity : AppCompatActivity() {
     }
 
     private fun setupSwipe() {
+        cardContent.setOnClickListener {
+            // Обработка обычного нажатия для доступности.
+        }
 
-        cardContent.setOnTouchListener { _, event ->
-
+        cardContent.setOnTouchListener { view, event ->
             when (event.action) {
-
                 MotionEvent.ACTION_DOWN -> {
                     startX = event.x
                     startY = event.y
@@ -294,17 +288,23 @@ class OpenedCardActivity : AppCompatActivity() {
                 }
 
                 MotionEvent.ACTION_UP -> {
-
                     val deltaX = event.x - startX
                     val deltaY = event.y - startY
 
-                    if (
+                    val isSwipe =
                         abs(deltaX) > 90 &&
-                        abs(deltaX) > abs(deltaY) * 1.3f
-                    ) {
+                                abs(deltaX) > abs(deltaY) * 1.3f
+
+                    if (isSwipe) {
                         handleSwipe(deltaX)
+                    } else {
+                        view.performClick()
                     }
 
+                    true
+                }
+
+                MotionEvent.ACTION_CANCEL -> {
                     true
                 }
 
@@ -314,11 +314,9 @@ class OpenedCardActivity : AppCompatActivity() {
     }
 
     private fun handleSwipe(deltaX: Float) {
-
         if (gameMode != "both") return
 
         when (currentMode) {
-
             Mode.ACTION -> {
                 if (deltaX < 0) {
                     showMode(Mode.TRUTH)
@@ -332,9 +330,7 @@ class OpenedCardActivity : AppCompatActivity() {
             }
 
             Mode.PENALTY -> {
-
                 if (!penaltySwipeUsed) {
-
                     penaltySwipeUsed = true
 
                     if (deltaX > 0) {
@@ -348,7 +344,6 @@ class OpenedCardActivity : AppCompatActivity() {
     }
 
     private fun showMode(mode: Mode) {
-
         currentMode = mode
 
         layoutAction.visibility =
@@ -371,7 +366,6 @@ class OpenedCardActivity : AppCompatActivity() {
     }
 
     private fun finishWithResult(outcome: String) {
-
         setResult(
             RESULT_OK,
             intent.apply {

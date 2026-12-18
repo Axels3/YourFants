@@ -2,24 +2,114 @@
 {
   "id": "crocodile",
   "name": "Крокодил",
-  "description": "Игра на объяснение слов и предметов без слов.",
+  "description": "Игра на объяснение без слов.",
   "sections": {
     "action": [
-      {"id": "crocodile_action_001", "text": "Будильник", "description": "", "forbidden": [], "required": []},
-      {"id": "crocodile_action_002", "text": "Зонт", "description": "", "forbidden": [], "required": []},
-      {"id": "crocodile_action_003", "text": "Сковородку", "description": "", "forbidden": [], "required": []},
-      {"id": "crocodile_action_004", "text": "Скалку", "description": "", "forbidden": [], "required": []},
-      {"id": "crocodile_action_005", "text": "Флэшку", "description": "", "forbidden": [], "required": []},
-      {"id": "crocodile_action_006", "text": "Рюкзак", "description": "", "forbidden": [], "required": []},
-      {"id": "crocodile_action_007", "text": "Хот-дог", "description": "", "forbidden": [], "required": []},
-      {"id": "crocodile_action_008", "text": "Мороженое", "description": "", "forbidden": [], "required": []},
-      {"id": "crocodile_action_009", "text": "Енота", "description": "", "forbidden": [], "required": []},
-      {"id": "crocodile_action_010", "text": "Хамелеона", "description": "", "forbidden": [], "required": []},
-      {"id": "crocodile_action_011", "text": "Креветку", "description": "", "forbidden": [], "required": []},
-      {"id": "crocodile_action_012", "text": "Холодильник", "description": "", "forbidden": [], "required": []},
-      {"id": "crocodile_action_013", "text": "Чемодан", "description": "", "forbidden": [], "required": []},
-      {"id": "crocodile_action_014", "text": "Лягушку", "description": "", "forbidden": [], "required": []},
-      {"id": "crocodile_action_015", "text": "Краба", "description": "", "forbidden": [], "required": []}
+      {
+        "id": "crocodilia_action_001",
+        "text": "Корова танцует на льду",
+        "description": "Изобрази без слов, остальные пусть угадают.",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "crocodilia_action_002",
+        "text": "Лиса забирается в курятник",
+        "description": "Изобрази без слов, остальные пусть угадают.",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "crocodilia_action_003",
+        "text": "Пингвин в Сахаре",
+        "description": "Изобрази без слов, остальные пусть угадают.",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "crocodilia_action_004",
+        "text": "Обезьяна выбирает бананы в магазине",
+        "description": "Изобрази без слов, остальные пусть угадают.",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "crocodilia_action_005",
+        "text": "Слон в посудной лавке",
+        "description": "Изобрази без слов, остальные пусть угадают.",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "crocodilia_action_006",
+        "text": "Курица учится плавать",
+        "description": "Изобрази без слов, остальные пусть угадают.",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "crocodilia_action_007",
+        "text": "Заяц опаздывает на поезд",
+        "description": "Изобрази без слов, остальные пусть угадают.",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "crocodilia_action_008",
+        "text": "Лягушка учится балету",
+        "description": "Изобрази без слов, остальные пусть угадают.",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "crocodilia_action_009",
+        "text": "Жираф пытается пить из маленькой чашки",
+        "description": "Изобрази без слов, остальные пусть угадают.",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "crocodilia_action_010",
+        "text": "Енот стащил пирожок",
+        "description": "Изобрази без слов, остальные пусть угадают.",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "crocodilia_action_011",
+        "text": "Петух забыл, как кукарекать",
+        "description": "Изобрази без слов, остальные пусть угадают.",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "crocodilia_action_012",
+        "text": "Черепаха участвует в гонках",
+        "description": "Изобрази без слов, остальные пусть угадают.",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "crocodilia_action_013",
+        "text": "Кошка впервые увидела снег",
+        "description": "Изобрази без слов, остальные пусть угадают.",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "crocodilia_action_014",
+        "text": "Рыбак поймал огромную рыбу",
+        "description": "Изобрази без слов, остальные пусть угадают.",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "crocodilia_action_015",
+        "text": "Охотник встретил медведя",
+        "description": "Изобрази без слов, остальные пусть угадают.",
+        "forbidden": [],
+        "required": []
+      }
     ],
     "truth": [
       {"id": "crocodile_truth_001", "text": "Что тебя больше всего пугает?", "description": "", "forbidden": [], "required": []},

@@ -1,3 +1,4 @@
+
 package com.example.yourfants
 
 import android.content.Intent
@@ -6,6 +7,7 @@ import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
 import android.view.LayoutInflater
+import android.view.View
 import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.ImageButton
@@ -13,6 +15,7 @@ import android.widget.LinearLayout
 import android.widget.RadioButton
 import android.widget.RadioGroup
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -29,6 +32,13 @@ class GameSetupActivity : AppCompatActivity() {
     private lateinit var boardSizeGroup: RadioGroup
     private lateinit var tvAvailableCards: TextView
 
+    // Количество карточек в игре.
+    private lateinit var etGameCardCount: EditText
+    private lateinit var btnDecreaseCards: View
+    private lateinit var btnIncreaseCards: View
+
+    private var isUpdatingCardCount = false
+
     // Настройки допустимых пар.
     private lateinit var switchPairMM: SwitchMaterial
     private lateinit var switchPairMF: SwitchMaterial
@@ -38,7 +48,6 @@ class GameSetupActivity : AppCompatActivity() {
     private lateinit var gameModeGroup: RadioGroup
 
     // Переключатель штрафов.
-    // Пока его нет в XML, поэтому используем nullable.
     private var switchPenalties: SwitchMaterial? = null
 
     private var isRestoring = false
@@ -96,8 +105,13 @@ class GameSetupActivity : AppCompatActivity() {
 
         playerList = findViewById(R.id.playerList)
         tvPlayerCount = findViewById(R.id.tvPlayerCount)
+
         boardSizeGroup = findViewById(R.id.boardSizeGroup)
         tvAvailableCards = findViewById(R.id.tvAvailableCards)
+
+        etGameCardCount = findViewById(R.id.etGameCardCount)
+        btnDecreaseCards = findViewById(R.id.btnDecreaseCards)
+        btnIncreaseCards = findViewById(R.id.btnIncreaseCards)
 
         switchPairMM = findViewById(R.id.switchPairMM)
         switchPairMF = findViewById(R.id.switchPairMF)
@@ -105,8 +119,7 @@ class GameSetupActivity : AppCompatActivity() {
 
         gameModeGroup = findViewById(R.id.gameModeGroup)
 
-        // Ищем переключатель штрафов по имени ID.
-        // Это позволяет пока не добавлять его в XML.
+        // Ищем переключатель штрафов.
         val penaltiesSwitchId = resources.getIdentifier(
             "switchPenalties",
             "id",
@@ -121,7 +134,11 @@ class GameSetupActivity : AppCompatActivity() {
             finish()
         }
 
+        // Сначала восстанавливаем настройки.
         restoreState()
+
+        // Подключаем управление количеством карточек.
+        setupCardCountControls()
 
         findViewById<ImageButton>(R.id.btnAddPlayer).setOnClickListener {
             addPlayer()
@@ -138,6 +155,7 @@ class GameSetupActivity : AppCompatActivity() {
 
         // Изменение размера поля.
         boardSizeGroup.setOnCheckedChangeListener { _, _ ->
+            updateGameCardCountLimit(getAvailableCardCount())
             saveState()
         }
 
@@ -172,6 +190,149 @@ class GameSetupActivity : AppCompatActivity() {
         }
     }
 
+    // Управление количеством карточек.
+    private fun setupCardCountControls() {
+
+        etGameCardCount.addTextChangedListener(object : TextWatcher {
+
+            override fun beforeTextChanged(
+                s: CharSequence?,
+                start: Int,
+                count: Int,
+                after: Int
+            ) {}
+
+            override fun onTextChanged(
+                s: CharSequence?,
+                start: Int,
+                before: Int,
+                count: Int
+            ) {}
+
+            override fun afterTextChanged(s: Editable?) {
+
+                if (isUpdatingCardCount || isRestoring) return
+
+                val enteredText = s?.toString() ?: ""
+
+                // Разрешаем временно очистить поле для нового ввода.
+                if (enteredText.isEmpty()) return
+
+                val availableCards = getAvailableCardCount()
+
+                val enteredValue = enteredText.toIntOrNull() ?: 1
+
+                val correctedValue = if (availableCards <= 0) {
+                    0
+                } else {
+                    enteredValue.coerceIn(
+                        minOf(getMinimumCardCount(), availableCards),
+                        availableCards
+                    )
+                }
+
+                if (correctedValue.toString() != enteredText) {
+                    setCardCountText(correctedValue)
+                }
+
+                saveState()
+            }
+        })
+
+        // Если пользователь оставил поле пустым,
+        // восстанавливаем минимальное допустимое значение.
+        etGameCardCount.setOnFocusChangeListener { _, hasFocus ->
+            if (!hasFocus) {
+                updateGameCardCountLimit(getAvailableCardCount())
+            }
+        }
+
+        // Уменьшение количества.
+        btnDecreaseCards.setOnClickListener {
+            changeGameCardCount(-1)
+        }
+
+        // Увеличение количества.
+        btnIncreaseCards.setOnClickListener {
+            changeGameCardCount(1)
+        }
+    }
+
+    // Изменение количества кнопками + и -.
+    private fun changeGameCardCount(delta: Int) {
+
+        val availableCards = getAvailableCardCount()
+
+        if (availableCards <= 0) {
+            setCardCountText(0)
+            saveState()
+            return
+        }
+
+        val currentValue = etGameCardCount.text
+            .toString()
+            .toIntOrNull()
+            ?: 1
+
+        val newValue = (currentValue + delta)
+            .coerceIn(
+                minOf(getMinimumCardCount(), availableCards),
+                availableCards
+            )
+
+        setCardCountText(newValue)
+
+        saveState()
+    }
+
+    // Устанавливает значение без повторного вызова логики TextWatcher.
+    private fun setCardCountText(value: Int) {
+
+        val text = value.toString()
+
+        if (etGameCardCount.text.toString() == text) return
+
+        isUpdatingCardCount = true
+
+        etGameCardCount.setText(text)
+        etGameCardCount.setSelection(text.length)
+
+        isUpdatingCardCount = false
+    }
+
+    // Минимальное количество карточек по размеру поля.
+    private fun getMinimumCardCount(): Int {
+        return boardSizes.find {
+            it.id == boardSizeGroup.checkedRadioButtonId
+        }?.cards ?: 1
+    }
+
+    // Проверяет значение относительно доступного количества.
+    private fun updateGameCardCountLimit(availableCards: Int) {
+
+        val currentValue = etGameCardCount.text
+            .toString()
+            .toIntOrNull()
+            ?: 1
+
+        val correctedValue = if (availableCards <= 0) {
+            0
+        } else {
+            currentValue.coerceIn(
+                minOf(getMinimumCardCount(), availableCards),
+                availableCards
+            )
+        }
+
+        val previousValue = etGameCardCount.text.toString()
+
+        setCardCountText(correctedValue)
+
+        if (previousValue != correctedValue.toString() && !isRestoring) {
+            saveState()
+        }
+    }
+
     private fun addPlayer(name: String = "", gender: String = "") {
 
         val playerNumber = playerList.childCount + 1
@@ -194,12 +355,19 @@ class GameSetupActivity : AppCompatActivity() {
         }
 
         etName.addTextChangedListener(object : TextWatcher {
+
             override fun beforeTextChanged(
-                s: CharSequence?, start: Int, count: Int, after: Int
+                s: CharSequence?,
+                start: Int,
+                count: Int,
+                after: Int
             ) {}
 
             override fun onTextChanged(
-                s: CharSequence?, start: Int, before: Int, count: Int
+                s: CharSequence?,
+                start: Int,
+                before: Int,
+                count: Int
             ) {}
 
             override fun afterTextChanged(s: Editable?) {
@@ -224,8 +392,11 @@ class GameSetupActivity : AppCompatActivity() {
         updatePlayerCount()
     }
 
+
     private fun updatePlayerNumbers() {
+
         for (i in 0 until playerList.childCount) {
+
             val playerView = playerList.getChildAt(i)
 
             playerView.findViewById<TextView>(R.id.tvPlayerNumber).text =
@@ -241,6 +412,7 @@ class GameSetupActivity : AppCompatActivity() {
     }
 
     private fun getSelectedSets(): ArrayList<String> {
+
         val selectedSets = ArrayList<String>()
 
         setIds.forEach { id ->
@@ -253,6 +425,7 @@ class GameSetupActivity : AppCompatActivity() {
     }
 
     private fun getSelectedGameMode(): String {
+
         return when (gameModeGroup.checkedRadioButtonId) {
             R.id.modeTruth -> "truth"
             R.id.modeAction -> "action"
@@ -261,10 +434,12 @@ class GameSetupActivity : AppCompatActivity() {
     }
 
     private fun getPenaltiesEnabled(): Boolean {
+
         return switchPenalties?.isChecked
             ?: sharedPreferences.getBoolean("penalties_enabled", true)
     }
 
+    // Получение количества доступных карточек.
     private fun getAvailableCardCount(): Int {
 
         val sections = CardPackLoader.loadSelectedCardSections(
@@ -273,8 +448,11 @@ class GameSetupActivity : AppCompatActivity() {
         )
 
         return when (getSelectedGameMode()) {
+
             "truth" -> sections.truth.size
+
             "action" -> sections.action.size
+
             else -> minOf(
                 sections.action.size,
                 sections.truth.size
@@ -282,19 +460,27 @@ class GameSetupActivity : AppCompatActivity() {
         }
     }
 
+    // Обновление доступного количества и размеров поля.
     private fun updateAvailableBoardSizes() {
 
         if (!::boardSizeGroup.isInitialized) return
 
         val availableCards = getAvailableCardCount()
 
-        tvAvailableCards.text = "Доступно карточек: $availableCards"
+        tvAvailableCards.text =
+            "Доступно карточек: $availableCards"
+
+        // Корректируем общее количество карточек в партии.
+        updateGameCardCountLimit(availableCards)
 
         val previousSelection = boardSizeGroup.checkedRadioButtonId
 
         boardSizes.forEach { size ->
+
             val radioButton = findViewById<RadioButton>(size.id)
-            radioButton.isEnabled = availableCards >= size.cards
+
+            radioButton.isEnabled =
+                availableCards >= size.cards
         }
 
         val currentSize = boardSizes.find {
@@ -325,6 +511,7 @@ class GameSetupActivity : AppCompatActivity() {
             putInt("player_count", playerList.childCount)
 
             for (i in 0 until playerList.childCount) {
+
                 val playerView = playerList.getChildAt(i)
 
                 val name = playerView.findViewById<EditText>(
@@ -345,11 +532,20 @@ class GameSetupActivity : AppCompatActivity() {
                 putString("player_gender_$i", gender)
             }
 
-            putStringSet("selected_sets", getSelectedSets().toSet())
+            putStringSet(
+                "selected_sets",
+                getSelectedSets().toSet()
+            )
 
             putInt(
                 "board_size",
                 boardSizeGroup.checkedRadioButtonId
+            )
+
+            // Общее количество карточек в партии.
+            putInt(
+                "game_card_count",
+                etGameCardCount.text.toString().toIntOrNull() ?: 1
             )
 
             // Допустимые пары.
@@ -370,11 +566,22 @@ class GameSetupActivity : AppCompatActivity() {
 
         isRestoring = true
 
-        val playerCount = sharedPreferences.getInt("player_count", 2)
+        val playerCount = sharedPreferences.getInt(
+            "player_count",
+            2
+        )
 
         for (i in 0 until playerCount) {
-            val name = sharedPreferences.getString("player_name_$i", "") ?: ""
-            val gender = sharedPreferences.getString("player_gender_$i", "") ?: ""
+
+            val name = sharedPreferences.getString(
+                "player_name_$i",
+                ""
+            ) ?: ""
+
+            val gender = sharedPreferences.getString(
+                "player_gender_$i",
+                ""
+            ) ?: ""
 
             addPlayer(name, gender)
         }
@@ -385,7 +592,9 @@ class GameSetupActivity : AppCompatActivity() {
         )
 
         if (savedSets != null) {
+
             setIds.forEach { id ->
+
                 findViewById<CheckBox>(id).isChecked =
                     savedSets.contains(id.toString())
             }
@@ -396,11 +605,19 @@ class GameSetupActivity : AppCompatActivity() {
             R.id.size5x3
         )
 
-        findViewById<RadioButton>(savedBoardSize)?.let {
+        if (savedBoardSize in boardSizes.map { it.id }) {
             boardSizeGroup.check(savedBoardSize)
-        } ?: run {
+        } else {
             boardSizeGroup.check(R.id.size5x3)
         }
+
+        // Восстановление количества карточек.
+        val savedCardCount = sharedPreferences.getInt(
+            "game_card_count",
+            30
+        )
+
+        etGameCardCount.setText(savedCardCount.toString())
 
         // Восстановление допустимых пар.
         switchPairMM.isChecked =
@@ -414,8 +631,11 @@ class GameSetupActivity : AppCompatActivity() {
 
         // Восстановление режима игры.
         when (sharedPreferences.getString("game_mode", "both")) {
+
             "truth" -> gameModeGroup.check(R.id.modeTruth)
+
             "action" -> gameModeGroup.check(R.id.modeAction)
+
             else -> gameModeGroup.check(R.id.modeBoth)
         }
 
@@ -431,16 +651,57 @@ class GameSetupActivity : AppCompatActivity() {
     // Передача настроек следующему экрану.
     private fun startGame() {
 
+        val availableCards = getAvailableCardCount()
+
         updateAvailableBoardSizes()
+
+        if (availableCards <= 0) {
+
+            Toast.makeText(
+                this,
+                "Выбери наборы с карточками",
+                Toast.LENGTH_SHORT
+            ).show()
+
+            return
+        }
 
         val selectedSize = boardSizes.find {
             it.id == boardSizeGroup.checkedRadioButtonId
-        } ?: return
+        }
+
+        if (selectedSize == null) {
+
+            Toast.makeText(
+                this,
+                "Недостаточно карточек для выбранного размера поля",
+                Toast.LENGTH_SHORT
+            ).show()
+
+            return
+        }
+
+        val gameCardCount = etGameCardCount.text
+            .toString()
+            .toIntOrNull()
+            ?: 1
+
+        if (gameCardCount !in selectedSize.cards..availableCards) {
+
+            Toast.makeText(
+                this,
+                "Проверь количество карточек",
+                Toast.LENGTH_SHORT
+            ).show()
+
+            return
+        }
 
         val players = ArrayList<String>()
         val genders = ArrayList<String>()
 
         for (i in 0 until playerList.childCount) {
+
             val playerView = playerList.getChildAt(i)
 
             players.add(
@@ -472,9 +733,13 @@ class GameSetupActivity : AppCompatActivity() {
             putStringArrayListExtra("genders", genders)
             putStringArrayListExtra("selected_sets", selectedSets)
 
+            // Размер отображаемого игрового поля.
             putExtra("board_columns", selectedSize.columns)
             putExtra("board_rows", selectedSize.rows)
             putExtra("board_cards", selectedSize.cards)
+
+            // Общее количество карточек в партии.
+            putExtra("game_card_count", gameCardCount)
 
             // Допустимые пары.
             putExtra("allow_pair_mm", switchPairMM.isChecked)
@@ -497,3 +762,5 @@ class GameSetupActivity : AppCompatActivity() {
         saveState()
     }
 }
+
+

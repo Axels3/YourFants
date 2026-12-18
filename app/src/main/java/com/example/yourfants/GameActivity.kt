@@ -1,23 +1,35 @@
+
 package com.example.yourfants
 
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
+import android.view.View
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 
+private data class PlayerGameStats(
+    var opened: Int = 0,
+    var actions: Int = 0,
+    var truths: Int = 0,
+    var refusals: Int = 0
+)
+
 class GameActivity : AppCompatActivity() {
 
     private lateinit var gameCardAdapter: GameCardAdapter
     private lateinit var cards: MutableList<GameCard>
+    private lateinit var availableCards: MutableList<GameCard>
     private lateinit var tvOpenedCards: TextView
+    private lateinit var tvPageIndicator: TextView
 
     private val penaltySwipeStates = mutableMapOf<String, Boolean>()
 
@@ -25,6 +37,8 @@ class GameActivity : AppCompatActivity() {
     private var playerGenders = arrayListOf<String>()
 
     private var playerScores = mutableListOf<Int>()
+    private var playerStats = mutableListOf<PlayerGameStats>()
+
     private var currentPlayerIndex = 0
     private var openingCard = false
 
@@ -36,6 +50,12 @@ class GameActivity : AppCompatActivity() {
     private var penaltiesEnabled = true
     private var penaltyOptions = arrayListOf<String>()
 
+    private var boardSize = 15
+    private var totalGameCardCount = 30
+    private var currentPage = 1
+    private var totalOpenedCount = 0
+    private var gameFinished = false
+
     private val openedCardLauncher =
         registerForActivityResult(
             ActivityResultContracts.StartActivityForResult()
@@ -43,14 +63,17 @@ class GameActivity : AppCompatActivity() {
 
             openingCard = false
 
-            if (result.resultCode != RESULT_OK) return@registerForActivityResult
+            if (result.resultCode != RESULT_OK || gameFinished) {
+                return@registerForActivityResult
+            }
 
             val data = result.data ?: return@registerForActivityResult
 
             val position = data.getIntExtra("card_position", -1)
             if (position !in cards.indices) return@registerForActivityResult
 
-            val cardId = cards[position].task.id
+            val card = cards[position]
+            val cardId = card.task.id
 
             val outcome = data.getStringExtra(
                 OpenedCardActivity.RESULT_OUTCOME
@@ -61,28 +84,60 @@ class GameActivity : AppCompatActivity() {
                 false
             )
 
+            val stats = playerStats[currentPlayerIndex]
+
             when (outcome) {
 
                 OpenedCardActivity.OUTCOME_ACTION -> {
-                    cards[position].isOpened = true
+                    card.isOpened = true
+
+                    stats.opened++
+                    stats.actions++
+                    totalOpenedCount++
+
                     playerScores[currentPlayerIndex] += 5
-                    moveToNextPlayer()
                 }
 
                 OpenedCardActivity.OUTCOME_ANSWER -> {
-                    cards[position].isOpened = true
+                    card.isOpened = true
+
+                    stats.opened++
+                    stats.truths++
+                    totalOpenedCount++
+
                     playerScores[currentPlayerIndex] += 3
-                    moveToNextPlayer()
                 }
 
                 OpenedCardActivity.OUTCOME_PASS -> {
-                    moveToNextPlayer()
-                    shuffleUnusedCards()
+                    stats.opened++
+                    stats.refusals++
+                    totalOpenedCount++
+
+                    returnRefusedCard(position)
                 }
+
+                else -> return@registerForActivityResult
             }
 
+            // Переходим к следующему игроку.
+            val roundFinished = moveToNextPlayer()
+
             gameCardAdapter.notifyDataSetChanged()
-            updateBoardInfo()
+
+            // Проверяем остаток карточек только после полного круга.
+            if (roundFinished &&
+                remainingUniqueCardCount() < playerNames.size
+            ) {
+                finishGame()
+                return@registerForActivityResult
+            }
+
+            // Если поле закончилось, загружаем следующую страницу.
+            if (cards.none { !it.isOpened }) {
+                loadNextPage()
+            } else {
+                updateBoardInfo()
+            }
         }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -108,16 +163,29 @@ class GameActivity : AppCompatActivity() {
             finish()
         }
 
+        findViewById<View>(R.id.btnFinishGame).setOnClickListener {
+            showFinishConfirmation()
+        }
+
         setupGameBoard()
     }
 
     private fun setupGameBoard() {
 
         val recyclerView = findViewById<RecyclerView>(R.id.rvGameBoard)
+
         tvOpenedCards = findViewById(R.id.tvOpenedCards)
+        tvPageIndicator = findViewById(R.id.tvPageIndicator)
 
         val columns = intent.getIntExtra("board_columns", 5)
-        val cardCount = intent.getIntExtra("board_cards", 15)
+
+        boardSize = intent.getIntExtra("board_cards", 15)
+            .coerceAtLeast(1)
+
+        totalGameCardCount = intent.getIntExtra(
+            "game_card_count",
+            30
+        ).coerceAtLeast(1)
 
         gameMode = intent.getStringExtra("game_mode") ?: "both"
         penaltiesEnabled = intent.getBooleanExtra("penalties_enabled", true)
@@ -148,6 +216,10 @@ class GameActivity : AppCompatActivity() {
 
         playerScores = MutableList(playerNames.size) { 0 }
 
+        playerStats = MutableList(playerNames.size) {
+            PlayerGameStats()
+        }
+
         val selectedSets = intent.getStringArrayListExtra("selected_sets")
             ?: arrayListOf()
 
@@ -160,7 +232,6 @@ class GameActivity : AppCompatActivity() {
             loadedSections.penalty.map { it.text }
         )
 
-        // Оставляем только карточки, подходящие всем игрокам.
         val loadedActions = loadedSections.action.filter { card ->
             CardTargetRules.isEligibleForAllPlayers(
                 listOf(card.text, card.description),
@@ -183,29 +254,36 @@ class GameActivity : AppCompatActivity() {
             )
         }.shuffled()
 
-        val enoughCards = when (gameMode) {
-            "truth" -> loadedTruths.size >= cardCount
-            "action" -> loadedActions.size >= cardCount
-            else -> loadedActions.size >= cardCount &&
-                    loadedTruths.size >= cardCount
+        val possibleCardCount = when (gameMode) {
+            "truth" -> loadedTruths.size
+            "action" -> loadedActions.size
+            else -> minOf(loadedActions.size, loadedTruths.size)
         }
 
-        if (!enoughCards) {
+        val actualCardCount = minOf(
+            totalGameCardCount,
+            possibleCardCount
+        )
 
-            val message = when (gameMode) {
-                "truth" -> "Недостаточно подходящих вопросов в выбранных наборах"
-                "action" -> "Недостаточно подходящих заданий в выбранных наборах"
-                else -> "Недостаточно подходящих заданий или вопросов для выбранного размера поля"
-            }
-
+        if (actualCardCount < 1) {
             Toast.makeText(
                 this,
-                message,
+                "Нет подходящих карточек для выбранных игроков",
                 Toast.LENGTH_LONG
             ).show()
 
             finish()
             return
+        }
+
+        if (actualCardCount < totalGameCardCount) {
+            Toast.makeText(
+                this,
+                "Подходящих карточек оказалось меньше выбранного количества: $actualCardCount",
+                Toast.LENGTH_LONG
+            ).show()
+
+            totalGameCardCount = actualCardCount
         }
 
         val colors = listOf(
@@ -218,31 +296,31 @@ class GameActivity : AppCompatActivity() {
 
         val symbols = listOf("✦", "♥", "♠", "♦", "✧")
 
-        cards = when (gameMode) {
+        val allCards = when (gameMode) {
 
             "truth" -> {
-                loadedTruths.take(cardCount).mapIndexed { index, truth ->
+                loadedTruths.take(actualCardCount).mapIndexed { index, truth ->
                     GameCard(
                         task = truth,
                         color = Color.parseColor(colors[index % colors.size]),
                         symbol = symbols[index % symbols.size]
                     )
-                }.toMutableList()
+                }
             }
 
             "action" -> {
-                loadedActions.take(cardCount).mapIndexed { index, action ->
+                loadedActions.take(actualCardCount).mapIndexed { index, action ->
                     GameCard(
                         task = action,
                         color = Color.parseColor(colors[index % colors.size]),
                         symbol = symbols[index % symbols.size]
                     )
-                }.toMutableList()
+                }
             }
 
             else -> {
-                val selectedActions = loadedActions.take(cardCount)
-                val selectedTruths = loadedTruths.take(cardCount)
+                val selectedActions = loadedActions.take(actualCardCount)
+                val selectedTruths = loadedTruths.take(actualCardCount)
 
                 selectedActions.mapIndexed { index, action ->
                     GameCard(
@@ -251,12 +329,27 @@ class GameActivity : AppCompatActivity() {
                         color = Color.parseColor(colors[index % colors.size]),
                         symbol = symbols[index % symbols.size]
                     )
-                }.toMutableList()
+                }
             }
+        }.shuffled()
+
+        availableCards = allCards.toMutableList()
+
+        cards = availableCards
+            .take(boardSize)
+            .toMutableList()
+
+        repeat(cards.size) {
+            availableCards.removeAt(0)
         }
 
         gameCardAdapter = GameCardAdapter(cards) { position ->
-            if (!openingCard && !cards[position].isOpened) {
+            if (
+                !openingCard &&
+                !gameFinished &&
+                position in cards.indices &&
+                !cards[position].isOpened
+            ) {
                 openCard(position, recyclerView)
             }
         }
@@ -390,33 +483,273 @@ class GameActivity : AppCompatActivity() {
         openedCardLauncher.launch(openIntent)
     }
 
-    private fun moveToNextPlayer() {
+    private fun moveToNextPlayer(): Boolean {
+
         currentPlayerIndex =
             (currentPlayerIndex + 1) % playerNames.size
+
+        return currentPlayerIndex == 0
     }
 
-    private fun shuffleUnusedCards() {
+    // Отказ возвращает карточку в общую колоду.
+    // Колода перемешивается, а на поле выкладывается случайная карточка.
+    private fun returnRefusedCard(position: Int) {
 
-        val unusedPositions = cards.indices.filter {
-            !cards[it].isOpened
+        val refusedCard = cards[position]
+
+        refusedCard.isOpened = false
+
+        availableCards.add(refusedCard)
+        availableCards.shuffle()
+
+        cards[position] = availableCards.removeAt(0)
+    }
+
+    // Считает все карточки, которые ещё не использованы:
+    // закрытые карточки текущего поля + карточки в запасе.
+    private fun remainingUniqueCardCount(): Int {
+
+        val unopenedOnBoard = cards.count { !it.isOpened }
+
+        return unopenedOnBoard + availableCards.size
+    }
+
+    private fun loadNextPage() {
+
+        if (availableCards.isEmpty()) {
+            finishGame()
+            return
         }
 
-        val shuffledCards = unusedPositions
-            .map { cards[it] }
-            .shuffled()
+        cards.clear()
 
-        unusedPositions.forEachIndexed { index, position ->
-            cards[position] = shuffledCards[index]
+        val nextPage = availableCards.take(boardSize)
+
+        cards.addAll(nextPage)
+
+        repeat(nextPage.size) {
+            availableCards.removeAt(0)
         }
+
+        currentPage++
+
+        gameCardAdapter.notifyDataSetChanged()
+        updateBoardInfo()
     }
 
     private fun updateBoardInfo() {
 
-        val usedCount = cards.count { it.isOpened }
         val currentName = playerNames[currentPlayerIndex]
         val currentScore = playerScores[currentPlayerIndex]
 
         tvOpenedCards.text =
-            "$usedCount / ${cards.size} использовано · $currentName: $currentScore очков"
+            "$totalOpenedCount ходов сыграно · $currentName: $currentScore очков"
+
+        val totalPages =
+            (totalGameCardCount + boardSize - 1) / boardSize
+
+        tvPageIndicator.text =
+            "Страница $currentPage из $totalPages"
+    }
+
+
+    private fun showFinishConfirmation() {
+
+        if (gameFinished) return
+
+        val density = resources.displayMetrics.density
+        fun dp(value: Int) = (value * density).toInt()
+
+        val dialog = android.app.Dialog(this)
+
+        val container = android.widget.LinearLayout(this).apply {
+            orientation = android.widget.LinearLayout.VERTICAL
+            setPadding(dp(22), dp(24), dp(22), dp(22))
+
+            background = android.graphics.drawable.GradientDrawable().apply {
+                setColor(Color.parseColor("#29263D"))
+                cornerRadius = dp(22).toFloat()
+                setStroke(dp(1), Color.parseColor("#55C7B5FF"))
+            }
+        }
+
+        val title = TextView(this).apply {
+            text = "Завершить игру?"
+            textSize = 21f
+            setTextColor(Color.parseColor("#D8C8FF"))
+            setTypeface(typeface, android.graphics.Typeface.BOLD)
+            gravity = android.view.Gravity.CENTER
+        }
+
+        val message = TextView(this).apply {
+            text = "Ты действительно хочешь завершить игру и посмотреть результаты?"
+            textSize = 15f
+            setTextColor(Color.WHITE)
+            gravity = android.view.Gravity.CENTER
+            setPadding(0, dp(14), 0, dp(24))
+        }
+
+        val buttons = android.widget.LinearLayout(this).apply {
+            orientation = android.widget.LinearLayout.HORIZONTAL
+            gravity = android.view.Gravity.CENTER
+        }
+
+        val continueButton =
+            com.google.android.material.button.MaterialButton(this).apply {
+                text = "Продолжить"
+                isAllCaps = false
+                textSize = 14f
+                setTextColor(Color.parseColor("#D8C8FF"))
+                backgroundTintList =
+                    android.content.res.ColorStateList.valueOf(
+                        Color.parseColor("#29263D")
+                    )
+                strokeColor =
+                    android.content.res.ColorStateList.valueOf(
+                        Color.parseColor("#887D719E")
+                    )
+                strokeWidth = dp(1)
+                cornerRadius = dp(14)
+                elevation = 0f
+            }
+
+        val finishButton =
+            com.google.android.material.button.MaterialButton(this).apply {
+                text = "Завершить"
+                isAllCaps = false
+                textSize = 14f
+                setTextColor(Color.WHITE)
+                backgroundTintList =
+                    android.content.res.ColorStateList.valueOf(
+                        Color.parseColor("#8052B5")
+                    )
+                cornerRadius = dp(14)
+                elevation = 0f
+            }
+
+        buttons.addView(
+            continueButton,
+            android.widget.LinearLayout.LayoutParams(
+                0, dp(50), 1f
+            ).apply {
+                marginEnd = dp(8)
+            }
+        )
+
+        buttons.addView(
+            finishButton,
+            android.widget.LinearLayout.LayoutParams(
+                0, dp(50), 1f
+            ).apply {
+                marginStart = dp(8)
+            }
+        )
+
+        container.addView(title)
+        container.addView(message)
+        container.addView(buttons)
+
+        dialog.setContentView(container)
+        dialog.setCancelable(false)
+
+        dialog.window?.apply {
+            setBackgroundDrawableResource(android.R.color.transparent)
+            setDimAmount(0.65f)
+            addFlags(android.view.WindowManager.LayoutParams.FLAG_DIM_BEHIND)
+            setLayout(
+                (resources.displayMetrics.widthPixels * 0.88).toInt(),
+                android.view.WindowManager.LayoutParams.WRAP_CONTENT
+            )
+        }
+
+        continueButton.setOnClickListener {
+            dialog.dismiss()
+        }
+
+        finishButton.setOnClickListener {
+            dialog.dismiss()
+            finishGame()
+        }
+
+        dialog.show()
+
+        dialog.window?.setLayout(
+            (resources.displayMetrics.widthPixels * 0.88).toInt(),
+            android.view.WindowManager.LayoutParams.WRAP_CONTENT
+        )
+    }
+
+
+    private fun finishGame() {
+
+        if (gameFinished) return
+
+        gameFinished = true
+
+        val remainingCards = remainingUniqueCardCount()
+        val usedCards = totalGameCardCount - remainingCards
+
+        val resultIntent = Intent().apply {
+            setClassName(
+                this@GameActivity,
+                "$packageName.GameResultsActivity"
+            )
+
+            putStringArrayListExtra("result_player_names", playerNames)
+
+            putIntegerArrayListExtra(
+                "result_player_scores",
+                ArrayList(playerScores)
+            )
+
+            putIntegerArrayListExtra(
+                "result_player_opened",
+                ArrayList(playerStats.map { it.opened })
+            )
+
+            putIntegerArrayListExtra(
+                "result_player_actions",
+                ArrayList(playerStats.map { it.actions })
+            )
+
+            putIntegerArrayListExtra(
+                "result_player_truths",
+                ArrayList(playerStats.map { it.truths })
+            )
+
+            putIntegerArrayListExtra(
+                "result_player_refusals",
+                ArrayList(playerStats.map { it.refusals })
+            )
+
+            putExtra("result_game_mode", gameMode)
+
+            // Количество ходов, включая отказы.
+            putExtra("result_total_opened", totalOpenedCount)
+            putExtra("result_total_turns", totalOpenedCount)
+
+            // Общее количество уникальных карточек.
+            putExtra("result_total_cards", totalGameCardCount)
+
+            // Количество карточек, действительно использованных.
+            putExtra("result_total_used_cards", usedCards)
+
+            // Неиспользованные карточки на поле и в запасе.
+            putExtra("result_remaining_cards", remainingCards)
+        }
+
+        try {
+            startActivity(resultIntent)
+            finish()
+        } catch (_: Exception) {
+            gameFinished = false
+
+            Toast.makeText(
+                this,
+                "Экран итогов ещё не подключён",
+                Toast.LENGTH_SHORT
+            ).show()
+        }
     }
 }
+

@@ -121,7 +121,7 @@
         android:id="@+id/tvOpenedCards"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="0 / 15 открыто"
+        android:text="0 / 30 открыто"
         android:textColor="#D8D4E5"
         android:textSize="14sp"
         android:textStyle="bold"
@@ -138,10 +138,44 @@
         android:layout_marginTop="16dp"
         android:clipToPadding="false"
         android:overScrollMode="never"
-        android:paddingBottom="12dp"
+        android:paddingBottom="8dp"
         app:layout_constraintTop_toBottomOf="@id/tvBoardLabel"
+        app:layout_constraintBottom_toTopOf="@id/tvPageIndicator"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Номер страницы -->
+
+    <TextView
+        android:id="@+id/tvPageIndicator"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:text="Страница 1 из 2"
+        android:textColor="#A6A1B5"
+        android:textSize="12sp"
+        app:layout_constraintBottom_toTopOf="@id/btnFinishGame"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Завершение игры -->
+
+    <TextView
+        android:id="@+id/btnFinishGame"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginBottom="12dp"
+        android:background="@drawable/bg_start_button"
+        android:gravity="center"
+        android:text="Завершить игру"
+        android:textColor="#D8D4E5"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:clickable="true"
+        android:focusable="true"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
+

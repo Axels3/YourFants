@@ -5,108 +5,108 @@
   "sections": {
     "action": [
       {
-        "id": "crocodilia_action_001",
-        "text": "Корова танцует на льду",
-        "description": "Изобрази без слов, остальные пусть угадают.",
-        "forbidden": [],
+        "id": "taboo_action_001",
+        "text": "Отпуск",
+        "description": "",
+        "forbidden": ["море", "отдых", "поездка", "гостиница", "работа"],
         "required": []
       },
       {
-        "id": "crocodilia_action_002",
-        "text": "Лиса забирается в курятник",
-        "description": "Изобрази без слов, остальные пусть угадают.",
-        "forbidden": [],
+        "id": "taboo_action_002",
+        "text": "Свадьба",
+        "description": "",
+        "forbidden": ["жених", "невеста", "кольца", "гости", "ЗАГС"],
         "required": []
       },
       {
-        "id": "crocodilia_action_003",
-        "text": "Пингвин в Сахаре",
-        "description": "Изобрази без слов, остальные пусть угадают.",
-        "forbidden": [],
+        "id": "taboo_action_003",
+        "text": "Самогон",
+        "description": "",
+        "forbidden": ["аппарат", "спирт", "брага", "перегонка", "бутылка", "водка", "виски"],
         "required": []
       },
       {
-        "id": "crocodilia_action_004",
-        "text": "Обезьяна выбирает бананы в магазине",
-        "description": "Изобрази без слов, остальные пусть угадают.",
-        "forbidden": [],
+        "id": "taboo_action_004",
+        "text": "Ревность",
+        "description": "",
+        "forbidden": ["любовь", "измена", "подозрение", "отношения", "соперник"],
         "required": []
       },
       {
-        "id": "crocodilia_action_005",
-        "text": "Слон в посудной лавке",
-        "description": "Изобрази без слов, остальные пусть угадают.",
-        "forbidden": [],
+        "id": "taboo_action_005",
+        "text": "Бензопила",
+        "description": "",
+        "forbidden": ["дерево", "бензин", "цепь", "лес", "пилить"],
         "required": []
       },
       {
-        "id": "crocodilia_action_006",
-        "text": "Курица учится плавать",
-        "description": "Изобрази без слов, остальные пусть угадают.",
-        "forbidden": [],
+        "id": "taboo_action_006",
+        "text": "Караоке",
+        "description": "",
+        "forbidden": ["петь", "микрофон", "музыка", "песня", "телевизор"],
         "required": []
       },
       {
-        "id": "crocodilia_action_007",
-        "text": "Заяц опаздывает на поезд",
-        "description": "Изобрази без слов, остальные пусть угадают.",
-        "forbidden": [],
+        "id": "taboo_action_007",
+        "text": "Будильник",
+        "description": "",
+        "forbidden": ["утро", "звонок", "просыпаться", "время", "часы"],
         "required": []
       },
       {
-        "id": "crocodilia_action_008",
-        "text": "Лягушка учится балету",
-        "description": "Изобрази без слов, остальные пусть угадают.",
-        "forbidden": [],
+        "id": "taboo_action_008",
+        "text": "Комар",
+        "description": "",
+        "forbidden": ["укус", "кровь", "насекомое", "зуд", "лето"],
         "required": []
       },
       {
-        "id": "crocodilia_action_009",
-        "text": "Жираф пытается пить из маленькой чашки",
-        "description": "Изобрази без слов, остальные пусть угадают.",
-        "forbidden": [],
+        "id": "taboo_action_009",
+        "text": "Шашлык",
+        "description": "",
+        "forbidden": ["мясо", "мангал", "шампур", "угли", "маринад"],
         "required": []
       },
       {
-        "id": "crocodilia_action_010",
-        "text": "Енот стащил пирожок",
-        "description": "Изобрази без слов, остальные пусть угадают.",
-        "forbidden": [],
+        "id": "taboo_action_010",
+        "text": "Свекровь",
+        "description": "",
+        "forbidden": ["жена", "муж", "мама", "тёща", "родственница"],
         "required": []
       },
       {
-        "id": "crocodilia_action_011",
-        "text": "Петух забыл, как кукарекать",
-        "description": "Изобрази без слов, остальные пусть угадают.",
-        "forbidden": [],
+        "id": "taboo_action_011",
+        "text": "Туалет",
+        "description": "",
+        "forbidden": ["унитаз", "ванная", "бумага", "смывать", "нужда"],
         "required": []
       },
       {
-        "id": "crocodilia_action_012",
-        "text": "Черепаха участвует в гонках",
-        "description": "Изобрази без слов, остальные пусть угадают.",
-        "forbidden": [],
+        "id": "taboo_action_012",
+        "text": "Храп",
+        "description": "",
+        "forbidden": ["спать", "нос", "звук", "ночь", "муж"],
         "required": []
       },
       {
-        "id": "crocodilia_action_013",
-        "text": "Кошка впервые увидела снег",
-        "description": "Изобрази без слов, остальные пусть угадают.",
-        "forbidden": [],
+        "id": "taboo_action_013",
+        "text": "Трусы",
+        "description": "",
+        "forbidden": ["бельё", "нижнее", "надевать", "резинка", "попа"],
         "required": []
       },
       {
-        "id": "crocodilia_action_014",
-        "text": "Рыбак поймал огромную рыбу",
-        "description": "Изобрази без слов, остальные пусть угадают.",
-        "forbidden": [],
+        "id": "taboo_action_014",
+        "text": "Любовник",
+        "description": "",
+        "forbidden": ["измена", "мужчина", "тайна", "любовница", "постель"],
         "required": []
       },
       {
-        "id": "crocodilia_action_015",
-        "text": "Охотник встретил медведя",
-        "description": "Изобрази без слов, остальные пусть угадают.",
-        "forbidden": [],
+        "id": "taboo_action_015",
+        "text": "Презерватив",
+        "description": "",
+        "forbidden": ["секс", "защита", "резина", "контрацепция", "упаковка"],
         "required": []
       }
     ],

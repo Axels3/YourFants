@@ -199,7 +199,7 @@ object CardPackLoader {
         R.id.setFlirt.toString() to "company.json",
         R.id.setAwkward.toString() to "spicy.json",
         R.id.setBigCompany.toString() to "crocodile.json",
-        R.id.setMixed.toString() to "crocodilia.json"
+        R.id.setMixed.toString() to "taboo.json"
     )
 
     fun loadSelectedCardSections(
