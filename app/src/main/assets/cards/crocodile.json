@@ -2,111 +2,111 @@
 {
   "id": "crocodile",
   "name": "Крокодил",
-  "description": "Игра на объяснение без слов.",
+  "description": "Игра на объяснение без слов используя только жесты, мимику, движения. Пока другие не угадают.",
   "sections": {
     "action": [
       {
         "id": "crocodilia_action_001",
         "text": "Корова танцует на льду",
-        "description": "Изобрази без слов, остальные пусть угадают.",
+        "description": "",
         "forbidden": [],
         "required": []
       },
       {
         "id": "crocodilia_action_002",
         "text": "Лиса забирается в курятник",
-        "description": "Изобрази без слов, остальные пусть угадают.",
+        "description": "",
         "forbidden": [],
         "required": []
       },
       {
         "id": "crocodilia_action_003",
         "text": "Пингвин в Сахаре",
-        "description": "Изобрази без слов, остальные пусть угадают.",
+        "description": "",
         "forbidden": [],
         "required": []
       },
       {
         "id": "crocodilia_action_004",
         "text": "Обезьяна выбирает бананы в магазине",
-        "description": "Изобрази без слов, остальные пусть угадают.",
+        "description": "",
         "forbidden": [],
         "required": []
       },
       {
         "id": "crocodilia_action_005",
         "text": "Слон в посудной лавке",
-        "description": "Изобрази без слов, остальные пусть угадают.",
+        "description": "",
         "forbidden": [],
         "required": []
       },
       {
         "id": "crocodilia_action_006",
         "text": "Курица учится плавать",
-        "description": "Изобрази без слов, остальные пусть угадают.",
+        "description": "",
         "forbidden": [],
         "required": []
       },
       {
         "id": "crocodilia_action_007",
         "text": "Заяц опаздывает на поезд",
-        "description": "Изобрази без слов, остальные пусть угадают.",
+        "description": "",
         "forbidden": [],
         "required": []
       },
       {
         "id": "crocodilia_action_008",
         "text": "Лягушка учится балету",
-        "description": "Изобрази без слов, остальные пусть угадают.",
+        "description": "",
         "forbidden": [],
         "required": []
       },
       {
         "id": "crocodilia_action_009",
         "text": "Жираф пытается пить из маленькой чашки",
-        "description": "Изобрази без слов, остальные пусть угадают.",
+        "description": "",
         "forbidden": [],
         "required": []
       },
       {
         "id": "crocodilia_action_010",
         "text": "Енот стащил пирожок",
-        "description": "Изобрази без слов, остальные пусть угадают.",
+        "description": "",
         "forbidden": [],
         "required": []
       },
       {
         "id": "crocodilia_action_011",
         "text": "Петух забыл, как кукарекать",
-        "description": "Изобрази без слов, остальные пусть угадают.",
+        "description": "",
         "forbidden": [],
         "required": []
       },
       {
         "id": "crocodilia_action_012",
         "text": "Черепаха участвует в гонках",
-        "description": "Изобрази без слов, остальные пусть угадают.",
+        "description": "",
         "forbidden": [],
         "required": []
       },
       {
         "id": "crocodilia_action_013",
         "text": "Кошка впервые увидела снег",
-        "description": "Изобрази без слов, остальные пусть угадают.",
+        "description": "",
         "forbidden": [],
         "required": []
       },
       {
         "id": "crocodilia_action_014",
         "text": "Рыбак поймал огромную рыбу",
-        "description": "Изобрази без слов, остальные пусть угадают.",
+        "description": "",
         "forbidden": [],
         "required": []
       },
       {
         "id": "crocodilia_action_015",
         "text": "Охотник встретил медведя",
-        "description": "Изобрази без слов, остальные пусть угадают.",
+        "description": "",
         "forbidden": [],
         "required": []
       }

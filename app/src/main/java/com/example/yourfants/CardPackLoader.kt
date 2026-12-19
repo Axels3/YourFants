@@ -9,10 +9,12 @@ import org.json.JSONObject
 data class TaskCardData(
     val id: String,
     val packName: String,
+    val packDescription: String = "",
     val text: String,
     val description: String,
     val forbidden: List<String>,
-    val required: List<String>
+    val required: List<String>,
+    val note: String = ""
 )
 
 data class CardSectionsData(
@@ -23,7 +25,6 @@ data class CardSectionsData(
 
 object CardTargetRules {
 
-    // Возвращает индексы игроков, подходящих для пары.
     fun partnerCandidates(
         currentIndex: Int,
         genders: List<String>,
@@ -58,7 +59,6 @@ object CardTargetRules {
         }
     }
 
-    // Проверяет карточку для всех игроков.
     fun isEligibleForAllPlayers(
         texts: List<String>,
         playerNames: List<String>,
@@ -97,7 +97,6 @@ object CardTargetRules {
         return true
     }
 
-    // Проверяет штраф для конкретного игрока.
     fun isEligibleForPlayer(
         text: String,
         currentIndex: Int,
@@ -126,7 +125,6 @@ object CardTargetRules {
         return true
     }
 
-    // Один раз выбирает участников для открытой карточки.
     fun createSubstitutions(
         texts: List<String>,
         currentIndex: Int,
@@ -171,7 +169,6 @@ object CardTargetRules {
         return result
     }
 
-    // Подставляет имена вместо плейсхолдеров.
     fun applySubstitutions(
         text: String,
         substitutions: Map<String, String>
@@ -235,21 +232,22 @@ object CardPackLoader {
 
                 val pack = JSONObject(jsonText)
                 val packName = pack.optString("name", fileName)
+                val packDescription = pack.optString("description", "").trim()
 
                 val action = readSection(pack, "action")
                 val truth = readSection(pack, "truth")
                 val penalty = readSection(pack, "penalty")
 
                 actionCards.addAll(
-                    createCards(action, packName)
+                    createCards(action, packName, packDescription)
                 )
 
                 truthCards.addAll(
-                    createCards(truth, packName)
+                    createCards(truth, packName, packDescription)
                 )
 
                 penaltyCards.addAll(
-                    createCards(penalty, packName)
+                    createCards(penalty, packName, packDescription)
                 )
 
                 Log.d(
@@ -284,24 +282,17 @@ object CardPackLoader {
         )
     }
 
-    // Получает раздел из JSON.
-    // Поддерживает несколько вариантов структуры.
-
-    // Получает раздел из JSON.
-// Поддерживает старые и новый согласованный форматы.
     private fun readSection(
         pack: JSONObject,
         sectionId: String
     ): JSONArray {
 
-        // Вариант 1: массив непосредственно в корне JSON.
         val rootArray = pack.optJSONArray(sectionId)
 
         if (rootArray != null) {
             return rootArray
         }
 
-        // Вариант 2: объект раздела с массивом cards.
         val rootObject = pack.optJSONObject(sectionId)
 
         if (rootObject != null) {
@@ -312,8 +303,6 @@ object CardPackLoader {
             }
         }
 
-        // Вариант 3: новый согласованный формат.
-        // sections — объект, внутри которого находятся массивы карточек.
         val sectionsObject = pack.optJSONObject("sections")
 
         if (sectionsObject != null) {
@@ -323,7 +312,6 @@ object CardPackLoader {
                 return cards
             }
 
-            // Дополнительно поддерживаем объект раздела с cards.
             val sectionObject = sectionsObject.optJSONObject(sectionId)
 
             if (sectionObject != null) {
@@ -335,7 +323,6 @@ object CardPackLoader {
             }
         }
 
-        // Вариант 4: старый формат — sections как массив объектов.
         val sectionsArray = pack.optJSONArray("sections")
 
         if (sectionsArray != null) {
@@ -363,11 +350,10 @@ object CardPackLoader {
         return JSONArray()
     }
 
-
-    // Преобразует JSON-массив в список карточек.
     private fun createCards(
         array: JSONArray,
-        packName: String
+        packName: String,
+        packDescription: String
     ): List<TaskCardData> {
 
         val result = mutableListOf<TaskCardData>()
@@ -388,10 +374,12 @@ object CardPackLoader {
                 TaskCardData(
                     id = card.optString("id"),
                     packName = packName,
+                    packDescription = packDescription,
                     text = text,
                     description = card.optString("description").trim(),
                     forbidden = readStringList(card, "forbidden"),
-                    required = readStringList(card, "required")
+                    required = readStringList(card, "required"),
+                    note = card.optString("note", "").trim()
                 )
             )
         }
@@ -399,7 +387,6 @@ object CardPackLoader {
         return result
     }
 
-    // Читает массив строк из JSON.
     private fun readStringList(
         json: JSONObject,
         key: String

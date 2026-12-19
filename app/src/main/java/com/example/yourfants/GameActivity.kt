@@ -391,10 +391,18 @@ class GameActivity : AppCompatActivity() {
             .start()
     }
 
+
     private fun launchOpenedCard(position: Int) {
 
         val card = cards[position]
         val task = card.task
+
+        // Карточка правды может принадлежать другому набору.
+        val truthCard = when (gameMode) {
+            "truth" -> task
+            "both" -> card.truth
+            else -> null
+        }
 
         val actionText = if (gameMode == "truth") {
             ""
@@ -402,11 +410,31 @@ class GameActivity : AppCompatActivity() {
             task.text
         }
 
-        val truthText = when (gameMode) {
-            "truth" -> task.text
-            "both" -> card.truth?.text ?: ""
-            else -> ""
+        val truthText = truthCard?.text.orEmpty()
+
+        // Описание конкретной карточки действия.
+        val actionDescription = if (gameMode == "truth") {
+            ""
+        } else {
+            task.description
         }
+
+        // Данные набора действия.
+        val actionPackName = if (gameMode == "truth") {
+            ""
+        } else {
+            task.packName
+        }
+
+        val actionPackDescription = if (gameMode == "truth") {
+            ""
+        } else {
+            task.packDescription
+        }
+
+        // Данные набора правды.
+        val truthPackName = truthCard?.packName.orEmpty()
+        val truthPackDescription = truthCard?.packDescription.orEmpty()
 
         val openIntent = Intent(
             this,
@@ -418,10 +446,19 @@ class GameActivity : AppCompatActivity() {
                 playerNames[currentPlayerIndex]
             )
 
+            // Сохраняем прежнее поле для режима штрафа.
             putExtra(
                 OpenedCardActivity.EXTRA_PACK_NAME,
                 task.packName
             )
+
+            // Данные набора действия.
+            putExtra("action_pack_name", actionPackName)
+            putExtra("pack_description", actionPackDescription)
+
+            // Данные набора правды.
+            putExtra("truth_pack_name", truthPackName)
+            putExtra("truth_pack_description", truthPackDescription)
 
             putExtra(
                 OpenedCardActivity.EXTRA_ACTION_TEXT,
@@ -433,9 +470,25 @@ class GameActivity : AppCompatActivity() {
                 truthText
             )
 
+            // Описание именно карточки, не набора.
             putExtra(
                 OpenedCardActivity.EXTRA_DESCRIPTION,
-                if (gameMode == "truth") "" else task.description
+                actionDescription
+            )
+
+            putStringArrayListExtra(
+                OpenedCardActivity.EXTRA_FORBIDDEN,
+                ArrayList(if (gameMode == "truth") emptyList() else task.forbidden)
+            )
+
+            putStringArrayListExtra(
+                OpenedCardActivity.EXTRA_REQUIRED,
+                ArrayList(if (gameMode == "truth") emptyList() else task.required)
+            )
+
+            putExtra(
+                OpenedCardActivity.EXTRA_NOTE,
+                if (gameMode == "truth") "" else task.note
             )
 
             putExtra(
@@ -482,6 +535,7 @@ class GameActivity : AppCompatActivity() {
 
         openedCardLauncher.launch(openIntent)
     }
+
 
     private fun moveToNextPlayer(): Boolean {
 

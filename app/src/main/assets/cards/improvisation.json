@@ -2,7 +2,7 @@
 {
   "id": "improvisation",
   "name": "Импровизация",
-  "description": "Актёрство, юмор и импровизация.",
+  "description": "Выполни фант используя ипровизацию.",
   "sections": {
     "action": [
       {"id": "improvisation_action_001", "text": "Спой припев любой песни оперным голосом.", "description": "", "forbidden": [], "required": []},

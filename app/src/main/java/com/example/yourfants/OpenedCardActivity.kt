@@ -14,12 +14,22 @@ class OpenedCardActivity : AppCompatActivity() {
     companion object {
         const val EXTRA_PLAYER_NAME = "player_name"
         const val EXTRA_PACK_NAME = "pack_name"
+
+        const val EXTRA_ACTION_PACK_NAME = "action_pack_name"
+        const val EXTRA_PACK_DESCRIPTION = "pack_description"
+        const val EXTRA_TRUTH_PACK_NAME = "truth_pack_name"
+        const val EXTRA_TRUTH_PACK_DESCRIPTION = "truth_pack_description"
+
         const val EXTRA_ACTION_TEXT = "action_text"
         const val EXTRA_DESCRIPTION = "description"
         const val EXTRA_TRUTH_TEXT = "truth_text"
         const val EXTRA_PENALTY_TEXT = "penalty_text"
         const val EXTRA_PENALTY_OPTIONS = "penalty_options"
         const val EXTRA_PENALTY_SWIPE_USED = "penalty_swipe_used"
+
+        const val EXTRA_FORBIDDEN = "extra_forbidden"
+        const val EXTRA_REQUIRED = "extra_required"
+        const val EXTRA_NOTE = "extra_note"
 
         const val EXTRA_GAME_MODE = "game_mode"
         const val EXTRA_PENALTIES_ENABLED = "penalties_enabled"
@@ -145,23 +155,55 @@ class OpenedCardActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.tvCurrentPlayer).text =
             intent.getStringExtra(EXTRA_PLAYER_NAME).orEmpty()
 
+        // Старое название набора оставляем для режима штрафа.
         val packName = intent.getStringExtra(EXTRA_PACK_NAME).orEmpty()
-
-        findViewById<TextView>(R.id.tvActionPackName).text =
-            packName.uppercase()
-
-        findViewById<TextView>(R.id.tvTruthPackName).text =
-            packName.uppercase()
 
         findViewById<TextView>(R.id.tvPenaltyPackName).text =
             packName.uppercase()
+
+        // Отдельные названия и описания наборов.
+        val actionPackName = intent.getStringExtra(
+            EXTRA_ACTION_PACK_NAME
+        ).orEmpty()
+
+        val actionPackDescription = intent.getStringExtra(
+            EXTRA_PACK_DESCRIPTION
+        ).orEmpty()
+
+        val truthPackName = intent.getStringExtra(
+            EXTRA_TRUTH_PACK_NAME
+        ) ?: packName
+
+        val truthPackDescription = intent.getStringExtra(
+            EXTRA_TRUTH_PACK_DESCRIPTION
+        ).orEmpty()
+
+        findViewById<TextView>(R.id.tvActionPackName).text =
+            actionPackName.uppercase()
+
+        findViewById<TextView>(R.id.tvTruthPackName).text =
+            truthPackName.uppercase()
 
         val actionText = intent.getStringExtra(EXTRA_ACTION_TEXT).orEmpty()
         val truthText = intent.getStringExtra(EXTRA_TRUTH_TEXT).orEmpty()
         val description = intent.getStringExtra(EXTRA_DESCRIPTION).orEmpty()
 
+        val forbidden = intent.getStringArrayListExtra(EXTRA_FORBIDDEN)
+            ?: arrayListOf()
+
+        val required = intent.getStringArrayListExtra(EXTRA_REQUIRED)
+            ?: arrayListOf()
+
+        val note = intent.getStringExtra(EXTRA_NOTE).orEmpty()
+
         val substitutions = CardTargetRules.createSubstitutions(
-            listOf(actionText, truthText, description),
+            listOf(
+                actionText,
+                truthText,
+                description,
+                actionPackDescription,
+                truthPackDescription
+            ),
             currentPlayerIndex,
             playerNames,
             playerGenders,
@@ -176,6 +218,41 @@ class OpenedCardActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.tvTruthTask).text =
             CardTargetRules.applySubstitutions(truthText, substitutions)
 
+        // Описание набора действия.
+        val actionPackDescriptionView =
+            findViewById<TextView>(R.id.tvActionPackDescription)
+
+        val resolvedActionPackDescription =
+            CardTargetRules.applySubstitutions(
+                actionPackDescription,
+                substitutions
+            )
+
+        if (resolvedActionPackDescription.isBlank()) {
+            actionPackDescriptionView.visibility = View.GONE
+        } else {
+            actionPackDescriptionView.text = resolvedActionPackDescription
+            actionPackDescriptionView.visibility = View.VISIBLE
+        }
+
+        // Описание набора правды.
+        val truthPackDescriptionView =
+            findViewById<TextView>(R.id.tvTruthPackDescription)
+
+        val resolvedTruthPackDescription =
+            CardTargetRules.applySubstitutions(
+                truthPackDescription,
+                substitutions
+            )
+
+        if (resolvedTruthPackDescription.isBlank()) {
+            truthPackDescriptionView.visibility = View.GONE
+        } else {
+            truthPackDescriptionView.text = resolvedTruthPackDescription
+            truthPackDescriptionView.visibility = View.VISIBLE
+        }
+
+        // Описание конкретной карточки действия.
         val descriptionView =
             findViewById<TextView>(R.id.tvActionDescription)
 
@@ -188,6 +265,15 @@ class OpenedCardActivity : AppCompatActivity() {
             descriptionView.text = resolvedDescription
             descriptionView.visibility = View.VISIBLE
         }
+
+        findViewById<TextView>(R.id.tvActionForbidden).text =
+            forbidden.joinToString(" • ")
+
+        findViewById<TextView>(R.id.tvActionRequired).text =
+            required.joinToString(" • ")
+
+        findViewById<TextView>(R.id.tvActionNote).text =
+            note
 
         findViewById<TextView>(R.id.tvPenaltyTask).text =
             intent.getStringExtra(EXTRA_PENALTY_TEXT).orEmpty()
