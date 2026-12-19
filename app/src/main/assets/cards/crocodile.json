@@ -2,7 +2,7 @@
 {
   "id": "crocodile",
   "name": "Крокодил",
-  "description": "Игра на объяснение без слов используя только жесты, мимику, движения. Пока другие не угадают.",
+  "description": "Объясняй слова и ситуации без слов — только жестами, мимикой и движениями. Остальные должны угадать.",
   "sections": {
     "action": [
       {
@@ -116,7 +116,7 @@
       {"id": "crocodile_truth_002", "text": "Кому ты завидуешь?", "description": "", "forbidden": [], "required": []},
       {"id": "crocodile_truth_003", "text": "Чего ты больше всего боялся в детстве? А чего боишься сегодня?", "description": "", "forbidden": [], "required": []},
       {"id": "crocodile_truth_004", "text": "Что самое страшное и пугающее случалось с тобой?", "description": "", "forbidden": [], "required": []},
-      {"id": "crocodile_truth_005", "text": "Самое неприятное детское воспоминание. Расскажи о нём.", "description": "", "forbidden": [], "required": []},
+      {"id": "crocodile_truth_005", "text": "Какое самое неприятное воспоминание у тебя осталось из детства?", "description": "", "forbidden": [], "required": []},
       {"id": "crocodile_truth_006", "text": "Какое самое нелюбимое воспоминание у тебя осталось из школы?", "description": "", "forbidden": [], "required": []},
       {"id": "crocodile_truth_007", "text": "Какой фильм или сериал ты можешь пересматривать много раз?", "description": "", "forbidden": [], "required": []},
       {"id": "crocodile_truth_008", "text": "Как выглядит твоя самая любимая пижама?", "description": "", "forbidden": [], "required": []},
@@ -130,7 +130,7 @@
       {"id": "crocodile_truth_016", "text": "Какую свою привычку ты считаешь самой странной?", "description": "", "forbidden": [], "required": []},
       {"id": "crocodile_truth_017", "text": "Назови свою тайную привычку, о которой никто не знает.", "description": "", "forbidden": [], "required": []},
       {"id": "crocodile_truth_018", "text": "Какое самое странное хобби ты хотел бы попробовать?", "description": "", "forbidden": [], "required": []},
-      {"id": "crocodile_truth_019", "text": "Какой бесполезный навык ты умеешь выполнять?", "description": "", "forbidden": [], "required": []},
+      {"id": "crocodile_truth_019", "text": "Какой бесполезный навык ты освоил?", "description": "", "forbidden": [], "required": []},
       {"id": "crocodile_truth_020", "text": "Что ты любишь делать, когда остаёшься один?", "description": "", "forbidden": [], "required": []},
       {"id": "crocodile_truth_021", "text": "Какой самый необычный комплимент ты получал?", "description": "", "forbidden": [], "required": []},
       {"id": "crocodile_truth_022", "text": "Какой самый приятный подарок ты когда-либо получал?", "description": "", "forbidden": [], "required": []},
