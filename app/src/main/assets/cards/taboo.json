@@ -1,5 +1,5 @@
 {
-  "id": "crocodilia",
+  "id": "taboo",
   "name": "Элиас-табу",
   "description": "Объясни не используя запрещенные слова, пока другие не угадают",
   "sections": {
@@ -37,11 +37,9 @@
         "text": "Самогон",
         "description": "",
         "forbidden": [
-          "аппарат",
           "спирт",
           "брага",
           "перегонка",
-          "бутылка",
           "водка",
           "виски"
         ],
@@ -219,210 +217,210 @@
     ],
     "truth": [
       {
-        "id": "crocodilia_truth_001",
+        "id": "taboo_truth_001",
         "text": "Что бы ты хотел изменить в себе?",
         "description": "",
         "forbidden": [],
         "required": []
       },
       {
-        "id": "crocodilia_truth_002",
+        "id": "taboo_truth_002",
         "text": "Что ты считаешь своей самой большой ошибкой в жизни?",
         "description": "",
         "forbidden": [],
         "required": []
       },
       {
-        "id": "crocodilia_truth_003",
+        "id": "taboo_truth_003",
         "text": "О чём ты больше всего врёшь?",
         "description": "",
         "forbidden": [],
         "required": []
       },
       {
-        "id": "crocodilia_truth_004",
+        "id": "taboo_truth_004",
         "text": "Какую последнюю ложь ты сказал?",
         "description": "",
         "forbidden": [],
         "required": []
       },
       {
-        "id": "crocodilia_truth_005",
+        "id": "taboo_truth_005",
         "text": "О чём ты больше всего в жизни сожалеешь?",
         "description": "",
         "forbidden": [],
         "required": []
       },
       {
-        "id": "crocodilia_truth_006",
+        "id": "taboo_truth_006",
         "text": "О какой покупке ты сожалеешь?",
         "description": "",
         "forbidden": [],
         "required": []
       },
       {
-        "id": "crocodilia_truth_007",
+        "id": "taboo_truth_007",
         "text": "Что самое бесполезное ты покупал?",
         "description": "",
         "forbidden": [],
         "required": []
       },
       {
-        "id": "crocodilia_truth_008",
+        "id": "taboo_truth_008",
         "text": "От чего ты отказался или с кем расстался и ни разу не пожалел об этом?",
         "description": "",
         "forbidden": [],
         "required": []
       },
       {
-        "id": "crocodilia_truth_009",
+        "id": "taboo_truth_009",
         "text": "Что бы ты хотел поменять в своей жизни сейчас? А что — в прошлом?",
         "description": "",
         "forbidden": [],
         "required": []
       },
       {
-        "id": "crocodilia_truth_010",
+        "id": "taboo_truth_010",
         "text": "В чём ты больше всего не уверен?",
         "description": "",
         "forbidden": [],
         "required": []
       },
       {
-        "id": "crocodilia_truth_011",
+        "id": "taboo_truth_011",
         "text": "Какое самое худшее решение в жизни ты когда-либо принимал?",
         "description": "",
         "forbidden": [],
         "required": []
       },
       {
-        "id": "crocodilia_truth_012",
+        "id": "taboo_truth_012",
         "text": "Какая самая большая ошибка в жизни до сих пор не даёт тебе покоя?",
         "description": "",
         "forbidden": [],
         "required": []
       },
       {
-        "id": "crocodilia_truth_013",
+        "id": "taboo_truth_013",
         "text": "Есть ли что-то, за что ты до сих пор ощущаешь себя виноватым?",
         "description": "",
         "forbidden": [],
         "required": []
       },
       {
-        "id": "crocodilia_truth_014",
+        "id": "taboo_truth_014",
         "text": "Что ты никогда не сможешь себе простить?",
         "description": "",
         "forbidden": [],
         "required": []
       },
       {
-        "id": "crocodilia_truth_015",
+        "id": "taboo_truth_015",
         "text": "Что бы ты хотел напечатать на своём надгробии?",
         "description": "",
         "forbidden": [],
         "required": []
       },
       {
-        "id": "crocodilia_truth_016",
+        "id": "taboo_truth_016",
         "text": "Как думаешь, что будет после смерти?",
         "description": "",
         "forbidden": [],
         "required": []
       },
       {
-        "id": "crocodilia_truth_017",
+        "id": "taboo_truth_017",
         "text": "Боишься ли ты старости? Как представляешь себе идеальную и самую худшую старость?",
         "description": "",
         "forbidden": [],
         "required": []
       },
       {
-        "id": "crocodilia_truth_018",
+        "id": "taboo_truth_018",
         "text": "Если бы ты мог читать мысли людей, чьи мысли хотел бы прочитать?",
         "description": "",
         "forbidden": [],
         "required": []
       },
       {
-        "id": "crocodilia_truth_019",
+        "id": "taboo_truth_019",
         "text": "Если бы ты мог поменяться жизнью с кем-то на один день, кого бы выбрал?",
         "description": "",
         "forbidden": [],
         "required": []
       },
       {
-        "id": "crocodilia_truth_020",
+        "id": "taboo_truth_020",
         "text": "Если бы ты мог прожить один день заново, какой бы это был день?",
         "description": "",
         "forbidden": [],
         "required": []
       },
       {
-        "id": "crocodilia_truth_021",
+        "id": "taboo_truth_021",
         "text": "Если бы ты мог стереть одно воспоминание, какое бы выбрал?",
         "description": "",
         "forbidden": [],
         "required": []
       },
       {
-        "id": "crocodilia_truth_022",
+        "id": "taboo_truth_022",
         "text": "Если бы ты мог вернуться в прошлое и изменить одно своё решение, что бы изменил?",
         "description": "",
         "forbidden": [],
         "required": []
       },
       {
-        "id": "crocodilia_truth_023",
+        "id": "taboo_truth_023",
         "text": "Если бы ты мог узнать правду об одном событии своей жизни, что бы хотел узнать?",
         "description": "",
         "forbidden": [],
         "required": []
       },
       {
-        "id": "crocodilia_truth_024",
+        "id": "taboo_truth_024",
         "text": "Что самое смелое ты когда-либо делал?",
         "description": "",
         "forbidden": [],
         "required": []
       },
       {
-        "id": "crocodilia_truth_025",
+        "id": "taboo_truth_025",
         "text": "Какой поступок ты считаешь самым аморальным из тех, что совершал?",
         "description": "",
         "forbidden": [],
         "required": []
       },
       {
-        "id": "crocodilia_truth_026",
+        "id": "taboo_truth_026",
         "text": "Если бы ты мог избавиться от одного своего страха, какой бы выбрал?",
         "description": "",
         "forbidden": [],
         "required": []
       },
       {
-        "id": "crocodilia_truth_027",
+        "id": "taboo_truth_027",
         "text": "Если бы тебе пришлось выбрать между богатством и настоящей любовью, что бы выбрал?",
         "description": "",
         "forbidden": [],
         "required": []
       },
       {
-        "id": "crocodilia_truth_028",
+        "id": "taboo_truth_028",
         "text": "Если бы ты мог получить ответ на один вопрос о своём будущем, что бы спросил?",
         "description": "",
         "forbidden": [],
         "required": []
       },
       {
-        "id": "crocodilia_truth_029",
+        "id": "taboo_truth_029",
         "text": "Если бы ты мог начать жизнь с нуля в другой стране, куда бы отправился?",
         "description": "",
         "forbidden": [],
         "required": []
       },
       {
-        "id": "crocodilia_truth_030",
+        "id": "taboo_truth_030",
         "text": "Если бы ты мог оставить после себя только одно достижение, что бы это было?",
         "description": "",
         "forbidden": [],
@@ -431,35 +429,35 @@
     ],
     "penalty": [
       {
-        "id": "crocodilia_penalty_001",
+        "id": "taboo_penalty_001",
         "text": "Покажи танец, который компания должна будет угадать по движениям.",
         "description": "Танец без музыки",
         "forbidden": [],
         "required": []
       },
       {
-        "id": "crocodilia_penalty_002",
+        "id": "taboo_penalty_002",
         "text": "В течение минуты двигайся как робот, выполняя команды остальных участников.",
         "description": "Человек-робот",
         "forbidden": [],
         "required": []
       },
       {
-        "id": "crocodilia_penalty_003",
+        "id": "taboo_penalty_003",
         "text": "Выбери добровольца: он показывает последовательность из пяти движений, а ты должен её повторить.",
         "description": "Повтори за мной",
         "forbidden": [],
         "required": []
       },
       {
-        "id": "crocodilia_penalty_004",
+        "id": "taboo_penalty_004",
         "text": "Выбери добровольца и без слов изобразите совместное действие, которое загадает компания.",
         "description": "Пантомима вдвоём",
         "forbidden": [],
         "required": []
       },
       {
-        "id": "crocodilia_penalty_005",
+        "id": "taboo_penalty_005",
         "text": "Изобрази, что пользуешься невидимым предметом, а остальные должны угадать, что это.",
         "description": "Невидимый предмет",
         "forbidden": [],
