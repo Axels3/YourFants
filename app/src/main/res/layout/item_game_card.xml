@@ -4,7 +4,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/gameCard"
     android:layout_width="match_parent"
-    android:layout_height="112dp"
+    android:layout_height="wrap_content"
     android:layout_margin="4dp"
     android:clickable="true"
     android:focusable="true"
@@ -18,8 +18,6 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <!-- Символ закрытой карточки -->
-
         <TextView
             android:id="@+id/tvCardSymbol"
             android:layout_width="match_parent"
@@ -28,8 +26,6 @@
             android:text="✦"
             android:textColor="#FFFFFF"
             android:textSize="28sp" />
-
-        <!-- Галочка открытой карточки -->
 
         <TextView
             android:id="@+id/tvCardCheck"
@@ -44,3 +40,4 @@
     </FrameLayout>
 
 </com.google.android.material.card.MaterialCardView>
+

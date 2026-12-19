@@ -30,7 +30,7 @@ class GameActivity : AppCompatActivity() {
     private lateinit var availableCards: MutableList<GameCard>
     private lateinit var tvOpenedCards: TextView
     private lateinit var tvPageIndicator: TextView
-
+    private lateinit var tvActivePlayer: TextView
     private val penaltySwipeStates = mutableMapOf<String, Boolean>()
 
     private var playerNames = arrayListOf<String>()
@@ -176,6 +176,7 @@ class GameActivity : AppCompatActivity() {
 
         tvOpenedCards = findViewById(R.id.tvOpenedCards)
         tvPageIndicator = findViewById(R.id.tvPageIndicator)
+        tvActivePlayer = findViewById(R.id.tvActivePlayer)
 
         val columns = intent.getIntExtra("board_columns", 5)
 
@@ -356,6 +357,21 @@ class GameActivity : AppCompatActivity() {
 
         recyclerView.layoutManager = GridLayoutManager(this, columns)
         recyclerView.adapter = gameCardAdapter
+
+        // Фиксируем пропорции карточек 4:5.
+        recyclerView.post {
+            val columnCount = columns.coerceAtLeast(1)
+
+            val density = resources.displayMetrics.density
+            val horizontalMargins = (8 * density).toInt()
+
+            val cellWidth = recyclerView.width / columnCount
+            val cardWidth = cellWidth - horizontalMargins
+
+            val cardHeight = (cardWidth * 1.25f).toInt()
+
+            gameCardAdapter.setCardHeight(cardHeight)
+        }
 
         updateBoardInfo()
     }
@@ -594,10 +610,11 @@ class GameActivity : AppCompatActivity() {
     private fun updateBoardInfo() {
 
         val currentName = playerNames[currentPlayerIndex]
-        val currentScore = playerScores[currentPlayerIndex]
+
+        tvActivePlayer.text = currentName
 
         tvOpenedCards.text =
-            "$totalOpenedCount ходов сыграно · $currentName: $currentScore очков"
+            "$totalOpenedCount ходов сыграно"
 
         val totalPages =
             (totalGameCardCount + boardSize - 1) / boardSize

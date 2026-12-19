@@ -11,6 +11,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.google.android.material.card.MaterialCardView
+import android.view.ViewGroup
 
 class GameResultsActivity : AppCompatActivity() {
 
@@ -25,6 +26,23 @@ class GameResultsActivity : AppCompatActivity() {
         setContentView(R.layout.activity_game_results)
 
         val root = findViewById<View>(R.id.resultsRoot)
+
+        // Анимация салюта поверх элементов экрана
+        val fireworksView = FireworksView(this).apply {
+            isClickable = false
+            isFocusable = false
+        }
+
+        (root as ViewGroup).addView(
+            fireworksView,
+            ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+            )
+        )
+
+        fireworksView.bringToFront()
+        fireworksView.start()
 
         val horizontalPadding = (20 * resources.displayMetrics.density).toInt()
 
