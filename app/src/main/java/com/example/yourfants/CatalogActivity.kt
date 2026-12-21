@@ -32,6 +32,9 @@ class CatalogActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         renderPackList()
+        if (intent.getBooleanExtra("open_import", false)) {
+            importDocument.launch(arrayOf("application/json", "text/*", "*/*"))
+        }
     }
 
     private fun createRoot(title: String): LinearLayout {
