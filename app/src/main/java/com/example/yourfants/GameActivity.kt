@@ -585,7 +585,7 @@ class GameActivity : AppCompatActivity() {
 
         val loadedActions = availableResult.actions
         val loadedTruths = availableResult.truths
-        val possibleCardCount = availableResult.count
+        val possibleCardCount = availableResult.availableGameCardCount
         val actualCardCount = minOf(totalGameCardCount, possibleCardCount)
 
         if (actualCardCount < 1) {
