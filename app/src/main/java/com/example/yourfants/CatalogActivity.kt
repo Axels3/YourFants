@@ -15,7 +15,6 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.setPadding
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -44,7 +43,7 @@ class CatalogActivity : AppCompatActivity() {
         }
         content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(20))
+            setPadding(dp(20), dp(20), dp(20), dp(20))
         }
         scroll.addView(content)
         setContentView(scroll)
@@ -110,7 +109,7 @@ class CatalogActivity : AppCompatActivity() {
                 if (cardText.isBlank()) continue
                 val item = LinearLayout(this).apply {
                     orientation = LinearLayout.VERTICAL
-                    setPadding(dp(12))
+                    setPadding(dp(12), dp(12), dp(12), dp(12))
                     setBackgroundColor(android.graphics.Color.rgb(36, 34, 57))
                 }
                 item.addView(TextView(this).apply {
@@ -158,7 +157,7 @@ class CatalogActivity : AppCompatActivity() {
         val existing = packId?.let { PackCatalogStore.readPack(this, it) }
         val form = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(16))
+            setPadding(dp(16), dp(16), dp(16), dp(16))
         }
         val name = field("Название набора", existing?.optString("name").orEmpty())
         val description = field("Описание", existing?.optString("description").orEmpty())
