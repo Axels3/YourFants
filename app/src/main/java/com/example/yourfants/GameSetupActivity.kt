@@ -173,7 +173,10 @@ class GameSetupActivity : AppCompatActivity() {
             catalogLauncher.launch(Intent(this, CatalogActivity::class.java))
         }
         findViewById<View>(R.id.btnImportGame).setOnClickListener {
-            catalogLauncher.launch(Intent(this, CatalogActivity::class.java))
+            catalogLauncher.launch(
+                Intent(this, CatalogActivity::class.java)
+                    .putExtra("open_import", true)
+            )
         }
 
         // Изменение размера поля.
