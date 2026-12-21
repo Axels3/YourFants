@@ -1,0 +1,381 @@
+package com.example.yourfants
+
+import android.net.Uri
+import android.os.Bundle
+import android.view.Gravity
+import android.view.View
+import android.widget.ArrayAdapter
+import android.widget.Button
+import android.widget.EditText
+import android.widget.LinearLayout
+import android.widget.ScrollView
+import android.widget.Spinner
+import android.widget.TextView
+import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.setPadding
+import org.json.JSONArray
+import org.json.JSONObject
+
+class CatalogActivity : AppCompatActivity() {
+
+    private lateinit var content: LinearLayout
+    private var openedPackId: String? = null
+
+    private val importDocument =
+        registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
+            if (uri != null) importSelectedFile(uri)
+        }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        renderPackList()
+    }
+
+    private fun createRoot(title: String): LinearLayout {
+        val scroll = ScrollView(this).apply {
+            setBackgroundColor(android.graphics.Color.rgb(13, 14, 30))
+            isFillViewport = true
+        }
+        content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(20))
+        }
+        scroll.addView(content)
+        setContentView(scroll)
+
+        addText(title, 23f, true)
+        addButton("‹ Назад") {
+            if (openedPackId != null) {
+                openedPackId = null
+                renderPackList()
+            } else {
+                finish()
+            }
+        }
+        return content
+    }
+
+    private fun renderPackList() {
+        openedPackId = null
+        createRoot("Наборы «Правда или действие»")
+        addText("Выбери набор, чтобы просмотреть его карточки.", 13f, false)
+
+        addButton("＋ Создать набор") { showPackEditor(null) }
+        addButton("⇧ Импортировать набор из JSON") {
+            importDocument.launch(arrayOf("application/json", "text/*", "*/*"))
+        }
+
+        PackCatalogStore.list(this).forEach { pack ->
+            val origin = when (pack.origin) {
+                PackOrigin.BUILT_IN -> "Встроенный"
+                PackOrigin.MANUAL -> "Создан вручную"
+                PackOrigin.IMPORTED -> "Импортирован"
+            }
+            addButton("${pack.name}\n$origin") { renderPack(pack.id) }
+        }
+    }
+
+    private fun renderPack(packId: String) {
+        val pack = PackCatalogStore.list(this).firstOrNull { it.id == packId }
+        val json = PackCatalogStore.readPack(this, packId)
+        if (pack == null || json == null) {
+            Toast.makeText(this, "Не удалось открыть набор", Toast.LENGTH_SHORT).show()
+            renderPackList()
+            return
+        }
+
+        openedPackId = packId
+        createRoot(pack.name)
+        if (pack.description.isNotBlank()) addText(pack.description, 13f, false)
+
+        val editable = pack.origin == PackOrigin.MANUAL
+        val cardsByType = listOf(
+            "action" to "Действия",
+            "truth" to "Правда",
+            "penalty" to "Штрафы"
+        )
+
+        cardsByType.forEach { (type, title) ->
+            val cards = readSection(json, type)
+            addText("$title (${cards.length()})", 17f, true)
+            for (i in 0 until cards.length()) {
+                val card = cards.optJSONObject(i) ?: continue
+                val cardText = card.optString("text").trim()
+                if (cardText.isBlank()) continue
+                val item = LinearLayout(this).apply {
+                    orientation = LinearLayout.VERTICAL
+                    setPadding(dp(12))
+                    setBackgroundColor(android.graphics.Color.rgb(36, 34, 57))
+                }
+                item.addView(TextView(this).apply {
+                    text = cardText
+                    textSize = 14f
+                    setTextColor(android.graphics.Color.WHITE)
+                })
+                if (card.optString("description").isNotBlank()) {
+                    item.addView(TextView(this).apply {
+                        text = card.optString("description")
+                        textSize = 12f
+                        setTextColor(0xFFB9B2C9.toInt())
+                    })
+                }
+                if (editable) {
+                    item.addView(Button(this).apply {
+                        text = "Редактировать"
+                        setOnClickListener { showCardEditor(packId, type, card, card.optString("id")) }
+                    })
+                }
+                content.addView(item, verticalParams())
+            }
+        }
+
+        if (editable) {
+            addButton("＋ Добавить карточку") { showCardEditor(packId, "action", null, null) }
+            addButton("Изменить название и описание") { showPackEditor(packId) }
+        }
+
+        if (pack.origin != PackOrigin.BUILT_IN) {
+            addButton("Удалить набор") {
+                AlertDialog.Builder(this)
+                    .setMessage("Удалить набор «${pack.name}»?")
+                    .setNegativeButton("Отмена", null)
+                    .setPositiveButton("Удалить") { _, _ ->
+                        PackCatalogStore.deletePack(this, packId)
+                        Toast.makeText(this, "Набор удалён", Toast.LENGTH_SHORT).show()
+                        renderPackList()
+                    }.show()
+            }
+        }
+    }
+
+    private fun showPackEditor(packId: String?) {
+        val existing = packId?.let { PackCatalogStore.readPack(this, it) }
+        val form = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(16))
+        }
+        val name = field("Название набора", existing?.optString("name").orEmpty())
+        val description = field("Описание", existing?.optString("description").orEmpty())
+        form.addView(name)
+        form.addView(description)
+
+        val dialog = AlertDialog.Builder(this)
+            .setTitle(if (packId == null) "Новый набор" else "Изменить набор")
+            .setView(form)
+            .setNegativeButton("Отмена", null)
+            .setPositiveButton("Сохранить", null)
+            .create()
+        dialog.setOnShowListener {
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+                val packName = name.text.toString().trim()
+                if (packName.isBlank()) {
+                    name.error = "Укажи название"
+                    return@setOnClickListener
+                }
+                try {
+                    if (packId == null) {
+                        val id = PackCatalogStore.createManualPack(
+                            this, packName, description.text.toString()
+                        )
+                        openedPackId = id
+                        renderPack(id)
+                    } else {
+                        existing?.put("name", packName)
+                        existing?.put("description", description.text.toString().trim())
+                        PackCatalogStore.saveManualPack(this, packId, existing!!)
+                        renderPack(packId)
+                    }
+                    dialog.dismiss()
+                } catch (e: Exception) {
+                    Toast.makeText(this, e.message ?: "Не удалось сохранить", Toast.LENGTH_LONG).show()
+                }
+            }
+        }
+        dialog.show()
+    }
+
+    private fun showCardEditor(
+        packId: String,
+        type: String,
+        original: JSONObject?,
+        originalId: String?
+    ) {
+        val pack = PackCatalogStore.readPack(this, packId) ?: return
+        val form = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(16))
+        }
+        val typeSpinner = Spinner(this).apply {
+            adapter = ArrayAdapter(
+                this@CatalogActivity,
+                android.R.layout.simple_spinner_dropdown_item,
+                listOf("Действие", "Правда", "Штраф")
+            )
+            setSelection(listOf("action", "truth", "penalty").indexOf(type).coerceAtLeast(0))
+        }
+        val text = field("Текст карточки", original?.optString("text").orEmpty(), true)
+        val description = field("Описание", original?.optString("description").orEmpty(), true)
+        val forbidden = field("Запрещённые слова (каждое с новой строки)", readArray(original, "forbidden"), true)
+        val required = field("Обязательные слова (каждое с новой строки)", readArray(original, "required"), true)
+        val note = field("Примечание", original?.optString("note").orEmpty(), true)
+        form.addView(typeSpinner)
+        listOf(text, description, forbidden, required, note).forEach { form.addView(it) }
+
+        val dialog = AlertDialog.Builder(this)
+            .setTitle(if (original == null) "Новая карточка" else "Редактировать карточку")
+            .setView(ScrollView(this).apply { addView(form) })
+            .setNegativeButton("Отмена", null)
+            .setPositiveButton("Сохранить", null)
+            .create()
+        dialog.setOnShowListener {
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+                val cardText = text.text.toString().trim()
+                if (cardText.isBlank()) {
+                    text.error = "Текст карточки обязателен"
+                    return@setOnClickListener
+                }
+                val newType = listOf("action", "truth", "penalty")[typeSpinner.selectedItemPosition]
+                val section = readSection(pack, newType)
+                val duplicate = (0 until section.length()).any { index ->
+                    val item = section.optJSONObject(index) ?: return@any false
+                    item.optString("id") != originalId &&
+                        normalize(item.optString("text")) == normalize(cardText)
+                }
+                if (duplicate) {
+                    text.error = "Такая карточка уже есть в этом разделе"
+                    return@setOnClickListener
+                }
+
+                val card = JSONObject().apply {
+                    put("id", originalId ?: java.util.UUID.randomUUID().toString())
+                    put("text", cardText)
+                    put("description", description.text.toString().trim())
+                    put("forbidden", lines(forbidden.text.toString()))
+                    put("required", lines(required.text.toString()))
+                    put("note", note.text.toString().trim())
+                }
+
+                val oldType = type
+                if (original != null) {
+                    val oldSection = readSection(pack, oldType)
+                    removeCard(oldSection, originalId)
+                    if (oldType != newType) replaceSection(pack, oldType, oldSection)
+                }
+                section.put(card)
+                replaceSection(pack, newType, section)
+
+                try {
+                    PackCatalogStore.saveManualPack(this, packId, pack)
+                    dialog.dismiss()
+                    renderPack(packId)
+                } catch (e: Exception) {
+                    Toast.makeText(this, e.message ?: "Не удалось сохранить карточку", Toast.LENGTH_LONG).show()
+                }
+            }
+        }
+        dialog.show()
+    }
+
+    private fun importSelectedFile(uri: Uri) {
+        try {
+            val source = contentResolver.openInputStream(uri)
+                ?.bufferedReader()?.use { it.readText() }
+                ?: error("Не удалось прочитать файл")
+            val id = PackCatalogStore.importPack(this, source)
+            Toast.makeText(this, "Набор импортирован", Toast.LENGTH_SHORT).show()
+            renderPack(id)
+        } catch (e: Exception) {
+            Toast.makeText(
+                this,
+                "Ошибка импорта: ${e.message ?: "неверный JSON"}",
+                Toast.LENGTH_LONG
+            ).show()
+        }
+    }
+
+    private fun readSection(pack: JSONObject, id: String): JSONArray {
+        pack.optJSONArray(id)?.let { return it }
+        pack.optJSONObject(id)?.optJSONArray("cards")?.let { return it }
+        val sections = pack.optJSONObject("sections")
+        sections?.optJSONArray(id)?.let { return it }
+        sections?.optJSONObject(id)?.optJSONArray("cards")?.let { return it }
+        pack.optJSONArray("sections")?.let { array ->
+            for (i in 0 until array.length()) {
+                val item = array.optJSONObject(i) ?: continue
+                val sectionId = item.optString("id").ifBlank { item.optString("type") }
+                if (sectionId == id) return item.optJSONArray("cards") ?: JSONArray()
+            }
+        }
+        return JSONArray()
+    }
+
+    private fun replaceSection(pack: JSONObject, id: String, cards: JSONArray) {
+        pack.put(id, cards)
+        pack.optJSONObject("sections")?.remove(id)
+    }
+
+    private fun removeCard(array: JSONArray, id: String?) {
+        if (id == null) return
+        val kept = JSONArray()
+        for (i in 0 until array.length()) {
+            val item = array.optJSONObject(i) ?: continue
+            if (item.optString("id") != id) kept.put(item)
+        }
+        for (i in array.length() - 1 downTo 0) array.remove(i)
+        for (i in 0 until kept.length()) array.put(kept.get(i))
+    }
+
+    private fun readArray(json: JSONObject?, key: String): String {
+        val array = json?.optJSONArray(key) ?: return ""
+        return (0 until array.length()).joinToString("\n") { array.optString(it) }
+    }
+
+    private fun lines(value: String): JSONArray =
+        JSONArray(value.lines().map { it.trim() }.filter { it.isNotBlank() })
+
+    private fun normalize(value: String): String =
+        value.trim().replace(Regex("\\s+"), " ").lowercase()
+
+    private fun field(hintText: String, value: String, multiline: Boolean = false) =
+        EditText(this).apply {
+            hint = hintText
+            setText(value)
+            textSize = 14f
+            setTextColor(android.graphics.Color.WHITE)
+            setHintTextColor(0xFF9993AA.toInt())
+            if (multiline) {
+                minLines = 2
+                maxLines = 5
+                gravity = Gravity.TOP
+        }
+        }
+
+    private fun addText(value: String, size: Float, bold: Boolean) {
+        content.addView(TextView(this).apply {
+            text = value
+            textSize = size
+            setTextColor(android.graphics.Color.WHITE)
+            if (bold) setTypeface(typeface, android.graphics.Typeface.BOLD)
+            setPadding(0, dp(12), 0, dp(8))
+        })
+    }
+
+    private fun addButton(value: String, action: () -> Unit) {
+        content.addView(Button(this).apply {
+            text = value
+            isAllCaps = false
+            setOnClickListener { action() }
+        }, verticalParams())
+    }
+
+    private fun verticalParams() = LinearLayout.LayoutParams(
+        LinearLayout.LayoutParams.MATCH_PARENT,
+        LinearLayout.LayoutParams.WRAP_CONTENT
+    ).apply { bottomMargin = dp(8) }
+
+    private fun dp(value: Int): Int =
+        (value * resources.displayMetrics.density).toInt()
+}
