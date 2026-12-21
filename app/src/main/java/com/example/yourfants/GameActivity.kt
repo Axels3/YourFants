@@ -57,7 +57,7 @@ class GameActivity : AppCompatActivity() {
     private var totalOpenedCount = 0
     private var gameFinished = false
     private var savedBoardColumns = 5
-    private var pendindCardPosition = -1
+    private var pendingCardPosition = -1
 
     private val openedCardLauncher =
         registerForActivityResult(
@@ -501,53 +501,21 @@ class GameActivity : AppCompatActivity() {
             loadedSections.penalty.map { it.text }
         )
 
-        // Получение количества карточек с учётом игроков и допустимых пар.
-        private fun getAvailableCardCount(): Int {
-
-            val names = ArrayList<String>()
-            val genders = ArrayList<String>()
-
-            for (i in 0 until playerList.childCount) {
-
-                val playerView = playerList.getChildAt(i)
-
-                val enteredName = playerView.findViewById<EditText>(
-                    R.id.etPlayerName
-                ).text.toString().trim()
-
-                names.add(
-                    enteredName.ifEmpty { "Игрок ${i + 1}" }
-                )
-
-                val genderGroup = playerView.findViewById<RadioGroup>(
-                    R.id.genderGroup
-                )
-
-                genders.add(
-                    when (genderGroup.checkedRadioButtonId) {
-                        R.id.maleOption -> "M"
-                        R.id.femaleOption -> "F"
-                        else -> ""
-                    }
-                )
-            }
-
-            return AvailableCardCounter.calculate(
-                context = this,
-                selectedSets = getSelectedSets(),
-                gameMode = getSelectedGameMode(),
-                playerNames = names,
-                playerGenders = genders,
-                allowPairMM = switchPairMM.isChecked,
-                allowPairMF = switchPairMF.isChecked,
-                allowPairFF = switchPairFF.isChecked
-            ).count
-        }
-
-        val actualCardCount = minOf(
-            totalGameCardCount,
-            possibleCardCount
+        // Отбираем карточки, подходящие всем игрокам с учётом правил пар.
+        val availableResult = AvailableCardCounter.calculate(
+            sections = loadedSections,
+            gameMode = gameMode,
+            playerNames = playerNames,
+            playerGenders = playerGenders,
+            allowPairMM = allowPairMM,
+            allowPairMF = allowPairMF,
+            allowPairFF = allowPairFF
         )
+
+        val loadedActions = availableResult.actions
+        val loadedTruths = availableResult.truths
+        val possibleCardCount = availableResult.count
+        val actualCardCount = minOf(totalGameCardCount, possibleCardCount)
 
         if (actualCardCount < 1) {
             Toast.makeText(
@@ -555,7 +523,6 @@ class GameActivity : AppCompatActivity() {
                 "Нет подходящих карточек для выбранных игроков",
                 Toast.LENGTH_LONG
             ).show()
-
             finish()
             return
         }
@@ -566,7 +533,6 @@ class GameActivity : AppCompatActivity() {
                 "Подходящих карточек оказалось меньше выбранного количества: $actualCardCount",
                 Toast.LENGTH_LONG
             ).show()
-
             totalGameCardCount = actualCardCount
         }
 
