@@ -477,6 +477,7 @@ class GameSetupActivity : AppCompatActivity() {
     }
 
     private fun refreshCustomPackCheckBoxes(selectedIds: Set<String>) {
+        setsGrid.rowCount = GridLayout.UNDEFINED
         customSetCheckBoxes.forEach { setsGrid.removeView(it) }
         customSetCheckBoxes.clear()
 
