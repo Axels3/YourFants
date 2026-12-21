@@ -102,6 +102,14 @@ object PackCatalogStore {
         val name = json.optString("name").trim()
         require(name.isNotEmpty()) { "В JSON не указано название набора" }
 
+        val hasCards = listOf("action", "truth", "penalty").any { sectionId ->
+            val cards = findSection(json, sectionId)
+            (0 until cards.length()).any { index ->
+                cards.optJSONObject(index)?.optString("text")?.isNotBlank() == true
+            }
+        }
+        require(hasCards) { "В наборе нет карточек с текстом" }
+
         val id = UUID.randomUUID().toString()
         json.remove("id")
         writePack(context, id, json)
@@ -137,6 +145,25 @@ object PackCatalogStore {
         File(packDirectory(context), "$packId.json").delete()
         val kept = list(context).filter { it.id != packId }
         saveMetadata(context, kept.filter { it.origin != PackOrigin.BUILT_IN })
+    }
+
+    private fun findSection(pack: JSONObject, sectionId: String): JSONArray {
+        pack.optJSONArray(sectionId)?.let { return it }
+        pack.optJSONObject(sectionId)?.optJSONArray("cards")?.let { return it }
+
+        val sectionsObject = pack.optJSONObject("sections")
+        sectionsObject?.optJSONArray(sectionId)?.let { return it }
+        sectionsObject?.optJSONObject(sectionId)?.optJSONArray("cards")?.let { return it }
+
+        val sectionsArray = pack.optJSONArray("sections")
+        if (sectionsArray != null) {
+            for (i in 0 until sectionsArray.length()) {
+                val section = sectionsArray.optJSONObject(i) ?: continue
+                val id = section.optString("id").ifBlank { section.optString("type") }
+                if (id == sectionId) return section.optJSONArray("cards") ?: JSONArray()
+            }
+        }
+        return JSONArray()
     }
 
     private fun writePack(context: Context, packId: String, json: JSONObject) {
