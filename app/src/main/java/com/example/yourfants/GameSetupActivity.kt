@@ -142,6 +142,7 @@ class GameSetupActivity : AppCompatActivity() {
 
         findViewById<ImageButton>(R.id.btnAddPlayer).setOnClickListener {
             addPlayer()
+            updateAvailableBoardSizes()
             saveState()
         }
 
@@ -168,6 +169,7 @@ class GameSetupActivity : AppCompatActivity() {
 
         pairSwitches.forEach { switch ->
             switch.setOnCheckedChangeListener { _, _ ->
+                updateAvailableBoardSizes()
                 saveState()
             }
         }
@@ -371,12 +373,18 @@ class GameSetupActivity : AppCompatActivity() {
             ) {}
 
             override fun afterTextChanged(s: Editable?) {
-                saveState()
+                if (!isRestoring) {
+                    updateAvailableBoardSizes()
+                    saveState()
+                }
             }
         })
 
         genderGroup.setOnCheckedChangeListener { _, _ ->
-            saveState()
+            if (!isRestoring) {
+                updateAvailableBoardSizes()
+                saveState()
+            }
         }
 
         btnRemove.setOnClickListener {
@@ -384,6 +392,7 @@ class GameSetupActivity : AppCompatActivity() {
                 playerList.removeView(playerView)
                 updatePlayerNumbers()
                 updatePlayerCount()
+                updateAvailableBoardSizes()
                 saveState()
             }
         }
@@ -427,9 +436,9 @@ class GameSetupActivity : AppCompatActivity() {
     private fun getSelectedGameMode(): String {
 
         return when (gameModeGroup.checkedRadioButtonId) {
-            R.id.modeTruth -> "truth"
-            R.id.modeAction -> "action"
-            else -> "both"
+            R.id.modeTruth -> AvailableCardCounter.MODE_TRUTH
+            R.id.modeAction -> AvailableCardCounter.MODE_ACTION
+            else -> AvailableCardCounter.MODE_BOTH
         }
     }
 
@@ -480,7 +489,7 @@ class GameSetupActivity : AppCompatActivity() {
             allowPairMM = switchPairMM.isChecked,
             allowPairMF = switchPairMF.isChecked,
             allowPairFF = switchPairFF.isChecked
-        ).count
+        ).availableGameCardCount
     }
 
     // Обновление доступного количества и размеров поля.
