@@ -4,10 +4,16 @@ import android.content.Context
 
 object AvailableCardCounter {
 
+    const val MODE_TRUTH = "truth"
+    const val MODE_ACTION = "action"
+    const val MODE_BOTH = "both"
+
     data class Result(
         val actions: List<TaskCardData>,
         val truths: List<TaskCardData>,
-        val count: Int
+        val availableActionCount: Int,
+        val availableTruthCount: Int,
+        val availableGameCardCount: Int
     )
 
     fun calculate(
@@ -68,16 +74,19 @@ object AvailableCardCounter {
             )
         }
 
-        val count = when (gameMode) {
-            "truth" -> truths.size
-            "action" -> actions.size
-            else -> minOf(actions.size, truths.size)
+        val gameCardCount = when (gameMode) {
+            MODE_TRUTH -> truths.size
+            MODE_ACTION -> actions.size
+            MODE_BOTH -> minOf(actions.size, truths.size)
+            else -> 0
         }
 
         return Result(
             actions = actions,
             truths = truths,
-            count = count
+            availableActionCount = actions.size,
+            availableTruthCount = truths.size,
+            availableGameCardCount = gameCardCount
         )
     }
 }
