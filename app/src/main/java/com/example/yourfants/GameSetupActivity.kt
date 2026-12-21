@@ -440,24 +440,47 @@ class GameSetupActivity : AppCompatActivity() {
     }
 
     // Получение количества доступных карточек.
+    // Получение количества карточек с учётом игроков и допустимых пар.
     private fun getAvailableCardCount(): Int {
 
-        val sections = CardPackLoader.loadSelectedCardSections(
-            this,
-            getSelectedSets()
-        )
+        val names = ArrayList<String>()
+        val genders = ArrayList<String>()
 
-        return when (getSelectedGameMode()) {
+        for (i in 0 until playerList.childCount) {
 
-            "truth" -> sections.truth.size
+            val playerView = playerList.getChildAt(i)
 
-            "action" -> sections.action.size
+            val enteredName = playerView.findViewById<EditText>(
+                R.id.etPlayerName
+            ).text.toString().trim()
 
-            else -> minOf(
-                sections.action.size,
-                sections.truth.size
+            names.add(
+                enteredName.ifEmpty { "Игрок ${i + 1}" }
+            )
+
+            val genderGroup = playerView.findViewById<RadioGroup>(
+                R.id.genderGroup
+            )
+
+            genders.add(
+                when (genderGroup.checkedRadioButtonId) {
+                    R.id.maleOption -> "M"
+                    R.id.femaleOption -> "F"
+                    else -> ""
+                }
             )
         }
+
+        return AvailableCardCounter.calculate(
+            context = this,
+            selectedSets = getSelectedSets(),
+            gameMode = getSelectedGameMode(),
+            playerNames = names,
+            playerGenders = genders,
+            allowPairMM = switchPairMM.isChecked,
+            allowPairMF = switchPairMF.isChecked,
+            allowPairFF = switchPairFF.isChecked
+        ).count
     }
 
     // Обновление доступного количества и размеров поля.

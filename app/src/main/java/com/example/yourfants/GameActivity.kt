@@ -1,4 +1,3 @@
-
 package com.example.yourfants
 
 import android.content.Intent
@@ -15,6 +14,8 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import org.json.JSONArray
+import org.json.JSONObject
 
 private data class PlayerGameStats(
     var opened: Int = 0,
@@ -55,6 +56,8 @@ class GameActivity : AppCompatActivity() {
     private var currentPage = 1
     private var totalOpenedCount = 0
     private var gameFinished = false
+    private var savedBoardColumns = 5
+    private var pendindCardPosition = -1
 
     private val openedCardLauncher =
         registerForActivityResult(
@@ -138,6 +141,7 @@ class GameActivity : AppCompatActivity() {
             } else {
                 updateBoardInfo()
             }
+            saveGameState()
         }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -170,6 +174,256 @@ class GameActivity : AppCompatActivity() {
         setupGameBoard()
     }
 
+    private fun taskToJson(task: TaskCardData): JSONObject {
+        return JSONObject().apply {
+            put("id", task.id)
+            put("packName", task.packName)
+            put("packDescription", task.packDescription)
+            put("text", task.text)
+            put("description", task.description)
+            put("forbidden", JSONArray(task.forbidden))
+            put("required", JSONArray(task.required))
+            put("note", task.note)
+        }
+    }
+
+    private fun taskFromJson(json: JSONObject): TaskCardData {
+        fun readList(key: String): List<String> {
+            val array = json.optJSONArray(key) ?: JSONArray()
+            return List(array.length()) { index ->
+                array.optString(index)
+            }
+        }
+
+        return TaskCardData(
+            id = json.getString("id"),
+            packName = json.optString("packName"),
+            packDescription = json.optString("packDescription"),
+            text = json.optString("text"),
+            description = json.optString("description"),
+            forbidden = readList("forbidden"),
+            required = readList("required"),
+            note = json.optString("note")
+        )
+    }
+
+    private fun gameCardToJson(card: GameCard): JSONObject {
+        return JSONObject().apply {
+            put("task", taskToJson(card.task))
+            put(
+                "truth",
+                card.truth?.let { taskToJson(it) } ?: JSONObject.NULL
+            )
+            put("color", card.color)
+            put("symbol", card.symbol)
+            put("isOpened", card.isOpened)
+        }
+    }
+
+    private fun gameCardFromJson(json: JSONObject): GameCard {
+        val truthJson = json.opt("truth")
+
+        return GameCard(
+            task = taskFromJson(json.getJSONObject("task")),
+            truth = if (truthJson is JSONObject) {
+                taskFromJson(truthJson)
+            } else {
+                null
+            },
+            color = json.getInt("color"),
+            symbol = json.optString("symbol"),
+            isOpened = json.optBoolean("isOpened", false)
+        )
+    }
+
+    private fun cardsToJson(source: List<GameCard>): JSONArray {
+        return JSONArray().apply {
+            source.forEach { put(gameCardToJson(it)) }
+        }
+    }
+
+    private fun cardsFromJson(source: JSONArray): MutableList<GameCard> {
+        return MutableList(source.length()) { index ->
+            gameCardFromJson(source.getJSONObject(index))
+        }
+    }
+
+    private fun saveGameState() {
+        if (!::cards.isInitialized || gameFinished) return
+
+        try {
+            val state = JSONObject().apply {
+                put("version", 1)
+
+                put("players", JSONArray(playerNames))
+                put("genders", JSONArray(playerGenders))
+                put("scores", JSONArray(playerScores))
+
+                val statsArray = JSONArray()
+                playerStats.forEach { stats ->
+                    statsArray.put(
+                        JSONObject().apply {
+                            put("opened", stats.opened)
+                            put("actions", stats.actions)
+                            put("truths", stats.truths)
+                            put("refusals", stats.refusals)
+                        }
+                    )
+                }
+                put("stats", statsArray)
+
+                put("cards", cardsToJson(cards))
+                put("availableCards", cardsToJson(availableCards))
+
+                put("currentPlayerIndex", currentPlayerIndex)
+                put("gameMode", gameMode)
+                put("penaltiesEnabled", penaltiesEnabled)
+
+                put("allowPairMM", allowPairMM)
+                put("allowPairMF", allowPairMF)
+                put("allowPairFF", allowPairFF)
+
+                put("penaltyOptions", JSONArray(penaltyOptions))
+
+                val swipeStates = JSONObject()
+                penaltySwipeStates.forEach { (id, used) ->
+                    swipeStates.put(id, used)
+                }
+                put("penaltySwipeStates", swipeStates)
+
+                put("boardSize", boardSize)
+                put("boardColumns", savedBoardColumns)
+                put("totalGameCardCount", totalGameCardCount)
+                put("currentPage", currentPage)
+                put("totalOpenedCount", totalOpenedCount)
+
+                put("pendingCardPosition", pendingCardPosition)
+            }
+
+            GameSessionStore.save(this, state)
+
+        } catch (e: Exception) {
+            android.util.Log.e(
+                "GameActivity",
+                "Не удалось сохранить игру",
+                e
+            )
+        }
+    }
+
+    private fun restoreGameBoard(
+        state: JSONObject,
+        recyclerView: RecyclerView
+    ) {
+        playerNames = jsonToStringList(state.optJSONArray("players"))
+        playerGenders = jsonToStringList(state.optJSONArray("genders"))
+
+        playerScores = jsonToIntList(state.optJSONArray("scores"))
+
+        val statsArray = state.optJSONArray("stats") ?: JSONArray()
+        playerStats = MutableList(playerNames.size) { index ->
+            val item = statsArray.optJSONObject(index)
+
+            PlayerGameStats(
+                opened = item?.optInt("opened") ?: 0,
+                actions = item?.optInt("actions") ?: 0,
+                truths = item?.optInt("truths") ?: 0,
+                refusals = item?.optInt("refusals") ?: 0
+            )
+        }
+
+        cards = cardsFromJson(state.getJSONArray("cards"))
+        availableCards = cardsFromJson(
+            state.getJSONArray("availableCards")
+        )
+
+        currentPlayerIndex = state.optInt("currentPlayerIndex", 0)
+            .coerceIn(0, (playerNames.size - 1).coerceAtLeast(0))
+
+        gameMode = state.optString("gameMode", "both")
+        penaltiesEnabled = state.optBoolean("penaltiesEnabled", true)
+
+        allowPairMM = state.optBoolean("allowPairMM", false)
+        allowPairMF = state.optBoolean("allowPairMF", true)
+        allowPairFF = state.optBoolean("allowPairFF", false)
+
+        penaltyOptions = jsonToStringList(
+            state.optJSONArray("penaltyOptions")
+        )
+
+        penaltySwipeStates.clear()
+        val swipeStates = state.optJSONObject("penaltySwipeStates")
+        if (swipeStates != null) {
+            val keys = swipeStates.keys()
+            while (keys.hasNext()) {
+                val key = keys.next()
+                penaltySwipeStates[key] = swipeStates.optBoolean(key)
+            }
+        }
+
+        boardSize = state.optInt("boardSize", 15)
+        savedBoardColumns = state.optInt("boardColumns", 5)
+        totalGameCardCount = state.optInt("totalGameCardCount", 30)
+        currentPage = state.optInt("currentPage", 1)
+        totalOpenedCount = state.optInt("totalOpenedCount", 0)
+
+        pendingCardPosition = state.optInt("pendingCardPosition", -1)
+
+        gameCardAdapter = GameCardAdapter(cards) { position ->
+            if (
+                !openingCard &&
+                !gameFinished &&
+                position in cards.indices &&
+                !cards[position].isOpened
+            ) {
+                openCard(
+                    position,
+                    recyclerView
+                )
+            }
+        }
+
+        recyclerView.layoutManager = GridLayoutManager(
+            this,
+            savedBoardColumns.coerceAtLeast(1)
+        )
+
+        recyclerView.adapter = gameCardAdapter
+
+        recyclerView.post {
+            val columnCount = savedBoardColumns.coerceAtLeast(1)
+            val density = resources.displayMetrics.density
+            val horizontalMargins = (8 * density).toInt()
+            val cellWidth = recyclerView.width / columnCount
+            val cardWidth = cellWidth - horizontalMargins
+            val cardHeight = (cardWidth * 1.25f).toInt()
+
+            gameCardAdapter.setCardHeight(cardHeight)
+        }
+
+        updateBoardInfo()
+    }
+
+    private fun jsonToStringList(array: JSONArray?): ArrayList<String> {
+        val result = arrayListOf<String>()
+        if (array != null) {
+            for (i in 0 until array.length()) {
+                result.add(array.optString(i))
+            }
+        }
+        return result
+    }
+
+    private fun jsonToIntList(array: JSONArray?): MutableList<Int> {
+        val result = mutableListOf<Int>()
+        if (array != null) {
+            for (i in 0 until array.length()) {
+                result.add(array.optInt(i))
+            }
+        }
+        return result
+    }
+
     private fun setupGameBoard() {
 
         val recyclerView = findViewById<RecyclerView>(R.id.rvGameBoard)
@@ -179,6 +433,20 @@ class GameActivity : AppCompatActivity() {
         tvActivePlayer = findViewById(R.id.tvActivePlayer)
 
         val columns = intent.getIntExtra("board_columns", 5)
+        savedBoardColumns = columns
+
+        val savedGame = if (
+            intent.getBooleanExtra("resume_game", false)
+        ) {
+            GameSessionStore.load(this)
+        } else {
+            null
+        }
+
+        if (savedGame != null) {
+            restoreGameBoard(savedGame, recyclerView)
+            return
+        }
 
         boardSize = intent.getIntExtra("board_cards", 15)
             .coerceAtLeast(1)
@@ -233,32 +501,47 @@ class GameActivity : AppCompatActivity() {
             loadedSections.penalty.map { it.text }
         )
 
-        val loadedActions = loadedSections.action.filter { card ->
-            CardTargetRules.isEligibleForAllPlayers(
-                listOf(card.text, card.description),
-                playerNames,
-                playerGenders,
-                allowPairMM,
-                allowPairMF,
-                allowPairFF
-            )
-        }.shuffled()
+        // Получение количества карточек с учётом игроков и допустимых пар.
+        private fun getAvailableCardCount(): Int {
 
-        val loadedTruths = loadedSections.truth.filter { card ->
-            CardTargetRules.isEligibleForAllPlayers(
-                listOf(card.text, card.description),
-                playerNames,
-                playerGenders,
-                allowPairMM,
-                allowPairMF,
-                allowPairFF
-            )
-        }.shuffled()
+            val names = ArrayList<String>()
+            val genders = ArrayList<String>()
 
-        val possibleCardCount = when (gameMode) {
-            "truth" -> loadedTruths.size
-            "action" -> loadedActions.size
-            else -> minOf(loadedActions.size, loadedTruths.size)
+            for (i in 0 until playerList.childCount) {
+
+                val playerView = playerList.getChildAt(i)
+
+                val enteredName = playerView.findViewById<EditText>(
+                    R.id.etPlayerName
+                ).text.toString().trim()
+
+                names.add(
+                    enteredName.ifEmpty { "Игрок ${i + 1}" }
+                )
+
+                val genderGroup = playerView.findViewById<RadioGroup>(
+                    R.id.genderGroup
+                )
+
+                genders.add(
+                    when (genderGroup.checkedRadioButtonId) {
+                        R.id.maleOption -> "M"
+                        R.id.femaleOption -> "F"
+                        else -> ""
+                    }
+                )
+            }
+
+            return AvailableCardCounter.calculate(
+                context = this,
+                selectedSets = getSelectedSets(),
+                gameMode = getSelectedGameMode(),
+                playerNames = names,
+                playerGenders = genders,
+                allowPairMM = switchPairMM.isChecked,
+                allowPairMF = switchPairMF.isChecked,
+                allowPairFF = switchPairFF.isChecked
+            ).count
         }
 
         val actualCardCount = minOf(
@@ -374,6 +657,7 @@ class GameActivity : AppCompatActivity() {
         }
 
         updateBoardInfo()
+        saveGameState()
     }
 
     private fun openCard(position: Int, recyclerView: RecyclerView) {
@@ -810,6 +1094,7 @@ class GameActivity : AppCompatActivity() {
         }
 
         try {
+            GameSessionStore.clear(this)
             startActivity(resultIntent)
             finish()
         } catch (_: Exception) {
@@ -821,6 +1106,11 @@ class GameActivity : AppCompatActivity() {
                 Toast.LENGTH_SHORT
             ).show()
         }
+    }
+
+    override fun onPause() {
+        saveGameState()
+        super.onPause()
     }
 }
 
