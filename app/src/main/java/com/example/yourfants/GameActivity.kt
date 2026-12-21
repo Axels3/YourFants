@@ -441,8 +441,6 @@ class GameActivity : AppCompatActivity() {
                     launchOpenedCard(position)
                 }
             }
-        } else {
-            pendingCardPosition = -1
         }
     }
 
