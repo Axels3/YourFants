@@ -505,6 +505,16 @@ class GameActivity : AppCompatActivity() {
             return
         }
 
+        if (shouldRestore) {
+            Toast.makeText(
+                this,
+                "Не удалось найти сохранённую игру этого режима.",
+                Toast.LENGTH_LONG
+            ).show()
+            finish()
+            return
+        }
+
         boardSize = intent.getIntExtra("board_cards", 15)
             .coerceAtLeast(1)
 
