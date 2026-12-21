@@ -12,6 +12,7 @@ import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.LinearLayout
+import android.widget.GridLayout
 import android.widget.RadioButton
 import android.widget.RadioGroup
 import android.widget.TextView
@@ -31,6 +32,17 @@ class GameSetupActivity : AppCompatActivity() {
 
     private lateinit var boardSizeGroup: RadioGroup
     private lateinit var tvAvailableCards: TextView
+    private lateinit var setsGrid: GridLayout
+    private val customSetCheckBoxes = mutableListOf<CheckBox>()
+
+    private val catalogLauncher = registerForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult()
+    ) {
+        refreshCustomPackCheckBoxes(getSelectedSets().toSet())
+        setupCustomSetListeners()
+        updateAvailableBoardSizes()
+        saveState()
+    }
 
     // Количество карточек в игре.
     private lateinit var etGameCardCount: EditText
@@ -108,6 +120,8 @@ class GameSetupActivity : AppCompatActivity() {
 
         boardSizeGroup = findViewById(R.id.boardSizeGroup)
         tvAvailableCards = findViewById(R.id.tvAvailableCards)
+        setsGrid = findViewById(R.id.setsGrid)
+        refreshCustomPackCheckBoxes(emptySet())
 
         etGameCardCount = findViewById(R.id.etGameCardCount)
         btnDecreaseCards = findViewById(R.id.btnDecreaseCards)
@@ -146,12 +160,20 @@ class GameSetupActivity : AppCompatActivity() {
             saveState()
         }
 
-        // Изменение выбранных наборов.
+        // Изменение выбранных встроенных наборов.
         setIds.forEach { id ->
             findViewById<CheckBox>(id).setOnCheckedChangeListener { _, _ ->
                 updateAvailableBoardSizes()
                 saveState()
             }
+        }
+        setupCustomSetListeners()
+
+        findViewById<View>(R.id.btnAddGame).setOnClickListener {
+            catalogLauncher.launch(Intent(this, CatalogActivity::class.java))
+        }
+        findViewById<View>(R.id.btnImportGame).setOnClickListener {
+            catalogLauncher.launch(Intent(this, CatalogActivity::class.java))
         }
 
         // Изменение размера поля.
@@ -430,6 +452,12 @@ class GameSetupActivity : AppCompatActivity() {
             }
         }
 
+        customSetCheckBoxes.forEach { checkBox ->
+            if (checkBox.isChecked) {
+                selectedSets.add(checkBox.tag.toString())
+            }
+        }
+
         return selectedSets
     }
 
@@ -446,6 +474,43 @@ class GameSetupActivity : AppCompatActivity() {
 
         return switchPenalties?.isChecked
             ?: sharedPreferences.getBoolean("penalties_enabled", true)
+    }
+
+    private fun refreshCustomPackCheckBoxes(selectedIds: Set<String>) {
+        customSetCheckBoxes.forEach { setsGrid.removeView(it) }
+        customSetCheckBoxes.clear()
+
+        PackCatalogStore.list(this)
+            .filter { it.origin != PackOrigin.BUILT_IN }
+            .forEach { pack ->
+                val checkBox = CheckBox(this).apply {
+                    text = pack.name
+                    tag = pack.id
+                    textSize = 12f
+                    setTextColor(android.graphics.Color.parseColor("#E4D9FF"))
+                    buttonTintList = android.content.res.ColorStateList.valueOf(
+                        android.graphics.Color.parseColor("#B69AFB")
+                    )
+                    isChecked = selectedIds.contains(pack.id)
+                }
+                val params = GridLayout.LayoutParams().apply {
+                    width = 0
+                    height = (48 * resources.displayMetrics.density).toInt()
+                    columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f)
+                    setMargins(4, 4, 4, 4)
+                }
+                setsGrid.addView(checkBox, params)
+                customSetCheckBoxes.add(checkBox)
+            }
+    }
+
+    private fun setupCustomSetListeners() {
+        customSetCheckBoxes.forEach { checkBox ->
+            checkBox.setOnCheckedChangeListener { _, _ ->
+                updateAvailableBoardSizes()
+                saveState()
+            }
+        }
     }
 
     // Получение количества доступных карточек.
@@ -626,9 +691,12 @@ class GameSetupActivity : AppCompatActivity() {
         if (savedSets != null) {
 
             setIds.forEach { id ->
-
                 findViewById<CheckBox>(id).isChecked =
                     savedSets.contains(id.toString())
+            }
+
+            customSetCheckBoxes.forEach { checkBox ->
+                checkBox.isChecked = savedSets.contains(checkBox.tag.toString())
             }
         }
 
