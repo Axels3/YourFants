@@ -331,7 +331,8 @@ class GameActivity : AppCompatActivity() {
 
     private fun restoreGameBoard(
         state: JSONObject,
-        recyclerView: RecyclerView
+        recyclerView: RecyclerView,
+        reopenPendingCard: Boolean
     ) {
         playerNames = jsonToStringList(state.optJSONArray("players"))
         require(playerNames.isNotEmpty()) { "В сохранении нет игроков" }
@@ -432,7 +433,7 @@ class GameActivity : AppCompatActivity() {
 
         // Если приложение завершилось во время выполнения задания,
         // возвращаем игрока к той же карточке после восстановления поля.
-        if (pendingCardPosition in cards.indices) {
+        if (reopenPendingCard && pendingCardPosition in cards.indices) {
             val position = pendingCardPosition
             recyclerView.post {
                 if (!isFinishing && !isDestroyed && position in cards.indices) {
@@ -491,7 +492,12 @@ class GameActivity : AppCompatActivity() {
 
         if (savedGame != null) {
             try {
-                restoreGameBoard(savedGame, recyclerView)
+                restoreGameBoard(
+                    savedGame,
+                    recyclerView,
+                    reopenPendingCard = savedInstanceState == null &&
+                            intent.getBooleanExtra("resume_game", false)
+                )
             } catch (e: Exception) {
                 android.util.Log.e("GameActivity", "Не удалось восстановить игру", e)
                 GameSessionStore.clear(this)
