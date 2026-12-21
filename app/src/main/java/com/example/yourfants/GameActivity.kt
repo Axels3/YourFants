@@ -72,7 +72,11 @@ class GameActivity : AppCompatActivity() {
                 return@registerForActivityResult
             }
 
-            val data = result.data ?: return@registerForActivityResult
+            val data = result.data ?: run {
+                pendingCardPosition = -1
+                saveGameState()
+                return@registerForActivityResult
+            }
 
             val position = data.getIntExtra("card_position", -1)
             if (position !in cards.indices) {
@@ -87,7 +91,10 @@ class GameActivity : AppCompatActivity() {
 
             val outcome = data.getStringExtra(
                 OpenedCardActivity.RESULT_OUTCOME
-            ) ?: return@registerForActivityResult
+            ) ?: run {
+                saveGameState()
+                return@registerForActivityResult
+            }
 
             penaltySwipeStates[cardId] = data.getBooleanExtra(
                 OpenedCardActivity.RESULT_PENALTY_SWIPE_USED,
@@ -327,9 +334,13 @@ class GameActivity : AppCompatActivity() {
         recyclerView: RecyclerView
     ) {
         playerNames = jsonToStringList(state.optJSONArray("players"))
+        require(playerNames.isNotEmpty()) { "В сохранении нет игроков" }
+
         playerGenders = jsonToStringList(state.optJSONArray("genders"))
+        while (playerGenders.size < playerNames.size) playerGenders.add("")
 
         playerScores = jsonToIntList(state.optJSONArray("scores"))
+        while (playerScores.size < playerNames.size) playerScores.add(0)
 
         val statsArray = state.optJSONArray("stats") ?: JSONArray()
         playerStats = MutableList(playerNames.size) { index ->
@@ -347,6 +358,7 @@ class GameActivity : AppCompatActivity() {
         availableCards = cardsFromJson(
             state.getJSONArray("availableCards")
         )
+        require(cards.isNotEmpty()) { "В сохранении отсутствует игровое поле" }
 
         currentPlayerIndex = state.optInt("currentPlayerIndex", 0)
             .coerceIn(0, (playerNames.size - 1).coerceAtLeast(0))
@@ -412,6 +424,10 @@ class GameActivity : AppCompatActivity() {
             gameCardAdapter.setCardHeight(cardHeight)
         }
 
+        require(currentPage >= 1) { "Некорректный номер страницы" }
+        require(boardSize >= 1) { "Некорректный размер поля" }
+        require(savedBoardColumns >= 1) { "Некорректное число колонок" }
+
         updateBoardInfo()
 
         // Если приложение завершилось во время выполнения задания,
@@ -474,7 +490,18 @@ class GameActivity : AppCompatActivity() {
         }
 
         if (savedGame != null) {
-            restoreGameBoard(savedGame, recyclerView)
+            try {
+                restoreGameBoard(savedGame, recyclerView)
+            } catch (e: Exception) {
+                android.util.Log.e("GameActivity", "Не удалось восстановить игру", e)
+                GameSessionStore.clear(this)
+                Toast.makeText(
+                    this,
+                    "Сохранённая игра повреждена. Начни новую игру.",
+                    Toast.LENGTH_LONG
+                ).show()
+                finish()
+            }
             return
         }
 
