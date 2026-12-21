@@ -188,17 +188,6 @@ object CardPackLoader {
 
     private const val TAG = "CardPackLoader"
 
-    private val packFiles = mapOf(
-        R.id.setCompany.toString() to "improvisation.json",
-        R.id.setHumor.toString() to "phone.json",
-        R.id.setBravery.toString() to "acting.json",
-        R.id.setOpen.toString() to "table.json",
-        R.id.setFlirt.toString() to "company.json",
-        R.id.setAwkward.toString() to "spicy.json",
-        R.id.setBigCompany.toString() to "crocodile.json",
-        R.id.setMixed.toString() to "taboo.json"
-    )
-
     fun loadSelectedCardSections(
         context: Context,
         selectedSetIds: ArrayList<String>
@@ -214,23 +203,16 @@ object CardPackLoader {
 
             Log.d(TAG, "Выбран setId: $setId")
 
-            val fileName = packFiles[setId]
-
-            if (fileName == null) {
-                Log.e(TAG, "Не найден файл для setId=$setId")
-                continue
-            }
-
             try {
 
-                val jsonText = context.assets
-                    .open("cards/$fileName")
-                    .bufferedReader()
-                    .use { it.readText() }
+                val pack = PackCatalogStore.readPack(context, setId)
 
-                Log.d(TAG, "Файл прочитан: $fileName")
+                if (pack == null) {
+                    Log.e(TAG, "Не найден набор с id=$setId")
+                    continue
+                }
 
-                val pack = JSONObject(jsonText)
+                Log.d(TAG, "Набор прочитан: ${pack.optString("name", setId)}")
                 val packName = pack.optString("name", fileName)
                 val packDescription = pack.optString("description", "").trim()
 
@@ -262,7 +244,7 @@ object CardPackLoader {
 
                 Log.e(
                     TAG,
-                    "Ошибка загрузки $fileName: ${e.message}",
+                    "Ошибка загрузки набора $setId: ${e.message}",
                     e
                 )
             }
