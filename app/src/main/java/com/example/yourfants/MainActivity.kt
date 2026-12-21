@@ -33,25 +33,40 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun openGameOrSetup() {
-        if (!GameSessionStore.hasSavedGame(this)) {
+        val session = GameSessionStore.load(this)
+
+        if (session == null) {
             startActivity(Intent(this, GameSetupActivity::class.java))
             return
         }
 
-        AlertDialog.Builder(this)
+        val canResumeHere =
+            session.gameType == GameSessionStore.TYPE_TRUTH_OR_DARE
+
+        val message = if (canResumeHere) {
+            "У тебя есть незавершённая игра. Продолжить её или начать новую?"
+        } else {
+            "Сохранена игра другого режима. Продолжение этого режима пока недоступно."
+        }
+
+        val dialog = AlertDialog.Builder(this)
             .setTitle("Сохранённая игра")
-            .setMessage("У тебя есть незавершённая игра. Продолжить её или начать новую?")
-            .setPositiveButton("Продолжить") { _, _ ->
+            .setMessage(message)
+            .setNegativeButton("Новая игра") { _, _ ->
+                startActivity(Intent(this, GameSetupActivity::class.java))
+            }
+            .setNeutralButton("Отмена", null)
+
+        if (canResumeHere) {
+            dialog.setPositiveButton("Продолжить") { _, _ ->
                 startActivity(
                     Intent(this, GameActivity::class.java).apply {
                         putExtra("resume_game", true)
                     }
                 )
             }
-            .setNegativeButton("Новая игра") { _, _ ->
-                startActivity(Intent(this, GameSetupActivity::class.java))
-            }
-            .setNeutralButton("Отмена", null)
-            .show()
+        }
+
+        dialog.show()
     }
 }
