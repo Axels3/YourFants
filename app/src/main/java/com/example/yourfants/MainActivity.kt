@@ -1,9 +1,9 @@
-
 package com.example.yourfants
 
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -28,7 +28,30 @@ class MainActivity : AppCompatActivity() {
         findViewById<com.google.android.material.card.MaterialCardView>(
             R.id.btnTruthOrDare
         ).setOnClickListener {
-            startActivity(Intent(this, GameSetupActivity::class.java))
+            openGameOrSetup()
         }
+    }
+
+    private fun openGameOrSetup() {
+        if (!GameSessionStore.hasSavedGame(this)) {
+            startActivity(Intent(this, GameSetupActivity::class.java))
+            return
+        }
+
+        AlertDialog.Builder(this)
+            .setTitle("Сохранённая игра")
+            .setMessage("У тебя есть незавершённая игра. Продолжить её или начать новую?")
+            .setPositiveButton("Продолжить") { _, _ ->
+                startActivity(
+                    Intent(this, GameActivity::class.java).apply {
+                        putExtra("resume_game", true)
+                    }
+                )
+            }
+            .setNegativeButton("Новая игра") { _, _ ->
+                startActivity(Intent(this, GameSetupActivity::class.java))
+            }
+            .setNeutralButton("Отмена", null)
+            .show()
     }
 }
