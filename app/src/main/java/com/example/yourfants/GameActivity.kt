@@ -67,13 +67,20 @@ class GameActivity : AppCompatActivity() {
             openingCard = false
 
             if (result.resultCode != RESULT_OK || gameFinished) {
+                pendingCardPosition = -1
+                saveGameState()
                 return@registerForActivityResult
             }
 
             val data = result.data ?: return@registerForActivityResult
 
             val position = data.getIntExtra("card_position", -1)
-            if (position !in cards.indices) return@registerForActivityResult
+            if (position !in cards.indices) {
+                pendingCardPosition = -1
+                saveGameState()
+                return@registerForActivityResult
+            }
+            pendingCardPosition = -1
 
             val card = cards[position]
             val cardId = card.task.id
@@ -171,7 +178,7 @@ class GameActivity : AppCompatActivity() {
             showFinishConfirmation()
         }
 
-        setupGameBoard()
+        setupGameBoard(savedInstanceState)
     }
 
     private fun taskToJson(task: TaskCardData): JSONObject {
@@ -300,7 +307,11 @@ class GameActivity : AppCompatActivity() {
                 put("pendingCardPosition", pendingCardPosition)
             }
 
-            GameSessionStore.save(this, state)
+            GameSessionStore.save(
+                this,
+                GameSessionStore.TYPE_TRUTH_OR_DARE,
+                state
+            )
 
         } catch (e: Exception) {
             android.util.Log.e(
@@ -402,6 +413,20 @@ class GameActivity : AppCompatActivity() {
         }
 
         updateBoardInfo()
+
+        // Если приложение завершилось во время выполнения задания,
+        // возвращаем игрока к той же карточке после восстановления поля.
+        if (pendingCardPosition in cards.indices) {
+            val position = pendingCardPosition
+            recyclerView.post {
+                if (!isFinishing && !isDestroyed && position in cards.indices) {
+                    openingCard = true
+                    launchOpenedCard(position)
+                }
+            }
+        } else {
+            pendingCardPosition = -1
+        }
     }
 
     private fun jsonToStringList(array: JSONArray?): ArrayList<String> {
@@ -424,7 +449,7 @@ class GameActivity : AppCompatActivity() {
         return result
     }
 
-    private fun setupGameBoard() {
+    private fun setupGameBoard(savedInstanceState: Bundle? = null) {
 
         val recyclerView = findViewById<RecyclerView>(R.id.rvGameBoard)
 
@@ -435,10 +460,15 @@ class GameActivity : AppCompatActivity() {
         val columns = intent.getIntExtra("board_columns", 5)
         savedBoardColumns = columns
 
-        val savedGame = if (
-            intent.getBooleanExtra("resume_game", false)
-        ) {
-            GameSessionStore.load(this)
+        val shouldRestore =
+            intent.getBooleanExtra("resume_game", false) ||
+                    savedInstanceState != null
+
+        val savedGame = if (shouldRestore) {
+            GameSessionStore.load(
+                this,
+                GameSessionStore.TYPE_TRUTH_OR_DARE
+            )?.state
         } else {
             null
         }
@@ -659,6 +689,16 @@ class GameActivity : AppCompatActivity() {
 
 
     private fun launchOpenedCard(position: Int) {
+
+        if (position !in cards.indices) {
+            openingCard = false
+            pendingCardPosition = -1
+            saveGameState()
+            return
+        }
+
+        pendingCardPosition = position
+        saveGameState()
 
         val card = cards[position]
         val task = card.task
