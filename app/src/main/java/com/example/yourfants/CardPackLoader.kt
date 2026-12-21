@@ -213,7 +213,7 @@ object CardPackLoader {
                 }
 
                 Log.d(TAG, "Набор прочитан: ${pack.optString("name", setId)}")
-                val packName = pack.optString("name", fileName)
+                val packName = pack.optString("name", setId)
                 val packDescription = pack.optString("description", "").trim()
 
                 val action = readSection(pack, "action")
@@ -234,7 +234,7 @@ object CardPackLoader {
 
                 Log.d(
                     TAG,
-                    "$fileName загружен: " +
+                    "$setId загружен: " +
                             "action=${action.length()}, " +
                             "truth=${truth.length()}, " +
                             "penalty=${penalty.length()}"
@@ -354,7 +354,7 @@ object CardPackLoader {
 
             result.add(
                 TaskCardData(
-                    id = card.optString("id"),
+                    id = card.optString("id").ifBlank { java.util.UUID.randomUUID().toString() },
                     packName = packName,
                     packDescription = packDescription,
                     text = text,
