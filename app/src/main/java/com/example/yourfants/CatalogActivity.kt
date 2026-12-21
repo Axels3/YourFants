@@ -239,10 +239,13 @@ class CatalogActivity : AppCompatActivity() {
                 }
                 val newType = listOf("action", "truth", "penalty")[typeSpinner.selectedItemPosition]
                 val section = readSection(pack, newType)
-                val duplicate = (0 until section.length()).any { index ->
-                    val item = section.optJSONObject(index) ?: return@any false
-                    item.optString("id") != originalId &&
-                        normalize(item.optString("text")) == normalize(cardText)
+                val duplicate = listOf("action", "truth", "penalty").any { sectionId ->
+                    val cards = readSection(pack, sectionId)
+                    (0 until cards.length()).any { index ->
+                        val item = cards.optJSONObject(index) ?: return@any false
+                        item.optString("id") != originalId &&
+                            normalize(item.optString("text")) == normalize(cardText)
+                    }
                 }
                 if (duplicate) {
                     text.error = "Такая карточка уже есть в этом разделе"
