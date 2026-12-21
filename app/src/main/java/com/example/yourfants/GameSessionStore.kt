@@ -3,12 +3,6 @@ package com.example.yourfants
 import android.content.Context
 import org.json.JSONObject
 
-/**
- * Универсальное локальное хранилище активных игровых сессий.
- *
- * Хранилище не зависит от конкретного режима игры:
- * каждый режим передаёт собственный gameType и JSON-состояние.
- */
 data class SavedGameSession(
     val gameType: String,
     val state: JSONObject,
@@ -46,10 +40,6 @@ object GameSessionStore {
             .apply()
     }
 
-    /**
-     * Возвращает сохранённую сессию независимо от игрового режима.
-     * Поддерживает прежний формат v1, где состояние хранилось напрямую.
-     */
     fun load(context: Context): SavedGameSession? {
         val rawState = context.getSharedPreferences(
             PREFS_NAME,
@@ -66,7 +56,7 @@ object GameSessionStore {
                     version = json.optInt("storageVersion", CURRENT_VERSION)
                 )
             } else {
-                // Миграция старого формата сохранения обычной игры.
+                // Поддержка сохранений прежней версии.
                 SavedGameSession(
                     gameType = TYPE_TRUTH_OR_DARE,
                     state = json,
@@ -83,7 +73,9 @@ object GameSessionStore {
         context: Context,
         expectedGameType: String
     ): SavedGameSession? {
-        return load(context)?.takeIf { it.gameType == expectedGameType }
+        return load(context)?.takeIf {
+            it.gameType == expectedGameType
+        }
     }
 
     fun hasSavedGame(context: Context): Boolean {
