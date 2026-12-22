@@ -4,6 +4,9 @@ package com.example.yourfants
 import android.os.Bundle
 import android.view.MotionEvent
 import android.view.View
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.button.MaterialButton
@@ -87,7 +90,9 @@ class OpenedCardActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        WindowCompat.setDecorFitsSystemWindows(window, false)
         setContentView(R.layout.activity_opened_card)
+        applySystemBarInsets()
 
         penaltySwipeUsed = intent.getBooleanExtra(
             EXTRA_PENALTY_SWIPE_USED,
@@ -132,6 +137,30 @@ class OpenedCardActivity : AppCompatActivity() {
             "action" -> showMode(Mode.ACTION)
             else -> showMode(Mode.ACTION)
         }
+    }
+
+    private fun applySystemBarInsets() {
+        val root = findViewById<View>(R.id.openedCardRoot)
+        val content = findViewById<View>(R.id.openedCardContent)
+        val baseLeft = content.paddingLeft
+        val baseTop = content.paddingTop
+        val baseRight = content.paddingRight
+        val baseBottom = content.paddingBottom
+
+        ViewCompat.setOnApplyWindowInsetsListener(root) { _, insets ->
+            val systemBars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or
+                    WindowInsetsCompat.Type.displayCutout()
+            )
+            content.setPadding(
+                baseLeft + systemBars.left,
+                baseTop + systemBars.top,
+                baseRight + systemBars.right,
+                baseBottom + systemBars.bottom
+            )
+            insets
+        }
+        ViewCompat.requestApplyInsets(root)
     }
 
     private fun bindViews() {
@@ -266,17 +295,52 @@ class OpenedCardActivity : AppCompatActivity() {
             descriptionView.visibility = View.VISIBLE
         }
 
-        findViewById<TextView>(R.id.tvActionForbidden).text =
-            forbidden.joinToString(" • ")
+        val resolvedForbidden = forbidden.map {
+            CardTargetRules.applySubstitutions(it, substitutions)
+        }.filter { it.isNotBlank() }
+        val resolvedRequired = required.map {
+            CardTargetRules.applySubstitutions(it, substitutions)
+        }.filter { it.isNotBlank() }
+        val resolvedNote = CardTargetRules.applySubstitutions(note, substitutions)
 
-        findViewById<TextView>(R.id.tvActionRequired).text =
-            required.joinToString(" • ")
-
-        findViewById<TextView>(R.id.tvActionNote).text =
-            note
+        bindOptionalCardDetail(
+            R.id.labelActionForbidden,
+            R.id.tvActionForbidden,
+            R.id.dividerActionForbidden,
+            resolvedForbidden.joinToString(" • ")
+        )
+        bindOptionalCardDetail(
+            R.id.labelActionRequired,
+            R.id.tvActionRequired,
+            R.id.dividerActionRequired,
+            resolvedRequired.joinToString(" • ")
+        )
+        bindOptionalCardDetail(
+            R.id.labelActionNote,
+            R.id.tvActionNote,
+            R.id.dividerActionNote,
+            resolvedNote
+        )
 
         findViewById<TextView>(R.id.tvPenaltyTask).text =
             intent.getStringExtra(EXTRA_PENALTY_TEXT).orEmpty()
+    }
+
+    private fun bindOptionalCardDetail(
+        labelId: Int,
+        valueId: Int,
+        dividerId: Int,
+        value: String
+    ) {
+        val visible = value.isNotBlank()
+        findViewById<View>(labelId).visibility =
+            if (visible) View.VISIBLE else View.GONE
+        findViewById<TextView>(valueId).apply {
+            text = value
+            visibility = if (visible) View.VISIBLE else View.GONE
+        }
+        findViewById<View>(dividerId).visibility =
+            if (visible) View.VISIBLE else View.GONE
     }
 
     private fun setupButtons() {
