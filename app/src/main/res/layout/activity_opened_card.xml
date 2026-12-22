@@ -263,6 +263,13 @@
                             android:lineSpacingExtra="4dp"
                             tools:text="Дополнительная информация." />
 
+                        <View
+                            android:id="@+id/dividerActionNote"
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginTop="18dp"
+                            android:background="#407E6BBD" />
+
                     </LinearLayout>
 
                 </ScrollView>
