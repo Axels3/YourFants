@@ -17,6 +17,9 @@ data class CardPackInfo(
 
 object PackCatalogStore {
 
+    const val GAME_ID = "truth_or_dare"
+    const val FORMAT_VERSION = 1
+
     private const val PREFS = "YourFantsCatalog"
     private const val KEY_PACKS = "packs"
     private const val DIRECTORY = "card_packs"
@@ -86,6 +89,8 @@ object PackCatalogStore {
     fun createManualPack(context: Context, name: String, description: String): String {
         val id = UUID.randomUUID().toString()
         val json = JSONObject().apply {
+            put("game_id", GAME_ID)
+            put("format_version", FORMAT_VERSION)
             put("name", name.trim())
             put("description", description.trim())
             put("action", JSONArray())
@@ -98,18 +103,15 @@ object PackCatalogStore {
     }
 
     fun importPack(context: Context, source: String): String {
-        val json = JSONObject(source)
-        val name = json.optString("name").trim()
-        require(name.isNotEmpty()) { "В JSON не указано название набора" }
-
-        val hasCards = listOf("action", "truth", "penalty").any { sectionId ->
-            val cards = findSection(json, sectionId)
-            (0 until cards.length()).any { index ->
-                cards.optJSONObject(index)?.optString("text")?.isNotBlank() == true
-            }
+        val json = try {
+            JSONObject(source)
+        } catch (_: Exception) {
+            throw IllegalArgumentException("Файл не является корректным JSON")
         }
-        require(hasCards) { "В наборе нет карточек с текстом" }
 
+        validateImportPack(json)
+
+        val name = json.getString("name").trim()
         val id = UUID.randomUUID().toString()
         json.remove("id")
         writePack(context, id, json)
@@ -123,6 +125,88 @@ object PackCatalogStore {
             )
         )
         return id
+    }
+
+    private fun validateImportPack(json: JSONObject) {
+        val gameId = json.optString("game_id")
+        require(gameId == GAME_ID) {
+            if (gameId.isBlank()) {
+                "В файле отсутствует идентификатор игры (game_id)"
+            } else {
+                "Этот файл предназначен для другой игры (game_id: $gameId)"
+            }
+        }
+
+        val version = try {
+            json.getInt("format_version")
+        } catch (_: Exception) {
+            throw IllegalArgumentException("Не указана версия формата файла (format_version)")
+        }
+        require(version == FORMAT_VERSION) {
+            "Версия формата $version не поддерживается. Поддерживается версия $FORMAT_VERSION"
+        }
+
+        val name = json.opt("name")
+        require(name is String && name.trim().isNotEmpty()) {
+            "Не указано название набора (name)"
+        }
+
+        val description = json.opt("description")
+        require(description == null || description is String) {
+            "Поле description должно содержать текст"
+        }
+
+        var totalCards = 0
+        listOf("action", "truth", "penalty").forEach { sectionId ->
+            val section = json.opt(sectionId)
+            require(section is JSONArray) {
+                "Раздел '$sectionId' отсутствует или имеет неверный формат: ожидается массив"
+            }
+
+            val cardIds = mutableSetOf<String>()
+            for (index in 0 until section.length()) {
+                val card = section.opt(index)
+                require(card is JSONObject) {
+                    "Карточка №${index + 1} в разделе '$sectionId' должна быть объектом"
+                }
+
+                val text = card.opt("text")
+                require(text is String && text.trim().isNotEmpty()) {
+                    "У карточки №${index + 1} в разделе '$sectionId' отсутствует текст"
+                }
+
+                listOf("description", "note").forEach { field ->
+                    val value = card.opt(field)
+                    require(value == null || value is String) {
+                        "Поле '$field' карточки №${index + 1} должно содержать текст"
+                    }
+                }
+
+                listOf("forbidden", "required").forEach { field ->
+                    val value = card.opt(field)
+                    require(value == null || value is JSONArray) {
+                        "Поле '$field' карточки №${index + 1} должно быть массивом строк"
+                    }
+                    if (value is JSONArray) {
+                        for (wordIndex in 0 until value.length()) {
+                            require(value.opt(wordIndex) is String) {
+                                "Поле '$field' карточки №${index + 1} содержит не текстовое значение"
+                            }
+                        }
+                    }
+                }
+
+                val cardId = card.optString("id").trim()
+                if (cardId.isNotEmpty()) {
+                    require(cardIds.add(cardId)) {
+                        "Повторяется идентификатор карточки '$cardId' в разделе '$sectionId'"
+                    }
+                }
+                totalCards++
+            }
+        }
+
+        require(totalCards > 0) { "В наборе нет ни одной карточки" }
     }
 
     fun saveManualPack(context: Context, packId: String, json: JSONObject) {
