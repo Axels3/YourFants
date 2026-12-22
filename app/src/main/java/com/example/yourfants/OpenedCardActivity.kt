@@ -231,7 +231,10 @@ class OpenedCardActivity : AppCompatActivity() {
                 truthText,
                 description,
                 actionPackDescription,
-                truthPackDescription
+                truthPackDescription,
+                forbidden.joinToString("\n"),
+                required.joinToString("\n"),
+                note
             ),
             currentPlayerIndex,
             playerNames,
