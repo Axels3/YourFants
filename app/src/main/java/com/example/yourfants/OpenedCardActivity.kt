@@ -321,6 +321,10 @@ class OpenedCardActivity : AppCompatActivity() {
             R.id.dividerActionNote,
             resolvedNote
         )
+        findViewById<View>(R.id.dividerActionDetails).visibility =
+            if (resolvedForbidden.isNotEmpty() || resolvedRequired.isNotEmpty() ||
+                resolvedNote.isNotBlank()
+            ) View.VISIBLE else View.GONE
 
         findViewById<TextView>(R.id.tvPenaltyTask).text =
             intent.getStringExtra(EXTRA_PENALTY_TEXT).orEmpty()
