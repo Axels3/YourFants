@@ -89,6 +89,7 @@ class GameResultsActivity : AppCompatActivity() {
         val totalCards = intent.getIntExtra("result_total_cards", 0)
         val usedCards = intent.getIntExtra("result_total_used_cards", 0)
         val remainingCards = intent.getIntExtra("result_remaining_cards", 0)
+        val totalRefusals = refusals.sum()
 
         val container = findViewById<LinearLayout>(
             R.id.layoutPlayerResults
@@ -100,7 +101,8 @@ class GameResultsActivity : AppCompatActivity() {
                 totalTurns,
                 totalCards,
                 usedCards,
-                remainingCards
+                remainingCards,
+                totalRefusals
             )
         )
 
@@ -135,7 +137,8 @@ class GameResultsActivity : AppCompatActivity() {
         totalTurns: Int,
         totalCards: Int,
         usedCards: Int,
-        remainingCards: Int
+        remainingCards: Int,
+        totalRefusals: Int
     ): MaterialCardView {
 
         val content = LinearLayout(this).apply {
@@ -161,6 +164,13 @@ class GameResultsActivity : AppCompatActivity() {
         addText(
             content,
             "Использовано карточек: $usedCards из $totalCards",
+            15f,
+            textColor
+        )
+
+        addText(
+            content,
+            "Отказов: $totalRefusals",
             15f,
             textColor
         )
@@ -211,6 +221,13 @@ class GameResultsActivity : AppCompatActivity() {
         addText(
             content,
             "Всего ходов: $opened",
+            14f,
+            textColor
+        )
+
+        addText(
+            content,
+            "Использовано карточек: ${actions + truths}",
             14f,
             textColor
         )
