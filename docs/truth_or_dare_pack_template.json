@@ -1,0 +1,36 @@
+{
+  "game_id": "truth_or_dare",
+  "format_version": 1,
+  "name": "Название набора",
+  "description": "Краткое описание набора",
+  "action": [
+    {
+      "id": "action-001",
+      "text": "Пример задания на действие",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    }
+  ],
+  "truth": [
+    {
+      "id": "truth-001",
+      "text": "Пример вопроса",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    }
+  ],
+  "penalty": [
+    {
+      "id": "penalty-001",
+      "text": "Пример штрафа",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    }
+  ]
+}
