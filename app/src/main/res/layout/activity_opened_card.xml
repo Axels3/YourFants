@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout
+    android:id="@+id/openedCardRoot"
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -7,6 +9,7 @@
     android:background="@drawable/bg_gradient">
 
     <LinearLayout
+        android:id="@+id/openedCardContent"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
@@ -167,6 +170,7 @@
                         <!-- РАЗДЕЛИТЕЛЬ -->
 
                         <View
+                            android:id="@+id/dividerActionDetails"
                             android:layout_width="match_parent"
                             android:layout_height="1dp"
                             android:layout_marginTop="22dp"
@@ -175,6 +179,7 @@
                         <!-- ЗАПРЕЩЕНО -->
 
                         <TextView
+                            android:id="@+id/labelActionForbidden"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="16dp"
@@ -197,6 +202,7 @@
                         <!-- РАЗДЕЛИТЕЛЬ -->
 
                         <View
+                            android:id="@+id/dividerActionForbidden"
                             android:layout_width="match_parent"
                             android:layout_height="1dp"
                             android:layout_marginTop="18dp"
@@ -205,6 +211,7 @@
                         <!-- ОБЯЗАТЕЛЬНО -->
 
                         <TextView
+                            android:id="@+id/labelActionRequired"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="16dp"
@@ -227,6 +234,7 @@
                         <!-- РАЗДЕЛИТЕЛЬ -->
 
                         <View
+                            android:id="@+id/dividerActionRequired"
                             android:layout_width="match_parent"
                             android:layout_height="1dp"
                             android:layout_marginTop="18dp"
@@ -235,6 +243,7 @@
                         <!-- ПРИМЕЧАНИЕ -->
 
                         <TextView
+                            android:id="@+id/labelActionNote"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="16dp"
