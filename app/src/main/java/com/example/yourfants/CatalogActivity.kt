@@ -208,7 +208,7 @@ class CatalogActivity : AppCompatActivity() {
         val pack = PackCatalogStore.readPack(this, packId) ?: return
         val form = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(16))
+            setPadding(dp(16), dp(16), dp(16), dp(16))
         }
         val typeSpinner = Spinner(this).apply {
             adapter = ArrayAdapter(
