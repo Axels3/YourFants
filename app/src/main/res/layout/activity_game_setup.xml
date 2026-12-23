@@ -449,29 +449,6 @@
                         android:textStyle="bold"/>
                 </com.google.android.material.card.MaterialCardView>
 
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/btnImportGame"
-                    android:layout_width="0dp"
-                    android:layout_height="58dp"
-                    android:layout_weight="1"
-                    android:layout_marginStart="6dp"
-                    android:clickable="true"
-                    android:focusable="true"
-                    app:cardBackgroundColor="#29263D"
-                    app:cardCornerRadius="14dp"
-                    app:cardElevation="0dp"
-                    app:strokeColor="#806C4AA1"
-                    app:strokeWidth="1dp">
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:gravity="center"
-                        android:text="⇧ Добавить из файла"
-                        android:textColor="#E4D9FF"
-                        android:textSize="12sp"
-                        android:textStyle="bold"/>
-                </com.google.android.material.card.MaterialCardView>
 
             </LinearLayout>
 
