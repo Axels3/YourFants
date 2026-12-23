@@ -124,9 +124,13 @@ object PackCatalogStore {
             put("format_version", FORMAT_VERSION)
             put("name", name.trim())
             put("description", description.trim())
-            put("action", JSONArray())
-            put("truth", JSONArray())
-            put("penalty", JSONArray())
+            if (gameId == GAME_ID) {
+                put("action", JSONArray())
+                put("truth", JSONArray())
+                put("penalty", JSONArray())
+            } else {
+                put("cards", JSONArray())
+            }
         }
         writePack(context, id, json)
         addMetadata(context, CardPackInfo(id, name.trim(), description.trim(), PackOrigin.MANUAL, categoryId, gameId, modeId))
@@ -201,8 +205,13 @@ object PackCatalogStore {
             "Поле description должно содержать текст"
         }
 
+        val sectionIds = if (expectedGameId == GAME_ID) {
+            listOf("action", "truth", "penalty")
+        } else {
+            listOf("cards")
+        }
         var totalCards = 0
-        listOf("action", "truth", "penalty").forEach { sectionId ->
+        sectionIds.forEach { sectionId ->
             val section = json.opt(sectionId)
             require(section is JSONArray) {
                 "Раздел '$sectionId' отсутствует или имеет неверный формат: ожидается массив"
@@ -321,7 +330,7 @@ object PackCatalogStore {
     }
 
     private fun ensureCardIds(json: JSONObject): JSONObject {
-        listOf("action", "truth", "penalty").forEach { section ->
+        listOf("action", "truth", "penalty", "cards").forEach { section ->
             val cards = json.optJSONArray(section) ?: return@forEach
             for (index in 0 until cards.length()) {
                 val card = cards.optJSONObject(index) ?: continue
