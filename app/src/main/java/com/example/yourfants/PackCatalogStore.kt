@@ -12,7 +12,10 @@ data class CardPackInfo(
     val id: String,
     val name: String,
     val description: String,
-    val origin: PackOrigin
+    val origin: PackOrigin,
+    val categoryId: String = "party",
+    val gameId: String = PackCatalogStore.GAME_ID,
+    val modeId: String = ""
 )
 
 object PackCatalogStore {
@@ -55,7 +58,10 @@ object PackCatalogStore {
                 builtIn.id,
                 saved?.optString("name")?.takeIf { it.isNotBlank() } ?: builtIn.name,
                 saved?.optString("description").orEmpty(),
-                PackOrigin.BUILT_IN
+                PackOrigin.BUILT_IN,
+                saved?.optString("category_id")?.ifBlank { "party" } ?: "party",
+                saved?.optString("game_id")?.ifBlank { GAME_ID } ?: GAME_ID,
+                saved?.optString("mode_id").orEmpty()
             )
         }.toMutableList()
 
@@ -75,7 +81,10 @@ object PackCatalogStore {
                         id = id,
                         name = name,
                         description = item.optString("description"),
-                        origin = origin
+                        origin = origin,
+                        categoryId = item.optString("category_id").ifBlank { "party" },
+                        gameId = item.optString("game_id").ifBlank { GAME_ID },
+                        modeId = item.optString("mode_id")
                     )
                 )
             }
@@ -97,12 +106,21 @@ object PackCatalogStore {
         } else null
     }
 
-    fun createManualPack(context: Context, name: String, description: String): String {
+    fun createManualPack(
+        context: Context,
+        name: String,
+        description: String,
+        categoryId: String = "party",
+        gameId: String = GAME_ID,
+        modeId: String = ""
+    ): String {
         require(name.isNotBlank()) { "Укажи название набора" }
-        requireNameAvailable(context, name, null)
+        requireNameAvailable(context, name, null, categoryId, gameId, modeId)
         val id = UUID.randomUUID().toString()
         val json = JSONObject().apply {
-            put("game_id", GAME_ID)
+            put("game_id", gameId)
+            put("category_id", categoryId)
+            put("mode_id", modeId)
             put("format_version", FORMAT_VERSION)
             put("name", name.trim())
             put("description", description.trim())
@@ -111,7 +129,7 @@ object PackCatalogStore {
             put("penalty", JSONArray())
         }
         writePack(context, id, json)
-        addMetadata(context, CardPackInfo(id, name.trim(), description.trim(), PackOrigin.MANUAL))
+        addMetadata(context, CardPackInfo(id, name.trim(), description.trim(), PackOrigin.MANUAL, categoryId, gameId, modeId))
         return id
     }
 
@@ -125,7 +143,10 @@ object PackCatalogStore {
         validateImportPack(json)
 
         val name = json.getString("name").trim()
-        requireNameAvailable(context, name, null)
+        val categoryId = json.optString("category_id").ifBlank { "party" }
+        val gameId = json.optString("game_id")
+        val modeId = json.optString("mode_id")
+        requireNameAvailable(context, name, null, categoryId, gameId, modeId)
         val id = UUID.randomUUID().toString()
         json.remove("id")
         writePack(context, id, json)
@@ -135,7 +156,10 @@ object PackCatalogStore {
                 id,
                 name,
                 json.optString("description").trim(),
-                PackOrigin.IMPORTED
+                PackOrigin.IMPORTED,
+                categoryId,
+                gameId,
+                modeId
             )
         )
         return id
@@ -228,7 +252,7 @@ object PackCatalogStore {
             ?: error("Набор не найден")
         val newName = json.optString("name", info.name).trim()
         require(newName.isNotBlank()) { "Укажи название набора" }
-        requireNameAvailable(context, newName, packId)
+        requireNameAvailable(context, newName, packId, info.categoryId, info.gameId, info.modeId)
         writePack(context, packId, json)
         updateMetadata(
             context,
@@ -250,13 +274,24 @@ object PackCatalogStore {
         saveMetadata(context, readMetadata(context).filter { it.id != packId })
     }
 
-    private fun requireNameAvailable(context: Context, name: String, excludingId: String?) {
+    private fun requireNameAvailable(
+        context: Context,
+        name: String,
+        excludingId: String?,
+        categoryId: String,
+        gameId: String,
+        modeId: String
+    ) {
         val normalized = SavedPlayersStore.normalize(name)
         require(normalized.isNotBlank()) { "Укажи название набора" }
         val duplicate = list(context).firstOrNull {
-            it.id != excludingId && SavedPlayersStore.normalize(it.name) == normalized
+            it.id != excludingId &&
+                it.categoryId == categoryId &&
+                it.gameId == gameId &&
+                it.modeId == modeId &&
+                SavedPlayersStore.normalize(it.name) == normalized
         }
-        require(duplicate == null) { "Набор с таким названием уже существует в этой игре" }
+        require(duplicate == null) { "Набор с таким названием уже существует в этой категории и игре" }
     }
 
     private fun findSection(pack: JSONObject, sectionId: String): JSONArray {
@@ -312,7 +347,10 @@ object PackCatalogStore {
             val name = item.optString("name").trim()
             if (id.isBlank() || name.isBlank()) null else CardPackInfo(
                 id, name, item.optString("description"),
-                runCatching { PackOrigin.valueOf(item.optString("origin")) }.getOrDefault(PackOrigin.IMPORTED)
+                runCatching { PackOrigin.valueOf(item.optString("origin")) }.getOrDefault(PackOrigin.IMPORTED),
+                item.optString("category_id").ifBlank { "party" },
+                item.optString("game_id").ifBlank { GAME_ID },
+                item.optString("mode_id")
             )
         }
     }
@@ -338,6 +376,9 @@ object PackCatalogStore {
                     put("name", pack.name)
                     put("description", pack.description)
                     put("origin", pack.origin.name)
+                    put("category_id", pack.categoryId)
+                    put("game_id", pack.gameId)
+                    put("mode_id", pack.modeId)
                 }
             )
         }
