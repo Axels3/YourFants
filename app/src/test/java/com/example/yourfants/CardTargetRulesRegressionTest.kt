@@ -35,8 +35,8 @@ class CardTargetRulesRegressionTest {
 
     @Test
     fun partnerPlaceholder_isEligibleOnlyWhenEveryPlayerHasAllowedPartner() {
-        val names = listOf("Иван", "Пётр", "Анна")
-        val genders = listOf("M", "M", "F")
+        val names = listOf("Иван", "Пётр")
+        val genders = listOf("M", "M")
 
         assertFalse(
             CardTargetRules.isEligibleForAllPlayers(
