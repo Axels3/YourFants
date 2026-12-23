@@ -86,11 +86,13 @@ object PackCatalogStore {
     fun readPack(context: Context, packId: String): JSONObject? {
         val builtIn = builtIns.firstOrNull { it.id == packId }
         val file = File(packDirectory(context), "$packId.json")
-        if (file.isFile) return runCatching { JSONObject(file.readText()) }.getOrNull()
+        if (file.isFile) {
+            return runCatching { ensureCardIds(JSONObject(file.readText())) }.getOrNull()
+        }
         return if (builtIn != null) {
             runCatching {
                 context.assets.open("cards/${builtIn.fileName}")
-                    .bufferedReader().use { JSONObject(it.readText()) }
+                    .bufferedReader().use { ensureCardIds(JSONObject(it.readText())) }
             }.getOrNull()
         } else null
     }
@@ -274,6 +276,19 @@ object PackCatalogStore {
             }
         }
         return JSONArray()
+    }
+
+    private fun ensureCardIds(json: JSONObject): JSONObject {
+        listOf("action", "truth", "penalty").forEach { section ->
+            val cards = json.optJSONArray(section) ?: return@forEach
+            for (index in 0 until cards.length()) {
+                val card = cards.optJSONObject(index) ?: continue
+                if (card.optString("id").isBlank()) {
+                    card.put("id", "legacy_${section}_$index")
+                }
+            }
+        }
+        return json
     }
 
     private fun writePack(context: Context, packId: String, json: JSONObject) {
