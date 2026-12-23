@@ -24,6 +24,7 @@ class CatalogActivity : AppCompatActivity() {
     private var openedPackId: String? = null
     private var selectedCategoryId: String = "party"
     private var selectedGameId: String = PackCatalogStore.GAME_ID
+    private var currentScreen: String = "categories"
 
     private val importDocument =
         registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
@@ -55,17 +56,17 @@ class CatalogActivity : AppCompatActivity() {
             if (openedPackId != null) {
                 openedPackId = null
                 renderPackList()
-            } else if (selectedGameId.isNotBlank()) {
-                selectedGameId = ""
-                renderGameList()
-            } else {
-                finish()
+            } else when (currentScreen) {
+                "packs" -> renderGameList()
+                "games" -> renderCategoryList()
+                else -> finish()
             }
         }
         return content
     }
 
     private fun renderCategoryList() {
+        currentScreen = "categories"
         selectedGameId = ""
         createRoot("Редактор игр")
         addText("Выберите игру для редактирования", 14f, false)
@@ -82,6 +83,7 @@ class CatalogActivity : AppCompatActivity() {
     }
 
     private fun renderGameList() {
+        currentScreen = "games"
         selectedGameId = ""
         createRoot(if (selectedCategoryId == "party") "Вечеринка" else "Игры")
         if (selectedCategoryId == "party") {
@@ -105,6 +107,7 @@ class CatalogActivity : AppCompatActivity() {
     }
 
     private fun renderPackList() {
+        currentScreen = "packs"
         openedPackId = null
         val title = when (selectedCategoryId) {
             "party" -> "Наборы «Правда или действие»"
@@ -142,6 +145,7 @@ class CatalogActivity : AppCompatActivity() {
             return
         }
 
+        currentScreen = "pack"
         openedPackId = packId
         createRoot(pack.name)
         if (pack.description.isNotBlank()) addText(pack.description, 13f, false)
