@@ -403,10 +403,13 @@ class GameSetupActivity : AppCompatActivity() {
                 if (!isRestoring) {
                     updateAvailableBoardSizes()
                     saveState()
-                    savePlayerToLibrary(etName, genderGroup)
                 }
             }
         })
+
+        etName.setOnFocusChangeListener { _, hasFocus ->
+            if (!hasFocus && !isRestoring) savePlayerToLibrary(etName, genderGroup)
+        }
 
         btnSavedPlayers.setOnClickListener { showSavedPlayers(etName, genderGroup) }
 
@@ -842,6 +845,15 @@ class GameSetupActivity : AppCompatActivity() {
 
     // Передача настроек следующему экрану.
     private fun startGame() {
+
+        val hasSelectedGender = (0 until playerList.childCount).any { index ->
+            val group = playerList.getChildAt(index).findViewById<RadioGroup>(R.id.genderGroup)
+            group.checkedRadioButtonId == R.id.maleOption || group.checkedRadioButtonId == R.id.femaleOption
+        }
+        if (!hasSelectedGender) {
+            Toast.makeText(this, "Укажи пол хотя бы одного игрока", Toast.LENGTH_SHORT).show()
+            return
+        }
 
         val availableCards = getAvailableCardCount()
 
