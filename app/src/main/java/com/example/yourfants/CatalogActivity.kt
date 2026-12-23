@@ -71,12 +71,8 @@ class CatalogActivity : AppCompatActivity() {
         }
 
         PackCatalogStore.list(this).forEach { pack ->
-            val origin = when (pack.origin) {
-                PackOrigin.BUILT_IN -> "Встроенный"
-                PackOrigin.MANUAL -> "Создан вручную"
-                PackOrigin.IMPORTED -> "Импортирован"
-            }
-            addButton("${pack.name}\n$origin") { renderPack(pack.id) }
+            addButton(pack.name) { renderPack(pack.id) }
+            addButton("Удалить набор: " + pack.name) { confirmDeletePack(pack.id, pack.name) }
         }
     }
 
@@ -93,7 +89,7 @@ class CatalogActivity : AppCompatActivity() {
         createRoot(pack.name)
         if (pack.description.isNotBlank()) addText(pack.description, 13f, false)
 
-        val editable = pack.origin == PackOrigin.MANUAL
+        val editable = true
         val cardsByType = listOf(
             "action" to "Действия",
             "truth" to "Правда",
@@ -139,18 +135,18 @@ class CatalogActivity : AppCompatActivity() {
             addButton("Изменить название и описание") { showPackEditor(packId) }
         }
 
-        if (pack.origin != PackOrigin.BUILT_IN) {
-            addButton("Удалить набор") {
-                AlertDialog.Builder(this)
-                    .setMessage("Удалить набор «${pack.name}»?")
-                    .setNegativeButton("Отмена", null)
-                    .setPositiveButton("Удалить") { _, _ ->
-                        PackCatalogStore.deletePack(this, packId)
-                        Toast.makeText(this, "Набор удалён", Toast.LENGTH_SHORT).show()
-                        renderPackList()
-                    }.show()
-            }
-        }
+        addButton("Удалить набор") { confirmDeletePack(packId, pack.name) }
+    }
+
+    private fun confirmDeletePack(packId: String, packName: String) {
+        AlertDialog.Builder(this)
+            .setMessage("Удалить набор «" + packName + "»?")
+            .setNegativeButton("Отмена", null)
+            .setPositiveButton("Удалить") { _, _ ->
+                PackCatalogStore.deletePack(this, packId)
+                Toast.makeText(this, "Набор удалён", Toast.LENGTH_SHORT).show()
+                renderPackList()
+            }.show()
     }
 
     private fun showPackEditor(packId: String?) {
