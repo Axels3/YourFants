@@ -125,6 +125,28 @@ class CatalogActivity : AppCompatActivity() {
                     isAllCaps = false
                     setOnClickListener { showCardEditor(packId, type, card, card.optString("id")) }
                 })
+                item.addView(Button(this).apply {
+                    text = "Удалить карточку"
+                    isAllCaps = false
+                    setOnClickListener {
+                        AlertDialog.Builder(this@CatalogActivity)
+                            .setMessage("Удалить эту карточку?")
+                            .setNegativeButton("Отмена", null)
+                            .setPositiveButton("Удалить") { _, _ ->
+                                val updated = PackCatalogStore.readPack(this@CatalogActivity, packId)
+                                    ?: return@setPositiveButton
+                                val section = readSection(updated, type)
+                                removeCard(section, card.optString("id"))
+                                replaceSection(updated, type, section)
+                                runCatching {
+                                    PackCatalogStore.saveManualPack(this@CatalogActivity, packId, updated)
+                                }.onSuccess { renderPack(packId) }
+                                    .onFailure {
+                                        Toast.makeText(this@CatalogActivity, it.message ?: "Не удалось удалить", Toast.LENGTH_LONG).show()
+                                    }
+                            }.show()
+                    }
+                })
                 content.addView(item, verticalParams())
             }
         }
