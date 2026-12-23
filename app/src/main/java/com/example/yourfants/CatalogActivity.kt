@@ -120,12 +120,11 @@ class CatalogActivity : AppCompatActivity() {
                         setTextColor(0xFFB9B2C9.toInt())
                     })
                 }
-                if (editable) {
-                    item.addView(Button(this).apply {
-                        text = "Редактировать"
-                        setOnClickListener { showCardEditor(packId, type, card, card.optString("id")) }
-                    })
-                }
+                item.addView(Button(this).apply {
+                    text = "Редактировать"
+                    isAllCaps = false
+                    setOnClickListener { showCardEditor(packId, type, card, card.optString("id")) }
+                })
                 content.addView(item, verticalParams())
             }
         }
@@ -368,6 +367,15 @@ class CatalogActivity : AppCompatActivity() {
         content.addView(Button(this).apply {
             text = value
             isAllCaps = false
+            textSize = 14f
+            setTextColor(0xFFE4D9FF.toInt())
+            background = android.graphics.drawable.GradientDrawable().apply {
+                setColor(0xFF29263D.toInt())
+                cornerRadius = dp(14).toFloat()
+                setStroke(dp(1), 0x806C4AA1.toInt())
+            }
+            setPadding(dp(16), dp(12), dp(16), dp(12))
+            minHeight = dp(48)
             setOnClickListener { action() }
         }, verticalParams())
     }
