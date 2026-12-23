@@ -133,19 +133,26 @@ object PackCatalogStore {
         return id
     }
 
-    fun importPack(context: Context, source: String): String {
+    fun importPack(
+        context: Context,
+        source: String,
+        targetCategoryId: String = "party",
+        targetGameId: String = GAME_ID
+    ): String {
         val json = try {
             JSONObject(source)
         } catch (_: Exception) {
             throw IllegalArgumentException("Файл не является корректным JSON")
         }
 
-        validateImportPack(json)
+        validateImportPack(json, targetGameId)
 
         val name = json.getString("name").trim()
-        val categoryId = json.optString("category_id").ifBlank { "party" }
-        val gameId = json.optString("game_id")
+        val categoryId = targetCategoryId
+        val gameId = targetGameId
         val modeId = json.optString("mode_id")
+        json.put("category_id", categoryId)
+        json.put("game_id", gameId)
         requireNameAvailable(context, name, null, categoryId, gameId, modeId)
         val id = UUID.randomUUID().toString()
         json.remove("id")
@@ -165,13 +172,13 @@ object PackCatalogStore {
         return id
     }
 
-    private fun validateImportPack(json: JSONObject) {
+    private fun validateImportPack(json: JSONObject, expectedGameId: String) {
         val gameId = json.optString("game_id")
-        require(gameId == GAME_ID) {
+        require(gameId == expectedGameId) {
             if (gameId.isBlank()) {
                 "В файле отсутствует идентификатор игры (game_id)"
             } else {
-                "Этот файл предназначен для другой игры (game_id: $gameId)"
+                "Этот файл предназначен для другой игры (game_id: $gameId). Ожидается: $expectedGameId"
             }
         }
 
