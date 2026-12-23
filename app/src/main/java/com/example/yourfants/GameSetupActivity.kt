@@ -485,6 +485,7 @@ class GameSetupActivity : AppCompatActivity() {
                 setOnClickListener {
                     nameField.setText(saved.name)
                     genderGroup.check(if (saved.gender == "M") R.id.maleOption else R.id.femaleOption)
+                    savePlayerToLibrary(nameField, genderGroup)
                     dialog.dismiss()
                 }
             }
@@ -962,6 +963,13 @@ class GameSetupActivity : AppCompatActivity() {
     }
 
     override fun onPause() {
+        for (i in 0 until playerList.childCount) {
+            val row = playerList.getChildAt(i)
+            savePlayerToLibrary(
+                row.findViewById(R.id.etPlayerName),
+                row.findViewById(R.id.genderGroup)
+            )
+        }
         super.onPause()
         saveState()
     }
