@@ -151,11 +151,11 @@ class CatalogActivity : AppCompatActivity() {
         if (pack.description.isNotBlank()) addText(pack.description, 13f, false)
 
         val editable = true
-        val cardsByType = listOf(
-            "action" to "Действия",
-            "truth" to "Правда",
-            "penalty" to "Штрафы"
-        )
+        val cardsByType = if (selectedGameId == PackCatalogStore.GAME_ID) {
+            listOf("action" to "Действия", "truth" to "Правда", "penalty" to "Штрафы")
+        } else {
+            listOf("cards" to "Карточки")
+        }
 
         cardsByType.forEach { (type, title) ->
             val cards = readSection(json, type)
@@ -213,7 +213,9 @@ class CatalogActivity : AppCompatActivity() {
         }
 
         if (editable) {
-            addButton("＋ Добавить карточку") { showCardEditor(packId, "action", null, null) }
+            addButton("＋ Добавить карточку") {
+                showCardEditor(packId, if (selectedGameId == PackCatalogStore.GAME_ID) "action" else "cards", null, null)
+            }
             addButton("Изменить название и описание") { showPackEditor(packId) }
         }
 
@@ -289,13 +291,24 @@ class CatalogActivity : AppCompatActivity() {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(16), dp(16), dp(16), dp(16))
         }
+        val cardTypes = if (selectedGameId == PackCatalogStore.GAME_ID) {
+            listOf("action", "truth", "penalty")
+        } else {
+            listOf("cards")
+        }
+        val cardTypeLabels = if (selectedGameId == PackCatalogStore.GAME_ID) {
+            listOf("Действие", "Правда", "Штраф")
+        } else {
+            listOf("Карточка")
+        }
         val typeSpinner = Spinner(this).apply {
             adapter = ArrayAdapter(
                 this@CatalogActivity,
                 android.R.layout.simple_spinner_dropdown_item,
-                listOf("Действие", "Правда", "Штраф")
+                cardTypeLabels
             )
-            setSelection(listOf("action", "truth", "penalty").indexOf(type).coerceAtLeast(0))
+            setSelection(cardTypes.indexOf(type).coerceAtLeast(0))
+            visibility = if (cardTypes.size == 1) View.GONE else View.VISIBLE
         }
         val text = field("Текст карточки", original?.optString("text").orEmpty(), true)
         val description = field("Описание", original?.optString("description").orEmpty(), true)
@@ -318,9 +331,9 @@ class CatalogActivity : AppCompatActivity() {
                     text.error = "Текст карточки обязателен"
                     return@setOnClickListener
                 }
-                val newType = listOf("action", "truth", "penalty")[typeSpinner.selectedItemPosition]
+                val newType = cardTypes[typeSpinner.selectedItemPosition]
                 val section = readSection(pack, newType)
-                val duplicate = listOf("action", "truth", "penalty").any { sectionId ->
+                val duplicate = cardTypes.any { sectionId ->
                     val cards = readSection(pack, sectionId)
                     (0 until cards.length()).any { index ->
                         val item = cards.optJSONObject(index) ?: return@any false
