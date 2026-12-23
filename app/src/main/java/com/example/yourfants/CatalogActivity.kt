@@ -22,6 +22,8 @@ class CatalogActivity : AppCompatActivity() {
 
     private lateinit var content: LinearLayout
     private var openedPackId: String? = null
+    private var selectedCategoryId: String = "party"
+    private var selectedGameId: String = PackCatalogStore.GAME_ID
 
     private val importDocument =
         registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
@@ -30,7 +32,7 @@ class CatalogActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        renderPackList()
+        renderCategoryList()
         if (intent.getBooleanExtra("open_import", false)) {
             importDocument.launch(arrayOf("application/json", "text/*", "*/*"))
         }
@@ -53,6 +55,9 @@ class CatalogActivity : AppCompatActivity() {
             if (openedPackId != null) {
                 openedPackId = null
                 renderPackList()
+            } else if (selectedGameId.isNotBlank()) {
+                selectedGameId = ""
+                renderGameList()
             } else {
                 finish()
             }
@@ -60,20 +65,72 @@ class CatalogActivity : AppCompatActivity() {
         return content
     }
 
+    private fun renderCategoryList() {
+        selectedGameId = ""
+        createRoot("Редактор игр")
+        addText("Выберите игру для редактирования", 14f, false)
+        addButton("Вечеринка") { selectedCategoryId = "party"; renderGameList() }
+        addButton("Пары") {
+            selectedCategoryId = "couples"
+            AlertDialog.Builder(this)
+                .setTitle("Режимы для пар")
+                .setMessage("Раздел подготовлен. Список режимов и их содержимое добавим после согласования.")
+                .setPositiveButton("Понятно", null)
+                .show()
+        }
+        addButton("Игры") { selectedCategoryId = "games"; renderGameList() }
+    }
+
+    private fun renderGameList() {
+        selectedGameId = ""
+        createRoot(if (selectedCategoryId == "party") "Вечеринка" else "Игры")
+        if (selectedCategoryId == "party") {
+            addButton("Правда или действие") {
+                selectedGameId = PackCatalogStore.GAME_ID
+                renderPackList()
+            }
+        } else {
+            listOf(
+                "crocodile" to "Крокодил",
+                "picture" to "Пикчер",
+                "fants" to "Фанты",
+                "elias" to "Элиас"
+            ).forEach { (id, title) ->
+                addButton(title) {
+                    selectedGameId = id
+                    renderPackList()
+                }
+            }
+        }
+    }
+
     private fun renderPackList() {
         openedPackId = null
-        createRoot("Наборы «Правда или действие»")
-        addText("Выбери набор, чтобы просмотреть его карточки.", 13f, false)
+        val title = when (selectedCategoryId) {
+            "party" -> "Наборы «Правда или действие»"
+            "games" -> when (selectedGameId) {
+                "crocodile" -> "Крокодил"
+                "picture" -> "Пикчер"
+                "fants" -> "Фанты"
+                "elias" -> "Элиас"
+                else -> "Игры"
+            }
+            else -> "Наборы"
+        }
+        createRoot(title)
+        addText("Выбери набор или создай собственный.", 13f, false)
 
         addButton("＋ Создать набор") { showPackEditor(null) }
         addButton("⇧ Импортировать набор из JSON") {
             importDocument.launch(arrayOf("application/json", "text/*", "*/*"))
         }
 
-        PackCatalogStore.list(this).forEach { pack ->
-            addButton(pack.name) { renderPack(pack.id) }
-            addButton("Удалить набор: " + pack.name) { confirmDeletePack(pack.id, pack.name) }
-        }
+        PackCatalogStore.list(this)
+            .filter { it.categoryId == selectedCategoryId && it.gameId == selectedGameId }
+            .forEach { pack ->
+                addButton(pack.name) { renderPack(pack.id) }
+                addButton("Удалить набор: " + pack.name) { confirmDeletePack(pack.id, pack.name) }
+            }
     }
 
     private fun renderPack(packId: String) {
@@ -197,7 +254,8 @@ class CatalogActivity : AppCompatActivity() {
                 try {
                     if (packId == null) {
                         val id = PackCatalogStore.createManualPack(
-                            this, packName, description.text.toString()
+                            this, packName, description.text.toString(),
+                            selectedCategoryId, selectedGameId
                         )
                         openedPackId = id
                         renderPack(id)
@@ -306,7 +364,7 @@ class CatalogActivity : AppCompatActivity() {
             val source = contentResolver.openInputStream(uri)
                 ?.bufferedReader()?.use { it.readText() }
                 ?: error("Не удалось прочитать файл")
-            val id = PackCatalogStore.importPack(this, source)
+            val id = PackCatalogStore.importPack(this, source, selectedCategoryId, selectedGameId)
             Toast.makeText(this, "Набор импортирован", Toast.LENGTH_SHORT).show()
             renderPack(id)
         } catch (e: Exception) {
