@@ -173,13 +173,6 @@ class GameSetupActivity : AppCompatActivity() {
         findViewById<View>(R.id.btnAddGame).setOnClickListener {
             catalogLauncher.launch(Intent(this, CatalogActivity::class.java))
         }
-        findViewById<View>(R.id.btnImportGame).setOnClickListener {
-            catalogLauncher.launch(
-                Intent(this, CatalogActivity::class.java)
-                    .putExtra("open_import", true)
-            )
-        }
-
         // Изменение размера поля.
         boardSizeGroup.setOnCheckedChangeListener { _, _ ->
             updateGameCardCountLimit(getAvailableCardCount())
@@ -957,6 +950,13 @@ class GameSetupActivity : AppCompatActivity() {
             putExtra("penalties_enabled", penaltiesEnabled)
         }
 
+        for (i in 0 until playerList.childCount) {
+            val row = playerList.getChildAt(i)
+            savePlayerToLibrary(
+                row.findViewById(R.id.etPlayerName),
+                row.findViewById(R.id.genderGroup)
+            )
+        }
         saveState()
         startActivity(intent)
     }
