@@ -95,15 +95,22 @@ object PackCatalogStore {
     fun readPack(context: Context, packId: String): JSONObject? {
         val builtIn = builtIns.firstOrNull { it.id == packId }
         val file = File(packDirectory(context), "$packId.json")
-        if (file.isFile) {
-            return runCatching { ensureCardIds(JSONObject(file.readText())) }.getOrNull()
-        }
-        return if (builtIn != null) {
-            runCatching {
+        val source = runCatching {
+            if (file.isFile) {
+                JSONObject(file.readText())
+            } else if (builtIn != null) {
                 context.assets.open("cards/${builtIn.fileName}")
-                    .bufferedReader().use { ensureCardIds(JSONObject(it.readText())) }
-            }.getOrNull()
-        } else null
+                    .bufferedReader().use { JSONObject(it.readText()) }
+            } else {
+                return null
+            }
+        }.getOrNull() ?: return null
+
+        val metadata = list(context).firstOrNull { it.id == packId }
+        source.put("category_id", source.optString("category_id").ifBlank { metadata?.categoryId ?: "party" })
+        source.put("game_id", source.optString("game_id").ifBlank { metadata?.gameId ?: GAME_ID })
+        source.put("mode_id", source.optString("mode_id").ifBlank { metadata?.modeId.orEmpty() })
+        return ensureCardIds(source)
     }
 
     fun createManualPack(
