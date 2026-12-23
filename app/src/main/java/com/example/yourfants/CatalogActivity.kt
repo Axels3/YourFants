@@ -41,7 +41,10 @@ class CatalogActivity : AppCompatActivity() {
 
     private fun createRoot(title: String): LinearLayout {
         val scroll = ScrollView(this).apply {
-            setBackgroundColor(android.graphics.Color.rgb(13, 14, 30))
+            background = android.graphics.drawable.GradientDrawable(
+                android.graphics.drawable.GradientDrawable.Orientation.TL_BR,
+                intArrayOf(0xFF0D0E1E.toInt(), 0xFF21183A.toInt(), 0xFF11152B.toInt())
+            )
             isFillViewport = true
         }
         content = LinearLayout(this).apply {
@@ -128,12 +131,15 @@ class CatalogActivity : AppCompatActivity() {
             importDocument.launch(arrayOf("application/json", "text/*", "*/*"))
         }
 
-        PackCatalogStore.list(this)
+        val packs = PackCatalogStore.list(this)
             .filter { it.categoryId == selectedCategoryId && it.gameId == selectedGameId }
-            .forEach { pack ->
-                addButton(pack.name) { renderPack(pack.id) }
-                addButton("Удалить набор: " + pack.name) { confirmDeletePack(pack.id, pack.name) }
-            }
+        if (packs.isEmpty()) {
+            addText("Пока нет наборов. Создай новый или импортируй его из файла.", 13f, false)
+        }
+        packs.forEach { pack ->
+            addButton(pack.name) { renderPack(pack.id) }
+            addButton("Удалить набор: " + pack.name) { confirmDeletePack(pack.id, pack.name) }
+        }
     }
 
     private fun renderPack(packId: String) {
@@ -167,7 +173,11 @@ class CatalogActivity : AppCompatActivity() {
                 val item = LinearLayout(this).apply {
                     orientation = LinearLayout.VERTICAL
                     setPadding(dp(12), dp(12), dp(12), dp(12))
-                    setBackgroundColor(android.graphics.Color.rgb(36, 34, 57))
+                    background = android.graphics.drawable.GradientDrawable().apply {
+                        setColor(0xFF29263D.toInt())
+                        cornerRadius = dp(14).toFloat()
+                        setStroke(dp(1), 0x806C4AA1.toInt())
+                    }
                 }
                 item.addView(TextView(this).apply {
                     text = cardText
