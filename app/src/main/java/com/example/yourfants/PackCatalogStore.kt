@@ -44,13 +44,20 @@ object PackCatalogStore {
 
     fun list(context: Context): List<CardPackInfo> {
         val hidden = preferences(context).getStringSet(KEY_HIDDEN_BUILT_INS, emptySet()) ?: emptySet()
-        val result = builtIns.filterNot { it.id in hidden }.map {
-            CardPackInfo(it.id, it.name, "", PackOrigin.BUILT_IN)
-        }.toMutableList()
-
         val array = preferences(context).getString(KEY_PACKS, null)
             ?.let { runCatching { JSONArray(it) }.getOrNull() }
             ?: JSONArray()
+        val overrides = (0 until array.length()).mapNotNull { array.optJSONObject(it) }
+            .associateBy { it.optString("id") }
+        val result = builtIns.filterNot { it.id in hidden }.map { builtIn ->
+            val saved = overrides[builtIn.id]
+            CardPackInfo(
+                builtIn.id,
+                saved?.optString("name")?.takeIf { it.isNotBlank() } ?: builtIn.name,
+                saved?.optString("description").orEmpty(),
+                PackOrigin.BUILT_IN
+            )
+        }.toMutableList()
 
         for (i in 0 until array.length()) {
             val item = array.optJSONObject(i) ?: continue
@@ -62,14 +69,16 @@ object PackCatalogStore {
                 PackOrigin.valueOf(item.optString("origin"))
             }.getOrDefault(PackOrigin.IMPORTED)
 
-            result.add(
-                CardPackInfo(
-                    id = id,
-                    name = name,
-                    description = item.optString("description"),
-                    origin = origin
+            if (builtIns.none { it.id == id }) {
+                result.add(
+                    CardPackInfo(
+                        id = id,
+                        name = name,
+                        description = item.optString("description"),
+                        origin = origin
+                    )
                 )
-            )
+            }
         }
         return result
     }
@@ -230,15 +239,13 @@ object PackCatalogStore {
 
     fun deletePack(context: Context, packId: String) {
         val info = list(context).firstOrNull { it.id == packId } ?: return
-        require(info.origin != PackOrigin.BUILT_IN) { "Встроенный набор нельзя удалить" }
         File(packDirectory(context), "$packId.json").delete()
         if (info.origin == PackOrigin.BUILT_IN) {
             val hidden = preferences(context).getStringSet(KEY_HIDDEN_BUILT_INS, emptySet())?.toMutableSet() ?: mutableSetOf()
             hidden.add(packId)
             preferences(context).edit().putStringSet(KEY_HIDDEN_BUILT_INS, hidden).apply()
-        } else {
-            saveMetadata(context, list(context).filter { it.id != packId }.filter { it.origin != PackOrigin.BUILT_IN })
         }
+        saveMetadata(context, readMetadata(context).filter { it.id != packId })
     }
 
     private fun requireNameAvailable(context: Context, name: String, excludingId: String?) {
@@ -281,16 +288,30 @@ object PackCatalogStore {
     private fun preferences(context: Context) =
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
+    private fun readMetadata(context: Context): List<CardPackInfo> {
+        val array = preferences(context).getString(KEY_PACKS, null)
+            ?.let { runCatching { JSONArray(it) }.getOrNull() } ?: JSONArray()
+        return (0 until array.length()).mapNotNull { index ->
+            val item = array.optJSONObject(index) ?: return@mapNotNull null
+            val id = item.optString("id")
+            val name = item.optString("name").trim()
+            if (id.isBlank() || name.isBlank()) null else CardPackInfo(
+                id, name, item.optString("description"),
+                runCatching { PackOrigin.valueOf(item.optString("origin")) }.getOrDefault(PackOrigin.IMPORTED)
+            )
+        }
+    }
+
     private fun addMetadata(context: Context, info: CardPackInfo) {
-        val custom = list(context).filter { it.origin != PackOrigin.BUILT_IN }.toMutableList()
-        custom.add(info)
-        saveMetadata(context, custom)
+        val all = readMetadata(context).filterNot { it.id == info.id }.toMutableList()
+        all.add(info)
+        saveMetadata(context, all)
     }
 
     private fun updateMetadata(context: Context, info: CardPackInfo) {
-        val custom = list(context).filter { it.origin != PackOrigin.BUILT_IN }
-            .map { if (it.id == info.id) info else it }
-        saveMetadata(context, custom)
+        val all = readMetadata(context).filterNot { it.id == info.id }.toMutableList()
+        all.add(info)
+        saveMetadata(context, all)
     }
 
     private fun saveMetadata(context: Context, packs: List<CardPackInfo>) {
