@@ -18,6 +18,7 @@ import android.widget.RadioGroup
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -369,6 +370,7 @@ class GameSetupActivity : AppCompatActivity() {
 
         val tvNumber = playerView.findViewById<TextView>(R.id.tvPlayerNumber)
         val etName = playerView.findViewById<EditText>(R.id.etPlayerName)
+        val btnSavedPlayers = playerView.findViewById<ImageButton>(R.id.btnSavedPlayers)
         val btnRemove = playerView.findViewById<ImageButton>(R.id.btnRemovePlayer)
         val genderGroup = playerView.findViewById<RadioGroup>(R.id.genderGroup)
 
@@ -401,14 +403,18 @@ class GameSetupActivity : AppCompatActivity() {
                 if (!isRestoring) {
                     updateAvailableBoardSizes()
                     saveState()
+                    savePlayerToLibrary(etName, genderGroup)
                 }
             }
         })
+
+        btnSavedPlayers.setOnClickListener { showSavedPlayers(etName, genderGroup) }
 
         genderGroup.setOnCheckedChangeListener { _, _ ->
             if (!isRestoring) {
                 updateAvailableBoardSizes()
                 saveState()
+                savePlayerToLibrary(etName, genderGroup)
             }
         }
 
@@ -427,6 +433,45 @@ class GameSetupActivity : AppCompatActivity() {
     }
 
 
+    private fun savePlayerToLibrary(nameField: EditText, genderGroup: RadioGroup) {
+        val gender = when (genderGroup.checkedRadioButtonId) {
+            R.id.maleOption -> "M"
+            R.id.femaleOption -> "F"
+            else -> ""
+        }
+        SavedPlayersStore.save(this, nameField.text.toString(), gender)
+    }
+
+    private fun showSavedPlayers(nameField: EditText, genderGroup: RadioGroup) {
+        val current = (0 until playerList.childCount).mapNotNull { index ->
+            val row = playerList.getChildAt(index)
+            val n = row.findViewById<EditText>(R.id.etPlayerName).text.toString()
+            val g = row.findViewById<RadioGroup>(R.id.genderGroup)
+            val gender = when (g.checkedRadioButtonId) { R.id.maleOption -> "M"; R.id.femaleOption -> "F"; else -> "" }
+            if (n.isNotBlank() && gender.isNotBlank()) SavedPlayer(n.trim(), gender) else null
+        }
+        val available = SavedPlayersStore.list(this).filter { saved -> current.none {
+            it.gender == saved.gender && SavedPlayersStore.normalize(it.name) == SavedPlayersStore.normalize(saved.name)
+        } }
+        if (available.isEmpty()) { Toast.makeText(this, "Нет других сохранённых игроков", Toast.LENGTH_SHORT).show(); return }
+        val dialogItems = available.map { it.name + " · " + if (it.gender == "M") "М" else "Ж" }.toTypedArray()
+        AlertDialog.Builder(this).setTitle("Сохранённые игроки").setItems(dialogItems) { _, which ->
+            val selected = available[which]
+            nameField.setText(selected.name)
+            genderGroup.check(if (selected.gender == "M") R.id.maleOption else R.id.femaleOption)
+        }.setNeutralButton("Удалить игрока") { _, _ -> showDeleteSavedPlayerDialog(nameField, genderGroup) }
+            .setNegativeButton("Закрыть", null).show()
+    }
+
+    private fun showDeleteSavedPlayerDialog(nameField: EditText, genderGroup: RadioGroup) {
+        val saved = SavedPlayersStore.list(this)
+        if (saved.isEmpty()) return
+        val labels = saved.map { it.name + " · " + if (it.gender == "M") "М" else "Ж" }.toTypedArray()
+        AlertDialog.Builder(this).setTitle("Удалить сохранённого игрока").setItems(labels) { _, which ->
+            SavedPlayersStore.delete(this, saved[which])
+            showSavedPlayers(nameField, genderGroup)
+        }.setNegativeButton("Отмена", null).show()
+    }
     private fun updatePlayerNumbers() {
 
         for (i in 0 until playerList.childCount) {
