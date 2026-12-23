@@ -396,6 +396,7 @@ class GameSetupActivity : AppCompatActivity() {
                 if (!isRestoring) {
                     updateAvailableBoardSizes()
                     saveState()
+                    savePlayerToLibrary(etName, genderGroup)
                 }
             }
         })
