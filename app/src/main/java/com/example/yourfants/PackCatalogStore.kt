@@ -22,6 +22,7 @@ object PackCatalogStore {
 
     private const val PREFS = "YourFantsCatalog"
     private const val KEY_PACKS = "packs"
+    private const val KEY_HIDDEN_BUILT_INS = "hidden_built_ins"
     private const val DIRECTORY = "card_packs"
 
     private data class BuiltInPack(
@@ -42,7 +43,8 @@ object PackCatalogStore {
     )
 
     fun list(context: Context): List<CardPackInfo> {
-        val result = builtIns.map {
+        val hidden = preferences(context).getStringSet(KEY_HIDDEN_BUILT_INS, emptySet()) ?: emptySet()
+        val result = builtIns.filterNot { it.id in hidden }.map {
             CardPackInfo(it.id, it.name, "", PackOrigin.BUILT_IN)
         }.toMutableList()
 
@@ -74,19 +76,19 @@ object PackCatalogStore {
 
     fun readPack(context: Context, packId: String): JSONObject? {
         val builtIn = builtIns.firstOrNull { it.id == packId }
+        val file = File(packDirectory(context), "$packId.json")
+        if (file.isFile) return runCatching { JSONObject(file.readText()) }.getOrNull()
         return if (builtIn != null) {
             runCatching {
                 context.assets.open("cards/${builtIn.fileName}")
                     .bufferedReader().use { JSONObject(it.readText()) }
             }.getOrNull()
-        } else {
-            val file = File(packDirectory(context), "$packId.json")
-            if (!file.isFile) null
-            else runCatching { JSONObject(file.readText()) }.getOrNull()
-        }
+        } else null
     }
 
     fun createManualPack(context: Context, name: String, description: String): String {
+        require(name.isNotBlank()) { "Укажи название набора" }
+        requireNameAvailable(context, name, null)
         val id = UUID.randomUUID().toString()
         val json = JSONObject().apply {
             put("game_id", GAME_ID)
@@ -112,6 +114,7 @@ object PackCatalogStore {
         validateImportPack(json)
 
         val name = json.getString("name").trim()
+        requireNameAvailable(context, name, null)
         val id = UUID.randomUUID().toString()
         json.remove("id")
         writePack(context, id, json)
@@ -212,7 +215,9 @@ object PackCatalogStore {
     fun saveManualPack(context: Context, packId: String, json: JSONObject) {
         val info = list(context).firstOrNull { it.id == packId }
             ?: error("Набор не найден")
-        require(info.origin == PackOrigin.MANUAL) { "Этот набор нельзя редактировать" }
+        val newName = json.optString("name", info.name).trim()
+        require(newName.isNotBlank()) { "Укажи название набора" }
+        requireNameAvailable(context, newName, packId)
         writePack(context, packId, json)
         updateMetadata(
             context,
@@ -227,8 +232,22 @@ object PackCatalogStore {
         val info = list(context).firstOrNull { it.id == packId } ?: return
         require(info.origin != PackOrigin.BUILT_IN) { "Встроенный набор нельзя удалить" }
         File(packDirectory(context), "$packId.json").delete()
-        val kept = list(context).filter { it.id != packId }
-        saveMetadata(context, kept.filter { it.origin != PackOrigin.BUILT_IN })
+        if (info.origin == PackOrigin.BUILT_IN) {
+            val hidden = preferences(context).getStringSet(KEY_HIDDEN_BUILT_INS, emptySet())?.toMutableSet() ?: mutableSetOf()
+            hidden.add(packId)
+            preferences(context).edit().putStringSet(KEY_HIDDEN_BUILT_INS, hidden).apply()
+        } else {
+            saveMetadata(context, list(context).filter { it.id != packId }.filter { it.origin != PackOrigin.BUILT_IN })
+        }
+    }
+
+    private fun requireNameAvailable(context: Context, name: String, excludingId: String?) {
+        val normalized = SavedPlayersStore.normalize(name)
+        require(normalized.isNotBlank()) { "Укажи название набора" }
+        val duplicate = list(context).firstOrNull {
+            it.id != excludingId && SavedPlayersStore.normalize(it.name) == normalized
+        }
+        require(duplicate == null) { "Набор с таким названием уже существует в этой игре" }
     }
 
     private fun findSection(pack: JSONObject, sectionId: String): JSONArray {
