@@ -445,79 +445,76 @@ class GameSetupActivity : AppCompatActivity() {
     private fun showSavedPlayers(nameField: EditText, genderGroup: RadioGroup) {
         val current = (0 until playerList.childCount).mapNotNull { index ->
             val row = playerList.getChildAt(index)
-            val n = row.findViewById<EditText>(R.id.etPlayerName).text.toString()
-            val g = row.findViewById<RadioGroup>(R.id.genderGroup)
-            val gender = when (g.checkedRadioButtonId) { R.id.maleOption -> "M"; R.id.femaleOption -> "F"; else -> "" }
-            if (n.isNotBlank() && gender.isNotBlank()) SavedPlayer(n.trim(), gender) else null
-        }
-        val available = SavedPlayersStore.list(this).filter { saved -> current.none {
-            it.gender == saved.gender && SavedPlayersStore.normalize(it.name) == SavedPlayersStore.normalize(saved.name)
-        } }
-        if (available.isEmpty()) { Toast.makeText(this, "Нет других сохранённых игроков", Toast.LENGTH_SHORT).show(); return }
-        val dialogItems = available.map { it.name + " · " + if (it.gender == "M") "М" else "Ж" }.toTypedArray()
-        AlertDialog.Builder(this).setTitle("Сохранённые игроки").setItems(dialogItems) { _, which ->
-            val selected = available[which]
-            nameField.setText(selected.name)
-            genderGroup.check(if (selected.gender == "M") R.id.maleOption else R.id.femaleOption)
-        }.setNeutralButton("Удалить игрока") { _, _ -> showDeleteSavedPlayerDialog(nameField, genderGroup) }
-            .setNegativeButton("Закрыть", null).show()
-    }
-
-    private fun showDeleteSavedPlayerDialog(nameField: EditText, genderGroup: RadioGroup) {
-        val saved = SavedPlayersStore.list(this)
-        if (saved.isEmpty()) return
-        val labels = saved.map { it.name + " · " + if (it.gender == "M") "М" else "Ж" }.toTypedArray()
-        AlertDialog.Builder(this).setTitle("Удалить сохранённого игрока").setItems(labels) { _, which ->
-            SavedPlayersStore.delete(this, saved[which])
-            showSavedPlayers(nameField, genderGroup)
-        }.setNegativeButton("Отмена", null).show()
-    }
-    private fun savePlayerToLibrary(nameField: EditText, genderGroup: RadioGroup) {
-        val gender = when (genderGroup.checkedRadioButtonId) {
-            R.id.maleOption -> "M"
-            R.id.femaleOption -> "F"
-            else -> ""
-        }
-        SavedPlayersStore.save(this, nameField.text.toString(), gender)
-    }
-
-    private fun showSavedPlayers(nameField: EditText, genderGroup: RadioGroup) {
-        val current = (0 until playerList.childCount).mapNotNull { index ->
-            val row = playerList.getChildAt(index)
-            val currentName = row.findViewById<EditText>(R.id.etPlayerName).text.toString()
-            val currentGenderGroup = row.findViewById<RadioGroup>(R.id.genderGroup)
-            val currentGender = when (currentGenderGroup.checkedRadioButtonId) {
+            val name = row.findViewById<EditText>(R.id.etPlayerName).text.toString()
+            val group = row.findViewById<RadioGroup>(R.id.genderGroup)
+            val gender = when (group.checkedRadioButtonId) {
                 R.id.maleOption -> "M"
                 R.id.femaleOption -> "F"
                 else -> ""
             }
-            if (currentName.isNotBlank() && currentGender.isNotBlank()) SavedPlayer(currentName.trim(), currentGender) else null
+            if (name.isNotBlank() && gender.isNotBlank()) SavedPlayer(name.trim(), gender) else null
         }
-        val available = SavedPlayersStore.list(this).filter { saved -> current.none {
-            it.gender == saved.gender && SavedPlayersStore.normalize(it.name) == SavedPlayersStore.normalize(saved.name)
-        } }
+        val available = SavedPlayersStore.list(this).filter { saved ->
+            current.none {
+                it.gender == saved.gender &&
+                    SavedPlayersStore.normalize(it.name) == SavedPlayersStore.normalize(saved.name)
+            }
+        }
         if (available.isEmpty()) {
             Toast.makeText(this, "Нет других сохранённых игроков", Toast.LENGTH_SHORT).show()
             return
         }
-        val labels = available.map { it.name + " · " + if (it.gender == "M") "М" else "Ж" }.toTypedArray()
-        AlertDialog.Builder(this).setTitle("Сохранённые игроки").setItems(labels) { _, which ->
-            val selected = available[which]
-            nameField.setText(selected.name)
-            genderGroup.check(if (selected.gender == "M") R.id.maleOption else R.id.femaleOption)
-        }.setNeutralButton("Удалить игрока") { _, _ -> showDeleteSavedPlayerDialog(nameField, genderGroup) }
-            .setNegativeButton("Закрыть", null).show()
+
+        val rows = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(16), dp(8), dp(16), dp(8))
+        }
+        val dialog = AlertDialog.Builder(this)
+            .setTitle("Сохранённые игроки")
+            .setView(ScrollView(this).apply { addView(rows) })
+            .setNegativeButton("Закрыть", null)
+            .create()
+
+        available.forEach { saved ->
+            val item = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = android.view.Gravity.CENTER_VERTICAL
+            }
+            val choose = TextView(this).apply {
+                text = saved.name + " · " + if (saved.gender == "M") "М" else "Ж"
+                textSize = 15f
+                setTextColor(android.graphics.Color.WHITE)
+                setPadding(dp(8), dp(12), dp(8), dp(12))
+                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+                setOnClickListener {
+                    nameField.setText(saved.name)
+                    genderGroup.check(if (saved.gender == "M") R.id.maleOption else R.id.femaleOption)
+                    dialog.dismiss()
+                }
+            }
+            val delete = ImageButton(this).apply {
+                setImageResource(android.R.drawable.ic_menu_delete)
+                contentDescription = "Удалить игрока " + saved.name
+                setBackgroundColor(android.graphics.Color.TRANSPARENT)
+                setColorFilter(0xFFB9A5E8.toInt())
+                setOnClickListener {
+                    AlertDialog.Builder(this@GameSetupActivity)
+                        .setMessage("Удалить «" + saved.name + "» из сохранённого списка?")
+                        .setNegativeButton("Отмена", null)
+                        .setPositiveButton("Удалить") { _, _ ->
+                            SavedPlayersStore.delete(this@GameSetupActivity, saved)
+                            dialog.dismiss()
+                            showSavedPlayers(nameField, genderGroup)
+                        }.show()
+                }
+            }
+            item.addView(choose)
+            item.addView(delete, LinearLayout.LayoutParams(dp(44), dp(44)))
+            rows.addView(item)
+        }
+        dialog.show()
     }
 
-    private fun showDeleteSavedPlayerDialog(nameField: EditText, genderGroup: RadioGroup) {
-        val saved = SavedPlayersStore.list(this)
-        if (saved.isEmpty()) return
-        val labels = saved.map { it.name + " · " + if (it.gender == "M") "М" else "Ж" }.toTypedArray()
-        AlertDialog.Builder(this).setTitle("Удалить сохранённого игрока").setItems(labels) { _, which ->
-            SavedPlayersStore.delete(this, saved[which])
-            showSavedPlayers(nameField, genderGroup)
-        }.setNegativeButton("Отмена", null).show()
-    }
     private fun updatePlayerNumbers() {
 
         for (i in 0 until playerList.childCount) {
