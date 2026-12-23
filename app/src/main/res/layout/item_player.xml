@@ -38,6 +38,16 @@
         android:singleLine="true"
         android:inputType="textPersonName" />
 
+    <ImageButton
+        android:id="@+id/btnSavedPlayers"
+        android:layout_width="34dp"
+        android:layout_height="36dp"
+        android:layout_marginStart="2dp"
+        android:background="@android:color/transparent"
+        android:src="@android:drawable/ic_menu_search"
+        android:contentDescription="Выбрать сохранённого игрока"
+        app:tint="#C9B9F5" />
+
     <!-- Выбор пола -->
 
     <RadioGroup
