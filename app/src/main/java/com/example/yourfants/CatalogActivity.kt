@@ -181,15 +181,10 @@ class CatalogActivity : AppCompatActivity() {
                         setTextColor(0xFFB9B2C9.toInt())
                     })
                 }
-                item.addView(Button(this).apply {
-                    text = "Редактировать"
-                    isAllCaps = false
-                    setOnClickListener { showCardEditor(packId, type, card, card.optString("id")) }
+                item.addView(actionButton("Редактировать") {
+                    showCardEditor(packId, type, card, card.optString("id"))
                 })
-                item.addView(Button(this).apply {
-                    text = "Удалить карточку"
-                    isAllCaps = false
-                    setOnClickListener {
+                item.addView(actionButton("Удалить карточку") {
                         AlertDialog.Builder(this@CatalogActivity)
                             .setMessage("Удалить эту карточку?")
                             .setNegativeButton("Отмена", null)
@@ -206,7 +201,6 @@ class CatalogActivity : AppCompatActivity() {
                                         Toast.makeText(this@CatalogActivity, it.message ?: "Не удалось удалить", Toast.LENGTH_LONG).show()
                                     }
                             }.show()
-                    }
                 })
                 content.addView(item, verticalParams())
             }
@@ -434,7 +428,7 @@ class CatalogActivity : AppCompatActivity() {
         JSONArray(value.lines().map { it.trim() }.filter { it.isNotBlank() })
 
     private fun normalize(value: String): String =
-        value.trim().replace(Regex("\\s+"), " ").lowercase()
+        SavedPlayersStore.normalize(value)
 
     private fun field(hintText: String, value: String, multiline: Boolean = false) =
         EditText(this).apply {
@@ -448,6 +442,20 @@ class CatalogActivity : AppCompatActivity() {
                 maxLines = 5
                 gravity = Gravity.TOP
         }
+        }
+
+    private fun actionButton(value: String, action: () -> Unit) =
+        Button(this).apply {
+            text = value
+            isAllCaps = false
+            textSize = 13f
+            setTextColor(0xFFE4D9FF.toInt())
+            background = android.graphics.drawable.GradientDrawable().apply {
+                setColor(0xFF29263D.toInt())
+                cornerRadius = dp(10).toFloat()
+                setStroke(dp(1), 0x806C4AA1.toInt())
+            }
+            setOnClickListener { action() }
         }
 
     private fun addText(value: String, size: Float, bold: Boolean) {
