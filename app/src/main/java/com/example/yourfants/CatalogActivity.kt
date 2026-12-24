@@ -262,6 +262,7 @@ class CatalogActivity : AppCompatActivity() {
         val form = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(16), dp(16), dp(16), dp(16))
+            setBackgroundColor(0xFF21183A.toInt())
         }
         val name = field("Название набора", existing?.optString("name").orEmpty())
         val description = field("Описание", existing?.optString("description").orEmpty())
@@ -328,11 +329,17 @@ class CatalogActivity : AppCompatActivity() {
             listOf("Карточка")
         }
         val typeSpinner = Spinner(this).apply {
-            adapter = ArrayAdapter(
+            adapter = object : ArrayAdapter<String>(
                 this@CatalogActivity,
                 android.R.layout.simple_spinner_item,
                 cardTypeLabels
-            ).also { it.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item) }
+            ) {
+                override fun getView(position: Int, convertView: View?, parent: android.view.ViewGroup): View =
+                    spinnerLabel(cardTypeLabels[position])
+
+                override fun getDropDownView(position: Int, convertView: View?, parent: android.view.ViewGroup): View =
+                    spinnerLabel(cardTypeLabels[position], dropdown = true)
+            }
             background = android.graphics.drawable.GradientDrawable().apply {
                 setColor(0xFF29263D.toInt())
                 cornerRadius = dp(10).toFloat()
@@ -352,7 +359,10 @@ class CatalogActivity : AppCompatActivity() {
 
         val dialog = AlertDialog.Builder(this)
             .setTitle(if (original == null) "Новая карточка" else "Редактировать карточку")
-            .setView(ScrollView(this).apply { addView(form) })
+            .setView(ScrollView(this).apply {
+                setBackgroundColor(0xFF21183A.toInt())
+                addView(form)
+            })
             .setNegativeButton("Отмена", null)
             .setPositiveButton("Сохранить", null)
             .create()
@@ -408,6 +418,16 @@ class CatalogActivity : AppCompatActivity() {
         dialog.show()
         styleDialog(dialog)
     }
+
+    private fun spinnerLabel(value: String, dropdown: Boolean = false): TextView =
+        TextView(this).apply {
+            text = value
+            textSize = 14f
+            setTextColor(0xFFEDE6FF.toInt())
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(12), dp(10), dp(12), dp(10))
+            if (dropdown) setBackgroundColor(0xFF29263D.toInt())
+        }
 
     private fun styleDialog(dialog: AlertDialog) {
         dialog.window?.setBackgroundDrawable(
