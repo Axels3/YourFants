@@ -55,6 +55,27 @@ class GameSetupActivity : AppCompatActivity() {
     private var switchPenalties: SwitchMaterial? = null
 
     private var isRestoring = false
+    private val categoryId: String get() = intent.getStringExtra("category_id") ?: "party"
+    private val gameId: String get() = intent.getStringExtra("game_id") ?: PackCatalogStore.GAME_ID
+    private fun settingKey(key: String) = "settings_${categoryId}_${gameId}_${key}"
+
+    private fun migrateLegacySettings() {
+        val keys = listOf("selected_sets", "board_size", "game_card_count",
+            "allow_pair_mm", "allow_pair_mf", "allow_pair_ff", "game_mode", "penalties_enabled")
+        val editor = sharedPreferences.edit()
+        keys.forEach { key ->
+            val scoped = settingKey(key)
+            if (!sharedPreferences.contains(scoped) && sharedPreferences.contains(key)) {
+                when (val value = sharedPreferences.all[key]) {
+                    is String -> editor.putString(scoped, value)
+                    is Int -> editor.putInt(scoped, value)
+                    is Boolean -> editor.putBoolean(scoped, value)
+                    is Set<*> -> editor.putStringSet(scoped, value.filterIsInstance<String>().toSet())
+                }
+            }
+        }
+        editor.apply()
+    }
 
     private val boardSizes = listOf(
         BoardSize(R.id.size3x3, 3, 3, 9),
@@ -71,9 +92,7 @@ class GameSetupActivity : AppCompatActivity() {
         R.id.setBravery,
         R.id.setOpen,
         R.id.setFlirt,
-        R.id.setAwkward,
-        R.id.setBigCompany,
-        R.id.setMixed
+        R.id.setAwkward
     )
 
     private data class BoardSize(
@@ -106,6 +125,10 @@ class GameSetupActivity : AppCompatActivity() {
             "YourFantsPrefs",
             MODE_PRIVATE
         )
+        migrateLegacySettings()
+        findViewById<View>(R.id.playerSetupSection).visibility = View.GONE
+        findViewById<CheckBox>(R.id.setBigCompany).visibility = View.GONE
+        findViewById<CheckBox>(R.id.setMixed).visibility = View.GONE
 
         playerList = findViewById(R.id.playerList)
         tvPlayerCount = findViewById(R.id.tvPlayerCount)
@@ -576,7 +599,7 @@ class GameSetupActivity : AppCompatActivity() {
     private fun getPenaltiesEnabled(): Boolean {
 
         return switchPenalties?.isChecked
-            ?: sharedPreferences.getBoolean("penalties_enabled", true)
+            ?: sharedPreferences.getBoolean(settingKey("penalties_enabled"), true)
     }
 
     private fun refreshCustomPackCheckBoxes(selectedIds: Set<String>) {
@@ -585,7 +608,7 @@ class GameSetupActivity : AppCompatActivity() {
         customSetCheckBoxes.clear()
 
         PackCatalogStore.list(this)
-            .filter { it.origin != PackOrigin.BUILT_IN }
+            .filter { it.origin != PackOrigin.BUILT_IN && it.categoryId == categoryId && it.gameId == gameId }
             .forEach { pack ->
                 val checkBox = CheckBox(this).apply {
                     text = pack.name
@@ -734,31 +757,31 @@ class GameSetupActivity : AppCompatActivity() {
             }
 
             putStringSet(
-                "selected_sets",
+                settingKey("selected_sets"),
                 getSelectedSets().toSet()
             )
 
             putInt(
-                "board_size",
+                settingKey("board_size"),
                 boardSizeGroup.checkedRadioButtonId
             )
 
             // Общее количество карточек в партии.
             putInt(
-                "game_card_count",
+                settingKey("game_card_count"),
                 etGameCardCount.text.toString().toIntOrNull() ?: 1
             )
 
             // Допустимые пары.
-            putBoolean("allow_pair_mm", switchPairMM.isChecked)
-            putBoolean("allow_pair_mf", switchPairMF.isChecked)
-            putBoolean("allow_pair_ff", switchPairFF.isChecked)
+            putBoolean(settingKey("allow_pair_mm"), switchPairMM.isChecked)
+            putBoolean(settingKey("allow_pair_mf"), switchPairMF.isChecked)
+            putBoolean(settingKey("allow_pair_ff"), switchPairFF.isChecked)
 
             // Режим игры.
             putString("game_mode", getSelectedGameMode())
 
             // Настройка штрафов.
-            putBoolean("penalties_enabled", getPenaltiesEnabled())
+            putBoolean(settingKey("penalties_enabled"), getPenaltiesEnabled())
         }
     }
 
@@ -788,7 +811,7 @@ class GameSetupActivity : AppCompatActivity() {
         }
 
         val savedSets = sharedPreferences.getStringSet(
-            "selected_sets",
+            settingKey("selected_sets"),
             null
         )
 
@@ -805,7 +828,7 @@ class GameSetupActivity : AppCompatActivity() {
         }
 
         val savedBoardSize = sharedPreferences.getInt(
-            "board_size",
+            settingKey("board_size"),
             R.id.size5x3
         )
 
@@ -817,7 +840,7 @@ class GameSetupActivity : AppCompatActivity() {
 
         // Восстановление количества карточек.
         val savedCardCount = sharedPreferences.getInt(
-            "game_card_count",
+            settingKey("game_card_count"),
             30
         )
 
@@ -825,16 +848,16 @@ class GameSetupActivity : AppCompatActivity() {
 
         // Восстановление допустимых пар.
         switchPairMM.isChecked =
-            sharedPreferences.getBoolean("allow_pair_mm", false)
+            sharedPreferences.getBoolean(settingKey("allow_pair_mm"), false)
 
         switchPairMF.isChecked =
-            sharedPreferences.getBoolean("allow_pair_mf", true)
+            sharedPreferences.getBoolean(settingKey("allow_pair_mf"), true)
 
         switchPairFF.isChecked =
-            sharedPreferences.getBoolean("allow_pair_ff", false)
+            sharedPreferences.getBoolean(settingKey("allow_pair_ff"), false)
 
         // Восстановление режима игры.
-        when (sharedPreferences.getString("game_mode", "both")) {
+        when (sharedPreferences.getString(settingKey("game_mode"), "both")) {
 
             "truth" -> gameModeGroup.check(R.id.modeTruth)
 
@@ -845,7 +868,7 @@ class GameSetupActivity : AppCompatActivity() {
 
         // Восстановление настройки штрафов.
         switchPenalties?.isChecked =
-            sharedPreferences.getBoolean("penalties_enabled", true)
+            sharedPreferences.getBoolean(settingKey("penalties_enabled"), true)
 
         updatePlayerCount()
 
@@ -855,7 +878,14 @@ class GameSetupActivity : AppCompatActivity() {
     // Передача настроек следующему экрану.
     private fun startGame() {
 
-        // Проверка обязательного выбора пола будет добавлена отдельным этапом.
+        // Дополнительная защита: пол обязателен для каждого выбранного игрока.
+        for (i in 0 until playerList.childCount) {
+            val row = playerList.getChildAt(i)
+            if (row.findViewById<RadioGroup>(R.id.genderGroup).checkedRadioButtonId == -1) {
+                Toast.makeText(this, "Вернись к списку игроков и укажи пол игрока №${i + 1}", Toast.LENGTH_LONG).show()
+                return
+            }
+        }
         val availableCards = getAvailableCardCount()
 
         updateAvailableBoardSizes()
@@ -937,6 +967,8 @@ class GameSetupActivity : AppCompatActivity() {
             putStringArrayListExtra("players", players)
             putStringArrayListExtra("genders", genders)
             putStringArrayListExtra("selected_sets", selectedSets)
+            putExtra("category_id", categoryId)
+            putExtra("game_id", gameId)
 
             // Размер отображаемого игрового поля.
             putExtra("board_columns", selectedSize.columns)

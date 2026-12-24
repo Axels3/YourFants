@@ -35,7 +35,7 @@
                     android:layout_height="match_parent"
                     android:layout_centerInParent="true"
                     android:gravity="center"
-                    android:text="НОВАЯ ИГРА"
+                    android:text="ПРАВДА ИЛИ ДЕЙСТВИЕ"
                     android:textColor="#BDB0E8"
                     android:textSize="11sp"
                     android:letterSpacing="0.2"
@@ -68,7 +68,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="7dp"
-                android:text="Собираем компанию"
+                android:text="Настрой вечеринку"
                 android:textColor="#FFFFFF"
                 android:textSize="28sp"
                 android:textStyle="bold"/>
@@ -77,9 +77,15 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="7dp"
-                android:text="Настрой игроков и выбери, во что играем."
+                android:text="Выбери наборы и параметры игры."
                 android:textColor="#9993AA"
                 android:textSize="14sp"/>
+
+            <LinearLayout
+                android:id="@+id/playerSetupSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
 
             <!-- Игроки -->
 
@@ -151,6 +157,8 @@
                 android:text="Пол обязателен."
                 android:textColor="#777185"
                 android:textSize="11sp"/>
+
+            </LinearLayout>
 
             <!-- Режим игры -->
 
@@ -390,26 +398,6 @@
                     android:layout_height="48dp"
                     android:layout_columnWeight="1"
                     android:text="Пикантные"
-                    android:textColor="#E4D9FF"
-                    android:buttonTint="#B69AFB"
-                    android:textSize="12sp"/>
-
-                <CheckBox
-                    android:id="@+id/setBigCompany"
-                    android:layout_width="0dp"
-                    android:layout_height="48dp"
-                    android:layout_columnWeight="1"
-                    android:text="Крокодил"
-                    android:textColor="#E4D9FF"
-                    android:buttonTint="#B69AFB"
-                    android:textSize="12sp"/>
-
-                <CheckBox
-                    android:id="@+id/setMixed"
-                    android:layout_width="0dp"
-                    android:layout_height="48dp"
-                    android:layout_columnWeight="1"
-                    android:text="Табу"
                     android:textColor="#E4D9FF"
                     android:buttonTint="#B69AFB"
                     android:textSize="12sp"/>

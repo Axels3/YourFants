@@ -42,7 +42,7 @@ class MainActivity : AppCompatActivity() {
         val session = GameSessionStore.load(this)
 
         if (session == null) {
-            startActivity(Intent(this, GameSetupActivity::class.java))
+            startActivity(Intent(this, PlayerSetupActivity::class.java).putExtra("category_id", "party"))
             return
         }
 
