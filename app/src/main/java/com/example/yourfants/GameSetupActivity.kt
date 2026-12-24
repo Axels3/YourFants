@@ -24,7 +24,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.content.edit
 import com.google.android.material.switchmaterial.SwitchMaterial
-
+import android.widget.ScrollView
 class GameSetupActivity : AppCompatActivity() {
 
     private lateinit var playerList: LinearLayout
@@ -973,6 +973,9 @@ class GameSetupActivity : AppCompatActivity() {
         }
         super.onPause()
         saveState()
+    }
+    private fun dp(value: Int): Int {
+        return (value * resources.displayMetrics.density).toInt()
     }
 }
 

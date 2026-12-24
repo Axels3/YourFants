@@ -11,7 +11,7 @@ class CardTargetRulesTest {
 
         assertEquals(listOf(1), CardTargetRules.partnerCandidates(0, genders, true, false, false))
         assertEquals(listOf(2, 3), CardTargetRules.partnerCandidates(0, genders, false, true, false))
-        assertEquals(listOf(2, 3), CardTargetRules.partnerCandidates(2, genders, false, true, false))
+        assertEquals(listOf(0, 1), CardTargetRules.partnerCandidates(2, genders, false, true, false))
         assertTrue(CardTargetRules.partnerCandidates(8, genders, true, true, true).isEmpty())
     }
 
