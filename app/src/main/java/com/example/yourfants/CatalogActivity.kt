@@ -137,8 +137,26 @@ class CatalogActivity : AppCompatActivity() {
             addText("Пока нет наборов. Создай новый или импортируй его из файла.", 13f, false)
         }
         packs.forEach { pack ->
-            addButton(pack.name) { renderPack(pack.id) }
-            addButton("Удалить набор: " + pack.name) { confirmDeletePack(pack.id, pack.name) }
+            val row = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+            }
+            row.addView(actionButton(pack.name) { renderPack(pack.id) },
+                LinearLayout.LayoutParams(0, dp(52), 1f).apply { marginEnd = dp(8) })
+            row.addView(Button(this).apply {
+                text = "×"
+                textSize = 23f
+                isAllCaps = false
+                setTextColor(0xFFFFB8C2.toInt())
+                background = android.graphics.drawable.GradientDrawable().apply {
+                    setColor(0xFF29263D.toInt())
+                    cornerRadius = dp(12).toFloat()
+                    setStroke(dp(1), 0x80B85B78.toInt())
+                }
+                contentDescription = "Удалить набор " + pack.name
+                setOnClickListener { confirmDeletePack(pack.id, pack.name) }
+            }, LinearLayout.LayoutParams(dp(52), dp(52)))
+            content.addView(row, verticalParams())
         }
     }
 
@@ -227,14 +245,16 @@ class CatalogActivity : AppCompatActivity() {
     }
 
     private fun confirmDeletePack(packId: String, packName: String) {
-        AlertDialog.Builder(this)
+        val dialog = AlertDialog.Builder(this)
             .setMessage("Удалить набор «" + packName + "»?")
             .setNegativeButton("Отмена", null)
             .setPositiveButton("Удалить") { _, _ ->
                 PackCatalogStore.deletePack(this, packId)
                 Toast.makeText(this, "Набор удалён", Toast.LENGTH_SHORT).show()
                 renderPackList()
-            }.show()
+            }.create()
+        dialog.show()
+        styleDialog(dialog)
     }
 
     private fun showPackEditor(packId: String?) {
@@ -282,6 +302,7 @@ class CatalogActivity : AppCompatActivity() {
             }
         }
         dialog.show()
+        styleDialog(dialog)
     }
 
     private fun showCardEditor(
@@ -294,6 +315,7 @@ class CatalogActivity : AppCompatActivity() {
         val form = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(16), dp(16), dp(16), dp(16))
+            setBackgroundColor(0xFF21183A.toInt())
         }
         val cardTypes = if (selectedGameId == PackCatalogStore.GAME_ID) {
             listOf("action", "truth", "penalty")
@@ -308,9 +330,15 @@ class CatalogActivity : AppCompatActivity() {
         val typeSpinner = Spinner(this).apply {
             adapter = ArrayAdapter(
                 this@CatalogActivity,
-                android.R.layout.simple_spinner_dropdown_item,
+                android.R.layout.simple_spinner_item,
                 cardTypeLabels
-            )
+            ).also { it.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item) }
+            background = android.graphics.drawable.GradientDrawable().apply {
+                setColor(0xFF29263D.toInt())
+                cornerRadius = dp(10).toFloat()
+                setStroke(dp(1), 0x806C4AA1.toInt())
+            }
+            setPadding(dp(12), dp(8), dp(12), dp(8))
             setSelection(cardTypes.indexOf(type).coerceAtLeast(0))
             visibility = if (cardTypes.size == 1) View.GONE else View.VISIBLE
         }
@@ -378,6 +406,26 @@ class CatalogActivity : AppCompatActivity() {
             }
         }
         dialog.show()
+        styleDialog(dialog)
+    }
+
+    private fun styleDialog(dialog: AlertDialog) {
+        dialog.window?.setBackgroundDrawable(
+            android.graphics.drawable.GradientDrawable().apply {
+                setColor(0xFF21183A.toInt())
+                cornerRadius = dp(20).toFloat()
+                setStroke(dp(1), 0x806C4AA1.toInt())
+            }
+        )
+        dialog.findViewById<TextView>(androidx.appcompat.R.id.alertTitle)
+            ?.setTextColor(0xFFEDE6FF.toInt())
+        dialog.findViewById<TextView>(android.R.id.message)
+            ?.setTextColor(0xFFD0C7E5.toInt())
+        listOf(
+            AlertDialog.BUTTON_POSITIVE,
+            AlertDialog.BUTTON_NEGATIVE,
+            AlertDialog.BUTTON_NEUTRAL
+        ).forEach { dialog.getButton(it)?.setTextColor(0xFFC9B5FF.toInt()) }
     }
 
     private fun importSelectedFile(uri: Uri) {
@@ -445,13 +493,19 @@ class CatalogActivity : AppCompatActivity() {
             hint = hintText
             setText(value)
             textSize = 14f
-            setTextColor(android.graphics.Color.WHITE)
-            setHintTextColor(0xFF9993AA.toInt())
+            setTextColor(0xFFEDE6FF.toInt())
+            setHintTextColor(0xFFAAA0C2.toInt())
+            background = android.graphics.drawable.GradientDrawable().apply {
+                setColor(0xFF29263D.toInt())
+                cornerRadius = dp(10).toFloat()
+                setStroke(dp(1), 0x806C4AA1.toInt())
+            }
+            setPadding(dp(12), dp(10), dp(12), dp(10))
             if (multiline) {
                 minLines = 2
                 maxLines = 5
                 gravity = Gravity.TOP
-        }
+            }
         }
 
     private fun actionButton(value: String, action: () -> Unit) =
