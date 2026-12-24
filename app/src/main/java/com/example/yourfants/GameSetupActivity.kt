@@ -855,15 +855,7 @@ class GameSetupActivity : AppCompatActivity() {
     // Передача настроек следующему экрану.
     private fun startGame() {
 
-        val hasSelectedGender = (0 until playerList.childCount).any { index ->
-            val group = playerList.getChildAt(index).findViewById<RadioGroup>(R.id.genderGroup)
-            group.checkedRadioButtonId == R.id.maleOption || group.checkedRadioButtonId == R.id.femaleOption
-        }
-        if (!hasSelectedGender) {
-            Toast.makeText(this, "Укажи пол хотя бы одного игрока", Toast.LENGTH_SHORT).show()
-            return
-        }
-
+        // Проверка обязательного выбора пола будет добавлена отдельным этапом.
         val availableCards = getAvailableCardCount()
 
         updateAvailableBoardSizes()
