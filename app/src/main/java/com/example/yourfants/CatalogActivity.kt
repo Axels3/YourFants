@@ -375,6 +375,9 @@ class CatalogActivity : AppCompatActivity() {
         }
 
         val addParameterButton = actionButton("＋ Добавить параметр") {}
+        if (addedFields.size == extraFields.size) {
+            addParameterButton.visibility = View.GONE
+        }
         form.addView(addParameterButton)
 
         // Повторное нажатие «+» не предлагает уже выбранные параметры.
