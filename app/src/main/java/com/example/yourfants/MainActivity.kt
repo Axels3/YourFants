@@ -59,6 +59,7 @@ class MainActivity : AppCompatActivity() {
             .setTitle("Сохранённая игра")
             .setMessage(message)
             .setNegativeButton("Новая игра") { _, _ ->
+                GameSessionStore.clear(this)
                 startActivity(Intent(this, GameSetupActivity::class.java))
             }
             .setNeutralButton("Отмена", null)
@@ -73,6 +74,22 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        dialog.show()
+        val shownDialog = dialog.show()
+        shownDialog.window?.setBackgroundDrawable(
+            android.graphics.drawable.GradientDrawable().apply {
+                setColor(0xFF21183A.toInt())
+                cornerRadius = 24f
+                setStroke(1, 0x806C4AA1.toInt())
+            }
+        )
+        shownDialog.findViewById<android.widget.TextView>(androidx.appcompat.R.id.alertTitle)
+            ?.setTextColor(0xFFEDE6FF.toInt())
+        shownDialog.findViewById<android.widget.TextView>(android.R.id.message)
+            ?.setTextColor(0xFFD0C7E5.toInt())
+        listOf(
+            androidx.appcompat.app.AlertDialog.BUTTON_POSITIVE,
+            androidx.appcompat.app.AlertDialog.BUTTON_NEGATIVE,
+            androidx.appcompat.app.AlertDialog.BUTTON_NEUTRAL
+        ).forEach { shownDialog.getButton(it)?.setTextColor(0xFFC9B5FF.toInt()) }
     }
 }
