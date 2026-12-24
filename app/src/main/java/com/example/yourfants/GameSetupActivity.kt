@@ -496,14 +496,17 @@ class GameSetupActivity : AppCompatActivity() {
                 setBackgroundColor(android.graphics.Color.TRANSPARENT)
                 setColorFilter(0xFFB9A5E8.toInt())
                 setOnClickListener {
-                    AlertDialog.Builder(this@GameSetupActivity)
+                    val confirmDialog = AlertDialog.Builder(this@GameSetupActivity)
                         .setMessage("Удалить «" + saved.name + "» из сохранённого списка?")
                         .setNegativeButton("Отмена", null)
                         .setPositiveButton("Удалить") { _, _ ->
                             SavedPlayersStore.delete(this@GameSetupActivity, saved)
                             dialog.dismiss()
                             showSavedPlayers(nameField, genderGroup)
-                        }.show()
+                        }
+                        .create()
+                    confirmDialog.show()
+                    styleDialog(confirmDialog)
                 }
             }
             item.addView(choose)
