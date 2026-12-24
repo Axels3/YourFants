@@ -41,8 +41,8 @@ object PackCatalogStore {
         BuiltInPack(R.id.setOpen.toString(), "Застольные", "table.json"),
         BuiltInPack(R.id.setFlirt.toString(), "Компания", "company.json"),
         BuiltInPack(R.id.setAwkward.toString(), "Пикантные", "spicy.json"),
-        BuiltInPack(R.id.setBigCompany.toString(), "Крокодил", "crocodile.json"),
-        BuiltInPack(R.id.setMixed.toString(), "Табу", "taboo.json")
+        BuiltInPack("builtin_crocodile", "Крокодил", "crocodile.json"),
+        BuiltInPack("builtin_taboo", "Табу", "taboo.json")
     )
 
     fun list(context: Context): List<CardPackInfo> {
