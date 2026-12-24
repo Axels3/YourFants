@@ -90,10 +90,10 @@ class CatalogActivity : AppCompatActivity() {
         selectedGameId = ""
         createRoot(if (selectedCategoryId == "party") "Вечеринка" else "Игры")
         if (selectedCategoryId == "party") {
-            addButton("Правда или действие") {
-                selectedGameId = PackCatalogStore.GAME_ID
-                renderPackList()
-            }
+            // «Вечеринка» — самостоятельная игра, без промежуточного выбора.
+            selectedGameId = PackCatalogStore.GAME_ID
+            renderPackList()
+            return
         } else {
             listOf(
                 "crocodile" to "Крокодил",
@@ -113,7 +113,7 @@ class CatalogActivity : AppCompatActivity() {
         currentScreen = "packs"
         openedPackId = null
         val title = when (selectedCategoryId) {
-            "party" -> "Наборы «Правда или действие»"
+            "party" -> "Наборы «Вечеринка»"
             "games" -> when (selectedGameId) {
                 "crocodile" -> "Крокодил"
                 "picture" -> "Пикчер"
