@@ -468,7 +468,10 @@ class GameSetupActivity : AppCompatActivity() {
         }
         val dialog = AlertDialog.Builder(this)
             .setTitle("Сохранённые игроки")
-            .setView(ScrollView(this).apply { addView(rows) })
+            .setView(ScrollView(this).apply {
+                setBackgroundColor(0xFF21183A.toInt())
+                addView(rows)
+            })
             .setNegativeButton("Закрыть", null)
             .create()
 
@@ -514,6 +517,26 @@ class GameSetupActivity : AppCompatActivity() {
             rows.addView(item)
         }
         dialog.show()
+        styleDialog(dialog)
+    }
+
+    private fun styleDialog(dialog: AlertDialog) {
+        dialog.window?.setBackgroundDrawable(
+            android.graphics.drawable.GradientDrawable().apply {
+                setColor(0xFF21183A.toInt())
+                cornerRadius = dp(20).toFloat()
+                setStroke(dp(1), 0x806C4AA1.toInt())
+            }
+        )
+        dialog.findViewById<TextView>(androidx.appcompat.R.id.alertTitle)
+            ?.setTextColor(0xFFEDE6FF.toInt())
+        dialog.findViewById<TextView>(android.R.id.message)
+            ?.setTextColor(0xFFD0C7E5.toInt())
+        listOf(
+            AlertDialog.BUTTON_POSITIVE,
+            AlertDialog.BUTTON_NEGATIVE,
+            AlertDialog.BUTTON_NEUTRAL
+        ).forEach { dialog.getButton(it)?.setTextColor(0xFFC9B5FF.toInt()) }
     }
 
     private fun updatePlayerNumbers() {
