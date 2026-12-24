@@ -350,12 +350,61 @@ class CatalogActivity : AppCompatActivity() {
             visibility = if (cardTypes.size == 1) View.GONE else View.VISIBLE
         }
         val text = field("Текст карточки", original?.optString("text").orEmpty(), true)
-        val description = field("Описание", original?.optString("description").orEmpty(), true)
-        val forbidden = field("Запрещённые слова (каждое с новой строки)", readArray(original, "forbidden"), true)
-        val required = field("Обязательные слова (каждое с новой строки)", readArray(original, "required"), true)
-        val note = field("Примечание", original?.optString("note").orEmpty(), true)
         form.addView(typeSpinner)
-        listOf(text, description, forbidden, required, note).forEach { form.addView(it) }
+        form.addView(text)
+
+        val extraFields = linkedMapOf(
+            "description" to ("Описание" to field("Описание", original?.optString("description").orEmpty(), true)),
+            "forbidden" to ("Запрещённые слова" to field(
+                "Запрещённые слова (каждое с новой строки)", readArray(original, "forbidden"), true
+            )),
+            "required" to ("Обязательные слова" to field(
+                "Обязательные слова (каждое с новой строки)", readArray(original, "required"), true
+            )),
+            "note" to ("Примечание" to field("Примечание", original?.optString("note").orEmpty(), true))
+        )
+        val addedFields = linkedSetOf<String>()
+
+        // Старые заполненные параметры сразу отображаются. Пустые JSON-поля
+        // не считаются добавленными; пробелы по краям не учитываются.
+        extraFields.forEach { (key, entry) ->
+            if (entry.second.text.toString().trim().isNotEmpty()) {
+                addedFields.add(key)
+                form.addView(entry.second)
+            }
+        }
+
+        val addParameterButton = actionButton("＋ Добавить параметр") {}
+        form.addView(addParameterButton)
+
+        // Повторное нажатие «+» не предлагает уже выбранные параметры.
+        // Если пользователь очистил поле, оно остаётся в форме этой сессии,
+        // но после сохранения пустое значение не будет отображаться при новом открытии.
+        addParameterButton.setOnClickListener {
+            val available = extraFields.keys.filterNot { addedFields.contains(it) }
+            if (available.isEmpty()) {
+                Toast.makeText(this, "Все дополнительные параметры уже добавлены", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+            val labels = available.map { extraFields.getValue(it).first }.toTypedArray()
+            val picker = AlertDialog.Builder(this)
+                .setTitle("Дополнительные параметры")
+                .setItems(labels) { _, which ->
+                    val key = available[which]
+                    if (addedFields.add(key)) {
+                        val input = extraFields.getValue(key).second
+                        val buttonIndex = form.indexOfChild(addParameterButton)
+                        form.addView(input, buttonIndex)
+                        if (addedFields.size == extraFields.size) {
+                            addParameterButton.visibility = View.GONE
+                        }
+                    }
+                }
+                .setNegativeButton("Отмена", null)
+                .create()
+            picker.show()
+            styleDialog(picker)
+        }
 
         val dialog = AlertDialog.Builder(this)
             .setTitle(if (original == null) "Новая карточка" else "Редактировать карточку")
@@ -374,7 +423,6 @@ class CatalogActivity : AppCompatActivity() {
                     return@setOnClickListener
                 }
                 val newType = cardTypes[typeSpinner.selectedItemPosition]
-                val section = readSection(pack, newType)
                 val duplicate = cardTypes.any { sectionId ->
                     val cards = readSection(pack, sectionId)
                     (0 until cards.length()).any { index ->
@@ -391,10 +439,10 @@ class CatalogActivity : AppCompatActivity() {
                 val card = JSONObject().apply {
                     put("id", originalId ?: java.util.UUID.randomUUID().toString())
                     put("text", cardText)
-                    put("description", description.text.toString().trim())
-                    put("forbidden", lines(forbidden.text.toString()))
-                    put("required", lines(required.text.toString()))
-                    put("note", note.text.toString().trim())
+                    put("description", extraFields.getValue("description").second.text.toString().trim())
+                    put("forbidden", lines(extraFields.getValue("forbidden").second.text.toString()))
+                    put("required", lines(extraFields.getValue("required").second.text.toString()))
+                    put("note", extraFields.getValue("note").second.text.toString().trim())
                 }
 
                 val oldType = type
@@ -403,6 +451,7 @@ class CatalogActivity : AppCompatActivity() {
                     removeCard(oldSection, originalId)
                     if (oldType != newType) replaceSection(pack, oldType, oldSection)
                 }
+                val section = readSection(pack, newType)
                 section.put(card)
                 replaceSection(pack, newType, section)
 
