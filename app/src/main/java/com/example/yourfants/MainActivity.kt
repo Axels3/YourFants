@@ -30,6 +30,12 @@ class MainActivity : AppCompatActivity() {
         ).setOnClickListener {
             openGameOrSetup()
         }
+
+        findViewById<com.google.android.material.card.MaterialCardView>(
+            R.id.btnGameEditor
+        ).setOnClickListener {
+            startActivity(Intent(this, CatalogActivity::class.java))
+        }
     }
 
     private fun openGameOrSetup() {
