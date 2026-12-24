@@ -36,15 +36,6 @@ class GameSetupActivity : AppCompatActivity() {
     private lateinit var setsGrid: GridLayout
     private val customSetCheckBoxes = mutableListOf<CheckBox>()
 
-    private val catalogLauncher = registerForActivityResult(
-        androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult()
-    ) {
-        refreshCustomPackCheckBoxes(getSelectedSets().toSet())
-        setupCustomSetListeners()
-        updateAvailableBoardSizes()
-        saveState()
-    }
-
     // Количество карточек в игре.
     private lateinit var etGameCardCount: EditText
     private lateinit var btnDecreaseCards: View
@@ -170,9 +161,6 @@ class GameSetupActivity : AppCompatActivity() {
         }
         setupCustomSetListeners()
 
-        findViewById<View>(R.id.btnAddGame).setOnClickListener {
-            catalogLauncher.launch(Intent(this, CatalogActivity::class.java))
-        }
         // Изменение размера поля.
         boardSizeGroup.setOnCheckedChangeListener { _, _ ->
             updateGameCardCountLimit(getAvailableCardCount())
