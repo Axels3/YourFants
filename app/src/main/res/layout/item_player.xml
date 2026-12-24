@@ -44,7 +44,7 @@
         android:layout_height="36dp"
         android:layout_marginStart="2dp"
         android:background="@android:color/transparent"
-        android:src="@android:drawable/ic_menu_search"
+        android:src="@android:drawable/arrow_down_float"
         android:contentDescription="Выбрать сохранённого игрока"
         app:tint="#C9B9F5" />
 
