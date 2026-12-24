@@ -127,8 +127,6 @@ class GameSetupActivity : AppCompatActivity() {
         )
         migrateLegacySettings()
         findViewById<View>(R.id.playerSetupSection).visibility = View.GONE
-        findViewById<CheckBox>(R.id.setBigCompany).visibility = View.GONE
-        findViewById<CheckBox>(R.id.setMixed).visibility = View.GONE
 
         playerList = findViewById(R.id.playerList)
         tvPlayerCount = findViewById(R.id.tvPlayerCount)
