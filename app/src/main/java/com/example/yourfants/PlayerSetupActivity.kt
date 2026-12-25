@@ -25,7 +25,7 @@ class PlayerSetupActivity : AppCompatActivity() {
     private var restoring = false
     private val isFamilyGameMode: Boolean
         get() = intent.getStringExtra("category_id") == "games" &&
-            intent.getStringExtra("game_id") in setOf("crocodile", "elias", "equivoki")
+            intent.getStringExtra("game_id").orEmpty() in setOf("crocodile", "elias", "equivoki")
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

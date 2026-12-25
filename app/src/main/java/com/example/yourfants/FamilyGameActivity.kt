@@ -215,6 +215,11 @@ class FamilyGameActivity : AppCompatActivity() {
             launchPendingTask()
             return
         }
+        val previousPendingKey = "${gameId}_${pendingCardId.orEmpty()}"
+        getSharedPreferences("FamilyTaskState", MODE_PRIVATE).edit().remove(previousPendingKey).apply()
+        getSharedPreferences("FamilyTaskState", MODE_PRIVATE).edit()
+            .remove("${gameId}_${task.id}").apply()
+
         pendingCardId = task.id
         val sourcePackId = task.id.substringBefore("::")
         val alternatives = allDeck
