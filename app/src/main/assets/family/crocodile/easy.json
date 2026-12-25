@@ -3,30 +3,130 @@
   "level": 1,
   "title": "Крокодил — уровень 1",
   "cards": [
-    {"id":"crocodile_easy_001","text":"Канатоходец"},
-    {"id":"crocodile_easy_002","text":"Домовой"},
-    {"id":"crocodile_easy_003","text":"Балерина"},
-    {"id":"crocodile_easy_004","text":"Рыбак"},
-    {"id":"crocodile_easy_005","text":"Свадебный фотограф"},
-    {"id":"crocodile_easy_006","text":"Сёрфер"},
-    {"id":"crocodile_easy_007","text":"Гадалка"},
-    {"id":"crocodile_easy_008","text":"Дирижёр"},
-    {"id":"crocodile_easy_009","text":"Доярка"},
-    {"id":"crocodile_easy_010","text":"Парашютист"},
-    {"id":"crocodile_easy_011","text":"Стоматолог"},
-    {"id":"crocodile_easy_012","text":"Фокусник"},
-    {"id":"crocodile_easy_013","text":"Дрессировщик"},
-    {"id":"crocodile_easy_014","text":"Сапёр"},
-    {"id":"crocodile_easy_015","text":"Дворник"},
-    {"id":"crocodile_easy_016","text":"Прачка"},
-    {"id":"crocodile_easy_017","text":"Шахматист"},
-    {"id":"crocodile_easy_018","text":"Охотник"},
-    {"id":"crocodile_easy_019","text":"Клоун"},
-    {"id":"crocodile_easy_020","text":"Тамада"},
-    {"id":"crocodile_easy_021","text":"Космонавт"},
-    {"id":"crocodile_easy_022","text":"Фехтовальщик"},
-    {"id":"crocodile_easy_023","text":"Пчеловод"},
-    {"id":"crocodile_easy_024","text":"Официант"},
-    {"id":"crocodile_easy_025","text":"Сноубордист"}
+    {
+      "id": "crocodile_easy_001",
+      "text": "Канатоходец",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_easy_002",
+      "text": "Домовой",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_easy_003",
+      "text": "Балерина",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_easy_004",
+      "text": "Рыбак",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_easy_005",
+      "text": "Свадебный фотограф",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_easy_006",
+      "text": "Сёрфер",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_easy_007",
+      "text": "Гадалка",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_easy_008",
+      "text": "Дирижёр",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_easy_009",
+      "text": "Доярка",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_easy_010",
+      "text": "Парашютист",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_easy_011",
+      "text": "Стоматолог",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_easy_012",
+      "text": "Фокусник",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_easy_013",
+      "text": "Дрессировщик",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_easy_014",
+      "text": "Сапёр",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_easy_015",
+      "text": "Дворник",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_easy_016",
+      "text": "Прачка",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_easy_017",
+      "text": "Шахматист",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_easy_018",
+      "text": "Охотник",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_easy_019",
+      "text": "Клоун",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_easy_020",
+      "text": "Тамада",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_easy_021",
+      "text": "Космонавт",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_easy_022",
+      "text": "Фехтовальщик",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_easy_023",
+      "text": "Пчеловод",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_easy_024",
+      "text": "Официант",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_easy_025",
+      "text": "Сноубордист",
+      "instruction": "Объясни без слов"
+    }
   ]
 }
