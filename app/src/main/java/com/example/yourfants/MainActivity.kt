@@ -32,6 +32,12 @@ class MainActivity : AppCompatActivity() {
         }
 
         findViewById<com.google.android.material.card.MaterialCardView>(
+            R.id.btnBreak
+        ).setOnClickListener {
+            startActivity(Intent(this, GameSelectionActivity::class.java))
+        }
+
+        findViewById<com.google.android.material.card.MaterialCardView>(
             R.id.btnGameEditor
         ).setOnClickListener {
             startActivity(Intent(this, CatalogActivity::class.java))
