@@ -117,7 +117,7 @@ class FamilyGameResultsActivity : AppCompatActivity() {
             cardElevation = 0f
             setCardBackgroundColor(0xFF29263D.toInt())
             strokeWidth = dp(1)
-            strokeColor = 0x55C7B5FF
+            strokeColor = 0x55C7B5FF.toInt()
             addView(content, ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT
