@@ -1,0 +1,209 @@
+{
+  "format_version": 1,
+  "game_id": "equivoki",
+  "category_id": "games",
+  "name": "Простые слова и фразы",
+  "description": "Знакомые предметы, явления и ситуации.",
+  "cards": [
+    {
+      "id": "builtin_family_equivoki_simple_01",
+      "text": "Самолёт",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_simple_02",
+      "text": "Кофемолка",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_simple_03",
+      "text": "Зонт",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_simple_04",
+      "text": "Пылесос",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_simple_05",
+      "text": "Бабочка",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_simple_06",
+      "text": "Пельмени",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_simple_07",
+      "text": "Карусель",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_simple_08",
+      "text": "Будильник",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_simple_09",
+      "text": "Подводная лодка",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_simple_10",
+      "text": "Свадебный торт",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_simple_11",
+      "text": "Дорожный знак",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_simple_12",
+      "text": "Пиратский корабль",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_simple_13",
+      "text": "Сломанный лифт",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_simple_14",
+      "text": "Кот в коробке",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_simple_15",
+      "text": "Ледяная горка",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_simple_16",
+      "text": "Почтовый голубь",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_simple_17",
+      "text": "Солнечное затмение",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_simple_18",
+      "text": "Чемодан без ручки",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_simple_19",
+      "text": "Резиновая уточка",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_simple_20",
+      "text": "Потерянный носок",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_simple_21",
+      "text": "Кофе с молоком",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_simple_22",
+      "text": "Пожарная лестница",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_simple_23",
+      "text": "Капитан дальнего плавания",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_simple_24",
+      "text": "Очередь в поликлинике",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_simple_25",
+      "text": "Последний автобус",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    }
+  ]
+}
