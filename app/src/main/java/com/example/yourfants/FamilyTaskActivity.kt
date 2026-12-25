@@ -35,7 +35,6 @@ class FamilyTaskActivity : AppCompatActivity() {
     private lateinit var tvForbiddenLabel: TextView
     private lateinit var tvRequiredLabel: TextView
     private lateinit var tvVariant: TextView
-    private lateinit var tvSwipeHint: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -73,7 +72,6 @@ class FamilyTaskActivity : AppCompatActivity() {
         tvForbiddenLabel = findViewById(R.id.tvForbiddenLabel)
         tvRequiredLabel = findViewById(R.id.tvRequiredLabel)
         tvVariant = findViewById(R.id.tvVariantIndicator)
-        tvSwipeHint = findViewById(R.id.tvSwipeHint)
         findViewById<View>(R.id.btnBack).setOnClickListener { finish() }
         findViewById<View>(R.id.btnGuessed).setOnClickListener { finishWithOutcome(OUTCOME_GUESSED) }
         findViewById<View>(R.id.btnSkip).setOnClickListener { finishWithOutcome(OUTCOME_SKIP) }
@@ -111,7 +109,6 @@ class FamilyTaskActivity : AppCompatActivity() {
         tvRequired.visibility = if (required.isBlank()) View.GONE else View.VISIBLE
         tvRequiredLabel.visibility = if (required.isBlank()) View.GONE else View.VISIBLE
         tvVariant.text = "Вариант ${currentIndex + 1} из ${taskIds.size}"
-        tvSwipeHint.visibility = if (taskIds.size > 1) View.VISIBLE else View.GONE
     }
 
     private fun persistIndex() {
