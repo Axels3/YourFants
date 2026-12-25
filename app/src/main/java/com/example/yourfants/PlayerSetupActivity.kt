@@ -23,8 +23,9 @@ class PlayerSetupActivity : AppCompatActivity() {
     private lateinit var tvPlayerCount: TextView
     private val prefs by lazy { getSharedPreferences("YourFantsPrefs", MODE_PRIVATE) }
     private var restoring = false
-    private val isCrocodileMode: Boolean
-        get() = intent.getStringExtra("game_id") == "crocodile"
+    private val isFamilyGameMode: Boolean
+        get() = intent.getStringExtra("category_id") == "games" &&
+            intent.getStringExtra("game_id") in setOf("crocodile", "elias", "equivoki")
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -39,7 +40,7 @@ class PlayerSetupActivity : AppCompatActivity() {
 
         playerList = findViewById(R.id.playerList)
         tvPlayerCount = findViewById(R.id.tvPlayerCount)
-        if (isCrocodileMode) {
+        if (isFamilyGameMode) {
             findViewById<TextView>(R.id.tvPlayerSubtitle).text =
                 "Добавь участников, которые будут изображать задания."
             findViewById<TextView>(R.id.tvGenderHint).visibility = View.GONE
@@ -78,7 +79,7 @@ class PlayerSetupActivity : AppCompatActivity() {
             "M" -> genderGroup.check(R.id.maleOption)
             "F" -> genderGroup.check(R.id.femaleOption)
         }
-        if (isCrocodileMode) genderGroup.visibility = View.GONE
+        if (isFamilyGameMode) genderGroup.visibility = View.GONE
 
         nameField.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
@@ -235,7 +236,7 @@ class PlayerSetupActivity : AppCompatActivity() {
         for (i in 0 until playerList.childCount) {
             val row = playerList.getChildAt(i)
             val gender = row.findViewById<RadioGroup>(R.id.genderGroup)
-            if (!isCrocodileMode && gender.checkedRadioButtonId == -1) {
+            if (!isFamilyGameMode && gender.checkedRadioButtonId == -1) {
                 Toast.makeText(this, "Укажи пол игрока №${i + 1}", Toast.LENGTH_LONG).show()
                 return
             }
