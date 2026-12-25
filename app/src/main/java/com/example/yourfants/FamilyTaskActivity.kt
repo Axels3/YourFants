@@ -22,10 +22,16 @@ class FamilyTaskActivity : AppCompatActivity() {
 
     private lateinit var taskIds: ArrayList<String>
     private lateinit var taskTexts: ArrayList<String>
+    private lateinit var taskForbidden: ArrayList<String>
+    private lateinit var taskRequired: ArrayList<String>
     private var currentIndex = 0
     private var gameId = "crocodile"
     private var cardId = ""
     private lateinit var tvTask: TextView
+    private lateinit var tvForbidden: TextView
+    private lateinit var tvRequired: TextView
+    private lateinit var tvForbiddenLabel: TextView
+    private lateinit var tvRequiredLabel: TextView
     private lateinit var tvVariant: TextView
     private lateinit var tvSwipeHint: TextView
 
@@ -43,6 +49,8 @@ class FamilyTaskActivity : AppCompatActivity() {
         cardId = intent.getStringExtra("card_id").orEmpty()
         taskIds = intent.getStringArrayListExtra("task_ids") ?: arrayListOf()
         taskTexts = intent.getStringArrayListExtra("task_texts") ?: arrayListOf()
+        taskForbidden = intent.getStringArrayListExtra("task_forbidden") ?: arrayListOf()
+        taskRequired = intent.getStringArrayListExtra("task_required") ?: arrayListOf()
         if (taskIds.isEmpty() || taskIds.size != taskTexts.size) {
             finish()
             return
@@ -56,12 +64,16 @@ class FamilyTaskActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.tvCurrentPlayer).text =
             "Ход игрока: ${intent.getStringExtra("player_name").orEmpty()}"
         findViewById<TextView>(R.id.tvInstruction).text = when (gameId) {
-            "crocodile" -> "Изобрази задание, не произнося слов"
+            "crocodile" -> "Объясни без слов"
             "elias" -> "Объясни слово, не называя его"
             "equivoki" -> "Выполни задание так, как указано в карточке"
             else -> "Выполни задание"
         }
         tvTask = findViewById(R.id.tvTask)
+        tvForbidden = findViewById(R.id.tvForbidden)
+        tvRequired = findViewById(R.id.tvRequired)
+        tvForbiddenLabel = findViewById(R.id.tvForbiddenLabel)
+        tvRequiredLabel = findViewById(R.id.tvRequiredLabel)
         tvVariant = findViewById(R.id.tvVariantIndicator)
         tvSwipeHint = findViewById(R.id.tvSwipeHint)
         findViewById<View>(R.id.btnBack).setOnClickListener { finish() }
@@ -90,6 +102,14 @@ class FamilyTaskActivity : AppCompatActivity() {
 
     private fun renderTask() {
         tvTask.text = taskTexts[currentIndex]
+        val forbidden = taskForbidden.getOrNull(currentIndex).orEmpty().trim()
+        val required = taskRequired.getOrNull(currentIndex).orEmpty().trim()
+        tvForbidden.text = forbidden
+        tvRequired.text = required
+        tvForbidden.visibility = if (forbidden.isBlank()) View.GONE else View.VISIBLE
+        tvForbiddenLabel.visibility = if (forbidden.isBlank()) View.GONE else View.VISIBLE
+        tvRequired.visibility = if (required.isBlank()) View.GONE else View.VISIBLE
+        tvRequiredLabel.visibility = if (required.isBlank()) View.GONE else View.VISIBLE
         tvVariant.text = "Вариант ${currentIndex + 1} из ${taskIds.size}"
         tvSwipeHint.visibility = if (taskIds.size > 1) View.VISIBLE else View.GONE
     }
