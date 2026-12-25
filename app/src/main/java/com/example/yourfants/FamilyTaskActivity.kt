@@ -22,11 +22,13 @@ class FamilyTaskActivity : AppCompatActivity() {
 
     private lateinit var taskIds: ArrayList<String>
     private lateinit var taskTexts: ArrayList<String>
+    private lateinit var taskInstructions: ArrayList<String>
     private lateinit var taskForbidden: ArrayList<String>
     private lateinit var taskRequired: ArrayList<String>
     private var currentIndex = 0
     private var gameId = "crocodile"
     private var cardId = ""
+    private lateinit var tvInstruction: TextView
     private lateinit var tvTask: TextView
     private lateinit var tvForbidden: TextView
     private lateinit var tvRequired: TextView
@@ -49,6 +51,7 @@ class FamilyTaskActivity : AppCompatActivity() {
         cardId = intent.getStringExtra("card_id").orEmpty()
         taskIds = intent.getStringArrayListExtra("task_ids") ?: arrayListOf()
         taskTexts = intent.getStringArrayListExtra("task_texts") ?: arrayListOf()
+        taskInstructions = intent.getStringArrayListExtra("task_instructions") ?: arrayListOf()
         taskForbidden = intent.getStringArrayListExtra("task_forbidden") ?: arrayListOf()
         taskRequired = intent.getStringArrayListExtra("task_required") ?: arrayListOf()
         if (taskIds.isEmpty() || taskIds.size != taskTexts.size) {
@@ -63,12 +66,7 @@ class FamilyTaskActivity : AppCompatActivity() {
 
         findViewById<TextView>(R.id.tvCurrentPlayer).text =
             "Ход игрока: ${intent.getStringExtra("player_name").orEmpty()}"
-        findViewById<TextView>(R.id.tvInstruction).text = when (gameId) {
-            "crocodile" -> "Объясни без слов"
-            "elias" -> "Объясни слово, не называя его"
-            "equivoki" -> "Выполни задание так, как указано в карточке"
-            else -> "Выполни задание"
-        }
+        tvInstruction = findViewById(R.id.tvInstruction)
         tvTask = findViewById(R.id.tvTask)
         tvForbidden = findViewById(R.id.tvForbidden)
         tvRequired = findViewById(R.id.tvRequired)
@@ -101,6 +99,8 @@ class FamilyTaskActivity : AppCompatActivity() {
     }
 
     private fun renderTask() {
+        tvInstruction.text = taskInstructions.getOrNull(currentIndex).orEmpty().trim()
+        tvInstruction.visibility = if (tvInstruction.text.isBlank()) View.GONE else View.VISIBLE
         tvTask.text = taskTexts[currentIndex]
         val forbidden = taskForbidden.getOrNull(currentIndex).orEmpty().trim()
         val required = taskRequired.getOrNull(currentIndex).orEmpty().trim()
