@@ -406,6 +406,16 @@
                     android:textSize="12sp"/>
             </GridLayout>
 
+            <TextView
+                android:id="@+id/tvFantsHint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Для игры в Пикчер рекомендуется от 5 игроков."
+                android:textColor="#B9A5E8"
+                android:textSize="12sp"
+                android:visibility="gone" />
+
             <LinearLayout
                 android:id="@+id/equivokiMethodsSection"
                 android:layout_width="match_parent"
