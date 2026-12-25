@@ -16,9 +16,12 @@ object FamilyCardPackLoader {
             val packDescription = pack.optString("description")
             for (index in 0 until cards.length()) {
                 val card = cards.optJSONObject(index) ?: continue
-                val text = card.optString("text").trim()
+                val text = card.optString("text").trim().ifBlank { card.optString("task").trim() }
                 if (text.isBlank()) continue
                 val originalId = card.optString("id").ifBlank { "card_$index" }
+                val alternatives = card.optJSONArray("alternatives")?.let { array ->
+                    List(array.length()) { array.optString(it).trim() }.filter { it.isNotBlank() }
+                }.orEmpty()
                 val forbidden = card.optJSONArray("forbidden")?.let { a ->
                     List(a.length()) { a.optString(it) }
                 }.orEmpty()
@@ -34,7 +37,8 @@ object FamilyCardPackLoader {
                     description = card.optString("description"),
                     forbidden = forbidden,
                     required = required,
-                    note = card.optString("note")
+                    note = card.optString("note"),
+                    alternatives = alternatives
                 )
             }
         }
