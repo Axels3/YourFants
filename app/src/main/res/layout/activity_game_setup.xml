@@ -403,6 +403,58 @@
                     android:textSize="12sp"/>
             </GridLayout>
 
+            <LinearLayout
+                android:id="@+id/equivokiMethodsSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:orientation="vertical"
+                android:padding="14dp"
+                android:background="@drawable/bg_player_row"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="СПОСОБЫ ОБЪЯСНЕНИЯ"
+                    android:textColor="#FFFFFF"
+                    android:textSize="15sp"
+                    android:textStyle="bold"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginBottom="8dp"
+                    android:text="Для каждого задания случайно выбирается один из включённых способов."
+                    android:textColor="#9993AA"
+                    android:textSize="12sp"/>
+
+                <com.google.android.material.switchmaterial.SwitchMaterial
+                    android:id="@+id/switchEquivokiDrawing"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="Рисование"
+                    android:textColor="#E4D9FF"
+                    android:checked="true"/>
+
+                <com.google.android.material.switchmaterial.SwitchMaterial
+                    android:id="@+id/switchEquivokiQuestions"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="Вопросы"
+                    android:textColor="#E4D9FF"
+                    android:checked="true"/>
+
+                <com.google.android.material.switchmaterial.SwitchMaterial
+                    android:id="@+id/switchEquivokiOpposites"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="Перевёртыш"
+                    android:textColor="#E4D9FF"
+                    android:checked="true"/>
+            </LinearLayout>
+
             <!-- Размер игрового поля -->
 
             <TextView
