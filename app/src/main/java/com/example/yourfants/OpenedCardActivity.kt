@@ -470,34 +470,84 @@ class OpenedCardActivity : AppCompatActivity() {
         }
     }
 
+    private var modeTransitionRunning = false
+
     private fun handleSwipe(deltaX: Float) {
-        if (gameMode != "both") return
+        if (gameMode != "both" || modeTransitionRunning) return
 
         when (currentMode) {
             Mode.ACTION -> {
                 if (deltaX < 0) {
-                    showMode(Mode.TRUTH)
+                    animateModeChange(Mode.TRUTH, -1)
+                } else {
+                    animateSwipeReturn(1)
                 }
             }
 
             Mode.TRUTH -> {
                 if (deltaX > 0) {
-                    showMode(Mode.ACTION)
+                    animateModeChange(Mode.ACTION, 1)
+                } else {
+                    animateSwipeReturn(-1)
                 }
             }
 
             Mode.PENALTY -> {
                 if (!penaltySwipeUsed) {
                     penaltySwipeUsed = true
-
-                    if (deltaX > 0) {
-                        showMode(Mode.ACTION)
-                    } else {
-                        showMode(Mode.TRUTH)
-                    }
+                    animateModeChange(
+                        if (deltaX > 0) Mode.ACTION else Mode.TRUTH,
+                        if (deltaX > 0) 1 else -1
+                    )
+                } else {
+                    animateSwipeReturn(if (deltaX > 0) 1 else -1)
                 }
             }
         }
+    }
+
+    private fun animateSwipeReturn(direction: Int) {
+        if (modeTransitionRunning) return
+        modeTransitionRunning = true
+        val distance = cardContent.width.coerceAtLeast(1).toFloat() * 0.18f
+        cardContent.animate()
+            .translationX(if (direction > 0) distance else -distance)
+            .setDuration(110)
+            .withEndAction {
+                cardContent.animate()
+                    .translationX(0f)
+                    .setDuration(190)
+                    .setInterpolator(android.view.animation.DecelerateInterpolator())
+                    .withEndAction { modeTransitionRunning = false }
+                    .start()
+            }
+            .start()
+    }
+
+    private fun animateModeChange(mode: Mode, direction: Int) {
+        if (modeTransitionRunning) return
+        modeTransitionRunning = true
+        val distance = cardContent.width.coerceAtLeast(1).toFloat()
+        val outgoing = if (direction < 0) -distance else distance
+
+        cardContent.animate()
+            .translationX(outgoing)
+            .alpha(0.35f)
+            .setDuration(150)
+            .setInterpolator(android.view.animation.AccelerateInterpolator())
+            .withEndAction {
+                showMode(mode)
+                cardContent.translationX = -outgoing * 0.28f
+                cardContent.alpha = 0.35f
+                cardContent.animate()
+                    .translationX(0f)
+                    .alpha(1f)
+                    .setDuration(230)
+                    .setInterpolator(android.view.animation.DecelerateInterpolator())
+                    .withEndAction { modeTransitionRunning = false }
+                    .start()
+            }
+            .start()
     }
 
     private fun showMode(mode: Mode) {
