@@ -53,6 +53,9 @@ class GameSetupActivity : AppCompatActivity() {
 
     // Переключатель штрафов.
     private var switchPenalties: SwitchMaterial? = null
+    private lateinit var switchEquivokiDrawing: SwitchMaterial
+    private lateinit var switchEquivokiQuestions: SwitchMaterial
+    private lateinit var switchEquivokiOpposites: SwitchMaterial
 
     private var isRestoring = false
     private val categoryId: String get() = intent.getStringExtra("category_id") ?: "party"
@@ -148,6 +151,9 @@ class GameSetupActivity : AppCompatActivity() {
         switchPairMM = findViewById(R.id.switchPairMM)
         switchPairMF = findViewById(R.id.switchPairMF)
         switchPairFF = findViewById(R.id.switchPairFF)
+        switchEquivokiDrawing = findViewById(R.id.switchEquivokiDrawing)
+        switchEquivokiQuestions = findViewById(R.id.switchEquivokiQuestions)
+        switchEquivokiOpposites = findViewById(R.id.switchEquivokiOpposites)
 
         gameModeGroup = findViewById(R.id.gameModeGroup)
 
@@ -188,6 +194,10 @@ class GameSetupActivity : AppCompatActivity() {
             }
         }
         setupCustomSetListeners()
+        listOf(switchEquivokiDrawing, switchEquivokiQuestions, switchEquivokiOpposites)
+            .forEach { switch ->
+                switch.setOnCheckedChangeListener { _, _ -> saveState() }
+            }
 
         // Изменение размера поля.
         boardSizeGroup.setOnCheckedChangeListener { _, _ ->
@@ -229,6 +239,9 @@ class GameSetupActivity : AppCompatActivity() {
 
     private fun configureFamilySettingsUi() {
         if (!isFamilyGame) return
+
+        findViewById<View>(R.id.equivokiMethodsSection).visibility =
+            if (gameId == "equivoki") View.VISIBLE else View.GONE
 
         // В семейных играх оставляем общие настройки наборов и поля,
         // а параметры «Вечеринки» скрываем без отдельной разметки.
@@ -797,6 +810,9 @@ class GameSetupActivity : AppCompatActivity() {
                 settingKey("selected_sets"),
                 getSelectedSets().toSet()
             )
+            putBoolean(settingKey("equivoki_drawing"), switchEquivokiDrawing.isChecked)
+            putBoolean(settingKey("equivoki_questions"), switchEquivokiQuestions.isChecked)
+            putBoolean(settingKey("equivoki_opposites"), switchEquivokiOpposites.isChecked)
 
             putInt(
                 settingKey("board_size"),
@@ -864,6 +880,13 @@ class GameSetupActivity : AppCompatActivity() {
             }
         }
 
+        switchEquivokiDrawing.isChecked =
+            sharedPreferences.getBoolean(settingKey("equivoki_drawing"), true)
+        switchEquivokiQuestions.isChecked =
+            sharedPreferences.getBoolean(settingKey("equivoki_questions"), true)
+        switchEquivokiOpposites.isChecked =
+            sharedPreferences.getBoolean(settingKey("equivoki_opposites"), true)
+
         val savedBoardSize = sharedPreferences.getInt(
             settingKey("board_size"),
             R.id.size5x3
@@ -914,6 +937,15 @@ class GameSetupActivity : AppCompatActivity() {
 
     // Передача настроек следующему экрану.
     private fun startGame() {
+
+        if (gameId == "equivoki" &&
+            !switchEquivokiDrawing.isChecked &&
+            !switchEquivokiQuestions.isChecked &&
+            !switchEquivokiOpposites.isChecked
+        ) {
+            Toast.makeText(this, "Включи хотя бы один способ объяснения", Toast.LENGTH_LONG).show()
+            return
+        }
 
         // Для «Вечеринки» пол обязателен; семейным играм он не нужен.
         if (!isFamilyGame) for (i in 0 until playerList.childCount) {
@@ -1004,6 +1036,13 @@ class GameSetupActivity : AppCompatActivity() {
             putStringArrayListExtra("players", players)
             putStringArrayListExtra("genders", genders)
             putStringArrayListExtra("selected_sets", selectedSets)
+            if (gameId == "equivoki") {
+                val methods = arrayListOf<String>()
+                if (switchEquivokiDrawing.isChecked) methods.add("drawing")
+                if (switchEquivokiQuestions.isChecked) methods.add("questions")
+                if (switchEquivokiOpposites.isChecked) methods.add("opposites")
+                putStringArrayListExtra("equivoki_methods", methods)
+            }
             putExtra("category_id", categoryId)
             putExtra("game_id", gameId)
 
