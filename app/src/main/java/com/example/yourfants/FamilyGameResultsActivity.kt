@@ -62,7 +62,7 @@ class FamilyGameResultsActivity : AppCompatActivity() {
 
         findViewById<TextView>(R.id.tvResultsGameTitle).text = title
         findViewById<TextView>(R.id.tvResultsSummary).text =
-            "Угадано заданий: $used из $total"
+            "Угадано заданий: $used из $total\\nОсновное — 5 очков · альтернатива — 3 · пропуск — 0"
 
         val playersContainer = findViewById<LinearLayout>(R.id.layoutFamilyPlayerResults)
         names.forEachIndexed { index, name ->
