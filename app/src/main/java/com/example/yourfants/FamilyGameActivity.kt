@@ -382,18 +382,12 @@ class FamilyGameActivity : AppCompatActivity() {
         if (isFinished) return
         isFinished = true
         FamilyGameSessionStore.clear(this, gameId)
-        AlertDialog.Builder(this)
-            .setTitle("Игра завершена")
-            .setMessage("Использовано заданий: ${usedIds.size} из ${gameCardCount}.")
-            .setCancelable(false)
-            .setPositiveButton("Новая партия") { _, _ ->
-                startActivity(Intent(this, GameSetupActivity::class.java).apply {
-                    putExtra("category_id", "games"); putExtra("game_id", gameId)
-                })
-                finish()
-            }
-            .setNegativeButton("В меню") { _, _ -> finish() }
-            .show()
+        startActivity(Intent(this, FamilyGameResultsActivity::class.java).apply {
+            putExtra("game_id", gameId)
+            putExtra("used_count", usedIds.size)
+            putExtra("game_card_count", gameCardCount)
+        })
+        finish()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
