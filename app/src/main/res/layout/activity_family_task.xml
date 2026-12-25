@@ -77,71 +77,64 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <ScrollView
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:fillViewport="true"
-            android:overScrollMode="never">
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="24dp">
 
-            <LinearLayout
+            <TextView
+                android:id="@+id/tvTask"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
-                android:orientation="vertical"
-                android:padding="24dp">
+                android:paddingBottom="22dp"
+                android:text="Задание"
+                android:textColor="#FFFFFF"
+                android:textSize="25sp"
+                android:textStyle="bold" />
 
-                <TextView
-                    android:id="@+id/tvTask"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:paddingBottom="22dp"
-                    android:text="Задание"
-                    android:textColor="#FFFFFF"
-                    android:textSize="25sp"
-                    android:textStyle="bold" />
+            <TextView
+                android:id="@+id/tvForbiddenLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:paddingTop="10dp"
+                android:text="ЗАПРЕТЫ"
+                android:textColor="#FF9EAD"
+                android:textSize="13sp"
+                android:textStyle="bold" />
 
-                <TextView
-                    android:id="@+id/tvForbiddenLabel"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:paddingTop="10dp"
-                    android:text="ЗАПРЕТЫ"
-                    android:textColor="#FF9EAD"
-                    android:textSize="13sp"
-                    android:textStyle="bold" />
+            <TextView
+                android:id="@+id/tvForbidden"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:paddingTop="5dp"
+                android:textColor="#FFE7EC"
+                android:textSize="17sp" />
 
-                <TextView
-                    android:id="@+id/tvForbidden"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:paddingTop="5dp"
-                    android:textColor="#FFE7EC"
-                    android:textSize="17sp" />
+            <TextView
+                android:id="@+id/tvRequiredLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:paddingTop="18dp"
+                android:text="ПРЕДПИСАНИЯ"
+                android:textColor="#A8E8D2"
+                android:textSize="13sp"
+                android:textStyle="bold" />
 
-                <TextView
-                    android:id="@+id/tvRequiredLabel"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:paddingTop="18dp"
-                    android:text="ПРЕДПИСАНИЯ"
-                    android:textColor="#A8E8D2"
-                    android:textSize="13sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvRequired"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:paddingTop="5dp"
-                    android:textColor="#E4FFF5"
-                    android:textSize="17sp" />
-            </LinearLayout>
-        </ScrollView>
+            <TextView
+                android:id="@+id/tvRequired"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:paddingTop="5dp"
+                android:textColor="#E4FFF5"
+                android:textSize="17sp" />
+        </LinearLayout>ollView>
     </com.google.android.material.card.MaterialCardView>
 
     <TextView
