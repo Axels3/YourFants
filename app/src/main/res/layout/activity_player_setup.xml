@@ -69,6 +69,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="7dp"
+                android:id="@+id/tvPlayerSubtitle"
                 android:text="Добавь участников и укажи пол каждого игрока."
                 android:textColor="#9993AA"
                 android:textSize="14sp"/>
@@ -132,6 +133,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
+                android:id="@+id/tvGenderHint"
                 android:text="Пол обязателен для каждого игрока."
                 android:textColor="#B9A5E8"
                 android:textSize="12sp"/>
