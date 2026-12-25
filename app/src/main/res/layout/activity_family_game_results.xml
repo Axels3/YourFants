@@ -63,6 +63,27 @@
             android:textStyle="bold" />
     </com.google.android.material.card.MaterialCardView>
 
+    <ScrollView
+        android:id="@+id/scrollFamilyResults"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="14dp"
+        android:layout_marginBottom="12dp"
+        android:fillViewport="false"
+        android:clipToPadding="false"
+        app:layout_constraintTop_toBottomOf="@id/resultsSummaryCard"
+        app:layout_constraintBottom_toTopOf="@id/btnNewFamilyGame"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:id="@+id/layoutFamilyPlayerResults"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="8dp" />
+    </ScrollView>
+
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnNewFamilyGame"
         android:layout_width="0dp"
