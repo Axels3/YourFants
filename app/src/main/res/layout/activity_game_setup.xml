@@ -35,6 +35,7 @@
                     android:layout_height="match_parent"
                     android:layout_centerInParent="true"
                     android:gravity="center"
+                    android:id="@+id/tvSetupHeader"
                     android:text="ПРАВДА ИЛИ ДЕЙСТВИЕ"
                     android:textColor="#BDB0E8"
                     android:textSize="11sp"
@@ -68,6 +69,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="7dp"
+                android:id="@+id/tvSetupTitle"
                 android:text="Настрой вечеринку"
                 android:textColor="#FFFFFF"
                 android:textSize="28sp"
@@ -77,6 +79,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="7dp"
+                android:id="@+id/tvSetupSubtitle"
                 android:text="Выбери наборы и параметры игры."
                 android:textColor="#9993AA"
                 android:textSize="14sp"/>
