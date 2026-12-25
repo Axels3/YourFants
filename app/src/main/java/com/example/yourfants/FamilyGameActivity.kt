@@ -122,7 +122,8 @@ class FamilyGameActivity : AppCompatActivity() {
         findViewById<View>(R.id.btnBack).setOnClickListener { finish() }
         findViewById<View>(R.id.btnFinishGame).setOnClickListener { showFinishConfirmation() }
 
-        val resume = intent.getBooleanExtra("resume_game", false)
+        val resume = intent.getBooleanExtra("resume_game", false) ||
+            savedInstanceState?.getBoolean("family_state_saved", false) == true
         if (resume) {
             val saved = FamilyGameSessionStore.load(this, gameId)
             if (saved == null) {
@@ -149,7 +150,13 @@ class FamilyGameActivity : AppCompatActivity() {
         setupBoard()
         updateBoardInfo()
         saveGameState()
-        if (resume && pendingCardId != null && pendingVariants.isNotEmpty()) {
+        // При явном продолжении из меню повторно открываем незавершённое задание.
+        // При восстановлении Android сам вернёт верхнюю Activity из стека.
+        if (intent.getBooleanExtra("resume_game", false) &&
+            savedInstanceState == null &&
+            pendingCardId != null &&
+            pendingVariants.isNotEmpty()
+        ) {
             recyclerView.post { launchPendingTask() }
         }
     }
@@ -387,6 +394,12 @@ class FamilyGameActivity : AppCompatActivity() {
             }
             .setNegativeButton("В меню") { _, _ -> finish() }
             .show()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        saveGameState()
+        outState.putBoolean("family_state_saved", true)
+        super.onSaveInstanceState(outState)
     }
 
     override fun onPause() {
