@@ -108,7 +108,9 @@ class FamilyTaskActivity : AppCompatActivity() {
         tvForbiddenLabel.visibility = if (forbidden.isBlank()) View.GONE else View.VISIBLE
         tvRequired.visibility = if (required.isBlank()) View.GONE else View.VISIBLE
         tvRequiredLabel.visibility = if (required.isBlank()) View.GONE else View.VISIBLE
-        tvVariant.text = "Вариант ${currentIndex + 1} из ${taskIds.size}"
+        tvVariant.text = if (gameId == "fants") {
+            if (currentIndex == 0) "Основное задание" else "Альтернатива ${currentIndex} из 2"
+        } else "Вариант ${currentIndex + 1} из ${taskIds.size}"
     }
 
     private fun persistIndex() {
