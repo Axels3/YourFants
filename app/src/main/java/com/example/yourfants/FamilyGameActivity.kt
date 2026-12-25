@@ -314,7 +314,7 @@ class FamilyGameActivity : AppCompatActivity() {
 
     private fun assignEquivokiMethod(task: TaskCardData): TaskCardData {
         val method = equivokiMethods.random()
-        val isPhrase = Regex("[\\p{L}\\p{N}]+").findAll(task.text).count() > 1
+        val isPhrase = task.text.trim().split(Regex("\\s+")).count { it.isNotBlank() } > 1
         val instruction = when (method) {
             "drawing" -> "РИСОВАНИЕ\nНарисуй и дай угадать!\nИзобрази загаданное рисунком. Нельзя писать буквы и цифры или давать словесные подсказки.\nМожно использовать жесты, показывать количество слов и слогов, отвечать на вопросы «Да» и «Нет».\nПеред началом объяви остальным способ объяснения!"
             "questions" -> "ВОПРОСЫ\nОтвечай на вопросы!\nОстальные задают тебе вопросы, чтобы отгадать загаданное.\nОтвечать можно только тремя способами: «Да», «Нет», «Не знаю».\nКоличество вопросов не ограничено. Другие подсказки давать нельзя.\nПеред началом объяви остальным способ объяснения!"
