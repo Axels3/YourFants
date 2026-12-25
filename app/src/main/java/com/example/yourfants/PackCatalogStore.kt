@@ -31,18 +31,27 @@ object PackCatalogStore {
     private data class BuiltInPack(
         val id: String,
         val name: String,
-        val fileName: String
+        val assetPath: String,
+        val categoryId: String = "party",
+        val gameId: String = GAME_ID
     )
 
     private val builtIns = listOf(
-        BuiltInPack(R.id.setCompany.toString(), "Импровизация", "improvisation.json"),
-        BuiltInPack(R.id.setHumor.toString(), "Телефон", "phone.json"),
-        BuiltInPack(R.id.setBravery.toString(), "Актёрство", "acting.json"),
-        BuiltInPack(R.id.setOpen.toString(), "Застольные", "table.json"),
-        BuiltInPack(R.id.setFlirt.toString(), "Компания", "company.json"),
-        BuiltInPack(R.id.setAwkward.toString(), "Пикантные", "spicy.json"),
-        BuiltInPack("builtin_crocodile", "Крокодил", "crocodile.json"),
-        BuiltInPack("builtin_taboo", "Табу", "taboo.json")
+        BuiltInPack(R.id.setCompany.toString(), "Импровизация", "cards/improvisation.json"),
+        BuiltInPack(R.id.setHumor.toString(), "Телефон", "cards/phone.json"),
+        BuiltInPack(R.id.setBravery.toString(), "Актёрство", "cards/acting.json"),
+        BuiltInPack(R.id.setOpen.toString(), "Застольные", "cards/table.json"),
+        BuiltInPack(R.id.setFlirt.toString(), "Компания", "cards/company.json"),
+        BuiltInPack(R.id.setAwkward.toString(), "Пикантные", "cards/spicy.json"),
+        BuiltInPack("builtin_crocodile", "Крокодил", "cards/crocodile.json"),
+        BuiltInPack("builtin_taboo", "Табу", "cards/taboo.json"),
+        BuiltInPack(
+            "builtin_family_crocodile_easy",
+            "Крокодил — уровень 1",
+            "family/crocodile/easy.json",
+            categoryId = "games",
+            gameId = "crocodile"
+        )
     )
 
     fun list(context: Context): List<CardPackInfo> {
@@ -59,8 +68,8 @@ object PackCatalogStore {
                 saved?.optString("name")?.takeIf { it.isNotBlank() } ?: builtIn.name,
                 saved?.optString("description").orEmpty(),
                 PackOrigin.BUILT_IN,
-                saved?.optString("category_id")?.ifBlank { "party" } ?: "party",
-                saved?.optString("game_id")?.ifBlank { GAME_ID } ?: GAME_ID,
+                saved?.optString("category_id")?.ifBlank { builtIn.categoryId } ?: builtIn.categoryId,
+                saved?.optString("game_id")?.ifBlank { builtIn.gameId } ?: builtIn.gameId,
                 saved?.optString("mode_id").orEmpty()
             )
         }.toMutableList()
@@ -99,7 +108,7 @@ object PackCatalogStore {
             if (file.isFile) {
                 JSONObject(file.readText())
             } else if (builtIn != null) {
-                context.assets.open("cards/${builtIn.fileName}")
+                context.assets.open(builtIn.assetPath)
                     .bufferedReader().use { JSONObject(it.readText()) }
             } else {
                 return null
@@ -107,8 +116,9 @@ object PackCatalogStore {
         }.getOrNull() ?: return null
 
         val metadata = list(context).firstOrNull { it.id == packId }
-        source.put("category_id", source.optString("category_id").ifBlank { metadata?.categoryId ?: "party" })
-        source.put("game_id", source.optString("game_id").ifBlank { metadata?.gameId ?: GAME_ID })
+        source.put("name", source.optString("name").ifBlank { metadata?.name ?: builtIn?.name.orEmpty() })
+        source.put("category_id", source.optString("category_id").ifBlank { metadata?.categoryId ?: builtIn?.categoryId ?: "party" })
+        source.put("game_id", source.optString("game_id").ifBlank { metadata?.gameId ?: builtIn?.gameId ?: GAME_ID })
         source.put("mode_id", source.optString("mode_id").ifBlank { metadata?.modeId.orEmpty() })
         return ensureCardIds(source)
     }

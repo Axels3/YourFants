@@ -22,16 +22,40 @@ class GameSelectionActivity : AppCompatActivity() {
         }
 
         findViewById<android.view.View>(R.id.btnBack).setOnClickListener { finish() }
-        findViewById<MaterialCardView>(R.id.btnCrocodile).setOnClickListener {
-            startActivity(Intent(this, PlayerSetupActivity::class.java).apply {
-                putExtra("category_id", "games")
-                putExtra("game_id", "crocodile")
-            })
+        findViewById<MaterialCardView>(R.id.btnCrocodile).setOnClickListener { openFamilyGame("crocodile") }
+        findViewById<MaterialCardView>(R.id.btnElias).setOnClickListener { openFamilyGame("elias") }
+        findViewById<MaterialCardView>(R.id.btnEquivoki).setOnClickListener { openFamilyGame("equivoki") }
+        findViewById<MaterialCardView>(R.id.btnFants).setOnClickListener {
+            Toast.makeText(this, "Эта игра пока готовится", Toast.LENGTH_SHORT).show()
         }
-        listOf(R.id.btnElias, R.id.btnEquivoki, R.id.btnFants).forEach { id ->
-            findViewById<MaterialCardView>(id).setOnClickListener {
-                Toast.makeText(this, "Эта игра пока готовится", Toast.LENGTH_SHORT).show()
+    }
+
+    private fun openFamilyGame(gameId: String) {
+        val saved = FamilyGameSessionStore.load(this, gameId)
+        if (saved == null) {
+            startPlayerSetup(gameId)
+            return
+        }
+
+        androidx.appcompat.app.AlertDialog.Builder(this)
+            .setTitle("Сохранённая игра")
+            .setMessage("Для этой игры есть незавершённая партия. Продолжить её или начать новую?")
+            .setNegativeButton("Новая игра") { _, _ -> startPlayerSetup(gameId) }
+            .setPositiveButton("Продолжить") { _, _ ->
+                startActivity(Intent(this, FamilyGameActivity::class.java).apply {
+                    putExtra("game_id", gameId)
+                    putExtra("category_id", "games")
+                    putExtra("resume_game", true)
+                })
             }
-        }
+            .setNeutralButton("Отмена", null)
+            .show()
+    }
+
+    private fun startPlayerSetup(gameId: String) {
+        startActivity(Intent(this, PlayerSetupActivity::class.java).apply {
+            putExtra("category_id", "games")
+            putExtra("game_id", gameId)
+        })
     }
 }

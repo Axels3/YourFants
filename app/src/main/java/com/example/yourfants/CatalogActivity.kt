@@ -99,7 +99,8 @@ class CatalogActivity : AppCompatActivity() {
                 "crocodile" to "Крокодил",
                 "picture" to "Пикчер",
                 "fants" to "Фанты",
-                "elias" to "Элиас"
+                "elias" to "Элиас",
+                "equivoki" to "Экивоки"
             ).forEach { (id, title) ->
                 addButton(title) {
                     selectedGameId = id
@@ -119,6 +120,7 @@ class CatalogActivity : AppCompatActivity() {
                 "picture" -> "Пикчер"
                 "fants" -> "Фанты"
                 "elias" -> "Элиас"
+                "equivoki" -> "Экивоки"
                 else -> "Игры"
             }
             else -> "Наборы"

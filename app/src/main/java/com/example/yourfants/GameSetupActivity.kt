@@ -57,6 +57,7 @@ class GameSetupActivity : AppCompatActivity() {
     private var isRestoring = false
     private val categoryId: String get() = intent.getStringExtra("category_id") ?: "party"
     private val gameId: String get() = intent.getStringExtra("game_id") ?: PackCatalogStore.GAME_ID
+    private val isFamilyGame: Boolean get() = categoryId == "games" && gameId != PackCatalogStore.GAME_ID
     private fun settingKey(key: String) = "settings_${categoryId}_${gameId}_${key}"
 
     private fun migrateLegacySettings() {
@@ -157,6 +158,8 @@ class GameSetupActivity : AppCompatActivity() {
             switchPenalties = findViewById(penaltiesSwitchId)
         }
 
+        configureFamilySettingsUi()
+
         findViewById<ImageButton>(R.id.btnBack).setOnClickListener {
             finish()
         }
@@ -217,6 +220,32 @@ class GameSetupActivity : AppCompatActivity() {
 
         findViewById<android.widget.Button>(R.id.btnStartGame).setOnClickListener {
             startGame()
+        }
+    }
+
+    private fun configureFamilySettingsUi() {
+        if (!isFamilyGame) return
+
+        // В семейных играх оставляем общие настройки наборов и поля,
+        // а параметры «Вечеринки» скрываем без отдельной разметки.
+        setIds.forEach { findViewById<CheckBox>(it).visibility = View.GONE }
+        hideSection(gameModeGroup, 2)
+        switchPenalties?.parent?.let { (it as? View)?.visibility = View.GONE }
+
+        val pairBlock = switchPairMM.parent as? View
+        if (pairBlock != null) hideSection(pairBlock, 2)
+    }
+
+    private fun hideSection(section: View, precedingSiblings: Int) {
+        val parent = section.parent as? android.view.ViewGroup ?: run {
+            section.visibility = View.GONE
+            return
+        }
+        val index = parent.indexOfChild(section)
+        section.visibility = View.GONE
+        for (offset in 1..precedingSiblings) {
+            val previousIndex = index - offset
+            if (previousIndex >= 0) parent.getChildAt(previousIndex).visibility = View.GONE
         }
     }
 
@@ -567,19 +596,18 @@ class GameSetupActivity : AppCompatActivity() {
     }
 
     private fun getSelectedSets(): ArrayList<String> {
-
         val selectedSets = ArrayList<String>()
 
-        setIds.forEach { id ->
-            if (findViewById<CheckBox>(id).isChecked) {
-                selectedSets.add(id.toString())
+        if (!isFamilyGame) {
+            setIds.forEach { id ->
+                if (findViewById<CheckBox>(id).isChecked) {
+                    selectedSets.add(id.toString())
+                }
             }
         }
 
         customSetCheckBoxes.forEach { checkBox ->
-            if (checkBox.isChecked) {
-                selectedSets.add(checkBox.tag.toString())
-            }
+            if (checkBox.isChecked) selectedSets.add(checkBox.tag.toString())
         }
 
         return selectedSets
@@ -606,7 +634,11 @@ class GameSetupActivity : AppCompatActivity() {
         customSetCheckBoxes.clear()
 
         PackCatalogStore.list(this)
-            .filter { it.origin != PackOrigin.BUILT_IN && it.categoryId == categoryId && it.gameId == gameId }
+            .filter {
+                it.categoryId == categoryId &&
+                    it.gameId == gameId &&
+                    (isFamilyGame || it.origin != PackOrigin.BUILT_IN)
+            }
             .forEach { pack ->
                 val checkBox = CheckBox(this).apply {
                     text = pack.name
@@ -616,7 +648,7 @@ class GameSetupActivity : AppCompatActivity() {
                     buttonTintList = android.content.res.ColorStateList.valueOf(
                         android.graphics.Color.parseColor("#B69AFB")
                     )
-                    isChecked = selectedIds.contains(pack.id)
+                    isChecked = selectedIds.contains(pack.id) || (isFamilyGame && selectedIds.isEmpty() && pack.origin == PackOrigin.BUILT_IN)
                 }
                 val params = GridLayout.LayoutParams().apply {
                     width = 0
@@ -641,6 +673,9 @@ class GameSetupActivity : AppCompatActivity() {
     // Получение количества доступных карточек.
     // Получение количества карточек с учётом игроков и допустимых пар.
     private fun getAvailableCardCount(): Int {
+        if (isFamilyGame) {
+            return FamilyCardPackLoader.loadSelectedCards(this, getSelectedSets()).size
+        }
 
         val names = ArrayList<String>()
         val genders = ArrayList<String>()
@@ -876,8 +911,8 @@ class GameSetupActivity : AppCompatActivity() {
     // Передача настроек следующему экрану.
     private fun startGame() {
 
-        // Дополнительная защита: пол обязателен для каждого выбранного игрока.
-        for (i in 0 until playerList.childCount) {
+        // Для «Вечеринки» пол обязателен; семейным играм он не нужен.
+        if (!isFamilyGame) for (i in 0 until playerList.childCount) {
             val row = playerList.getChildAt(i)
             if (row.findViewById<RadioGroup>(R.id.genderGroup).checkedRadioButtonId == -1) {
                 Toast.makeText(this, "Вернись к списку игроков и укажи пол игрока №${i + 1}", Toast.LENGTH_LONG).show()
@@ -960,7 +995,7 @@ class GameSetupActivity : AppCompatActivity() {
         val gameMode = getSelectedGameMode()
         val penaltiesEnabled = getPenaltiesEnabled()
 
-        val intent = Intent(this, GameActivity::class.java).apply {
+        val intent = Intent(this, if (isFamilyGame) FamilyGameActivity::class.java else GameActivity::class.java).apply {
 
             putStringArrayListExtra("players", players)
             putStringArrayListExtra("genders", genders)

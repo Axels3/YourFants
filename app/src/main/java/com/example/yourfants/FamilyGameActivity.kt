@@ -1,0 +1,338 @@
+package com.example.yourfants
+
+import android.content.Intent
+import android.graphics.Color
+import android.os.Bundle
+import android.view.View
+import android.widget.TextView
+import android.widget.Toast
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import org.json.JSONArray
+import org.json.JSONObject
+
+class FamilyGameActivity : AppCompatActivity() {
+    private lateinit var recyclerView: RecyclerView
+    private lateinit var adapter: GameCardAdapter
+    private lateinit var cards: MutableList<GameCard>
+    private var allDeck = mutableListOf<TaskCardData>()
+    private var availablePool = mutableListOf<TaskCardData>()
+    private val usedIds = linkedSetOf<String>()
+    private val players = arrayListOf<String>()
+
+    private var gameId = "crocodile"
+    private var boardSize = 15
+    private var boardColumns = 5
+    private var gameCardCount = 25
+    private var currentPlayerIndex = 0
+    private var pendingCardId: String? = null
+    private var pendingVariants = mutableListOf<TaskCardData>()
+    private var pendingIndex = 0
+    private var isFinished = false
+
+    private lateinit var tvActivePlayer: TextView
+    private lateinit var tvOpenedCards: TextView
+    private lateinit var tvPageIndicator: TextView
+
+    private val taskLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode != RESULT_OK || isFinished) {
+            saveGameState()
+            return@registerForActivityResult
+        }
+        val data = result.data ?: return@registerForActivityResult
+        val outcome = data.getStringExtra(FamilyTaskActivity.EXTRA_OUTCOME) ?: return@registerForActivityResult
+        val selectedId = data.getStringExtra(FamilyTaskActivity.EXTRA_SELECTED_TASK_ID).orEmpty()
+        val mainId = pendingCardId ?: return@registerForActivityResult
+        val mainTask = allDeck.firstOrNull { it.id == mainId } ?: return@registerForActivityResult
+
+        when (outcome) {
+            FamilyTaskActivity.OUTCOME_GUESSED -> {
+                if (selectedId.isBlank() || usedIds.contains(selectedId)) return@registerForActivityResult
+                usedIds.add(selectedId)
+                cards.removeAll { it.task.id == mainId || it.task.id == selectedId }
+                availablePool.removeAll { it.id == selectedId }
+                if (mainId != selectedId && !usedIds.contains(mainId)) {
+                    availablePool.removeAll { it.id == mainId }
+                    availablePool.add(mainTask)
+                }
+            }
+            FamilyTaskActivity.OUTCOME_SKIP -> {
+                cards.removeAll { it.task.id == mainId }
+                if (!usedIds.contains(mainId)) {
+                    availablePool.removeAll { it.id == mainId }
+                    availablePool.add(mainTask)
+                }
+            }
+            else -> return@registerForActivityResult
+        }
+
+        clearPendingState()
+        currentPlayerIndex = (currentPlayerIndex + 1) % players.size
+        refillBoard()
+        adapter.notifyDataSetChanged()
+        updateBoardInfo()
+        saveGameState()
+        if (usedIds.size >= gameCardCount || (cards.isEmpty() && availablePool.isEmpty())) finishGame()
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContentView(R.layout.activity_game)
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { view, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+            insets
+        }
+
+        gameId = intent.getStringExtra("game_id") ?: "crocodile"
+        boardSize = intent.getIntExtra("board_cards", 15).coerceAtLeast(1)
+        boardColumns = intent.getIntExtra("board_columns", 5).coerceAtLeast(1)
+        gameCardCount = intent.getIntExtra("game_card_count", 25).coerceAtLeast(1)
+
+        tvActivePlayer = findViewById(R.id.tvActivePlayer)
+        tvOpenedCards = findViewById(R.id.tvOpenedCards)
+        tvPageIndicator = findViewById(R.id.tvPageIndicator)
+        findViewById<TextView>(R.id.tvAppTitle).text = gameTitle()
+        findViewById<TextView>(R.id.tvChooseCard).text = "Выбери карточку"
+        findViewById<TextView>(R.id.tvBoardLabel).text = "Игровое поле"
+        findViewById<View>(R.id.btnBack).setOnClickListener { finish() }
+        findViewById<View>(R.id.btnFinishGame).setOnClickListener { showFinishConfirmation() }
+
+        val resume = intent.getBooleanExtra("resume_game", false)
+        if (resume) {
+            val saved = FamilyGameSessionStore.load(this, gameId)
+            if (saved == null) {
+                Toast.makeText(this, "Сохранённая партия не найдена", Toast.LENGTH_LONG).show()
+                finish()
+                return
+            }
+            runCatching { restoreGameState(saved) }.onFailure {
+                FamilyGameSessionStore.clear(this, gameId)
+                Toast.makeText(this, "Сохранённая партия повреждена", Toast.LENGTH_LONG).show()
+                finish()
+                return
+            }
+        } else {
+            FamilyGameSessionStore.clear(this, gameId)
+            initializeNewGame()
+        }
+
+        if (!::cards.isInitialized || cards.isEmpty()) {
+            Toast.makeText(this, "Нет карточек для выбранных наборов", Toast.LENGTH_LONG).show()
+            finish()
+            return
+        }
+        setupBoard()
+        updateBoardInfo()
+        saveGameState()
+        if (resume && pendingCardId != null && pendingVariants.isNotEmpty()) {
+            recyclerView.post { launchPendingTask() }
+        }
+    }
+
+    private fun gameTitle(): String = when (gameId) {
+        "crocodile" -> "КРОКОДИЛ"
+        "elias" -> "ЭЛИАС"
+        "equivoki" -> "ЭКИВОКИ"
+        else -> gameId.uppercase()
+    }
+
+    private fun initializeNewGame() {
+        players.clear()
+        players.addAll(intent.getStringArrayListExtra("players") ?: arrayListOf("Игрок 1"))
+        if (players.isEmpty()) players.add("Игрок 1")
+        for (i in players.indices) if (players[i].isBlank()) players[i] = "Игрок ${i + 1}"
+
+        val selectedSets = intent.getStringArrayListExtra("selected_sets") ?: arrayListOf()
+        allDeck = FamilyCardPackLoader.loadSelectedCards(this, selectedSets).toMutableList()
+        if (allDeck.isEmpty()) {
+            Toast.makeText(this, "Выбери набор с карточками в настройках", Toast.LENGTH_LONG).show()
+            finish()
+            return
+        }
+        boardSize = boardSize.coerceAtMost(allDeck.size)
+        gameCardCount = gameCardCount.coerceIn(boardSize.coerceAtLeast(1), allDeck.size)
+        val shuffled = allDeck.shuffled()
+        cards = shuffled.take(boardSize).mapIndexed { index, task -> makeGameCard(task, index) }.toMutableList()
+        val onBoard = cards.map { it.task.id }.toSet()
+        availablePool = shuffled.filterNot { it.id in onBoard }.toMutableList()
+        usedIds.clear()
+        currentPlayerIndex = 0
+        pendingCardId = null
+        pendingVariants.clear()
+        pendingIndex = 0
+    }
+
+    private fun makeGameCard(task: TaskCardData, index: Int): GameCard {
+        val colors = listOf("#7652B5", "#963F68", "#267B65", "#247F91", "#A65B43")
+        val symbols = listOf("✦", "♥", "♠", "♦", "✧")
+        return GameCard(task = task, color = Color.parseColor(colors[index % colors.size]), symbol = symbols[index % symbols.size])
+    }
+
+    private fun setupBoard() {
+        recyclerView = findViewById(R.id.rvGameBoard)
+        adapter = GameCardAdapter(cards) { position ->
+            if (position in cards.indices && pendingCardId == null) openCard(position)
+        }
+        recyclerView.layoutManager = GridLayoutManager(this, boardColumns)
+        recyclerView.adapter = adapter
+        recyclerView.post {
+            val density = resources.displayMetrics.density
+            val cellWidth = recyclerView.width / boardColumns
+            val cardWidth = cellWidth - (8 * density).toInt()
+            adapter.setCardHeight((cardWidth * 1.25f).toInt())
+        }
+    }
+
+    private fun openCard(position: Int) {
+        val task = cards.getOrNull(position)?.task ?: return
+        if (task.id in usedIds) return
+        if (pendingCardId == task.id && pendingVariants.isNotEmpty()) {
+            launchPendingTask()
+            return
+        }
+        pendingCardId = task.id
+        val alternatives = allDeck.filter { it.id != task.id && it.id !in usedIds }.shuffled().take(2)
+        pendingVariants = (listOf(task) + alternatives).toMutableList()
+        pendingIndex = 0
+        saveGameState()
+        launchPendingTask()
+    }
+
+    private fun launchPendingTask() {
+        val mainId = pendingCardId ?: return
+        if (pendingVariants.isEmpty()) return
+        taskLauncher.launch(Intent(this, FamilyTaskActivity::class.java).apply {
+            putExtra("game_id", gameId)
+            putExtra("card_id", mainId)
+            putExtra("player_name", players.getOrElse(currentPlayerIndex) { "Игрок" })
+            putStringArrayListExtra("task_ids", ArrayList(pendingVariants.map { it.id }))
+            putStringArrayListExtra("task_texts", ArrayList(pendingVariants.map { it.text }))
+            putExtra("initial_index", pendingIndex)
+        })
+    }
+
+    private fun clearPendingState() {
+        val key = "${gameId}_${pendingCardId.orEmpty()}"
+        getSharedPreferences("FamilyTaskState", MODE_PRIVATE).edit().remove(key).apply()
+        pendingCardId = null
+        pendingVariants.clear()
+        pendingIndex = 0
+    }
+
+    private fun refillBoard() {
+        val currentIds = cards.map { it.task.id }.toSet()
+        val drawn = availablePool.filter { it.id !in usedIds && it.id !in currentIds }.shuffled()
+            .take((boardSize - cards.size).coerceAtLeast(0))
+        drawn.forEach { task ->
+            availablePool.removeAll { it.id == task.id }
+            cards.add(makeGameCard(task, cards.size))
+        }
+    }
+
+    private fun updateBoardInfo() {
+        tvActivePlayer.text = players.getOrElse(currentPlayerIndex) { "Игрок" }
+        tvOpenedCards.text = "${usedIds.size} из ${gameCardCount} использовано"
+        tvPageIndicator.text = "Доступно заданий: ${(allDeck.size - usedIds.size).coerceAtLeast(0)}"
+    }
+
+    private fun taskToJson(task: TaskCardData) = JSONObject().apply {
+        put("id", task.id); put("packName", task.packName); put("packDescription", task.packDescription)
+        put("text", task.text); put("description", task.description)
+        put("forbidden", JSONArray(task.forbidden)); put("required", JSONArray(task.required)); put("note", task.note)
+    }
+
+    private fun taskFromJson(json: JSONObject): TaskCardData {
+        fun readList(key: String): List<String> {
+            val array = json.optJSONArray(key) ?: JSONArray()
+            return List(array.length()) { array.optString(it) }
+        }
+        return TaskCardData(
+            id = json.getString("id"), packName = json.optString("packName"),
+            packDescription = json.optString("packDescription"), text = json.optString("text"),
+            description = json.optString("description"), forbidden = readList("forbidden"),
+            required = readList("required"), note = json.optString("note")
+        )
+    }
+
+    private fun taskListToJson(tasks: List<TaskCardData>) = JSONArray().apply { tasks.forEach { put(taskToJson(it)) } }
+    private fun taskListFromJson(array: JSONArray?): MutableList<TaskCardData> {
+        if (array == null) return mutableListOf()
+        return MutableList(array.length()) { taskFromJson(array.getJSONObject(it)) }
+    }
+
+    private fun saveGameState() {
+        if (!::cards.isInitialized || isFinished) return
+        val state = JSONObject().apply {
+            put("gameId", gameId); put("allDeck", taskListToJson(allDeck))
+            put("board", taskListToJson(cards.map { it.task }))
+            put("availablePool", taskListToJson(availablePool)); put("usedIds", JSONArray(usedIds.toList()))
+            put("players", JSONArray(players)); put("currentPlayerIndex", currentPlayerIndex)
+            put("boardSize", boardSize); put("boardColumns", boardColumns); put("gameCardCount", gameCardCount)
+            put("pendingCardId", pendingCardId ?: JSONObject.NULL)
+            put("pendingVariants", taskListToJson(pendingVariants)); put("pendingIndex", pendingIndex)
+        }
+        FamilyGameSessionStore.save(this, gameId, state)
+    }
+
+    private fun restoreGameState(state: JSONObject) {
+        require(state.optString("gameId") == gameId)
+        allDeck = taskListFromJson(state.optJSONArray("allDeck"))
+        cards = taskListFromJson(state.optJSONArray("board")).mapIndexed { index, task -> makeGameCard(task, index) }.toMutableList()
+        availablePool = taskListFromJson(state.optJSONArray("availablePool"))
+        usedIds.clear()
+        val used = state.optJSONArray("usedIds") ?: JSONArray()
+        for (i in 0 until used.length()) usedIds.add(used.optString(i))
+        players.clear()
+        val savedPlayers = state.optJSONArray("players") ?: JSONArray()
+        for (i in 0 until savedPlayers.length()) players.add(savedPlayers.optString(i))
+        if (players.isEmpty()) players.add("Игрок 1")
+        currentPlayerIndex = state.optInt("currentPlayerIndex", 0).coerceIn(0, players.lastIndex)
+        boardSize = state.optInt("boardSize", boardSize)
+        boardColumns = state.optInt("boardColumns", boardColumns)
+        gameCardCount = state.optInt("gameCardCount", gameCardCount)
+        pendingCardId = if (state.isNull("pendingCardId")) null else state.optString("pendingCardId")
+        pendingVariants = taskListFromJson(state.optJSONArray("pendingVariants"))
+        pendingIndex = state.optInt("pendingIndex", 0).coerceAtLeast(0)
+        require(allDeck.isNotEmpty() && cards.isNotEmpty())
+    }
+
+    private fun showFinishConfirmation() {
+        AlertDialog.Builder(this).setTitle("Завершить игру?")
+            .setMessage("Текущая партия будет завершена.")
+            .setNegativeButton("Продолжить", null)
+            .setPositiveButton("Завершить") { _, _ -> finishGame() }.show()
+    }
+
+    private fun finishGame() {
+        if (isFinished) return
+        isFinished = true
+        FamilyGameSessionStore.clear(this, gameId)
+        AlertDialog.Builder(this)
+            .setTitle("Игра завершена")
+            .setMessage("Использовано заданий: ${usedIds.size} из ${gameCardCount}.")
+            .setCancelable(false)
+            .setPositiveButton("Новая партия") { _, _ ->
+                startActivity(Intent(this, GameSetupActivity::class.java).apply {
+                    putExtra("category_id", "games"); putExtra("game_id", gameId)
+                })
+                finish()
+            }
+            .setNegativeButton("В меню") { _, _ -> finish() }
+            .show()
+    }
+
+    override fun onPause() {
+        saveGameState()
+        super.onPause()
+    }
+}
