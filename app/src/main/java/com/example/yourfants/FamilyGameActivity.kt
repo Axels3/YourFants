@@ -64,32 +64,43 @@ class FamilyGameActivity : AppCompatActivity() {
 
         when (outcome) {
             FamilyTaskActivity.OUTCOME_GUESSED -> {
-                if (selectedId.isBlank() || usedIds.contains(selectedId)) return@registerForActivityResult
-                usedIds.add(selectedId)
-                availablePool.removeAll { it.id == selectedId }
+                if (selectedId.isBlank()) return@registerForActivityResult
 
-                if (currentPlayerIndex in playerScores.indices) {
-                    if (selectedId == mainId) {
-                        playerScores[currentPlayerIndex] += 5
-                        playerMainGuessed[currentPlayerIndex]++
-                    } else {
-                        playerScores[currentPlayerIndex] += 3
-                        playerAlternativeGuessed[currentPlayerIndex]++
+                if (gameId == "fants") {
+                    if (usedIds.contains(mainId)) return@registerForActivityResult
+                    usedIds.add(mainId)
+                    availablePool.removeAll { it.id == mainId }
+                    if (currentPlayerIndex in playerScores.indices) {
+                        if (selectedId == mainId) {
+                            playerScores[currentPlayerIndex] += 5
+                            playerMainGuessed[currentPlayerIndex]++
+                        } else {
+                            playerScores[currentPlayerIndex] += 3
+                            playerAlternativeGuessed[currentPlayerIndex]++
+                        }
                     }
-                }
-
-                // Карточка, с которой начался ход, остаётся на поле закрытой галочкой,
-                // даже если игрок выполнил альтернативное задание.
-                boardCompletedIds.add(mainId)
-                cards.firstOrNull { it.task.id == mainId }?.isOpened = true
-
-                if (selectedId != mainId) {
-                    // Если выбранная альтернатива уже лежит на поле, она тоже становится недоступной.
-                    boardCompletedIds.add(selectedId)
-                    cards.firstOrNull { it.task.id == selectedId }?.isOpened = true
-                    // Основное задание остаётся доступным как альтернатива,
-                    // но больше не возвращается на игровое поле.
-                    if (availablePool.none { it.id == mainId }) availablePool.add(mainTask)
+                    boardCompletedIds.add(mainId)
+                    cards.firstOrNull { it.task.id == mainId }?.isOpened = true
+                } else {
+                    if (usedIds.contains(selectedId)) return@registerForActivityResult
+                    usedIds.add(selectedId)
+                    availablePool.removeAll { it.id == selectedId }
+                    if (currentPlayerIndex in playerScores.indices) {
+                        if (selectedId == mainId) {
+                            playerScores[currentPlayerIndex] += 5
+                            playerMainGuessed[currentPlayerIndex]++
+                        } else {
+                            playerScores[currentPlayerIndex] += 3
+                            playerAlternativeGuessed[currentPlayerIndex]++
+                        }
+                    }
+                    boardCompletedIds.add(mainId)
+                    cards.firstOrNull { it.task.id == mainId }?.isOpened = true
+                    if (selectedId != mainId) {
+                        boardCompletedIds.add(selectedId)
+                        cards.firstOrNull { it.task.id == selectedId }?.isOpened = true
+                        if (availablePool.none { it.id == mainId }) availablePool.add(mainTask)
+                    }
                 }
             }
             FamilyTaskActivity.OUTCOME_SKIP -> {
@@ -187,6 +198,7 @@ class FamilyGameActivity : AppCompatActivity() {
         "crocodile" -> "КРОКОДИЛ"
         "elias" -> "ЭЛИАС"
         "equivoki" -> "ЭКИВОКИ"
+        "fants" -> "ФАНТЫ"
         else -> gameId.uppercase()
     }
 
@@ -299,13 +311,23 @@ class FamilyGameActivity : AppCompatActivity() {
             .remove("${gameId}_${task.id}").apply()
 
         pendingCardId = task.id
-        val sourcePackId = task.id.substringBefore("::")
-        val alternatives = allDeck
-            .filter { it.id != task.id && it.id !in usedIds && it.id.substringBefore("::") == sourcePackId }
-            .shuffled()
-            .take(if (gameId == "equivoki") 3 else 2)
-        pendingVariants = (listOf(task) + alternatives).map { candidate ->
-            if (gameId == "equivoki") assignEquivokiMethod(candidate) else candidate
+        pendingVariants = if (gameId == "fants") {
+            listOf(task) + task.alternatives.take(2).mapIndexed { index, alternative ->
+                task.copy(
+                    id = "${task.id}::alternative_${index + 1}",
+                    text = alternative,
+                    alternatives = emptyList()
+                )
+            }
+        } else {
+            val sourcePackId = task.id.substringBefore("::")
+            val alternatives = allDeck
+                .filter { it.id != task.id && it.id !in usedIds && it.id.substringBefore("::") == sourcePackId }
+                .shuffled()
+                .take(if (gameId == "equivoki") 3 else 2)
+            (listOf(task) + alternatives).map { candidate ->
+                if (gameId == "equivoki") assignEquivokiMethod(candidate) else candidate
+            }
         }.toMutableList()
         pendingIndex = 0
         saveGameState()
@@ -403,6 +425,7 @@ class FamilyGameActivity : AppCompatActivity() {
         put("id", task.id); put("packName", task.packName); put("packDescription", task.packDescription)
         put("text", task.text); put("instruction", task.instruction); put("description", task.description)
         put("forbidden", JSONArray(task.forbidden)); put("required", JSONArray(task.required)); put("note", task.note)
+        put("alternatives", JSONArray(task.alternatives))
     }
 
     private fun taskFromJson(json: JSONObject): TaskCardData {
@@ -414,7 +437,8 @@ class FamilyGameActivity : AppCompatActivity() {
             id = json.getString("id"), packName = json.optString("packName"),
             packDescription = json.optString("packDescription"), text = json.optString("text"),
             instruction = json.optString("instruction"), description = json.optString("description"), forbidden = readList("forbidden"),
-            required = readList("required"), note = json.optString("note")
+            required = readList("required"), note = json.optString("note"),
+            alternatives = readList("alternatives")
         )
     }
 
