@@ -218,13 +218,13 @@ class CatalogActivity : AppCompatActivity() {
                     (0 until values.length()).joinToString(" · ") { "• " + values.optString(it) }
                 }.orEmpty()
                 if (forbiddenText.isNotBlank()) item.addView(TextView(this).apply {
-                    text = "НЕЛЬЗЯ: $forbiddenText"
+                    text = "ЗАПРЕТЫ: $forbiddenText"
                     textSize = 12f
                     setTextColor(0xFFFFB8C2.toInt())
                     setPadding(0, dp(7), 0, 0)
                 })
                 if (requiredText.isNotBlank()) item.addView(TextView(this).apply {
-                    text = "ОБЯЗАТЕЛЬНО: $requiredText"
+                    text = "ПРЕДПИСАНИЯ: $requiredText"
                     textSize = 12f
                     setTextColor(0xFFA8E8D2.toInt())
                     setPadding(0, dp(7), 0, 0)
