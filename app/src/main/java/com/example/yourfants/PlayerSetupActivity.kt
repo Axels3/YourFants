@@ -25,7 +25,7 @@ class PlayerSetupActivity : AppCompatActivity() {
     private var restoring = false
     private val isFamilyGameMode: Boolean
         get() = intent.getStringExtra("category_id") == "games" &&
-            intent.getStringExtra("game_id").orEmpty() in setOf("crocodile", "elias", "equivoki")
+            intent.getStringExtra("game_id").orEmpty() in setOf("crocodile", "elias", "equivoki", "fants")
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -46,7 +46,8 @@ class PlayerSetupActivity : AppCompatActivity() {
             findViewById<TextView>(R.id.tvGenderHint).visibility = View.GONE
         }
 
-        val count = prefs.getInt("player_count", 2).coerceAtLeast(2)
+        val minPlayers = if (intent.getStringExtra("game_id") == "fants") 1 else 2
+        val count = prefs.getInt("player_count", 2).coerceAtLeast(minPlayers)
         restoring = true
         for (i in 0 until count) {
             addPlayer(
@@ -102,12 +103,13 @@ class PlayerSetupActivity : AppCompatActivity() {
         }
         savedButton.setOnClickListener { showSavedPlayers(nameField, genderGroup) }
         removeButton.setOnClickListener {
-            if (playerList.childCount > 2) {
+            val minPlayers = if (intent.getStringExtra("game_id") == "fants") 1 else 2
+            if (playerList.childCount > minPlayers) {
                 playerList.removeView(row)
                 updatePlayerNumbers()
                 savePlayers()
             } else {
-                Toast.makeText(this, "В игре должно быть не менее двух игроков", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Нельзя удалить последнего игрока", Toast.LENGTH_SHORT).show()
             }
         }
 
