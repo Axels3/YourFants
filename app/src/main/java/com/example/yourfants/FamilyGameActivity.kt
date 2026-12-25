@@ -30,6 +30,7 @@ class FamilyGameActivity : AppCompatActivity() {
     private var boardSize = 15
     private var boardColumns = 5
     private var gameCardCount = 25
+    private var currentPage = 1
     private var currentPlayerIndex = 0
     private var pendingCardId: String? = null
     private var pendingVariants = mutableListOf<TaskCardData>()
@@ -57,30 +58,44 @@ class FamilyGameActivity : AppCompatActivity() {
             FamilyTaskActivity.OUTCOME_GUESSED -> {
                 if (selectedId.isBlank() || usedIds.contains(selectedId)) return@registerForActivityResult
                 usedIds.add(selectedId)
-                cards.removeAll { it.task.id == mainId || it.task.id == selectedId }
                 availablePool.removeAll { it.id == selectedId }
-                if (mainId != selectedId && !usedIds.contains(mainId)) {
+
+                if (selectedId == mainId) {
+                    cards.firstOrNull { it.task.id == mainId }?.isOpened = true
+                } else {
+                    // Если выбранная альтернатива уже лежит на поле, отмечаем именно её.
+                    cards.firstOrNull { it.task.id == selectedId }?.isOpened = true
+                    // Основное задание возвращается в пул, а его место занимает новая карточка.
                     availablePool.removeAll { it.id == mainId }
                     availablePool.add(mainTask)
+                    replaceBoardCard(mainId)
                 }
             }
             FamilyTaskActivity.OUTCOME_SKIP -> {
-                cards.removeAll { it.task.id == mainId }
-                if (!usedIds.contains(mainId)) {
-                    availablePool.removeAll { it.id == mainId }
-                    availablePool.add(mainTask)
-                }
+                // Пропуск не расходует задание: основная карточка возвращается в пул.
+                availablePool.removeAll { it.id == mainId }
+                availablePool.add(mainTask)
+                replaceBoardCard(mainId)
             }
             else -> return@registerForActivityResult
         }
 
         clearPendingState()
         currentPlayerIndex = (currentPlayerIndex + 1) % players.size
-        refillBoard()
+
+        if (usedIds.size >= gameCardCount) {
+            finishGame()
+            return@registerForActivityResult
+        }
+
+        if (cards.none { !it.isOpened }) {
+            loadNextPage()
+        } else {
+            updateBoardInfo()
+        }
         adapter.notifyDataSetChanged()
-        updateBoardInfo()
         saveGameState()
-        if (usedIds.size >= gameCardCount || (cards.isEmpty() && availablePool.isEmpty())) finishGame()
+        if (cards.isEmpty() && availablePool.isEmpty()) finishGame()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -181,7 +196,7 @@ class FamilyGameActivity : AppCompatActivity() {
     private fun setupBoard() {
         recyclerView = findViewById(R.id.rvGameBoard)
         adapter = GameCardAdapter(cards) { position ->
-            if (position in cards.indices && pendingCardId == null) openCard(position)
+            if (position in cards.indices) openCard(position)
         }
         recyclerView.layoutManager = GridLayoutManager(this, boardColumns)
         recyclerView.adapter = adapter
@@ -201,7 +216,11 @@ class FamilyGameActivity : AppCompatActivity() {
             return
         }
         pendingCardId = task.id
-        val alternatives = allDeck.filter { it.id != task.id && it.id !in usedIds }.shuffled().take(2)
+        val sourcePackId = task.id.substringBefore("::")
+        val alternatives = allDeck
+            .filter { it.id != task.id && it.id !in usedIds && it.id.substringBefore("::") == sourcePackId }
+            .shuffled()
+            .take(2)
         pendingVariants = (listOf(task) + alternatives).toMutableList()
         pendingIndex = 0
         saveGameState()
@@ -229,20 +248,48 @@ class FamilyGameActivity : AppCompatActivity() {
         pendingIndex = 0
     }
 
-    private fun refillBoard() {
-        val currentIds = cards.map { it.task.id }.toSet()
-        val drawn = availablePool.filter { it.id !in usedIds && it.id !in currentIds }.shuffled()
-            .take((boardSize - cards.size).coerceAtLeast(0))
-        drawn.forEach { task ->
+    private fun replaceBoardCard(cardId: String) {
+        val position = cards.indexOfFirst { it.task.id == cardId }
+        if (position < 0) return
+        cards.removeAt(position)
+
+        val onBoard = cards.map { it.task.id }.toSet()
+        val replacement = availablePool
+            .filter { it.id !in usedIds && it.id !in onBoard }
+            .randomOrNull()
+
+        if (replacement != null) {
+            availablePool.removeAll { it.id == replacement.id }
+            cards.add(position.coerceAtMost(cards.size), makeGameCard(replacement, position))
+        }
+    }
+
+    private fun loadNextPage() {
+        if (availablePool.isEmpty()) {
+            cards.clear()
+            adapter.notifyDataSetChanged()
+            finishGame()
+            return
+        }
+
+        cards.clear()
+        val nextPage = availablePool
+            .filter { it.id !in usedIds }
+            .shuffled()
+            .take(boardSize)
+        nextPage.forEach { task ->
             availablePool.removeAll { it.id == task.id }
             cards.add(makeGameCard(task, cards.size))
         }
+        currentPage++
+        adapter.notifyDataSetChanged()
+        updateBoardInfo()
     }
 
     private fun updateBoardInfo() {
         tvActivePlayer.text = players.getOrElse(currentPlayerIndex) { "Игрок" }
         tvOpenedCards.text = "${usedIds.size} из ${gameCardCount} использовано"
-        tvPageIndicator.text = "Доступно заданий: ${(allDeck.size - usedIds.size).coerceAtLeast(0)}"
+        tvPageIndicator.text = "Страница ${currentPage} · доступно заданий: ${(allDeck.size - usedIds.size).coerceAtLeast(0)}"
     }
 
     private fun taskToJson(task: TaskCardData) = JSONObject().apply {
@@ -278,6 +325,7 @@ class FamilyGameActivity : AppCompatActivity() {
             put("availablePool", taskListToJson(availablePool)); put("usedIds", JSONArray(usedIds.toList()))
             put("players", JSONArray(players)); put("currentPlayerIndex", currentPlayerIndex)
             put("boardSize", boardSize); put("boardColumns", boardColumns); put("gameCardCount", gameCardCount)
+            put("currentPage", currentPage)
             put("pendingCardId", pendingCardId ?: JSONObject.NULL)
             put("pendingVariants", taskListToJson(pendingVariants)); put("pendingIndex", pendingIndex)
         }
@@ -300,6 +348,7 @@ class FamilyGameActivity : AppCompatActivity() {
         boardSize = state.optInt("boardSize", boardSize)
         boardColumns = state.optInt("boardColumns", boardColumns)
         gameCardCount = state.optInt("gameCardCount", gameCardCount)
+        currentPage = state.optInt("currentPage", 1).coerceAtLeast(1)
         pendingCardId = if (state.isNull("pendingCardId")) null else state.optString("pendingCardId")
         pendingVariants = taskListFromJson(state.optJSONArray("pendingVariants"))
         pendingIndex = state.optInt("pendingIndex", 0).coerceAtLeast(0)

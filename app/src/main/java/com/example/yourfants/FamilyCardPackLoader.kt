@@ -26,7 +26,7 @@ object FamilyCardPackLoader {
                     List(a.length()) { a.optString(it) }
                 }.orEmpty()
                 result += TaskCardData(
-                    id = "${packId}_${originalId}",
+                    id = "${packId}::${originalId}",
                     packName = packName,
                     packDescription = packDescription,
                     text = text,
