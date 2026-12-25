@@ -1,0 +1,209 @@
+{
+  "format_version": 1,
+  "game_id": "equivoki",
+  "category_id": "games",
+  "name": "Абсурд",
+  "description": "Нелепые персонажи, события и необычные ситуации.",
+  "cards": [
+    {
+      "id": "builtin_family_equivoki_absurd_01",
+      "text": "Трактор на балете",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_absurd_02",
+      "text": "Медведь сдаёт экзамен по этикету",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_absurd_03",
+      "text": "Пингвин открывает пляжный бар",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_absurd_04",
+      "text": "Бабушка управляет космическим кораблём",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_absurd_05",
+      "text": "Хомяк готовится к выборам",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_absurd_06",
+      "text": "Дракон боится зажигалки",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_absurd_07",
+      "text": "Русалка сушит ноги феном",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_absurd_08",
+      "text": "Кактус просит обнять его",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_absurd_09",
+      "text": "Инопланетянин ищет скидочную карту",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_absurd_10",
+      "text": "Корова учится играть в шахматы",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_absurd_11",
+      "text": "Директор цирка боится клоунов",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_absurd_12",
+      "text": "Водолаз ловит бабочек",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_absurd_13",
+      "text": "Снеговик едет в Сахару",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_absurd_14",
+      "text": "Робот пишет любовное письмо холодильнику",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_absurd_15",
+      "text": "Повар готовит суп из облаков",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_absurd_16",
+      "text": "Лось пытается пройти паспортный контроль",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_absurd_17",
+      "text": "Пират ищет сокровища в песочнице",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_absurd_18",
+      "text": "Кенгуру паркует грузовик",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_absurd_19",
+      "text": "Призрак боится темноты",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_absurd_20",
+      "text": "Улитка опаздывает на Формулу-1",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_absurd_21",
+      "text": "Космонавт выгуливает чёрную дыру",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_absurd_22",
+      "text": "Викинг выбирает обои для спальни",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_absurd_23",
+      "text": "Аквариум мечтает стать океаном",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_absurd_24",
+      "text": "Ворона продаёт невидимые зонты",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_absurd_25",
+      "text": "Вампир сдаёт кровь на анализ",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    }
+  ]
+}
