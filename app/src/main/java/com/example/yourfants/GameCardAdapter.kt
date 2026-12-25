@@ -57,7 +57,10 @@ class GameCardAdapter(
         holder.itemView.animate().cancel()
         holder.itemView.scaleX = 1f
         holder.itemView.scaleY = 1f
+        holder.itemView.rotationY = 0f
         holder.itemView.alpha = 1f
+        holder.itemView.isEnabled = true
+        holder.itemView.cameraDistance = 8000f * holder.itemView.resources.displayMetrics.density
 
         holder.itemView.layoutParams = holder.itemView.layoutParams.apply {
             height = cardHeight
@@ -69,17 +72,15 @@ class GameCardAdapter(
             holder.symbol.visibility = View.GONE
             holder.check.visibility = View.VISIBLE
 
-            // Увеличение открытой карточки от центра.
+            // При возвращении с экрана задания карточка плавно переворачивается
+            // обратной стороной и показывает отметку использованной карточки.
             if (animatedOpenedCards.add(gameCard.task.id)) {
-                holder.itemView.scaleX = 0.65f
-                holder.itemView.scaleY = 0.65f
-                holder.itemView.alpha = 0.3f
-
+                holder.itemView.rotationY = 90f
+                holder.itemView.alpha = 0.75f
                 holder.itemView.animate()
-                    .scaleX(1f)
-                    .scaleY(1f)
+                    .rotationY(0f)
                     .alpha(1f)
-                    .setDuration(280)
+                    .setDuration(260)
                     .setInterpolator(DecelerateInterpolator())
                     .start()
             }
@@ -93,12 +94,33 @@ class GameCardAdapter(
         }
 
         holder.card.setOnClickListener {
-            val currentPosition = holder.adapterPosition
+            val currentPosition = holder.bindingAdapterPosition
 
             if (!gameCard.isOpened &&
-                currentPosition != RecyclerView.NO_POSITION
+                currentPosition != RecyclerView.NO_POSITION &&
+                holder.itemView.isEnabled
             ) {
-                onCardClick(currentPosition)
+                val clickedId = gameCard.task.id
+                holder.itemView.isEnabled = false
+                holder.itemView.animate().cancel()
+                holder.itemView.animate()
+                    .rotationY(90f)
+                    .alpha(0.75f)
+                    .setDuration(150)
+                    .setInterpolator(DecelerateInterpolator())
+                    .withEndAction {
+                        val latestPosition = cards.indexOfFirst {
+                            it.task.id == clickedId
+                        }
+                        if (latestPosition >= 0 && !cards[latestPosition].isOpened) {
+                            onCardClick(latestPosition)
+                        } else {
+                            holder.itemView.rotationY = 0f
+                            holder.itemView.alpha = 1f
+                            holder.itemView.isEnabled = true
+                        }
+                    }
+                    .start()
             }
         }
     }
