@@ -303,7 +303,7 @@ class FamilyGameActivity : AppCompatActivity() {
         val alternatives = allDeck
             .filter { it.id != task.id && it.id !in usedIds && it.id.substringBefore("::") == sourcePackId }
             .shuffled()
-            .take(2)
+            .take(if (gameId == "equivoki") 3 else 2)
         pendingVariants = (listOf(task) + alternatives).map { candidate ->
             if (gameId == "equivoki") assignEquivokiMethod(candidate) else candidate
         }.toMutableList()
