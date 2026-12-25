@@ -1,0 +1,209 @@
+{
+  "format_version": 1,
+  "game_id": "equivoki",
+  "category_id": "games",
+  "name": "Абстракция",
+  "description": "Понятия, чувства, состояния и сложные идеи.",
+  "cards": [
+    {
+      "id": "builtin_family_equivoki_abstract_01",
+      "text": "Свобода",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_abstract_02",
+      "text": "Зависть",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_abstract_03",
+      "text": "Вдохновение",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_abstract_04",
+      "text": "Справедливость",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_abstract_05",
+      "text": "Одиночество",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_abstract_06",
+      "text": "Предчувствие",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_abstract_07",
+      "text": "Компромисс",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_abstract_08",
+      "text": "Ностальгия",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_abstract_09",
+      "text": "Случайность",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_abstract_10",
+      "text": "Ответственность",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_abstract_11",
+      "text": "Доверие",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_abstract_12",
+      "text": "Привычка",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_abstract_13",
+      "text": "Иллюзия выбора",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_abstract_14",
+      "text": "Внутренний голос",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_abstract_15",
+      "text": "Граница возможного",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_abstract_16",
+      "text": "Цена ошибки",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_abstract_17",
+      "text": "Точка невозврата",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_abstract_18",
+      "text": "Чувство меры",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_abstract_19",
+      "text": "Закон подлости",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_abstract_20",
+      "text": "Сила привычки",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_abstract_21",
+      "text": "Момент истины",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_abstract_22",
+      "text": "Тонкая грань",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_abstract_23",
+      "text": "Молчаливое согласие",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_abstract_24",
+      "text": "Неизбежность перемен",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "builtin_family_equivoki_abstract_25",
+      "text": "Парадокс выбора",
+      "description": "",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    }
+  ]
+}
