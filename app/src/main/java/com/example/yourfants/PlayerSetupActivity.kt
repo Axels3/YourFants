@@ -42,7 +42,11 @@ class PlayerSetupActivity : AppCompatActivity() {
         tvPlayerCount = findViewById(R.id.tvPlayerCount)
         if (isFamilyGameMode) {
             findViewById<TextView>(R.id.tvPlayerSubtitle).text =
-                "Добавь участников, которые будут изображать задания."
+                if (intent.getStringExtra("game_id") == "fants") {
+                    "Добавь участников партии. Количество игроков не ограничено."
+                } else {
+                    "Добавь участников, которые будут изображать задания."
+                }
             findViewById<TextView>(R.id.tvGenderHint).visibility = View.GONE
         }
 
