@@ -32,6 +32,7 @@ class FamilyGameActivity : AppCompatActivity() {
     private var gameCardCount = 25
     private var currentPage = 1
     private var currentPlayerIndex = 0
+    private var openingCard = false
     private var pendingCardId: String? = null
     private var pendingVariants = mutableListOf<TaskCardData>()
     private var pendingIndex = 0
@@ -44,6 +45,7 @@ class FamilyGameActivity : AppCompatActivity() {
     private val taskLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
     ) { result ->
+        openingCard = false
         if (result.resultCode != RESULT_OK || isFinished) {
             saveGameState()
             return@registerForActivityResult
@@ -203,7 +205,9 @@ class FamilyGameActivity : AppCompatActivity() {
     private fun setupBoard() {
         recyclerView = findViewById(R.id.rvGameBoard)
         adapter = GameCardAdapter(cards) { position ->
-            if (position in cards.indices) openCard(position)
+            if (!openingCard && position in cards.indices && !cards[position].isOpened) {
+                openCardWithAnimation(position)
+            }
         }
         recyclerView.layoutManager = GridLayoutManager(this, boardColumns)
         recyclerView.adapter = adapter
@@ -215,8 +219,37 @@ class FamilyGameActivity : AppCompatActivity() {
         }
     }
 
+    private fun openCardWithAnimation(position: Int) {
+        if (openingCard || position !in cards.indices || cards[position].isOpened) return
+        openingCard = true
+
+        val holder = recyclerView.findViewHolderForAdapterPosition(position)
+        if (holder == null) {
+            openCard(position)
+            return
+        }
+
+        val cardView = holder.itemView
+        cardView.cameraDistance = 12000 * resources.displayMetrics.density
+        cardView.animate()
+            .rotationY(90f)
+            .setDuration(120)
+            .withEndAction {
+                cardView.rotationY = -90f
+                cardView.animate()
+                    .rotationY(0f)
+                    .setDuration(120)
+                    .withEndAction { openCard(position) }
+                    .start()
+            }
+            .start()
+    }
+
     private fun openCard(position: Int) {
-        val task = cards.getOrNull(position)?.task ?: return
+        val task = cards.getOrNull(position)?.task ?: run {
+            openingCard = false
+            return
+        }
         if (task.id in usedIds) return
         if (pendingCardId == task.id && pendingVariants.isNotEmpty()) {
             launchPendingTask()
@@ -240,7 +273,11 @@ class FamilyGameActivity : AppCompatActivity() {
     }
 
     private fun launchPendingTask() {
-        val mainId = pendingCardId ?: return
+        openingCard = true
+        val mainId = pendingCardId ?: run {
+            openingCard = false
+            return
+        }
         if (pendingVariants.isEmpty()) return
         taskLauncher.launch(Intent(this, FamilyTaskActivity::class.java).apply {
             putExtra("game_id", gameId)
