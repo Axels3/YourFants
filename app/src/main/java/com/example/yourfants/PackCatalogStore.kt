@@ -93,6 +93,34 @@ object PackCatalogStore {
             "family/equivoki/absurd.json",
             categoryId = "games",
             gameId = "equivoki"
+        ),
+        BuiltInPack(
+            "builtin_fants_pictcher",
+            "Пикчер",
+            "fants/pictcher.json",
+            categoryId = "games",
+            gameId = "fants"
+        ),
+        BuiltInPack(
+            "builtin_fants_table",
+            "Застольные",
+            "fants/table.json",
+            categoryId = "games",
+            gameId = "fants"
+        ),
+        BuiltInPack(
+            "builtin_fants_drunk_company",
+            "Пьяная компания",
+            "fants/drunk_company.json",
+            categoryId = "games",
+            gameId = "fants"
+        ),
+        BuiltInPack(
+            "builtin_fants_teenagers",
+            "Подростковые (16–18)",
+            "fants/teenagers.json",
+            categoryId = "games",
+            gameId = "fants"
         )
     )
 
