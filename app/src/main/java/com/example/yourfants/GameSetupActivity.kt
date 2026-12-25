@@ -116,6 +116,13 @@ class GameSetupActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_game_setup)
 
+        if (gameId == "equivoki") {
+            findViewById<TextView>(R.id.tvSetupHeader).text = "ЭКИВОКИ"
+            findViewById<TextView>(R.id.tvSetupTitle).text = "Настрой Экивоки"
+            findViewById<TextView>(R.id.tvSetupSubtitle).text =
+                "Выбери колоды и способы объяснения."
+        }
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
 
