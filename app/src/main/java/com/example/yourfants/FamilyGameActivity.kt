@@ -315,6 +315,7 @@ class FamilyGameActivity : AppCompatActivity() {
             putExtra("player_name", players.getOrElse(currentPlayerIndex) { "Игрок" })
             putStringArrayListExtra("task_ids", ArrayList(pendingVariants.map { it.id }))
             putStringArrayListExtra("task_texts", ArrayList(pendingVariants.map { it.text }))
+            putStringArrayListExtra("task_instructions", ArrayList(pendingVariants.map { it.instruction }))
             putExtra("initial_index", pendingIndex)
             putStringArrayListExtra("task_forbidden", ArrayList(pendingVariants.map { it.forbidden.joinToString("\n") }))
             putStringArrayListExtra("task_required", ArrayList(pendingVariants.map { it.required.joinToString("\n") }))
@@ -375,7 +376,7 @@ class FamilyGameActivity : AppCompatActivity() {
 
     private fun taskToJson(task: TaskCardData) = JSONObject().apply {
         put("id", task.id); put("packName", task.packName); put("packDescription", task.packDescription)
-        put("text", task.text); put("description", task.description)
+        put("text", task.text); put("instruction", task.instruction); put("description", task.description)
         put("forbidden", JSONArray(task.forbidden)); put("required", JSONArray(task.required)); put("note", task.note)
     }
 
@@ -387,7 +388,7 @@ class FamilyGameActivity : AppCompatActivity() {
         return TaskCardData(
             id = json.getString("id"), packName = json.optString("packName"),
             packDescription = json.optString("packDescription"), text = json.optString("text"),
-            description = json.optString("description"), forbidden = readList("forbidden"),
+            instruction = json.optString("instruction"), description = json.optString("description"), forbidden = readList("forbidden"),
             required = readList("required"), note = json.optString("note")
         )
     }
