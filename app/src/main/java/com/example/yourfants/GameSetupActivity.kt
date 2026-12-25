@@ -126,6 +126,8 @@ class GameSetupActivity : AppCompatActivity() {
             findViewById<TextView>(R.id.tvSetupTitle).text = "Настрой Фанты"
             findViewById<TextView>(R.id.tvSetupSubtitle).text =
                 "Выбери одну или несколько категорий заданий."
+            findViewById<TextView>(R.id.tvSetsTitle).text = "Категории заданий"
+            findViewById<TextView>(R.id.tvSetsSubtitle).text = "Можно объединить несколько категорий в одну колоду."
         }
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
