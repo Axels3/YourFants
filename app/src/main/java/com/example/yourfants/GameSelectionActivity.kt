@@ -6,6 +6,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import android.widget.Toast
 import com.google.android.material.card.MaterialCardView
 
 class GameSelectionActivity : AppCompatActivity() {
@@ -27,6 +28,10 @@ class GameSelectionActivity : AppCompatActivity() {
                 putExtra("game_id", "crocodile")
             })
         }
-        // Остальные игры появятся здесь по мере реализации их игровых механик.
+        listOf(R.id.btnElias, R.id.btnEquivoki, R.id.btnFants).forEach { id ->
+            findViewById<MaterialCardView>(id).setOnClickListener {
+                Toast.makeText(this, "Эта игра пока готовится", Toast.LENGTH_SHORT).show()
+            }
+        }
     }
 }
