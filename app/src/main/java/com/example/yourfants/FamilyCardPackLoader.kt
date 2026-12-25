@@ -14,6 +14,7 @@ object FamilyCardPackLoader {
                 ?: JSONArray()
             val packName = pack.optString("name", packId)
             val packDescription = pack.optString("description")
+            val packInstruction = pack.optString("instruction").trim()
             for (index in 0 until cards.length()) {
                 val card = cards.optJSONObject(index) ?: continue
                 val text = card.optString("text").trim().ifBlank { card.optString("task").trim() }
@@ -33,7 +34,7 @@ object FamilyCardPackLoader {
                     packName = packName,
                     packDescription = packDescription,
                     text = text,
-                    instruction = card.optString("instruction").trim(),
+                    instruction = card.optString("instruction").trim().ifBlank { packInstruction },
                     description = card.optString("description"),
                     forbidden = forbidden,
                     required = required,
