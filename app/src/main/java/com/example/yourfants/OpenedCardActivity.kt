@@ -4,6 +4,7 @@ package com.example.yourfants
 import android.os.Bundle
 import android.view.MotionEvent
 import android.view.View
+import android.view.ViewConfiguration
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -448,9 +449,15 @@ class OpenedCardActivity : AppCompatActivity() {
                     val deltaX = event.x - startX
                     val deltaY = event.y - startY
 
+                    val density = view.resources.displayMetrics.density
+                    val minSwipeDistance = maxOf(
+                        36f * density,
+                        view.width * 0.10f,
+                        ViewConfiguration.get(view.context).scaledTouchSlop * 2f
+                    )
                     val isSwipe =
-                        abs(deltaX) > 90 &&
-                                abs(deltaX) > abs(deltaY) * 1.3f
+                        abs(deltaX) >= minSwipeDistance &&
+                                abs(deltaX) > abs(deltaY) * 1.2f
 
                     if (isSwipe) {
                         handleSwipe(deltaX)
