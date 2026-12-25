@@ -11,6 +11,7 @@ data class TaskCardData(
     val packName: String,
     val packDescription: String = "",
     val text: String,
+    val instruction: String = "",
     val description: String,
     val forbidden: List<String>,
     val required: List<String>,
