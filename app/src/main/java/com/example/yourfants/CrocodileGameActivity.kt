@@ -4,7 +4,6 @@ import android.os.Bundle
 import android.view.View
 import android.widget.Button
 import android.widget.TextView
-import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -21,6 +20,7 @@ class CrocodileGameActivity : AppCompatActivity() {
     private var currentPlayer = 0
     private var selectedCard: TaskCard? = null
 
+    private lateinit var cardChoices: View
     private lateinit var tvPlayer: TextView
     private lateinit var tvInstruction: TextView
     private lateinit var tvTask: TextView
@@ -39,6 +39,7 @@ class CrocodileGameActivity : AppCompatActivity() {
             insets
         }
 
+        cardChoices = findViewById(R.id.cardChoices)
         tvPlayer = findViewById(R.id.tvCurrentPlayer)
         tvInstruction = findViewById(R.id.tvInstruction)
         tvTask = findViewById(R.id.tvTask)
@@ -87,6 +88,7 @@ class CrocodileGameActivity : AppCompatActivity() {
         tvTask.visibility = View.GONE
         btnGuessed.visibility = View.GONE
         btnSkip.visibility = View.GONE
+        cardChoices.visibility = View.VISIBLE
         choiceButtons.forEach { it.visibility = View.VISIBLE }
         visibleChoices.clear()
 
@@ -113,7 +115,7 @@ class CrocodileGameActivity : AppCompatActivity() {
         val card = visibleChoices.getOrNull(index) ?: return
         selectedCard = card
         remainingCards.removeAll { it.id == card.id }
-        choiceButtons.forEach { it.visibility = View.GONE }
+        cardChoices.visibility = View.GONE
         tvInstruction.text = "Изобрази задание, не произнося слов"
         tvTask.text = card.text
         tvTask.visibility = View.VISIBLE
