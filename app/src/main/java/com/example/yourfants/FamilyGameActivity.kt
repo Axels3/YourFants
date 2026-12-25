@@ -41,6 +41,7 @@ class FamilyGameActivity : AppCompatActivity() {
     private var pendingCardId: String? = null
     private var pendingVariants = mutableListOf<TaskCardData>()
     private var pendingIndex = 0
+    private var equivokiMethods = listOf("drawing", "questions", "opposites")
     private var isFinished = false
 
     private lateinit var tvActivePlayer: TextView
@@ -196,6 +197,13 @@ class FamilyGameActivity : AppCompatActivity() {
         for (i in players.indices) if (players[i].isBlank()) players[i] = "Игрок ${i + 1}"
 
         val selectedSets = intent.getStringArrayListExtra("selected_sets") ?: arrayListOf()
+        equivokiMethods = if (gameId == "equivoki") {
+            (intent.getStringArrayListExtra("equivoki_methods") ?: arrayListOf())
+                .filter { it in setOf("drawing", "questions", "opposites") }
+                .ifEmpty { listOf("drawing", "questions", "opposites") }
+        } else {
+            listOf("drawing", "questions", "opposites")
+        }
         allDeck = FamilyCardPackLoader.loadSelectedCards(this, selectedSets).toMutableList()
         if (allDeck.isEmpty()) {
             Toast.makeText(this, "Выбери набор с карточками в настройках", Toast.LENGTH_LONG).show()
@@ -296,10 +304,27 @@ class FamilyGameActivity : AppCompatActivity() {
             .filter { it.id != task.id && it.id !in usedIds && it.id.substringBefore("::") == sourcePackId }
             .shuffled()
             .take(2)
-        pendingVariants = (listOf(task) + alternatives).toMutableList()
+        pendingVariants = (listOf(task) + alternatives).map { candidate ->
+            if (gameId == "equivoki") assignEquivokiMethod(candidate) else candidate
+        }.toMutableList()
         pendingIndex = 0
         saveGameState()
         launchPendingTask()
+    }
+
+    private fun assignEquivokiMethod(task: TaskCardData): TaskCardData {
+        val method = equivokiMethods.random()
+        val isPhrase = Regex("[\\p{L}\\p{N}]+").findAll(task.text).count() > 1
+        val instruction = when (method) {
+            "drawing" -> "РИСОВАНИЕ\\nНарисуй и дай угадать!\\nИзобрази загаданное рисунком. Нельзя писать буквы и цифры или давать словесные подсказки.\\nМожно использовать жесты, показывать количество слов и слогов, отвечать на вопросы «Да» и «Нет».\\nПеред началом объяви остальным способ объяснения!"
+            "questions" -> "ВОПРОСЫ\\nОтвечай на вопросы!\\nОстальные задают тебе вопросы, чтобы отгадать загаданное.\\nОтвечать можно только тремя способами: «Да», «Нет», «Не знаю».\\nКоличество вопросов не ограничено. Другие подсказки давать нельзя.\\nПеред началом объяви остальным способ объяснения!"
+            else -> if (isPhrase) {
+                "ПЕРЕВЁРТЫШ\\nОбъясни через противоположность!\\nДля фразы — разбери её на отдельные слова и для каждого найди противоположность или контрастную ассоциацию.\\nНе используй общие категории вместо конкретных образов!\\nПеред началом объяви остальным способ объяснения!"
+            } else {
+                "ПЕРЕВЁРТЫШ\\nОбъясни через противоположность!\\nДля одного слова — назови его противоположность или подбери контрастную ассоциацию.\\nНе используй общие категории вместо конкретных образов!\\nПеред началом объяви остальным способ объяснения!"
+            }
+        }
+        return task.copy(instruction = instruction)
     }
 
     private fun launchPendingTask() {
@@ -416,6 +441,7 @@ class FamilyGameActivity : AppCompatActivity() {
             put("currentPage", currentPage)
             put("pendingCardId", pendingCardId ?: JSONObject.NULL)
             put("pendingVariants", taskListToJson(pendingVariants)); put("pendingIndex", pendingIndex)
+            put("equivokiMethods", JSONArray(equivokiMethods))
         }
         FamilyGameSessionStore.save(this, gameId, state)
     }
@@ -458,6 +484,14 @@ class FamilyGameActivity : AppCompatActivity() {
         currentPage = state.optInt("currentPage", 1).coerceAtLeast(1)
         pendingCardId = if (state.isNull("pendingCardId")) null else state.optString("pendingCardId")
         pendingVariants = taskListFromJson(state.optJSONArray("pendingVariants"))
+        val savedMethods = state.optJSONArray("equivokiMethods")
+        equivokiMethods = if (savedMethods != null) {
+            List(savedMethods.length()) { savedMethods.optString(it) }
+                .filter { it in setOf("drawing", "questions", "opposites") }
+                .ifEmpty { listOf("drawing", "questions", "opposites") }
+        } else {
+            listOf("drawing", "questions", "opposites")
+        }
         pendingIndex = state.optInt("pendingIndex", 0).coerceAtLeast(0)
         require(allDeck.isNotEmpty() && cards.isNotEmpty())
     }
