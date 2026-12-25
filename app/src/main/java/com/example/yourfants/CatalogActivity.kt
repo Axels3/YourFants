@@ -357,11 +357,11 @@ class CatalogActivity : AppCompatActivity() {
 
         val extraFields = linkedMapOf(
             "description" to ("Описание" to field("Описание", original?.optString("description").orEmpty(), true)),
-            "forbidden" to ("Запрещённые слова" to field(
-                "Запрещённые слова (каждое с новой строки)", readArray(original, "forbidden"), true
+            "forbidden" to ("Запреты" to field(
+                "Что запрещено (каждое условие с новой строки)", readArray(original, "forbidden"), true
             )),
-            "required" to ("Обязательные слова" to field(
-                "Обязательные слова (каждое с новой строки)", readArray(original, "required"), true
+            "required" to ("Предписания" to field(
+                "Что обязательно делать (каждое условие с новой строки)", readArray(original, "required"), true
             )),
             "note" to ("Примечание" to field("Примечание", original?.optString("note").orEmpty(), true))
         )
