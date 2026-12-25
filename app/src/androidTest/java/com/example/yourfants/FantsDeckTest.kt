@@ -34,6 +34,6 @@ class FantsDeckTest {
 
         assertEquals(10, cards.size)
         assertTrue(cards.all { it.alternatives.size == 2 })
-        assertTrue(cards.all { it.instruction.isBlank() })
+        assertTrue(cards.all { it.instruction.contains("на бумаге") })
     }
 }
