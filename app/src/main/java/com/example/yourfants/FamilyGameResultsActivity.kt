@@ -25,7 +25,7 @@ class FamilyGameResultsActivity : AppCompatActivity() {
         val root = findViewById<ViewGroup>(R.id.main)
         ViewCompat.setOnApplyWindowInsetsListener(root) { view, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            view.setPadding(0, bars.top, 0, bars.bottom)
+            view.setPadding(view.paddingLeft, bars.top, view.paddingRight, bars.bottom)
             insets
         }
 
