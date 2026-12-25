@@ -232,10 +232,15 @@ class PlayerSetupActivity : AppCompatActivity() {
             }
             savePlayerToLibrary(row.findViewById(R.id.etPlayerName), gender)
         }
-        startActivity(android.content.Intent(this, GameSetupActivity::class.java).apply {
-            putExtra("category_id", intent.getStringExtra("category_id") ?: "party")
-            putExtra("game_id", intent.getStringExtra("game_id") ?: PackCatalogStore.GAME_ID)
-        })
+        val gameId = intent.getStringExtra("game_id") ?: PackCatalogStore.GAME_ID
+        if (gameId == "crocodile") {
+            startActivity(android.content.Intent(this, CrocodileGameActivity::class.java))
+        } else {
+            startActivity(android.content.Intent(this, GameSetupActivity::class.java).apply {
+                putExtra("category_id", intent.getStringExtra("category_id") ?: "party")
+                putExtra("game_id", gameId)
+            })
+        }
     }
 
     private fun styleDialog(dialog: AlertDialog) {
