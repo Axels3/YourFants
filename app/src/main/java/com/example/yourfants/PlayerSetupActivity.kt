@@ -23,6 +23,8 @@ class PlayerSetupActivity : AppCompatActivity() {
     private lateinit var tvPlayerCount: TextView
     private val prefs by lazy { getSharedPreferences("YourFantsPrefs", MODE_PRIVATE) }
     private var restoring = false
+    private val isCrocodileMode: Boolean
+        get() = intent.getStringExtra("game_id") == "crocodile"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -37,6 +39,11 @@ class PlayerSetupActivity : AppCompatActivity() {
 
         playerList = findViewById(R.id.playerList)
         tvPlayerCount = findViewById(R.id.tvPlayerCount)
+        if (isCrocodileMode) {
+            findViewById<TextView>(R.id.tvPlayerSubtitle).text =
+                "Добавь участников, которые будут изображать задания."
+            findViewById<TextView>(R.id.tvGenderHint).visibility = View.GONE
+        }
 
         val count = prefs.getInt("player_count", 2).coerceAtLeast(2)
         restoring = true
@@ -71,6 +78,7 @@ class PlayerSetupActivity : AppCompatActivity() {
             "M" -> genderGroup.check(R.id.maleOption)
             "F" -> genderGroup.check(R.id.femaleOption)
         }
+        if (isCrocodileMode) genderGroup.visibility = View.GONE
 
         nameField.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
@@ -223,16 +231,18 @@ class PlayerSetupActivity : AppCompatActivity() {
 
     private fun continueToGameSetup() {
         savePlayers()
+        val gameId = intent.getStringExtra("game_id") ?: PackCatalogStore.GAME_ID
         for (i in 0 until playerList.childCount) {
             val row = playerList.getChildAt(i)
             val gender = row.findViewById<RadioGroup>(R.id.genderGroup)
-            if (gender.checkedRadioButtonId == -1) {
+            if (!isCrocodileMode && gender.checkedRadioButtonId == -1) {
                 Toast.makeText(this, "Укажи пол игрока №${i + 1}", Toast.LENGTH_LONG).show()
                 return
             }
-            savePlayerToLibrary(row.findViewById(R.id.etPlayerName), gender)
+            if (gender.checkedRadioButtonId != -1) {
+                savePlayerToLibrary(row.findViewById(R.id.etPlayerName), gender)
+            }
         }
-        val gameId = intent.getStringExtra("game_id") ?: PackCatalogStore.GAME_ID
         if (gameId == "crocodile") {
             startActivity(android.content.Intent(this, CrocodileGameActivity::class.java))
         } else {
