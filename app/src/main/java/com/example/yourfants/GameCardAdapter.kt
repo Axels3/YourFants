@@ -94,7 +94,7 @@ class GameCardAdapter(
         }
 
         holder.card.setOnClickListener {
-            val currentPosition = holder.bindingAdapterPosition
+            val currentPosition = holder.adapterPosition
 
             if (!gameCard.isOpened &&
                 currentPosition != RecyclerView.NO_POSITION &&
