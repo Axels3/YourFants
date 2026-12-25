@@ -62,6 +62,8 @@ class OpenedCardActivity : AppCompatActivity() {
 
     private var startX = 0f
     private var startY = 0f
+    private var startRawX = 0f
+    private var startRawY = 0f
 
     private var penaltyOptions = arrayListOf<String>()
     private var playerNames = arrayListOf<String>()
@@ -442,12 +444,30 @@ class OpenedCardActivity : AppCompatActivity() {
                 MotionEvent.ACTION_DOWN -> {
                     startX = event.x
                     startY = event.y
+                    startRawX = event.rawX
+                    startRawY = event.rawY
+                    true
+                }
+
+                MotionEvent.ACTION_MOVE -> {
+                    if (!modeTransitionRunning) {
+                        val deltaX = event.rawX - startRawX
+                        val deltaY = event.rawY - startRawY
+
+                        // Карточка следует за пальцем только при горизонтальном жесте.
+                        if (abs(deltaX) > abs(deltaY) * 1.1f) {
+                            val maxDrag = view.width.coerceAtLeast(1) * 0.9f
+                            view.translationX = deltaX.coerceIn(-maxDrag, maxDrag)
+                            view.alpha = 1f - (abs(view.translationX) /
+                                view.width.coerceAtLeast(1).toFloat()) * 0.25f
+                        }
+                    }
                     true
                 }
 
                 MotionEvent.ACTION_UP -> {
-                    val deltaX = event.x - startX
-                    val deltaY = event.y - startY
+                    val deltaX = event.rawX - startRawX
+                    val deltaY = event.rawY - startRawY
 
                     val density = view.resources.displayMetrics.density
                     val minSwipeDistance = maxOf(
@@ -457,18 +477,19 @@ class OpenedCardActivity : AppCompatActivity() {
                     )
                     val isSwipe =
                         abs(deltaX) >= minSwipeDistance &&
-                                abs(deltaX) > abs(deltaY) * 1.2f
+                            abs(deltaX) > abs(deltaY) * 1.2f
 
                     if (isSwipe) {
                         handleSwipe(deltaX)
                     } else {
-                        view.performClick()
+                        animateSwipeReturn(if (deltaX >= 0f) 1 else -1)
                     }
 
                     true
                 }
 
                 MotionEvent.ACTION_CANCEL -> {
+                    animateSwipeReturn(if (view.translationX >= 0f) 1 else -1)
                     true
                 }
 
@@ -516,18 +537,12 @@ class OpenedCardActivity : AppCompatActivity() {
     private fun animateSwipeReturn(direction: Int) {
         if (modeTransitionRunning) return
         modeTransitionRunning = true
-        val distance = cardContent.width.coerceAtLeast(1).toFloat() * 0.18f
         cardContent.animate()
-            .translationX(if (direction > 0) distance else -distance)
-            .setDuration(110)
-            .withEndAction {
-                cardContent.animate()
-                    .translationX(0f)
-                    .setDuration(190)
-                    .setInterpolator(android.view.animation.DecelerateInterpolator())
-                    .withEndAction { modeTransitionRunning = false }
-                    .start()
-            }
+            .translationX(0f)
+            .alpha(1f)
+            .setDuration(190)
+            .setInterpolator(android.view.animation.DecelerateInterpolator())
+            .withEndAction { modeTransitionRunning = false }
             .start()
     }
 
