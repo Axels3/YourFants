@@ -84,7 +84,7 @@ class CrocodileGameActivity : AppCompatActivity() {
     private fun showNextTurn() {
         selectedCard = null
         tvPlayer.text = "Ход игрока: ${players[currentPlayer]}"
-        tvInstruction.text = "Выбери одну из трёх карточек"
+        tvInstruction.text = "Выбери одну из доступных карточек"
         tvTask.visibility = View.GONE
         btnGuessed.visibility = View.GONE
         btnSkip.visibility = View.GONE
