@@ -30,6 +30,7 @@ object FamilyCardPackLoader {
                     packName = packName,
                     packDescription = packDescription,
                     text = text,
+                    instruction = card.optString("instruction").trim(),
                     description = card.optString("description"),
                     forbidden = forbidden,
                     required = required,
