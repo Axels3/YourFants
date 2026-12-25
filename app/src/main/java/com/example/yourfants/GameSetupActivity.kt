@@ -121,6 +121,11 @@ class GameSetupActivity : AppCompatActivity() {
             findViewById<TextView>(R.id.tvSetupTitle).text = "Настрой Экивоки"
             findViewById<TextView>(R.id.tvSetupSubtitle).text =
                 "Выбери колоды и способы объяснения."
+        } else if (gameId == "fants") {
+            findViewById<TextView>(R.id.tvSetupHeader).text = "ФАНТЫ"
+            findViewById<TextView>(R.id.tvSetupTitle).text = "Настрой Фанты"
+            findViewById<TextView>(R.id.tvSetupSubtitle).text =
+                "Выбери одну или несколько категорий заданий."
         }
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
@@ -201,6 +206,7 @@ class GameSetupActivity : AppCompatActivity() {
             }
         }
         setupCustomSetListeners()
+        updateFantsHint()
         listOf(switchEquivokiDrawing, switchEquivokiQuestions, switchEquivokiOpposites)
             .forEach { switch ->
                 switch.setOnCheckedChangeListener { _, _ -> saveState() }
@@ -672,7 +678,8 @@ class GameSetupActivity : AppCompatActivity() {
                     buttonTintList = android.content.res.ColorStateList.valueOf(
                         android.graphics.Color.parseColor("#B69AFB")
                     )
-                    isChecked = selectedIds.contains(pack.id) || (isFamilyGame && selectedIds.isEmpty() && pack.origin == PackOrigin.BUILT_IN)
+                    isChecked = selectedIds.contains(pack.id) ||
+                        (isFamilyGame && gameId != "fants" && selectedIds.isEmpty() && pack.origin == PackOrigin.BUILT_IN)
                 }
                 val params = GridLayout.LayoutParams().apply {
                     width = 0
@@ -689,9 +696,25 @@ class GameSetupActivity : AppCompatActivity() {
         customSetCheckBoxes.forEach { checkBox ->
             checkBox.setOnCheckedChangeListener { _, _ ->
                 updateAvailableBoardSizes()
+                updateFantsHint()
                 saveState()
             }
         }
+    }
+
+    private fun updateFantsHint() {
+        val hintId = resources.getIdentifier("tvFantsHint", "id", packageName)
+        if (hintId == 0) return
+        val hint = findViewById<TextView>(hintId)
+        if (gameId != "fants") {
+            hint.visibility = View.GONE
+            return
+        }
+        val pictcherSelected = customSetCheckBoxes.any {
+            it.tag?.toString() == "builtin_fants_pictcher" && it.isChecked
+        }
+        hint.visibility = if (pictcherSelected) View.VISIBLE else View.GONE
+        hint.text = "Для игры в Пикчер рекомендуется от 5 игроков."
     }
 
     // Получение количества доступных карточек.
@@ -944,6 +967,11 @@ class GameSetupActivity : AppCompatActivity() {
 
     // Передача настроек следующему экрану.
     private fun startGame() {
+
+        if (gameId == "fants" && getSelectedSets().isEmpty()) {
+            Toast.makeText(this, "Выбери хотя бы одну категорию", Toast.LENGTH_LONG).show()
+            return
+        }
 
         if (gameId == "equivoki" &&
             !switchEquivokiDrawing.isChecked &&
