@@ -50,6 +50,7 @@ class FamilyGameResultsActivity : AppCompatActivity() {
             "crocodile" -> "Крокодил"
             "elias" -> "Элиас"
             "equivoki" -> "Экивоки"
+            "fants" -> "Фанты"
             else -> "Игра"
         }
         val used = intent.getIntExtra("used_count", 0)
