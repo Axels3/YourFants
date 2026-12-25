@@ -58,6 +58,20 @@ object PackCatalogStore {
             "family/crocodile/absurd.json",
             categoryId = "games",
             gameId = "crocodile"
+        ),
+        BuiltInPack(
+            "builtin_family_elias_abstract",
+            "Абстракция без условий",
+            "family/elias/abstract.json",
+            categoryId = "games",
+            gameId = "elias"
+        ),
+        BuiltInPack(
+            "builtin_family_elias_absurd_required",
+            "Абсурд с предписаниями",
+            "family/elias/absurd_required.json",
+            categoryId = "games",
+            gameId = "elias"
         )
     )
 
