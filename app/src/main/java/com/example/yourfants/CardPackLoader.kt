@@ -15,7 +15,8 @@ data class TaskCardData(
     val forbidden: List<String>,
     val required: List<String>,
     val note: String = "",
-    val instruction: String = ""
+    val instruction: String = "",
+    val alternatives: List<String> = emptyList()
 )
 
 data class CardSectionsData(
