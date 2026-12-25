@@ -212,19 +212,19 @@ class CatalogActivity : AppCompatActivity() {
                     })
                 }
                 val forbiddenText = card.optJSONArray("forbidden")?.let { values ->
-                    (0 until values.length()).joinToString("\\n") { "• " + values.optString(it) }
+                    (0 until values.length()).joinToString(" · ") { "• " + values.optString(it) }
                 }.orEmpty()
                 val requiredText = card.optJSONArray("required")?.let { values ->
-                    (0 until values.length()).joinToString("\\n") { "• " + values.optString(it) }
+                    (0 until values.length()).joinToString(" · ") { "• " + values.optString(it) }
                 }.orEmpty()
                 if (forbiddenText.isNotBlank()) item.addView(TextView(this).apply {
-                    text = "НЕЛЬЗЯ\\n$forbiddenText"
+                    text = "НЕЛЬЗЯ: $forbiddenText"
                     textSize = 12f
                     setTextColor(0xFFFFB8C2.toInt())
                     setPadding(0, dp(7), 0, 0)
                 })
                 if (requiredText.isNotBlank()) item.addView(TextView(this).apply {
-                    text = "ОБЯЗАТЕЛЬНО\\n$requiredText"
+                    text = "ОБЯЗАТЕЛЬНО: $requiredText"
                     textSize = 12f
                     setTextColor(0xFFA8E8D2.toInt())
                     setPadding(0, dp(7), 0, 0)
