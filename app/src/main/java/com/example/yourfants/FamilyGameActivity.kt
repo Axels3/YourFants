@@ -322,6 +322,7 @@ class FamilyGameActivity : AppCompatActivity() {
         val state = JSONObject().apply {
             put("gameId", gameId); put("allDeck", taskListToJson(allDeck))
             put("board", taskListToJson(cards.map { it.task }))
+            put("openedIds", JSONArray(cards.filter { it.isOpened }.map { it.task.id }))
             put("availablePool", taskListToJson(availablePool)); put("usedIds", JSONArray(usedIds.toList()))
             put("players", JSONArray(players)); put("currentPlayerIndex", currentPlayerIndex)
             put("boardSize", boardSize); put("boardColumns", boardColumns); put("gameCardCount", gameCardCount)
@@ -336,6 +337,9 @@ class FamilyGameActivity : AppCompatActivity() {
         require(state.optString("gameId") == gameId)
         allDeck = taskListFromJson(state.optJSONArray("allDeck"))
         cards = taskListFromJson(state.optJSONArray("board")).mapIndexed { index, task -> makeGameCard(task, index) }.toMutableList()
+        val openedIds = state.optJSONArray("openedIds") ?: JSONArray()
+        val openedSet = (0 until openedIds.length()).map { openedIds.optString(it) }.toSet()
+        cards.forEach { card -> card.isOpened = card.task.id in openedSet }
         availablePool = taskListFromJson(state.optJSONArray("availablePool"))
         usedIds.clear()
         val used = state.optJSONArray("usedIds") ?: JSONArray()

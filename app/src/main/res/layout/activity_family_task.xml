@@ -36,6 +36,19 @@
         app:layout_constraintEnd_toEndOf="parent" />
 
     <TextView
+        android:id="@+id/tvInstruction"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center"
+        android:text="Изобрази задание, не произнося слов"
+        android:textColor="#9993AA"
+        android:textSize="13sp"
+        app:layout_constraintTop_toBottomOf="@id/tvCurrentPlayer"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
         android:id="@+id/tvVariantIndicator"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -44,7 +57,7 @@
         android:textColor="#B9A5E8"
         android:textSize="13sp"
         android:textStyle="bold"
-        app:layout_constraintTop_toBottomOf="@id/tvCurrentPlayer"
+        app:layout_constraintTop_toBottomOf="@id/tvInstruction"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 

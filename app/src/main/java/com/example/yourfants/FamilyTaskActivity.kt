@@ -55,6 +55,12 @@ class FamilyTaskActivity : AppCompatActivity() {
 
         findViewById<TextView>(R.id.tvCurrentPlayer).text =
             "Ход игрока: ${intent.getStringExtra("player_name").orEmpty()}"
+        findViewById<TextView>(R.id.tvInstruction).text = when (gameId) {
+            "crocodile" -> "Изобрази задание, не произнося слов"
+            "elias" -> "Объясни слово, не называя его"
+            "equivoki" -> "Выполни задание так, как указано в карточке"
+            else -> "Выполни задание"
+        }
         tvTask = findViewById(R.id.tvTask)
         tvVariant = findViewById(R.id.tvVariantIndicator)
         tvSwipeHint = findViewById(R.id.tvSwipeHint)
