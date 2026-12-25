@@ -72,6 +72,27 @@ object PackCatalogStore {
             "family/elias/absurd_required.json",
             categoryId = "games",
             gameId = "elias"
+        ),
+        BuiltInPack(
+            "builtin_family_equivoki_simple",
+            "Простые слова и фразы",
+            "family/equivoki/simple.json",
+            categoryId = "games",
+            gameId = "equivoki"
+        ),
+        BuiltInPack(
+            "builtin_family_equivoki_abstract",
+            "Абстракция",
+            "family/equivoki/abstract.json",
+            categoryId = "games",
+            gameId = "equivoki"
+        ),
+        BuiltInPack(
+            "builtin_family_equivoki_absurd",
+            "Абсурд",
+            "family/equivoki/absurd.json",
+            categoryId = "games",
+            gameId = "equivoki"
         )
     )
 
