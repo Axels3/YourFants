@@ -26,9 +26,7 @@ class GameSelectionActivity : AppCompatActivity() {
         findViewById<MaterialCardView>(R.id.btnCrocodile).setOnClickListener { openFamilyGame("crocodile") }
         findViewById<MaterialCardView>(R.id.btnElias).setOnClickListener { openFamilyGame("elias") }
         findViewById<MaterialCardView>(R.id.btnEquivoki).setOnClickListener { openFamilyGame("equivoki") }
-        findViewById<MaterialCardView>(R.id.btnFants).setOnClickListener {
-            Toast.makeText(this, "Эта игра пока готовится", Toast.LENGTH_SHORT).show()
-        }
+        findViewById<MaterialCardView>(R.id.btnFants).setOnClickListener { openFamilyGame("fants") }
     }
 
     private fun openFamilyGame(gameId: String) {
