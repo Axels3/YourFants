@@ -61,6 +61,10 @@ class GameSetupActivity : AppCompatActivity() {
     private fun settingKey(key: String) = "settings_${categoryId}_${gameId}_${key}"
 
     private fun migrateLegacySettings() {
+        // Старые общие настройки принадлежат «Вечеринке» и не должны
+        // подменять выбранные наборы семейных игр.
+        if (isFamilyGame) return
+
         val keys = listOf("selected_sets", "board_size", "game_card_count",
             "allow_pair_mm", "allow_pair_mf", "allow_pair_ff", "game_mode", "penalties_enabled")
         val editor = sharedPreferences.edit()
