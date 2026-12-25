@@ -73,7 +73,7 @@ class CrocodileGameActivity : AppCompatActivity() {
     }
 
     private fun loadDeck() {
-        val json = assets.open("games/crocodile/easy.json").bufferedReader().use { it.readText() }
+        val json = assets.open("family/crocodile/easy.json").bufferedReader().use { it.readText() }
         val cards = JSONObject(json).getJSONArray("cards")
         for (i in 0 until cards.length()) {
             val item = cards.getJSONObject(i)
