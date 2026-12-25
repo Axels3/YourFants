@@ -107,7 +107,7 @@
                     android:layout_height="wrap_content"
                     android:gravity="center"
                     android:paddingTop="10dp"
-                    android:text="НЕЛЬЗЯ"
+                    android:text="ЗАПРЕТЫ"
                     android:textColor="#FF9EAD"
                     android:textSize="13sp"
                     android:textStyle="bold" />
@@ -127,7 +127,7 @@
                     android:layout_height="wrap_content"
                     android:gravity="center"
                     android:paddingTop="18dp"
-                    android:text="ОБЯЗАТЕЛЬНО"
+                    android:text="ПРЕДПИСАНИЯ"
                     android:textColor="#A8E8D2"
                     android:textSize="13sp"
                     android:textStyle="bold" />
