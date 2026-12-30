@@ -55,10 +55,8 @@ object ProvocationCardEligibility {
         val penetrationActions = setOf(
             "vaginal_penetration", "anal_penetration", "vaginal_fingering", "anal_fingering"
         )
-        val actionsUnavailableToWomanAfterOrgasm = setOf(
-            "manual_genital", "oral_genital", "deep_oral", "vaginal_fingering",
-            "anal_caress", "anilingus", "anal_fingering", "anal_penetration"
-        )
+        val manualPenetrationActions = setOf("vaginal_fingering", "anal_fingering")
+        val clitoralTerms = Regex("(?iu)клитор|clitor")
         for (i in 0 until requirements.length()) {
             val item = requirements.getJSONObject(i)
             val gender = if (item.getString("gender") == "man") "M" else "F"
@@ -75,11 +73,15 @@ object ProvocationCardEligibility {
                     role == "perform" && category in penetrationActions
                 ) return false
 
-                // After her orgasm, a woman cannot receive further sexual
-                // stimulation from her partner, except vaginal penetration.
-                // Her performing oral actions for him remains available.
+                // After her orgasm, keep non-clitoral stimulation available:
+                // some women are comfortable continuing oral/manual ласки, and
+                // vaginal penetration remains allowed. Block only explicitly
+                // clitoral stimulation and manual penetration performed by her.
                 if ("F" in orgasmMarks && gender == "F" &&
-                    role == "receive" && category in actionsUnavailableToWomanAfterOrgasm
+                    role == "perform" && category in manualPenetrationActions
+                ) return false
+                if ("F" in orgasmMarks && gender == "F" &&
+                    role == "receive" && clitoralTerms.containsMatchIn(card.text)
                 ) return false
 
                 // Self-masturbation is performed by the participant recorded
