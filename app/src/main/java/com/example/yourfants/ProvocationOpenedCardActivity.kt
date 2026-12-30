@@ -174,8 +174,9 @@ class ProvocationOpenedCardActivity : AppCompatActivity() {
     private fun resolve(completed: Boolean) {
         val man = ProvocationPlayerProfileStore.load(this, "M")
         val woman = ProvocationPlayerProfileStore.load(this, "F")
-        val nextPlayer = if (session.currentPlayer == "M") man else woman
-        val nextHelper = if (session.currentPlayer == "M") woman else man
+        // resolve() passes the turn to the other participant.
+        val nextPlayer = if (session.currentPlayer == "M") woman else man
+        val nextHelper = if (session.currentPlayer == "M") man else woman
         val eligibleIds = if (nextPlayer != null && nextHelper != null) {
             cards.values.filter { candidate ->
                 ProvocationCardEligibility.isEligibleWithOrgasmMarks(candidate, nextPlayer, nextHelper, session.orgasmMarks)
