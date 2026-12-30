@@ -143,7 +143,11 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
             form.loadedGender = selectedGender
         }
         row.findViewById<ImageButton>(R.id.btnPlayerSettings).setOnClickListener {
-            showPlayerSettings(form)
+            if (form.loadedGender == null) {
+                Toast.makeText(this, "Сначала выбери пол участника.", Toast.LENGTH_SHORT).show()
+            } else {
+                showPlayerSettings(form)
+            }
         }
         row.findViewById<ImageButton>(R.id.btnSavedPlayers).setOnClickListener {
             showSavedPlayers(form)
