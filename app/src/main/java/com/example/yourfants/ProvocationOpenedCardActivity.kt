@@ -83,8 +83,8 @@ class ProvocationOpenedCardActivity : AppCompatActivity() {
         })
         // Gestures are observed only on the card text area. Buttons and image controls
         // never participate in swipe recognition.
-        cardText.isClickable = true
-        cardText.setOnTouchListener { _, event ->
+        cardText.isClickable = false
+        findViewById<View>(R.id.cardContent).setOnTouchListener { _, event ->
             gestureDetector.onTouchEvent(event)
             false
         }
