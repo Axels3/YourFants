@@ -229,7 +229,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Режим для пар"
+                    android:text="Провокация"
                     android:textColor="#FFFFFF"
                     android:textSize="20sp"
                     android:textStyle="bold" />
@@ -239,7 +239,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
                     android:letterSpacing="0.15"
-                    android:text="СКОРО"
+                    android:text="ИГРА ДЛЯ ДВОИХ"
                     android:textColor="#B9A5E8"
                     android:textSize="11sp" />
 
