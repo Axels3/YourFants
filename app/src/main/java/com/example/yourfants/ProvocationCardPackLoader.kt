@@ -108,9 +108,21 @@ object ProvocationCardPackLoader {
                     .filter { it.first in duplicateParts }.map { it.second }.toSet()
                 rejected += duplicatePaths
                 val validParts = sorted.filter { it.first !in duplicateParts }
+                // Part filenames define the deck order. IDs may have gaps, but
+                // the first ID of each later part must exceed the previous part's last ID.
+                var previousPartLastId: Int? = null
+                val orderedParts = validParts.filter { (_, pair) ->
+                    val numbers = pair.second.map { it.id.substringAfterLast('_').toInt() }
+                    val first = numbers.firstOrNull() ?: return@filter false
+                    val last = numbers.last()
+                    val inOrder = previousPartLastId == null || first > previousPartLastId!!
+                    if (inOrder) previousPartLastId = last
+                    inOrder
+                }
+                (validParts - orderedParts.toSet()).forEach { rejected += it.second.first }
                 // If an ID is repeated across parts of the same deck, reject every
                 // part participating in the collision, not just the later one.
-                val partsById = validParts.flatMap { part ->
+                val partsById = orderedParts.flatMap { part ->
                     part.second.second.map { card -> card.id to part.first }
                 }.groupBy({ it.first }, { it.second })
                 val conflictingPartNumbers = partsById.values
@@ -119,7 +131,7 @@ object ProvocationCardPackLoader {
                     .toSet()
                 val cards = mutableListOf<Card>()
                 val paths = mutableListOf<String>()
-                validParts.forEach { (partNumber, pair) ->
+                orderedParts.forEach { (partNumber, pair) ->
                     if (partNumber in conflictingPartNumbers) {
                         rejected += pair.first
                     } else {
@@ -180,7 +192,8 @@ object ProvocationCardPackLoader {
             previousIdNumber = idNumber
             if (!item.has("text")) continue
             val text = item.opt("text") as? String ?: error("text must be a string")
-            if (text.isBlank()) continue
+            if (text.isEmpty()) continue
+            require(text.isNotBlank()) { "Card text cannot contain only whitespace" }
 
             val categoryArray = item.opt("card_categories")
             val cardCategories = when (categoryArray) {
@@ -230,14 +243,13 @@ object ProvocationCardPackLoader {
         val permissionCategories = setOf(
             "classic_sex", "oral_genital", "vaginal_fingering", "masturbation",
             "mutual_masturbation", "anal_caress", "anilingus", "anal_fingering",
-            "anal_sex", "cross_dressing", "deep_oral", "domination",
-            "same_sex_interaction"
+            "anal_sex", "cross_dressing"
         )
         val actionCategories = setOf(
             "kissing", "touching", "hugging", "petting", "vaginal_penetration",
-            "oral_genital", "deep_oral", "vaginal_fingering", "manual_genital",
+            "oral_genital", "vaginal_fingering", "manual_genital",
             "self_masturbation", "anal_caress", "anilingus", "anal_fingering",
-            "anal_penetration", "cross_dressing", "domination", "same_sex_interaction"
+            "anal_penetration", "cross_dressing"
         )
         require(requirements.length() == 2)
         val participants = mutableMapOf<String, JSONObject>()
@@ -249,6 +261,7 @@ object ProvocationCardPackLoader {
             )
             val role = participant.opt("participant") as? String ?: error("participant must be string")
             require(role in setOf("player", "helper_1"))
+            if (index == 0) require(role == "player") { "player must be the first requirement" }
             require(!participants.containsKey(role))
             val gender = participant.opt("gender") as? String ?: error("gender must be string")
             require(gender in setOf("man", "woman"))
