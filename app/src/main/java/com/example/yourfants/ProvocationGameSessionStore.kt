@@ -145,6 +145,17 @@ object ProvocationGameSessionStore {
             pool.remove(id)
             session.field.add(id)
         }
+        // Keep a visible field even when the active participant currently has
+        // no eligible card; these fallback cards remain disabled until settings
+        // change, rather than causing the party to end or silently changing turn.
+        if (session.field.size < capacity) {
+            val fallback = pool.filter { it !in session.field }.shuffled()
+            for (id in fallback) {
+                if (session.field.size >= capacity) break
+                pool.remove(id)
+                session.field.add(id)
+            }
+        }
         session.field.shuffle()
     }
 
