@@ -143,9 +143,6 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
             setSelection(genderOptions.indexOfFirst { it.first == defaultGender }.coerceAtLeast(0))
             isEnabled = !editDuringGame
         }
-        nameRow.addView(gender, LinearLayout.LayoutParams(dp(112), dp(48)).apply {
-            leftMargin = dp(8)
-        })
         val gear = MaterialButton(this).apply {
             text = "⚙"
             textSize = 19f
@@ -157,6 +154,9 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
         }
         nameRow.addView(gear, LinearLayout.LayoutParams(dp(48), dp(48)).apply {
             leftMargin = dp(6)
+        })
+        nameRow.addView(gender, LinearLayout.LayoutParams(dp(112), dp(48)).apply {
+            leftMargin = dp(8)
         })
         section.addView(nameRow)
 
