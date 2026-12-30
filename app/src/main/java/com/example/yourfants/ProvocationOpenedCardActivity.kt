@@ -174,7 +174,9 @@ class ProvocationOpenedCardActivity : AppCompatActivity() {
     }
 
     override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
-        if (::gestureDetector.isInitialized && gestureDetector.onTouchEvent(ev)) return true
+        // Observe the stream for horizontal flings, but never consume it here:
+        // child buttons must still receive their own DOWN/UP events and clicks.
+        if (::gestureDetector.isInitialized) gestureDetector.onTouchEvent(ev)
         return super.dispatchTouchEvent(ev)
     }
 
