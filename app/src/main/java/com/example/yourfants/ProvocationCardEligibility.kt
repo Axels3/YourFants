@@ -44,7 +44,6 @@ object ProvocationCardEligibility {
         if (card.stage != "finale" || orgasmMarks.isEmpty()) return true
         val requirements = card.requirements ?: return true
         val penetrative = setOf("vaginal_penetration", "anal_penetration", "vaginal_fingering", "anal_fingering")
-        if (orgasmMarks.isNotEmpty() && card.categories.any { it in penetrative }) return false
         for (i in 0 until requirements.length()) {
             val item = requirements.getJSONObject(i)
             val gender = if (item.getString("gender") == "man") "M" else "F"
