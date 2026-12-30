@@ -56,7 +56,6 @@ object ProvocationCardEligibility {
             "vaginal_penetration", "anal_penetration", "vaginal_fingering", "anal_fingering"
         )
         val manualPenetrationActions = setOf("vaginal_fingering", "anal_fingering")
-        val clitoralTerms = Regex("(?iu)клитор|clitor")
         for (i in 0 until requirements.length()) {
             val item = requirements.getJSONObject(i)
             val gender = if (item.getString("gender") == "man") "M" else "F"
@@ -80,8 +79,10 @@ object ProvocationCardEligibility {
                 if ("F" in orgasmMarks && gender == "F" &&
                     role == "perform" && category in manualPenetrationActions
                 ) return false
+                // Clitoral stimulation is marked structurally in card_categories,
+                // never inferred from wording in the card text.
                 if ("F" in orgasmMarks && gender == "F" &&
-                    role == "receive" && clitoralTerms.containsMatchIn(card.text)
+                    role == "receive" && "clitoral_stimulation" in card.categories
                 ) return false
 
                 // Self-masturbation is performed by the participant recorded
@@ -113,6 +114,13 @@ object ProvocationCardEligibility {
                 if (profile.gender != expectedGender) return false
                 val orientation = stringArray(requirement.getJSONArray("orientation")).toSet()
                 if (orientation.intersect(profile.orientation.toSet()).isEmpty()) return false
+                // A mutual-masturbation card has two independent gates:
+                // each participant must allow self-masturbation (checked by
+                // the self_masturbation action below) and mutual masturbation.
+                if ("mutual_masturbation" in card.categories &&
+                    "do" !in profile.permissions.getOrDefault("mutual_masturbation", emptyList())
+                ) return false
+
                 val permissions = requirement.getJSONArray("permissions")
                 for (i in 0 until permissions.length()) {
                     val permission = permissions.getJSONObject(i)
