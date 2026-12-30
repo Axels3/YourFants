@@ -181,13 +181,13 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
                 LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
             val spinner = Spinner(this).apply {
                 this.adapter = adapter
-                selection = when (saved?.permissions?.get(key)) {
+                setSelection(when (saved?.permissions?.get(key)) {
                     emptyList<String>() -> 1
                     listOf("do") -> 2
                     listOf("receive") -> 3
                     listOf("do", "receive") -> 4
                     else -> 0
-                }
+                })
             }
             val help = TextView(this).apply {
                 text = "ⓘ"

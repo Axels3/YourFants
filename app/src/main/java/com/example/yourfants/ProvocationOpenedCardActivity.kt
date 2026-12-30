@@ -124,14 +124,18 @@ class ProvocationOpenedCardActivity : AppCompatActivity() {
     }
 
     private fun toggleImage() {
-        if (card.imagePath == null) return
+        val imagePath = card.imagePath ?: return
         if (imageVisible) {
             image.visibility = View.GONE
             imageVisible = false
             imageButton.text = "Показать изображение"
             return
         }
-        val bitmap = runCatching { assets.open(card.imagePath).use { android.graphics.BitmapFactory.decodeStream(it) } }.getOrNull()
+        val bitmap = runCatching {
+            assets.open(imagePath).use {
+                android.graphics.BitmapFactory.decodeStream(it)
+            }
+        }.getOrNull()
         if (bitmap == null) {
             Toast.makeText(this, "Изображение недоступно.", Toast.LENGTH_SHORT).show()
             return

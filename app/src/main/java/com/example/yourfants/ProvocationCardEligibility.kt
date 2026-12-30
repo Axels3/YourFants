@@ -27,6 +27,12 @@ object ProvocationCardEligibility {
         woman: ProvocationPlayerProfileStore.Profile
     ): Int = cards.count { isEligibleForPair(it, man, woman) }
 
+    fun countEligibleForPair(
+        cards: List<ProvocationCardPackLoader.Card>,
+        man: ProvocationPlayerProfileStore.Profile,
+        woman: ProvocationPlayerProfileStore.Profile
+    ): Int = cards.count { isEligibleForPair(it, man, woman) }
+
     /** Counts cards the specified participant can open as the first player role. */
     fun countEligibleForPlayer(
         cards: List<ProvocationCardPackLoader.Card>,
