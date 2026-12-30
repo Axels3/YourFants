@@ -153,7 +153,7 @@ class ProvocationOpenedCardActivity : AppCompatActivity() {
         val helper = if (session.currentPlayer == "M") woman else man
         val eligibleIds = if (current != null && helper != null) cards.values.filter { candidate ->
             ProvocationCardEligibility.isEligibleWithOrgasmMarks(candidate, current, helper, session.orgasmMarks)
-        }.map { it.id }.toSet() else emptySet() else emptySet()
+        }.map { it.id }.toSet() else emptySet()
         val current = if (session.currentPlayer == "M") man else woman
         val helper = if (session.currentPlayer == "M") woman else man
         val openCardAllowed = current != null && helper != null &&
