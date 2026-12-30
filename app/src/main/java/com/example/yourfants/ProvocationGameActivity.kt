@@ -100,7 +100,7 @@ class ProvocationGameActivity : AppCompatActivity() {
         val margin = dp(5)
         val horizontalSpace = grid.width - margin * 2 * count
         val verticalSpace = grid.height - margin * 2 * count
-        val size = minOf(horizontalSpace / count, verticalSpace / count).coerceAtLeast(dp(32))
+        val size = minOf(horizontalSpace / count, verticalSpace / count).coerceAtLeast(1)
         val helper = if (session.currentPlayer == "M") woman else man
         session.field.forEachIndexed { index, id ->
             val card = allCards[id]
