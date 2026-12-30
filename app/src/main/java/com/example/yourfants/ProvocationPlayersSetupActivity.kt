@@ -110,7 +110,26 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
 
         section.addView(makeText("Индивидуальные разрешения", 16f, true, 0xFFEDE6FF.toInt(), 20))
         section.addView(makeText("Выбери, что участник готов делать или получать.", 12f, false, 0xFF9993AA.toInt(), 3))
-        val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, permissionLabels).apply {
+        val adapter = object : ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, permissionLabels) {
+            override fun getView(position: Int, convertView: View?, parent: android.view.ViewGroup): View {
+                return super.getView(position, convertView, parent).also { view ->
+                    (view as? TextView)?.apply {
+                        setTextColor(0xFFEDE6FF.toInt())
+                        textSize = 12f
+                    }
+                }
+            }
+
+            override fun getDropDownView(position: Int, convertView: View?, parent: android.view.ViewGroup): View {
+                return super.getDropDownView(position, convertView, parent).also { view ->
+                    (view as? TextView)?.apply {
+                        setTextColor(0xFFEDE6FF.toInt())
+                        setBackgroundColor(0xFF29263D.toInt())
+                        setPadding(dp(12), dp(10), dp(12), dp(10))
+                    }
+                }
+            }
+        }.apply {
             setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         }
         val permissionSpinners = permissionOptions.map { (key, label) ->
@@ -138,6 +157,7 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
     }
 
     private fun saveProfiles() {
+        val profiles = mutableListOf<ProvocationPlayerProfileStore.Profile>()
         for (form in forms) {
             val name = form.name.text.toString().trim()
             if (name.isBlank()) {
@@ -158,11 +178,13 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
                     else -> emptyList()
                 }
             }
-            ProvocationPlayerProfileStore.save(
-                this,
-                ProvocationPlayerProfileStore.Profile(name, form.gender, orientation, permissions)
-            )
-            SavedPlayersStore.save(this, name, form.gender)
+            profiles += ProvocationPlayerProfileStore.Profile(name, form.gender, orientation, permissions)
+        }
+
+        // Validate both participants before writing either profile.
+        profiles.forEach { profile ->
+            ProvocationPlayerProfileStore.save(this, profile)
+            SavedPlayersStore.save(this, profile.name, profile.gender)
         }
         Toast.makeText(this, "Профили участников сохранены", Toast.LENGTH_SHORT).show()
     }
