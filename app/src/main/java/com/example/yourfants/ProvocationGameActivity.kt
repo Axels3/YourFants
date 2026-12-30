@@ -96,7 +96,8 @@ class ProvocationGameActivity : AppCompatActivity() {
         grid.removeAllViews()
         grid.columnCount = session.boardSize
         grid.rowCount = session.boardSize
-        val cell = (resources.displayMetrics.widthPixels / resources.displayMetrics.density).toInt()
+        // GridLayout.LayoutParams dimensions and margins are pixels, not dp.
+        val cell = resources.displayMetrics.widthPixels
         val margin = dp(5)
         session.field.forEachIndexed { index, id ->
             val card = allCards[id]
