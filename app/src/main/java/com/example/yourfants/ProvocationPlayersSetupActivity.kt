@@ -261,7 +261,8 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
                         current != null && helper != null && ProvocationCardEligibility.isEligibleWithOrgasmMarks(candidate, current, helper, session.orgasmMarks)
                     } ?: false
                 } ?: true
-                if (!ProvocationGameSessionStore.applyEligibility(this, session, eligibleIds, openCardAllowed)) {
+                val cardsById = cards.associateBy { it.id }
+                if (!ProvocationGameSessionStore.applyEligibility(this, session, eligibleIds, openCardAllowed, cardsById)) {
                     startActivity(android.content.Intent(this, ProvocationGameResultsActivity::class.java))
                 }
             }
