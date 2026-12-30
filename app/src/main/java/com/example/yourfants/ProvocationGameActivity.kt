@@ -100,7 +100,12 @@ class ProvocationGameActivity : AppCompatActivity() {
         val margin = dp(5)
         val horizontalSpace = grid.width - margin * 2 * count
         val verticalSpace = grid.height - margin * 2 * count
-        val size = minOf(horizontalSpace / count, verticalSpace / count).coerceAtLeast(1)
+        val size = minOf(horizontalSpace / count, verticalSpace / count)
+        if (size < dp(40)) {
+            findViewById<TextView>(R.id.turnHint).text =
+                "Недостаточно места для игрового поля. Уменьши масштаб интерфейса или поверни экран."
+            return
+        }
         val helper = if (session.currentPlayer == "M") woman else man
         session.field.forEachIndexed { index, id ->
             val card = allCards[id]
