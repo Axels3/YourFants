@@ -74,7 +74,7 @@ class ProvocationBoardSetupActivity : AppCompatActivity() {
             if (man != null && woman != null) {
                 val allCards = selectedCards.values.flatten().associateBy { it.id }
                 val eligibleIds = allCards.values.filter { card ->
-                    ProvocationCardEligibility.isEligibleForPair(card, man, woman)
+                    ProvocationCardEligibility.isEligible(card, man, woman)
                 }.map { it.id }.toSet()
                 ProvocationGameSessionStore.applyEligibility(this, session, eligibleIds, true, allCards)
             }
