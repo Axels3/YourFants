@@ -50,6 +50,9 @@ class ProvocationGameActivity : AppCompatActivity() {
         stageLabel = findViewById(R.id.stageLabel)
         turnLabel = findViewById(R.id.turnLabel)
         findViewById<View>(R.id.btnExit).setOnClickListener { confirmExit() }
+        findViewById<View>(R.id.btnPermissions).setOnClickListener {
+            startActivity(Intent(this, ProvocationPlayersSetupActivity::class.java).putExtra("edit_during_game", true))
+        }
         render()
         if (savedInstanceState == null && session.openCardId != null) {
             startActivity(Intent(this, ProvocationOpenedCardActivity::class.java))
@@ -60,6 +63,8 @@ class ProvocationGameActivity : AppCompatActivity() {
         super.onResume()
         if (::session.isInitialized && ProvocationGameSessionStore.isActive(this)) {
             ProvocationGameSessionStore.load(this)?.let { session = it }
+            man = ProvocationPlayerProfileStore.load(this, "M")
+            woman = ProvocationPlayerProfileStore.load(this, "F")
             if (::grid.isInitialized) render()
         }
     }
