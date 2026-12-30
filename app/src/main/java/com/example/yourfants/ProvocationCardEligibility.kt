@@ -8,7 +8,6 @@ object ProvocationCardEligibility {
     private val actionPermissions = mapOf(
         "vaginal_penetration" to listOf("classic_sex"),
         "oral_genital" to listOf("oral_genital"),
-        "deep_oral" to listOf("oral_genital", "deep_oral"),
         "vaginal_fingering" to listOf("vaginal_fingering"),
         "manual_genital" to listOf("mutual_masturbation"),
         "self_masturbation" to listOf("masturbation"),
@@ -16,9 +15,7 @@ object ProvocationCardEligibility {
         "anilingus" to listOf("anilingus"),
         "anal_fingering" to listOf("anal_fingering"),
         "anal_penetration" to listOf("anal_sex"),
-        "cross_dressing" to listOf("cross_dressing"),
-        "domination" to listOf("domination"),
-        "same_sex_interaction" to listOf("same_sex_interaction")
+        "cross_dressing" to listOf("cross_dressing")
     )
 
     fun countEligible(
