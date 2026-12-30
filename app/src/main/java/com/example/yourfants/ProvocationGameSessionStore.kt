@@ -73,7 +73,15 @@ object ProvocationGameSessionStore {
         return session.openCardId
     }
 
-    fun resolve(context: Context, session: Session, cardId: String, cardStage: String, completed: Boolean): Boolean {
+    fun resolve(
+        context: Context,
+        session: Session,
+        cardId: String,
+        cardStage: String,
+        completed: Boolean,
+        eligibleIds: Set<String> = emptySet(),
+        cardsById: Map<String, ProvocationCardPackLoader.Card> = emptyMap()
+    ): Boolean {
         if (cardId !in session.field || cardId in session.resolved) return false
         session.field.remove(cardId)
         session.resolved.add(cardId)
@@ -83,27 +91,61 @@ object ProvocationGameSessionStore {
         session.field.shuffle()
         session.currentPlayer = if (session.currentPlayer == "M") "F" else "M"
         session.openCardId = null
-        if (session.field.isEmpty() && !createNextField(session)) {
-            finish(context, session)
-            return false
+        if (session.field.isEmpty()) {
+            if (!createNextField(session)) {
+                finish(context, session)
+                return false
+            }
+            if (cardsById.isNotEmpty()) reconcileField(session, eligibleIds, cardsById)
         }
         save(context, session)
         return true
     }
 
     /** Reconcile the live party with updated pair permissions. */
-    fun applyEligibility(context: Context, session: Session, eligibleIds: Set<String>, openCardEligible: Boolean = true): Boolean {
-        // Do not delete cards from either pool when permissions change. Profiles are
-        // editable in both directions, so a card denied now may become available again.
-        // Eligibility is applied when rendering/opening a card; only the currently open
-        // card is closed when it no longer satisfies the active player's settings.
+    fun applyEligibility(
+        context: Context,
+        session: Session,
+        eligibleIds: Set<String>,
+        openCardEligible: Boolean = true,
+        cardsById: Map<String, ProvocationCardPackLoader.Card> = emptyMap()
+    ): Boolean {
+        // Keep invalid cards in their stage pool so a later permission change can
+        // make them available again. Refill only from the current stage, preserving
+        // the approved stage-transition rules.
         if (session.openCardId != null &&
-            (!openCardEligible || session.openCardId !in session.field || session.openCardId !in eligibleIds)
+            (!openCardEligible || session.openCardId !in session.field)
         ) {
             session.openCardId = null
         }
+        if (cardsById.isNotEmpty()) reconcileField(session, eligibleIds, cardsById)
         save(context, session)
         return true
+    }
+
+    private fun reconcileField(
+        session: Session,
+        eligibleIds: Set<String>,
+        cardsById: Map<String, ProvocationCardPackLoader.Card>
+    ) {
+        val currentStage = session.currentStage
+        val toReturn = session.field.filter { id ->
+            id !in eligibleIds && cardsById[id]?.stage == currentStage
+        }
+        toReturn.forEach { id ->
+            session.field.remove(id)
+            session.remaining.getOrPut(currentStage) { mutableListOf() }.add(id)
+        }
+
+        val capacity = session.boardSize * session.boardSize
+        val pool = session.remaining.getOrPut(currentStage) { mutableListOf() }
+        val candidates = pool.filter { it in eligibleIds && it !in session.field }.shuffled()
+        for (id in candidates) {
+            if (session.field.size >= capacity) break
+            pool.remove(id)
+            session.field.add(id)
+        }
+        session.field.shuffle()
     }
 
     fun markOrgasm(context: Context, session: Session, gender: String) {
