@@ -146,7 +146,11 @@ class ProvocationOpenedCardActivity : AppCompatActivity() {
             ProvocationCardEligibility.isEligibleWithOrgasmMarks(candidate, man, woman, session.orgasmMarks) ||
                 ProvocationCardEligibility.isEligibleWithOrgasmMarks(candidate, woman, man, session.orgasmMarks)
         }.map { it.id }.toSet() else emptySet()
-        if (!ProvocationGameSessionStore.applyEligibility(this, session, eligibleIds)) {
+        val current = if (session.currentPlayer == "M") man else woman
+        val helper = if (session.currentPlayer == "M") woman else man
+        val openCardAllowed = current != null && helper != null &&
+            ProvocationCardEligibility.isEligibleWithOrgasmMarks(card, current, helper, session.orgasmMarks)
+        if (!ProvocationGameSessionStore.applyEligibility(this, session, eligibleIds, openCardAllowed)) {
             startActivity(android.content.Intent(this, ProvocationGameResultsActivity::class.java))
             finish()
             return
