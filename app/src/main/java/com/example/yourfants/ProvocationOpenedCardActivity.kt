@@ -67,7 +67,7 @@ class ProvocationOpenedCardActivity : AppCompatActivity() {
                     else ProvocationPlayerProfileStore.load(this@ProvocationOpenedCardActivity, "M")
                 if (player == null || helper == null) return false
                 val eligibleIds = session.field.filter { id ->
-                    cards[id]?.let { ProvocationCardEligibility.isEligible(it, player, helper) } == true
+                    cards[id]?.let { ProvocationCardEligibility.isEligibleWithOrgasmMarks(it, player, helper, session.orgasmMarks) } == true
                 }
                 if (eligibleIds.isEmpty()) return false
                 val current = eligibleIds.indexOf(session.openCardId).takeIf { it >= 0 } ?: 0
@@ -137,6 +137,21 @@ class ProvocationOpenedCardActivity : AppCompatActivity() {
         if (card.stage == "finale" && session.orgasmMarks.containsAll(setOf("M", "F"))) {
             ProvocationGameSessionStore.finish(this, session)
             startActivity(android.content.Intent(this, ProvocationGameResultsActivity::class.java))
+            finish()
+            return
+        }
+        val man = ProvocationPlayerProfileStore.load(this, "M")
+        val woman = ProvocationPlayerProfileStore.load(this, "F")
+        val eligibleIds = if (man != null && woman != null) cards.values.filter { candidate ->
+            ProvocationCardEligibility.isEligibleWithOrgasmMarks(candidate, man, woman, session.orgasmMarks) ||
+                ProvocationCardEligibility.isEligibleWithOrgasmMarks(candidate, woman, man, session.orgasmMarks)
+        }.map { it.id }.toSet() else emptySet()
+        if (!ProvocationGameSessionStore.applyEligibility(this, session, eligibleIds)) {
+            startActivity(android.content.Intent(this, ProvocationGameResultsActivity::class.java))
+            finish()
+            return
+        }
+        if (session.openCardId != card.id) {
             finish()
             return
         }
