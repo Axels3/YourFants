@@ -33,6 +33,36 @@ object ProvocationCardEligibility {
         woman: ProvocationPlayerProfileStore.Profile
     ): Boolean = isEligible(card, man, woman) || isEligible(card, woman, man)
 
+    /** Applies finale-only restrictions after a participant has reached orgasm. */
+    fun isEligibleWithOrgasmMarks(
+        card: ProvocationCardPackLoader.Card,
+        player: ProvocationPlayerProfileStore.Profile,
+        helper: ProvocationPlayerProfileStore.Profile,
+        orgasmMarks: Set<String>
+    ): Boolean {
+        if (!isEligible(card, player, helper)) return false
+        if (card.stage != "finale" || orgasmMarks.isEmpty()) return true
+        val requirements = card.requirements ?: return true
+        val rolesByGender = mutableMapOf<String, String>()
+        for (i in 0 until requirements.length()) {
+            val item = requirements.getJSONObject(i)
+            rolesByGender[item.getString("gender")] = item.getString("participant")
+        }
+        val penetrative = setOf("vaginal_penetration", "anal_penetration", "vaginal_fingering", "anal_fingering")
+        if ("M" in orgasmMarks && (card.cardCategories.any { it in penetrative })) return false
+        for (i in 0 until requirements.length()) {
+            val item = requirements.getJSONObject(i)
+            val gender = if (item.getString("gender") == "man") "M" else "F"
+            val actions = item.getJSONArray("actions")
+            for (j in 0 until actions.length()) {
+                val action = actions.getJSONObject(j)
+                val category = action.getString("category")
+                if ("M" in orgasmMarks && category in penetrative) return false
+                if (gender in orgasmMarks && action.getString("role") == "receive") return false
+            }
+        }
+        return true
+    }
     fun isEligible(
         card: ProvocationCardPackLoader.Card,
         player: ProvocationPlayerProfileStore.Profile,
