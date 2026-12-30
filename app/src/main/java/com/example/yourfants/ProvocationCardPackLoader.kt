@@ -150,8 +150,13 @@ object ProvocationCardPackLoader {
                     card.requirements?.toString().orEmpty()
                 ).joinToString("\u001E")
                 val previous = uniqueByContent[signature]
-                if (previous == null || (previous.imagePath == null && card.imagePath != null)) {
-                    uniqueByContent[signature] = card
+                when {
+                    previous == null -> uniqueByContent[signature] = card
+                    previous.imagePath == null && card.imagePath != null ->
+                        uniqueByContent[signature] = card
+                    previous.imagePath != null && card.imagePath != null &&
+                        previous.imagePath != card.imagePath ->
+                        uniqueByContent[signature + "|image:" + card.imagePath] = card
                 }
             }
         }
