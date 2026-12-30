@@ -51,6 +51,9 @@ class ProvocationGameActivity : AppCompatActivity() {
         turnLabel = findViewById(R.id.turnLabel)
         findViewById<View>(R.id.btnExit).setOnClickListener { confirmExit() }
         render()
+        if (savedInstanceState == null && session.openCardId != null) {
+            startActivity(Intent(this, ProvocationOpenedCardActivity::class.java))
+        }
     }
 
     override fun onResume() {

@@ -59,20 +59,24 @@ class ProvocationOpenedCardActivity : AppCompatActivity() {
         gestureDetector = GestureDetector(this, object : GestureDetector.SimpleOnGestureListener() {
             override fun onFling(e1: MotionEvent?, e2: MotionEvent, velocityX: Float, velocityY: Float): Boolean {
                 if (e1 == null || abs(e1.x - e2.x) < dp(70) || abs(velocityX) < dp(120)) return false
-                val delta = if (e1.x > e2.x) 1 else -1
-                val nextId = ProvocationGameSessionStore.moveOpenCard(this@ProvocationOpenedCardActivity, session, delta)
-                if (nextId != null) {
-                    card = cards[nextId] ?: return false
-                    imageVisible = false
-                    renderCard()
-                    return true
+                val player = if (session.currentPlayer == "M") ProvocationPlayerProfileStore.load(this@ProvocationOpenedCardActivity, "M")
+                    else ProvocationPlayerProfileStore.load(this@ProvocationOpenedCardActivity, "F")
+                val helper = if (session.currentPlayer == "M") ProvocationPlayerProfileStore.load(this@ProvocationOpenedCardActivity, "F")
+                    else ProvocationPlayerProfileStore.load(this@ProvocationOpenedCardActivity, "M")
+                if (player == null || helper == null) return false
+                val eligibleIds = session.field.filter { id ->
+                    cards[id]?.let { ProvocationCardEligibility.isEligible(it, player, helper) } == true
                 }
-                return false
+                val current = eligibleIds.indexOf(session.openCardId)
+                val next = (current + if (e1.x > e2.x) 1 else -1).coerceIn(0, eligibleIds.lastIndex)
+                val nextId = eligibleIds.getOrNull(next) ?: return false
+                ProvocationGameSessionStore.setOpenCard(this@ProvocationOpenedCardActivity, session, nextId)
+                card = cards[nextId] ?: return false
+                imageVisible = false
+                renderCard()
+                return true
             }
         })
-        findViewById<View>(R.id.cardTouchArea).setOnTouchListener { _, event ->
-            gestureDetector.onTouchEvent(event)
-        }
     }
 
     private fun renderCard() {
@@ -132,6 +136,7 @@ class ProvocationOpenedCardActivity : AppCompatActivity() {
     private fun resolve(completed: Boolean) {
         val more = ProvocationGameSessionStore.resolve(this, session, card.id, completed)
         if (!more) {
+            ProvocationGameSessionStore.finish(this, session)
             startActivity(android.content.Intent(this, ProvocationGameResultsActivity::class.java))
             finish()
             return

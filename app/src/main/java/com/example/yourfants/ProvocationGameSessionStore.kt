@@ -83,7 +83,7 @@ object ProvocationGameSessionStore {
         session.currentPlayer = if (session.currentPlayer == "M") "F" else "M"
         session.openCardId = null
         if (session.field.isEmpty() && !createNextField(session)) {
-            save(context, session)
+            finish(context, session)
             return false
         }
         save(context, session)

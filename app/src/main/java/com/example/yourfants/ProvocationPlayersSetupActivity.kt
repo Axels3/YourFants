@@ -73,7 +73,25 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
             view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
             insets
         }
+        if (ProvocationGameSessionStore.isActive(this)) {
+            MaterialAlertDialogBuilder(this)
+                .setTitle("Есть незавершённая партия")
+                .setMessage("Можно продолжить с того же поля и карточки или начать настройку новой партии.")
+                .setPositiveButton("Продолжить") { _, _ ->
+                    startActivity(android.content.Intent(this, ProvocationGameActivity::class.java))
+                    finish()
+                }
+                .setNegativeButton("Новая партия") { _, _ -> showPlayerForms() }
+                .setOnCancelListener { finish() }
+                .show()
+        } else {
+            showPlayerForms()
+        }
+    }
+
+    private fun showPlayerForms() {
         profilesContainer = findViewById(R.id.profilesContainer)
+        forms.clear()
         forms += createPlayerForm("M", "Мужчина")
         forms += createPlayerForm("F", "Женщина")
         findViewById<View>(R.id.btnBack).setOnClickListener { finish() }
