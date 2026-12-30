@@ -1,22 +1,20 @@
 package com.example.yourfants
 
 import android.os.Bundle
-import android.view.Gravity
+import android.view.LayoutInflater
 import android.view.View
-import android.widget.AdapterView
-import android.widget.ArrayAdapter
 import android.widget.CheckBox
 import android.widget.EditText
+import android.widget.ImageButton
 import android.widget.LinearLayout
+import android.widget.RadioGroup
 import android.widget.ScrollView
-import android.widget.Spinner
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.google.android.material.button.MaterialButton
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 class ProvocationPlayersSetupActivity : AppCompatActivity() {
@@ -24,13 +22,12 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
 
     private data class PlayerForm(
         val name: EditText,
-        val gender: Spinner,
+        val gender: RadioGroup,
         val orientations: MutableList<String>,
         val permissions: MutableMap<String, List<String>>,
-        var loadedGender: String
+        var loadedGender: String?
     )
 
-    private val genderOptions = listOf("M" to "Мужчина", "F" to "Женщина")
     private val orientationOptions = listOf(
         "heterosexual" to "Гетеросексуальная",
         "homosexual" to "Гомосексуальная",
@@ -98,93 +95,56 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
     private fun showPlayerForms() {
         profilesContainer = findViewById(R.id.profilesContainer)
         forms.clear()
-        forms += createPlayerForm("M", "Участник 1")
-        forms += createPlayerForm("F", "Участник 2")
+        forms += createPlayerForm("M", 1)
+        forms += createPlayerForm("F", 2)
         findViewById<View>(R.id.btnBack).setOnClickListener { finish() }
-        findViewById<MaterialButton>(R.id.btnSaveProfiles).apply {
+        findViewById<android.widget.Button>(R.id.btnSaveProfiles).apply {
             text = if (editDuringGame) "Сохранить настройки" else "Сохранить и продолжить"
             setOnClickListener { saveProfiles() }
         }
     }
 
-    private fun createPlayerForm(defaultGender: String, title: String): PlayerForm {
+    private fun createPlayerForm(defaultGender: String, number: Int): PlayerForm {
         val saved = ProvocationPlayerProfileStore.load(this, defaultGender)
-        val section = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(dp(16), dp(14), dp(16), dp(14))
-            background = getDrawable(R.drawable.bg_player_row)
-        }
-        profilesContainer.addView(section, LinearLayout.LayoutParams(-1, -2).apply {
-            bottomMargin = dp(16)
-        })
-        section.addView(makeText(title, 17f, true, 0xFFFFFFFF.toInt()))
-
-        val nameRow = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-        }
-        val name = EditText(this).apply {
-            hint = "Имя участника"
-            setSingleLine(true)
+        val row = LayoutInflater.from(this)
+            .inflate(R.layout.item_provocation_player, profilesContainer, false)
+        row.findViewById<TextView>(R.id.tvPlayerNumber).text = number.toString()
+        val name = row.findViewById<EditText>(R.id.etPlayerName).apply {
             setText(saved?.name.orEmpty())
-            textSize = 15f
-            setTextColor(0xFFFFFFFF.toInt())
-            setHintTextColor(0xFF8F879F.toInt())
-            background = getDrawable(R.drawable.bg_player_row)
-            setPadding(dp(12), dp(8), dp(12), dp(8))
             isEnabled = !editDuringGame
         }
-        nameRow.addView(name, LinearLayout.LayoutParams(0, dp(50), 1f))
-        val genderAdapter = ArrayAdapter(
-            this, android.R.layout.simple_spinner_item, genderOptions.map { it.second }
-        ).apply { setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item) }
-        val gender = Spinner(this).apply {
-            adapter = genderAdapter
-            setSelection(genderOptions.indexOfFirst { it.first == defaultGender }.coerceAtLeast(0))
-            isEnabled = !editDuringGame
+        val gender = row.findViewById<RadioGroup>(R.id.genderGroup)
+        if (saved != null) {
+            gender.check(if (defaultGender == "M") R.id.maleOption else R.id.femaleOption)
         }
-        val gear = MaterialButton(this).apply {
-            text = "⚙"
-            textSize = 19f
-            minWidth = 0
-            insetTop = 0
-            insetBottom = 0
-            contentDescription = "Настройки игрока"
-            setPadding(0, 0, 0, 0)
+        if (editDuringGame) {
+            for (index in 0 until gender.childCount) gender.getChildAt(index).isEnabled = false
         }
-        nameRow.addView(gear, LinearLayout.LayoutParams(dp(48), dp(48)).apply {
-            leftMargin = dp(6)
-        })
-        nameRow.addView(gender, LinearLayout.LayoutParams(dp(112), dp(48)).apply {
-            leftMargin = dp(8)
-        })
-        section.addView(nameRow)
+        profilesContainer.addView(row)
 
         val orientations = saved?.orientation?.toMutableList() ?: mutableListOf()
         val permissions = ProvocationPlayerProfileStore.defaultPermissions().toMutableMap().apply {
             saved?.permissions?.let { putAll(it) }
         }
-        val form = PlayerForm(name, gender, orientations, permissions, defaultGender)
-        gender.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onNothingSelected(parent: android.widget.AdapterView<*>?) = Unit
-            override fun onItemSelected(
-                parent: android.widget.AdapterView<*>?,
-                view: View?,
-                position: Int,
-                id: Long
-            ) {
-                val selectedGender = genderOptions[position].first
-                if (selectedGender == form.loadedGender) return
-                val selectedProfile = ProvocationPlayerProfileStore.load(this@ProvocationPlayersSetupActivity, selectedGender)
-                form.orientations.clear()
-                form.orientations.addAll(selectedProfile?.orientation.orEmpty())
-                form.permissions.clear()
-                form.permissions.putAll(ProvocationPlayerProfileStore.defaultPermissions())
-                form.permissions.putAll(selectedProfile?.permissions.orEmpty())
-                form.loadedGender = selectedGender
+        val form = PlayerForm(name, gender, orientations, permissions, saved?.gender)
+        gender.setOnCheckedChangeListener { _, checkedId ->
+            val selectedGender = when (checkedId) {
+                R.id.maleOption -> "M"
+                R.id.femaleOption -> "F"
+                else -> null
             }
+            if (selectedGender == null || selectedGender == form.loadedGender) return@setOnCheckedChangeListener
+            val selectedProfile = ProvocationPlayerProfileStore.load(this, selectedGender)
+            form.orientations.clear()
+            form.orientations.addAll(selectedProfile?.orientation.orEmpty())
+            form.permissions.clear()
+            form.permissions.putAll(ProvocationPlayerProfileStore.defaultPermissions())
+            form.permissions.putAll(selectedProfile?.permissions.orEmpty())
+            form.loadedGender = selectedGender
         }
-        gear.setOnClickListener { showPlayerSettings(form) }
+        row.findViewById<ImageButton>(R.id.btnPlayerSettings).setOnClickListener {
+            showPlayerSettings(form)
+        }
         return form
     }
 
@@ -210,19 +170,19 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
 
         content.addView(makeText("Разрешения", 16f, true, 0xFFEDE6FF.toInt(), 16))
         content.addView(makeText("Все категории изначально имеют значение «Делать и получать».", 12f, false, 0xFF9993AA.toInt(), 3))
-        val spinners = mutableMapOf<String, Spinner>()
+        val spinners = mutableMapOf<String, android.widget.Spinner>()
         permissionOptions.forEach { (key, label) ->
             val row = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
-                gravity = Gravity.CENTER_VERTICAL
+                gravity = android.view.Gravity.CENTER_VERTICAL
                 setPadding(0, dp(3), 0, dp(3))
             }
             row.addView(makeText(label, 12f, false, 0xFFEDE6FF.toInt()),
                 LinearLayout.LayoutParams(0, -2, 1f))
-            val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, permissionLabels).apply {
+            val adapter = android.widget.ArrayAdapter(this, android.R.layout.simple_spinner_item, permissionLabels).apply {
                 setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
             }
-            val spinner = Spinner(this).apply {
+            val spinner = android.widget.Spinner(this).apply {
                 this.adapter = adapter
                 val value = form.permissions[key] ?: listOf("do", "receive")
                 setSelection(permissionValues.indexOfFirst { it == value }.takeIf { it >= 0 } ?: 2)
@@ -231,7 +191,7 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
             val info = TextView(this).apply {
                 text = "ⓘ"
                 textSize = 18f
-                gravity = Gravity.CENTER
+                gravity = android.view.Gravity.CENTER
                 setTextColor(0xFFC9B5FF.toInt())
                 contentDescription = "Описание: $label"
                 setOnClickListener { showPermissionInfo(label, permissionHelp.getValue(key)) }
@@ -271,7 +231,17 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
             }
             return
         }
-        val genders = forms.map { genderOptions[it.gender.selectedItemPosition].first }
+        val genders = forms.map { form ->
+            when (form.gender.checkedRadioButtonId) {
+                R.id.maleOption -> "M"
+                R.id.femaleOption -> "F"
+                else -> ""
+            }
+        }
+        if (genders.any { it.isBlank() }) {
+            Toast.makeText(this, "Укажи пол каждого участника.", Toast.LENGTH_LONG).show()
+            return
+        }
         if (genders.toSet() != setOf("M", "F")) {
             Toast.makeText(this, "Для игры нужны мужчина и женщина.", Toast.LENGTH_LONG).show()
             return
