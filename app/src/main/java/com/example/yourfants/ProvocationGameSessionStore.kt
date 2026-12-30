@@ -215,7 +215,7 @@ object ProvocationGameSessionStore {
             // advance again instead of prematurely ending the whole party.
             pool.clear()
             session.stageIndex++
-            if (field.isNullOrEmpty()) continue
+            if (field == null || field.isEmpty()) continue
 
             nextPool.removeAll(field.filter { it in nextPool }.toSet())
             session.field.addAll(field)
