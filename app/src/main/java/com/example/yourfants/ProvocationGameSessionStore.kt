@@ -93,12 +93,14 @@ object ProvocationGameSessionStore {
 
     /** Reconcile the live party with updated pair permissions. */
     fun applyEligibility(context: Context, session: Session, eligibleIds: Set<String>, openCardEligible: Boolean = true): Boolean {
-        session.remaining.values.forEach { pool -> pool.removeAll { it !in eligibleIds } }
-        session.field.removeAll { it !in eligibleIds }
-        if (session.openCardId != null && (!openCardEligible || session.openCardId !in session.field)) session.openCardId = null
-        if (session.field.isEmpty() && !createNextField(session)) {
-            finish(context, session)
-            return false
+        // Do not delete cards from either pool when permissions change. Profiles are
+        // editable in both directions, so a card denied now may become available again.
+        // Eligibility is applied when rendering/opening a card; only the currently open
+        // card is closed when it no longer satisfies the active player's settings.
+        if (session.openCardId != null &&
+            (!openCardEligible || session.openCardId !in session.field || session.openCardId !in eligibleIds)
+        ) {
+            session.openCardId = null
         }
         save(context, session)
         return true
