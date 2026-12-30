@@ -105,16 +105,22 @@ object ProvocationCardPackLoader {
                         false
                     } else true
                 }
-                val ids = mutableSetOf<String>()
+                // If an ID is repeated across parts of the same deck, reject every
+                // part participating in the collision, not just the later one.
+                val partsById = validParts.flatMap { part ->
+                    part.second.second.map { card -> card.id to part.first }
+                }.groupBy({ it.first }, { it.second })
+                val conflictingPartNumbers = partsById.values
+                    .filter { it.distinct().size > 1 }
+                    .flatten()
+                    .toSet()
                 val cards = mutableListOf<Card>()
                 val paths = mutableListOf<String>()
-                validParts.forEach { (_, pair) ->
-                    val partCards = pair.second
-                    if (partCards.any { it.id in ids }) {
+                validParts.forEach { (partNumber, pair) ->
+                    if (partNumber in conflictingPartNumbers) {
                         rejected += pair.first
                     } else {
-                        ids += partCards.map { it.id }
-                        cards += partCards
+                        cards += pair.second
                         paths += pair.first
                     }
                 }
@@ -176,15 +182,16 @@ object ProvocationCardPackLoader {
             }
             if (expectedStage != "acquaintance") validateRequirements(requirements!!)
 
-            val image = item.opt("image")?.let { value ->
-                require(value is String)
-                require(value.endsWith(".jpg", ignoreCase = false))
-                val deckFolder = path.substringBeforeLast('/')
-                "$deckFolder/pictures/$value"
-            }
-            val imagePath = image?.takeIf { candidate ->
-                runCatching { context.assets.open(candidate).close(); true }.getOrDefault(false)
-            }
+            // An invalid or missing image must not invalidate an otherwise valid card.
+            val imagePath = (item.opt("image") as? String)
+                ?.takeIf { it.endsWith(".jpg", ignoreCase = false) }
+                ?.let { fileName ->
+                    val deckFolder = path.substringBeforeLast('/')
+                    "$deckFolder/pictures/$fileName"
+                }
+                ?.takeIf { candidate ->
+                    runCatching { context.assets.open(candidate).close(); true }.getOrDefault(false)
+                }
             result += Card(id, text, cardCategories, requirements, imagePath, expectedStage, expectedDeck)
         }
         return result
@@ -244,6 +251,7 @@ object ProvocationCardPackLoader {
             require(seenPermissions == permissionCategories)
 
             val actions = participant.opt("actions") as? JSONArray ?: error("actions must be array")
+            val uniqueActions = mutableSetOf<String>()
             for (i in 0 until actions.length()) {
                 val action = actions.opt(i) as? JSONObject ?: error("action must be object")
                 requireExactKeys(action, setOf("category", "action_type", "role", "partner"))
@@ -253,6 +261,13 @@ object ProvocationCardPackLoader {
                     action.optString("partner") != role)
                 val types = action.opt("action_type") as? JSONArray ?: error("action_type must be array")
                 require(types.length() == 0) { "action_type must be empty in the first version" }
+                val signature = listOf(
+                    action.getString("category"),
+                    types.toString(),
+                    action.getString("role"),
+                    action.getString("partner")
+                ).joinToString("|")
+                require(uniqueActions.add(signature)) { "Duplicate action record" }
             }
             participants[role] = participant
         }
