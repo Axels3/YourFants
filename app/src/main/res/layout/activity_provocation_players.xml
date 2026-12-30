@@ -69,7 +69,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
                 android:layout_marginTop="8dp"
-                android:text="Сохранить профили"
+                android:text="Сохранить и продолжить"
                 android:textAllCaps="false"
                 android:textSize="16sp"
                 android:textStyle="bold"
