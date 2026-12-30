@@ -243,7 +243,7 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
                 val man = ProvocationPlayerProfileStore.load(this, "M")
                 val woman = ProvocationPlayerProfileStore.load(this, "F")
                 val eligibleIds = if (man != null && woman != null) {
-                    cards.filter { ProvocationCardEligibility.isEligibleForPair(it, man, woman) }.map { it.id }.toSet()
+                    cards.filter { candidate -> ProvocationCardEligibility.isEligibleWithOrgasmMarks(candidate, man, woman, session.orgasmMarks) || ProvocationCardEligibility.isEligibleWithOrgasmMarks(candidate, woman, man, session.orgasmMarks) }.map { it.id }.toSet()
                 } else emptySet()
                 if (!ProvocationGameSessionStore.applyEligibility(this, session, eligibleIds)) {
                     startActivity(android.content.Intent(this, ProvocationGameResultsActivity::class.java))
