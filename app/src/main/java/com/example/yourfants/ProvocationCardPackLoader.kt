@@ -138,7 +138,29 @@ object ProvocationCardPackLoader {
         val filteredDecks = decks.filterNot { deck ->
             deck.cards.any { it.id in duplicateDeckIds }
         }
-        return LoadResult(filteredDecks, rejected.distinct())
+        // Collapse fully identical cards across decks. Keep the first occurrence,
+        // except that an image-bearing copy replaces an otherwise identical copy
+        // without an available image.
+        val uniqueByContent = linkedMapOf<String, Card>()
+        filteredDecks.forEach { deck ->
+            deck.cards.forEach { card ->
+                val signature = listOf(
+                    card.text,
+                    card.categories.joinToString("\u001F"),
+                    card.requirements?.toString().orEmpty()
+                ).joinToString("\u001E")
+                val previous = uniqueByContent[signature]
+                if (previous == null || (previous.imagePath == null && card.imagePath != null)) {
+                    uniqueByContent[signature] = card
+                }
+            }
+        }
+        val uniqueCardsByDeck = uniqueByContent.values.groupBy { it.stage to it.deck }
+        val deduplicatedDecks = filteredDecks.mapNotNull { deck ->
+            val uniqueCards = uniqueCardsByDeck[deck.stage to deck.name].orEmpty()
+            if (uniqueCards.isEmpty()) null else deck.copy(cards = uniqueCards)
+        }
+        return LoadResult(deduplicatedDecks, rejected.distinct())
     }
 
     private fun parsePart(
@@ -168,7 +190,6 @@ object ProvocationCardPackLoader {
             require(Regex("^" + Regex.escape(expectedDeck) + "_\\d{3,}$").matches(id))
             require(ids.add(id)) { "Duplicate ID in part" }
             val text = item.opt("text") as? String ?: error("text must be a string")
-            if (text.isBlank()) continue
 
             val categoryArray = item.opt("card_categories")
             val cardCategories = when (categoryArray) {
@@ -198,7 +219,9 @@ object ProvocationCardPackLoader {
                 ?.takeIf { candidate ->
                     runCatching { context.assets.open(candidate).close(); true }.getOrDefault(false)
                 }
-            result += Card(id, text, cardCategories, requirements, imagePath, expectedStage, expectedDeck)
+            if (text.isNotBlank()) {
+                result += Card(id, text, cardCategories, requirements, imagePath, expectedStage, expectedDeck)
+            }
         }
         return result
     }
