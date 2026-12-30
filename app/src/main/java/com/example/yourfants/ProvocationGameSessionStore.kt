@@ -203,9 +203,9 @@ object ProvocationGameSessionStore {
             val oldRemainder = pool.toList()
             val nextStage = session.stages[session.stageIndex + 1]
             val nextPool = session.remaining.getOrPut(nextStage) { mutableListOf() }
-            val weightedCandidates = (
-                oldRemainder.flatMap { listOf(it, it, it, it) } + nextPool
-            ).shuffled().distinct()
+            val weightedCandidates = weightedTransitionOrder(
+                oldRemainder, nextPool, eligibleForMan, eligibleForWoman
+            )
             val field = selectBalancedField(
                 weightedCandidates, capacity, session.currentPlayer, eligibleForMan, eligibleForWoman
             )
@@ -223,6 +223,35 @@ object ProvocationGameSessionStore {
             return true
         }
         return false
+    }
+
+    /**
+     * Draws a weighted candidate order from the two stage pools. While both
+     * pools contain eligible cards, each draw chooses the old stage with 80%
+     * probability and the next stage with 20%. Once either pool is exhausted,
+     * all remaining eligible cards come from the other pool.
+     */
+    private fun weightedTransitionOrder(
+        oldPool: List<String>,
+        nextPool: List<String>,
+        eligibleForMan: Set<String>,
+        eligibleForWoman: Set<String>
+    ): List<String> {
+        val isEligible = { id: String -> id in eligibleForMan || id in eligibleForWoman }
+        val old = oldPool.filter(isEligible).distinct().shuffled().toMutableList()
+        val next = nextPool.filter(isEligible).distinct().shuffled().toMutableList()
+        val result = mutableListOf<String>()
+
+        while (old.isNotEmpty() && next.isNotEmpty()) {
+            if (Random.nextInt(100) < 80) {
+                result += old.removeAt(Random.nextInt(old.size))
+            } else {
+                result += next.removeAt(Random.nextInt(next.size))
+            }
+        }
+        result += old
+        result += next
+        return result
     }
 
     /**
