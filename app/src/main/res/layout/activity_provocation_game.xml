@@ -75,6 +75,7 @@
             android:useDefaultMargins="false"/>
         <TextView
             android:layout_width="match_parent"
+            android:id="@+id/turnHint"
             android:layout_height="wrap_content"
             android:gravity="center"
             android:text="Недоступные карточки не подходят текущему участнику"
