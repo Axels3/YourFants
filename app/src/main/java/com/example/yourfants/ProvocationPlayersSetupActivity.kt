@@ -18,6 +18,7 @@ import com.google.android.material.button.MaterialButton
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 class ProvocationPlayersSetupActivity : AppCompatActivity() {
+    private val editDuringGame by lazy { intent.getBooleanExtra("edit_during_game", false) }
     private data class PlayerForm(
         val gender: String,
         val name: EditText,
@@ -73,7 +74,7 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
             view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
             insets
         }
-        if (ProvocationGameSessionStore.isActive(this)) {
+        if (!editDuringGame && ProvocationGameSessionStore.isActive(this)) {
             MaterialAlertDialogBuilder(this)
                 .setTitle("Есть незавершённая партия")
                 .setMessage("Можно продолжить с того же поля и карточки или начать настройку новой партии.")
@@ -234,7 +235,24 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
             ProvocationPlayerProfileStore.save(this, profile)
             SavedPlayersStore.save(this, profile.name, profile.gender)
         }
-        startActivity(android.content.Intent(this, ProvocationDeckSelectionActivity::class.java))
+        if (editDuringGame) {
+            val session = ProvocationGameSessionStore.load(this)
+            if (session != null) {
+                val loaded = ProvocationCardPackLoader.load(this)
+                val cards = loaded.decks.flatMap { it.cards }
+                val man = ProvocationPlayerProfileStore.load(this, "M")
+                val woman = ProvocationPlayerProfileStore.load(this, "F")
+                val eligibleIds = if (man != null && woman != null) {
+                    cards.filter { ProvocationCardEligibility.isEligibleForPair(it, man, woman) }.map { it.id }.toSet()
+                } else emptySet()
+                if (!ProvocationGameSessionStore.applyEligibility(this, session, eligibleIds)) {
+                    startActivity(android.content.Intent(this, ProvocationGameResultsActivity::class.java))
+                }
+            }
+            finish()
+        } else {
+            startActivity(android.content.Intent(this, ProvocationDeckSelectionActivity::class.java))
+        }
     }
 
     private fun showPermissionInfo(title: String, description: String) {
