@@ -178,11 +178,13 @@ object ProvocationGameSessionStore {
             if (eligibleCount >= capacity) {
                 val field = selectBalancedField(
                     pool, capacity, session.currentPlayer, eligibleForMan, eligibleForWoman
-                ) ?: return false
-                session.field.addAll(field)
-                pool.removeAll(field.toSet())
-                session.fieldNumber++
-                return true
+                )
+                if (field != null && field.size == capacity) {
+                    session.field.addAll(field)
+                    pool.removeAll(field.toSet())
+                    session.fieldNumber++
+                    return true
+                }
             }
 
             if (session.stageIndex == session.stages.lastIndex) {
@@ -206,17 +208,19 @@ object ProvocationGameSessionStore {
             ).shuffled().distinct()
             val field = selectBalancedField(
                 weightedCandidates, capacity, session.currentPlayer, eligibleForMan, eligibleForWoman
-            ) ?: return false
+            )
 
             // Old-stage leftovers not chosen for this transition field are discarded.
+            // If the combined pools cannot serve the player whose turn is next,
+            // advance again instead of prematurely ending the whole party.
             pool.clear()
-            nextPool.removeAll(field.filter { it in nextPool }.toSet())
             session.stageIndex++
-            if (field.isNotEmpty()) {
-                session.field.addAll(field)
-                session.fieldNumber++
-                return true
-            }
+            if (field.isNullOrEmpty()) continue
+
+            nextPool.removeAll(field.filter { it in nextPool }.toSet())
+            session.field.addAll(field)
+            session.fieldNumber++
+            return true
         }
         return false
     }
@@ -232,43 +236,50 @@ object ProvocationGameSessionStore {
         eligibleForMan: Set<String>,
         eligibleForWoman: Set<String>
     ): List<String>? {
+        // candidates may be a weighted order (old-stage IDs occur four times
+        // before distinct(), current-stage IDs once). Preserve that order while
+        // finding the largest field that can serve both alternating turns.
         val eligible = candidates.distinct().filter {
             it in eligibleForMan || it in eligibleForWoman
         }
-        val size = minOf(capacity, eligible.size)
-        if (size == 0) return emptyList()
+        if (eligible.isEmpty()) return null
 
-        val manRequired = if (firstPlayer == "M") (size + 1) / 2 else size / 2
-        val womanRequired = size - manRequired
-        val selected = linkedSetOf<String>()
+        for (size in minOf(capacity, eligible.size) downTo 1) {
+            val manRequired = if (firstPlayer == "M") (size + 1) / 2 else size / 2
+            val womanRequired = size - manRequired
+            val shared = eligible.filter { it in eligibleForMan && it in eligibleForWoman }
+            val manOnly = eligible.filter { it in eligibleForMan && it !in eligibleForWoman }
+            val womanOnly = eligible.filter { it in eligibleForWoman && it !in eligibleForMan }
 
-        val shared = eligible.filter { it in eligibleForMan && it in eligibleForWoman }
-        selected.addAll(shared.take(minOf(manRequired, womanRequired)))
+            if (shared.size + manOnly.size < manRequired ||
+                shared.size + womanOnly.size < womanRequired
+            ) continue
 
-        var manCount = selected.count { it in eligibleForMan }
-        for (id in eligible) {
-            if (manCount >= manRequired) break
-            if (id !in selected && id in eligibleForMan) {
+            val selected = linkedSetOf<String>()
+            selected.addAll(shared.take(minOf(shared.size, manRequired, womanRequired)))
+
+            val currentManCount = selected.count { it in eligibleForMan }
+            manOnly.take((manRequired - currentManCount).coerceAtLeast(0))
+                .forEach { selected.add(it) }
+
+            val currentWomanCount = selected.count { it in eligibleForWoman }
+            womanOnly.take((womanRequired - currentWomanCount).coerceAtLeast(0))
+                .forEach { selected.add(it) }
+
+            if (selected.count { it in eligibleForMan } < manRequired ||
+                selected.count { it in eligibleForWoman } < womanRequired
+            ) continue
+
+            for (id in eligible) {
+                if (selected.size >= size) break
                 selected.add(id)
-                manCount++
             }
+            if (selected.size == size &&
+                selected.count { it in eligibleForMan } >= manRequired &&
+                selected.count { it in eligibleForWoman } >= womanRequired
+            ) return selected.toList()
         }
-
-        var womanCount = selected.count { it in eligibleForWoman }
-        for (id in eligible) {
-            if (womanCount >= womanRequired) break
-            if (id !in selected && id in eligibleForWoman) {
-                selected.add(id)
-                womanCount++
-            }
-        }
-
-        if (manCount < manRequired || womanCount < womanRequired) return null
-        for (id in eligible) {
-            if (selected.size >= size) break
-            selected.add(id)
-        }
-        return selected.takeIf { it.size == size }?.toList()
+        return null
     }
 
     private fun toJson(session: Session): JSONObject {

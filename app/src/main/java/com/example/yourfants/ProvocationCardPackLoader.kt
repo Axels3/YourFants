@@ -144,24 +144,6 @@ object ProvocationCardPackLoader {
         return LoadResult(filteredDecks, rejected.distinct())
     }
 
-    /** Canonicalizes JSON objects without depending on their key insertion order. */
-    private fun canonicalJson(value: Any?): String = when (value) {
-        null, JSONObject.NULL -> "null"
-        is JSONObject -> {
-            val keys = mutableListOf<String>()
-            val iterator = value.keys()
-            while (iterator.hasNext()) keys += iterator.next()
-            keys.sorted().joinToString(prefix = "{", postfix = "}") { key ->
-                JSONObject.quote(key) + ":" + canonicalJson(value.get(key))
-            }
-        }
-        is JSONArray -> (0 until value.length()).joinToString(prefix = "[", postfix = "]") { index ->
-            canonicalJson(value.get(index))
-        }
-        is String -> JSONObject.quote(value)
-        else -> value.toString()
-    }
-
     private fun parsePart(
         context: Context,
         path: String,
