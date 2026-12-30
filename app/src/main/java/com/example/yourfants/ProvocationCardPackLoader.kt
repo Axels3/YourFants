@@ -54,6 +54,8 @@ object ProvocationCardPackLoader {
     fun load(context: Context): LoadResult {
         val rejected = mutableListOf<String>()
         val byDeck = linkedMapOf<Pair<String, String>, MutableList<Pair<Int, Pair<String, List<Card>>>>>()
+        // Track part filenames even when their JSON cannot be parsed.
+        val partFiles = linkedMapOf<Pair<String, String>, MutableList<Pair<Int, String>>>()
 
         stages.forEach { stage ->
             val stagePath = "$ROOT/$stage"
@@ -83,6 +85,7 @@ object ProvocationCardPackLoader {
                         return@forEach
                     }
                     val path = "$deckPath/$fileName"
+                    partFiles.getOrPut(stage to deckName) { mutableListOf() }.add(partNumber to path)
                     val parsed = runCatching { parsePart(context, path, stage, deckName) }.getOrNull()
                     if (parsed == null) {
                         rejected += path
@@ -98,13 +101,12 @@ object ProvocationCardPackLoader {
         byDeck.toSortedMap(compareBy<Pair<String, String>> { it.first }.thenBy { it.second })
             .forEach { (key, parts) ->
                 val sorted = parts.sortedBy { it.first }
-                val duplicateParts = sorted.groupBy { it.first }.filterValues { it.size > 1 }.keys
-                val validParts = sorted.filter { part ->
-                    if (part.first in duplicateParts) {
-                        rejected += part.second.first
-                        false
-                    } else true
-                }
+                val duplicateParts = partFiles[key].orEmpty()
+                    .groupBy { it.first }.filterValues { it.size > 1 }.keys
+                val duplicatePaths = partFiles[key].orEmpty()
+                    .filter { it.first in duplicateParts }.map { it.second }.toSet()
+                rejected += duplicatePaths
+                val validParts = sorted.filter { it.first !in duplicateParts }
                 // If an ID is repeated across parts of the same deck, reject every
                 // part participating in the collision, not just the later one.
                 val partsById = validParts.flatMap { part ->
@@ -127,8 +129,12 @@ object ProvocationCardPackLoader {
                 if (cards.isNotEmpty()) decks += Deck(key.first, key.second, cards, paths)
             }
 
-        val duplicateDeckIds = decks.flatMap { deck -> deck.cards.map { it.id to deck.name } }
-            .groupBy { it.first }.filterValues { it.map { pair -> pair.second }.distinct().size > 1 }.keys
+        // IDs must be unique across every distinct stage/deck pair.
+        val duplicateDeckIds = decks.flatMap { deck ->
+            deck.cards.map { it.id to (deck.stage to deck.name) }
+        }.groupBy { it.first }
+            .filterValues { entries -> entries.map { it.second }.distinct().size > 1 }
+            .keys
         val filteredDecks = decks.filterNot { deck ->
             deck.cards.any { it.id in duplicateDeckIds }
         }
@@ -153,15 +159,15 @@ object ProvocationCardPackLoader {
         for (index in 0 until cards.length()) {
             val item = cards.opt(index) as? JSONObject ?: error("card must be an object")
             val allowed = if (expectedStage == "acquaintance") {
-                setOf("id", "text")
+                setOf("id", "text", "image")
             } else {
                 setOf("id", "text", "card_categories", "requirements", "image")
             }
             require(item.keys().asSequence().all { it in allowed }) { "Unknown card field" }
             val id = item.opt("id") as? String ?: error("id is required")
-            require(Regex("^[a-z0-9_]+_\\d{3,}$").matches(id))
+            require(Regex("^" + Regex.escape(expectedDeck) + "_\\d{3,}$").matches(id))
             require(ids.add(id)) { "Duplicate ID in part" }
-            val text = item.opt("text") as? String ?: ""
+            val text = item.opt("text") as? String ?: error("text must be a string")
             if (text.isBlank()) continue
 
             val categoryArray = item.opt("card_categories")
@@ -184,7 +190,7 @@ object ProvocationCardPackLoader {
 
             // An invalid or missing image must not invalidate an otherwise valid card.
             val imagePath = (item.opt("image") as? String)
-                ?.takeIf { it.endsWith(".jpg", ignoreCase = false) }
+                ?.takeIf { it == "$id.jpg" }
                 ?.let { fileName ->
                     val deckFolder = path.substringBeforeLast('/')
                     "$deckFolder/pictures/$fileName"
