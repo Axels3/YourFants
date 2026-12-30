@@ -191,6 +191,18 @@ object ProvocationCardPackLoader {
     }
 
     private fun validateRequirements(requirements: JSONArray) {
+        val permissionCategories = setOf(
+            "classic_sex", "oral_genital", "vaginal_fingering", "masturbation",
+            "mutual_masturbation", "anal_caress", "anilingus", "anal_fingering",
+            "anal_sex", "cross_dressing", "deep_oral", "domination",
+            "same_sex_interaction"
+        )
+        val actionCategories = setOf(
+            "kissing", "touching", "hugging", "petting", "vaginal_penetration",
+            "oral_genital", "deep_oral", "vaginal_fingering", "manual_genital",
+            "self_masturbation", "anal_caress", "anilingus", "anal_fingering",
+            "anal_penetration", "cross_dressing", "domination", "same_sex_interaction"
+        )
         require(requirements.length() == 2)
         val participants = mutableMapOf<String, JSONObject>()
         for (index in 0 until requirements.length()) {
@@ -205,17 +217,71 @@ object ProvocationCardPackLoader {
             require(participant.optString("gender") in setOf("man", "woman"))
             val orientations = participant.opt("orientation") as? JSONArray ?: error("orientation must be array")
             require(orientations.length() > 0)
+            val orientationValues = mutableSetOf<String>()
             for (i in 0 until orientations.length()) {
-                require(orientations.opt(i) in setOf("heterosexual", "homosexual", "bisexual"))
+                val value = orientations.opt(i) as? String ?: error("orientation value must be string")
+                require(value in setOf("heterosexual", "homosexual", "bisexual"))
+                require(orientationValues.add(value))
             }
-            require(participant.opt("actions") is JSONArray)
+
             val permissions = participant.opt("permissions") as? JSONArray ?: error("permissions must be array")
-            require(permissions.length() == 13)
+            require(permissions.length() == permissionCategories.size)
+            val seenPermissions = mutableSetOf<String>()
+            for (i in 0 until permissions.length()) {
+                val permission = permissions.opt(i) as? JSONObject ?: error("permission must be object")
+                requireExactKeys(permission, setOf("category", "value"))
+                val category = permission.optString("category")
+                require(category in permissionCategories && seenPermissions.add(category))
+                val values = permission.opt("value") as? JSONArray ?: error("permission value must be array")
+                val actual = List(values.length()) { j ->
+                    values.opt(j) as? String ?: error("permission value must be string")
+                }
+                require(actual == emptyList<String>() ||
+                    actual == listOf("do") ||
+                    actual == listOf("receive") ||
+                    actual == listOf("do", "receive"))
+            }
+            require(seenPermissions == permissionCategories)
+
+            val actions = participant.opt("actions") as? JSONArray ?: error("actions must be array")
+            for (i in 0 until actions.length()) {
+                val action = actions.opt(i) as? JSONObject ?: error("action must be object")
+                requireExactKeys(action, setOf("category", "action_type", "role", "partner"))
+                require(action.optString("category") in actionCategories)
+                require(action.optString("role") in setOf("perform", "receive"))
+                require(action.optString("partner") in setOf("player", "helper_1") &&
+                    action.optString("partner") != role)
+                val types = action.opt("action_type") as? JSONArray ?: error("action_type must be array")
+                require(types.length() == 0) { "action_type must be empty in the first version" }
+            }
             participants[role] = participant
         }
         require(participants.keys == setOf("player", "helper_1"))
         require(participants.getValue("player").optString("gender") !=
             participants.getValue("helper_1").optString("gender"))
+
+        // Every action must have exactly one mirrored record on the other participant.
+        participants.forEach { (role, participant) ->
+            val otherRole = if (role == "player") "helper_1" else "player"
+            val ownActions = participant.getJSONArray("actions")
+            val otherActions = participants.getValue(otherRole).getJSONArray("actions")
+            for (i in 0 until ownActions.length()) {
+                val action = ownActions.getJSONObject(i)
+                val category = action.getString("category")
+                val actionType = action.getJSONArray("action_type").toString()
+                val oppositeRole = if (action.getString("role") == "perform") "receive" else "perform"
+                var matches = 0
+                for (j in 0 until otherActions.length()) {
+                    val candidate = otherActions.getJSONObject(j)
+                    if (candidate.optString("category") == category &&
+                        candidate.optJSONArray("action_type")?.toString() == actionType &&
+                        candidate.optString("role") == oppositeRole &&
+                        candidate.optString("partner") == role
+                    ) matches++
+                }
+                require(matches == 1) { "Action must have exactly one mirrored record" }
+            }
+        }
     }
 
     private fun requireExactKeys(json: JSONObject, allowed: Set<String>) {
