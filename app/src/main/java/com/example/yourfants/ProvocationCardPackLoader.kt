@@ -178,6 +178,7 @@ object ProvocationCardPackLoader {
 
         val result = mutableListOf<Card>()
         val ids = mutableSetOf<String>()
+        var previousIdNumber: Int? = null
         for (index in 0 until cards.length()) {
             val item = cards.opt(index) as? JSONObject ?: error("card must be an object")
             val allowed = if (expectedStage == "acquaintance") {
@@ -189,6 +190,12 @@ object ProvocationCardPackLoader {
             val id = item.opt("id") as? String ?: error("id is required")
             require(Regex("^" + Regex.escape(expectedDeck) + "_\\d{3,}$").matches(id))
             require(ids.add(id)) { "Duplicate ID in part" }
+            val idNumber = id.substringAfterLast('_').toIntOrNull()
+                ?: error("Card ID suffix must be numeric")
+            previousIdNumber?.let { previous ->
+                require(idNumber == previous + 1) { "Card IDs must be sequential within a part" }
+            }
+            previousIdNumber = idNumber
             val text = item.opt("text") as? String ?: error("text must be a string")
 
             val categoryArray = item.opt("card_categories")
