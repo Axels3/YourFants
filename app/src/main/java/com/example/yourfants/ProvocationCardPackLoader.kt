@@ -138,29 +138,33 @@ object ProvocationCardPackLoader {
         val filteredDecks = decks.filterNot { deck ->
             deck.cards.any { it.id in duplicateDeckIds }
         }
-        // Collapse fully identical cards across decks. Keep the first occurrence,
-        // except that an image-bearing copy replaces an otherwise identical copy
-        // without an available image.
-        val uniqueByContent = linkedMapOf<String, Card>()
+        // Deduplicate only across different decks of the same stage. Text alone
+        // is not a fingerprint: categories and full participant requirements
+        // must also match. Different available images keep both cards.
+        val retainedCards = mutableListOf<Card>()
         filteredDecks.forEach { deck ->
             deck.cards.forEach { card ->
-                val signature = listOf(
-                    card.text,
-                    card.categories.joinToString("\u001F"),
-                    card.requirements?.toString().orEmpty()
-                ).joinToString("\u001E")
-                val previous = uniqueByContent[signature]
-                when {
-                    previous == null -> uniqueByContent[signature] = card
-                    previous.imagePath == null && card.imagePath != null ->
-                        uniqueByContent[signature] = card
-                    previous.imagePath != null && card.imagePath != null &&
-                        previous.imagePath != card.imagePath ->
-                        uniqueByContent[signature + "|image:" + card.imagePath] = card
+                val duplicateIndex = retainedCards.indexOfFirst { existing ->
+                    existing.stage == card.stage &&
+                        existing.deck != card.deck &&
+                        existing.text == card.text &&
+                        existing.categories == card.categories &&
+                        existing.requirements?.toString().orEmpty() ==
+                            card.requirements?.toString().orEmpty() &&
+                        !(existing.imagePath != null && card.imagePath != null &&
+                            existing.imagePath != card.imagePath)
+                }
+                if (duplicateIndex < 0) {
+                    retainedCards += card
+                } else {
+                    val existing = retainedCards[duplicateIndex]
+                    if (existing.imagePath == null && card.imagePath != null) {
+                        retainedCards[duplicateIndex] = card
+                    }
                 }
             }
         }
-        val uniqueCardsByDeck = uniqueByContent.values.groupBy { it.stage to it.deck }
+        val uniqueCardsByDeck = retainedCards.groupBy { it.stage to it.deck }
         val deduplicatedDecks = filteredDecks.mapNotNull { deck ->
             val uniqueCards = uniqueCardsByDeck[deck.stage to deck.name].orEmpty()
             if (uniqueCards.isEmpty()) null else deck.copy(cards = uniqueCards)
@@ -176,8 +180,8 @@ object ProvocationCardPackLoader {
     ): List<Card> {
         val json = context.assets.open(path).bufferedReader().use { JSONObject(it.readText()) }
         requireExactKeys(json, setOf("stage", "deck", "cards"))
-        require(json.optString("stage") == expectedStage)
-        require(json.optString("deck") == expectedDeck)
+        require((json.opt("stage") as? String) == expectedStage)
+        require((json.opt("deck") as? String) == expectedDeck)
         val cards = json.opt("cards") as? JSONArray ?: error("cards must be an array")
         require(cards.length() > 0)
 
@@ -201,7 +205,9 @@ object ProvocationCardPackLoader {
                 require(idNumber == previous + 1) { "Card IDs must be sequential within a part" }
             }
             previousIdNumber = idNumber
+            if (!item.has("text")) continue
             val text = item.opt("text") as? String ?: error("text must be a string")
+            if (text.isBlank()) continue
 
             val categoryArray = item.opt("card_categories")
             val cardCategories = when (categoryArray) {
@@ -229,11 +235,15 @@ object ProvocationCardPackLoader {
                     "$deckFolder/pictures/$fileName"
                 }
                 ?.takeIf { candidate ->
-                    runCatching { context.assets.open(candidate).close(); true }.getOrDefault(false)
+                    runCatching {
+                        val options = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                        context.assets.open(candidate).use { stream ->
+                            android.graphics.BitmapFactory.decodeStream(stream, null, options)
+                        }
+                        options.outWidth > 0 && options.outHeight > 0 && options.outMimeType == "image/jpeg"
+                    }.getOrDefault(false)
                 }
-            if (text.isNotBlank()) {
-                result += Card(id, text, cardCategories, requirements, imagePath, expectedStage, expectedDeck)
-            }
+            result += Card(id, text, cardCategories, requirements, imagePath, expectedStage, expectedDeck)
         }
         return result
     }
@@ -259,10 +269,11 @@ object ProvocationCardPackLoader {
                 participant,
                 setOf("participant", "gender", "orientation", "actions", "permissions")
             )
-            val role = participant.optString("participant")
+            val role = participant.opt("participant") as? String ?: error("participant must be string")
             require(role in setOf("player", "helper_1"))
             require(!participants.containsKey(role))
-            require(participant.optString("gender") in setOf("man", "woman"))
+            val gender = participant.opt("gender") as? String ?: error("gender must be string")
+            require(gender in setOf("man", "woman"))
             val orientations = participant.opt("orientation") as? JSONArray ?: error("orientation must be array")
             require(orientations.length() > 0)
             val orientationValues = mutableSetOf<String>()
@@ -278,7 +289,7 @@ object ProvocationCardPackLoader {
             for (i in 0 until permissions.length()) {
                 val permission = permissions.opt(i) as? JSONObject ?: error("permission must be object")
                 requireExactKeys(permission, setOf("category", "value"))
-                val category = permission.optString("category")
+                val category = permission.opt("category") as? String ?: error("permission category must be string")
                 require(category in permissionCategories && seenPermissions.add(category))
                 val values = permission.opt("value") as? JSONArray ?: error("permission value must be array")
                 val actual = List(values.length()) { j ->
@@ -296,17 +307,19 @@ object ProvocationCardPackLoader {
             for (i in 0 until actions.length()) {
                 val action = actions.opt(i) as? JSONObject ?: error("action must be object")
                 requireExactKeys(action, setOf("category", "action_type", "role", "partner"))
-                require(action.optString("category") in actionCategories)
-                require(action.optString("role") in setOf("perform", "receive"))
-                require(action.optString("partner") in setOf("player", "helper_1") &&
-                    action.optString("partner") != role)
+                val actionCategory = action.opt("category") as? String ?: error("action category must be string")
+                val actionRole = action.opt("role") as? String ?: error("action role must be string")
+                val actionPartner = action.opt("partner") as? String ?: error("action partner must be string")
+                require(actionCategory in actionCategories)
+                require(actionRole in setOf("perform", "receive"))
+                require(actionPartner in setOf("player", "helper_1") && actionPartner != role)
                 val types = action.opt("action_type") as? JSONArray ?: error("action_type must be array")
                 require(types.length() == 0) { "action_type must be empty in the first version" }
                 val signature = listOf(
-                    action.getString("category"),
+                    actionCategory,
                     types.toString(),
-                    action.getString("role"),
-                    action.getString("partner")
+                    actionRole,
+                    actionPartner
                 ).joinToString("|")
                 require(uniqueActions.add(signature)) { "Duplicate action record" }
             }
@@ -323,16 +336,17 @@ object ProvocationCardPackLoader {
             val otherActions = participants.getValue(otherRole).getJSONArray("actions")
             for (i in 0 until ownActions.length()) {
                 val action = ownActions.getJSONObject(i)
-                val category = action.getString("category")
+                val category = action.opt("category") as? String ?: error("action category must be string")
                 val actionType = action.getJSONArray("action_type").toString()
-                val oppositeRole = if (action.getString("role") == "perform") "receive" else "perform"
+                val actionRole = action.opt("role") as? String ?: error("action role must be string")
+                val oppositeRole = if (actionRole == "perform") "receive" else "perform"
                 var matches = 0
                 for (j in 0 until otherActions.length()) {
                     val candidate = otherActions.getJSONObject(j)
-                    if (candidate.optString("category") == category &&
+                    if ((candidate.opt("category") as? String) == category &&
                         candidate.optJSONArray("action_type")?.toString() == actionType &&
-                        candidate.optString("role") == oppositeRole &&
-                        candidate.optString("partner") == role
+                        (candidate.opt("role") as? String) == oppositeRole &&
+                        (candidate.opt("partner") as? String) == role
                     ) matches++
                 }
                 require(matches == 1) { "Action must have exactly one mirrored record" }
