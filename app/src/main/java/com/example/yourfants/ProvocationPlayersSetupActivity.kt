@@ -145,7 +145,32 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
         row.findViewById<ImageButton>(R.id.btnPlayerSettings).setOnClickListener {
             showPlayerSettings(form)
         }
+        row.findViewById<ImageButton>(R.id.btnSavedPlayers).setOnClickListener {
+            showSavedPlayers(form)
+        }
         return form
+    }
+
+    private fun showSavedPlayers(form: PlayerForm) {
+        val savedPlayers = SavedPlayersStore.list(this)
+        if (savedPlayers.isEmpty()) {
+            Toast.makeText(this, "Нет сохранённых игроков.", Toast.LENGTH_SHORT).show()
+            return
+        }
+        val labels = savedPlayers.map { player ->
+            "${player.name} · " + if (player.gender == "M") "М" else "Ж"
+        }.toTypedArray()
+        MaterialAlertDialogBuilder(this)
+            .setTitle("Сохранённые игроки")
+            .setItems(labels) { _, index ->
+                val selected = savedPlayers[index]
+                form.name.setText(selected.name)
+                form.gender.check(
+                    if (selected.gender == "M") R.id.maleOption else R.id.femaleOption
+                )
+            }
+            .setNegativeButton("Закрыть", null)
+            .show()
     }
 
     private fun showPlayerSettings(form: PlayerForm) {
