@@ -7,6 +7,7 @@ import android.widget.ArrayAdapter
 import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.Spinner
 import android.widget.TextView
 import android.widget.Toast
@@ -19,13 +20,15 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 class ProvocationPlayersSetupActivity : AppCompatActivity() {
     private val editDuringGame by lazy { intent.getBooleanExtra("edit_during_game", false) }
+
     private data class PlayerForm(
-        val gender: String,
         val name: EditText,
-        val orientations: List<Pair<String, CheckBox>>,
-        val permissions: List<Pair<String, Spinner>>
+        val gender: Spinner,
+        val orientations: MutableList<String>,
+        val permissions: MutableMap<String, List<String>>
     )
 
+    private val genderOptions = listOf("M" to "Мужчина", "F" to "Женщина")
     private val orientationOptions = listOf(
         "heterosexual" to "Гетеросексуальная",
         "homosexual" to "Гомосексуальная",
@@ -33,7 +36,7 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
     )
     private val permissionOptions = listOf(
         "classic_sex" to "Классический секс",
-        "oral_genital" to "Оральная стимуляция гениталий",
+        "oral_genital" to "Минет / кунилингус",
         "vaginal_fingering" to "Вагинальный фингеринг",
         "masturbation" to "Мастурбация",
         "mutual_masturbation" to "Взаимная мастурбация",
@@ -41,27 +44,27 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
         "anilingus" to "Анилингус",
         "anal_fingering" to "Анальный фингеринг",
         "anal_sex" to "Анальный секс",
-        "cross_dressing" to "Переодевания",
-        "deep_oral" to "Глубокий минет",
-        "domination" to "Доминирование и подчинение",
-        "same_sex_interaction" to "Однополые взаимодействия"
+        "cross_dressing" to "Переодевания"
     )
-    private val permissionLabels = listOf("Выбрать", "Не разрешаю", "Делать", "Получать", "Всё равно")
+    private val permissionLabels = listOf(
+        "Делать", "Получать", "Делать и получать", "Ни делать ни получать"
+    )
+    private val permissionValues = listOf(
+        listOf("do"), listOf("receive"), listOf("do", "receive"), emptyList()
+    )
     private val permissionHelp = mapOf(
         "classic_sex" to "Вагинальное проникновение пенисом во влагалище.",
-        "oral_genital" to "Оральная стимуляция гениталий партнёра.",
-        "vaginal_fingering" to "Проникновение одним или несколькими пальцами во влагалище партнёра.",
+        "oral_genital" to "Оральные ласки гениталий партнёра.",
+        "vaginal_fingering" to "Проникновение пальцами во влагалище партнёра.",
         "masturbation" to "Самостоятельная стимуляция собственных гениталий.",
         "mutual_masturbation" to "Ручная стимуляция гениталий партнёра.",
-        "anal_caress" to "Внешняя стимуляция анальной области, включая прикосновения пальцами, без проникновения.",
-        "anilingus" to "Стимуляция анальной области партнёра ртом и языком.",
-        "anal_fingering" to "Проникновение одним или несколькими пальцами в анальное отверстие партнёра.",
+        "anal_caress" to "Прикосновения и ласки анальной области без проникновения.",
+        "anilingus" to "Оральные ласки анальной области партнёра.",
+        "anal_fingering" to "Проникновение пальцами в анальное отверстие партнёра.",
         "anal_sex" to "Проникновение пенисом в анальное отверстие партнёра.",
-        "cross_dressing" to "Ношение одежды, обычно ассоциируемой с другим полом.",
-        "deep_oral" to "Оральная стимуляция пениса с глубоким введением в рот.",
-        "domination" to "Лёгкие ролевые взаимодействия с распоряжениями и их выполнением, без экстремальных действий и серьёзного физического воздействия.",
-        "same_sex_interaction" to "Сексуальные действия между участниками одного пола."
+        "cross_dressing" to "Использование одежды и образов для ролевой игры."
     )
+
     private val forms = mutableListOf<PlayerForm>()
     private lateinit var profilesContainer: LinearLayout
 
@@ -93,28 +96,31 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
     private fun showPlayerForms() {
         profilesContainer = findViewById(R.id.profilesContainer)
         forms.clear()
-        forms += createPlayerForm("M", "Мужчина")
-        forms += createPlayerForm("F", "Женщина")
+        forms += createPlayerForm("M", "Участник 1")
+        forms += createPlayerForm("F", "Участник 2")
         findViewById<View>(R.id.btnBack).setOnClickListener { finish() }
-        findViewById<MaterialButton>(R.id.btnSaveProfiles).setOnClickListener { saveProfiles() }
+        findViewById<MaterialButton>(R.id.btnSaveProfiles).apply {
+            text = if (editDuringGame) "Сохранить настройки" else "Сохранить и продолжить"
+            setOnClickListener { saveProfiles() }
+        }
     }
 
-    private fun createPlayerForm(gender: String, title: String): PlayerForm {
-        val saved = ProvocationPlayerProfileStore.load(this, gender)
+    private fun createPlayerForm(defaultGender: String, title: String): PlayerForm {
+        val saved = ProvocationPlayerProfileStore.load(this, defaultGender)
         val section = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(16), dp(16), dp(16), dp(16))
+            setPadding(dp(16), dp(14), dp(16), dp(14))
             background = getDrawable(R.drawable.bg_player_row)
         }
-        profilesContainer.addView(section, LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
-        ).apply { bottomMargin = dp(18) })
+        profilesContainer.addView(section, LinearLayout.LayoutParams(-1, -2).apply {
+            bottomMargin = dp(16)
+        })
+        section.addView(makeText(title, 17f, true, 0xFFFFFFFF.toInt()))
 
-        section.addView(makeText(title, 19f, true, 0xFFFFFFFF.toInt()))
-        section.addView(makeText(
-            if (gender == "M") "Участник 1 · мужчина" else "Участник 2 · женщина",
-            12f, false, 0xFFB9A5E8.toInt(), 4
-        ))
+        val nameRow = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
         val name = EditText(this).apply {
             hint = "Имя участника"
             setSingleLine(true)
@@ -124,139 +130,164 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
             setHintTextColor(0xFF8F879F.toInt())
             background = getDrawable(R.drawable.bg_player_row)
             setPadding(dp(12), dp(8), dp(12), dp(8))
+            isEnabled = !editDuringGame
         }
-        if (!editDuringGame) {
-            section.addView(name, LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, dp(50)
-            ).apply { topMargin = dp(14) })
+        nameRow.addView(name, LinearLayout.LayoutParams(0, dp(50), 1f))
+        val genderAdapter = ArrayAdapter(
+            this, android.R.layout.simple_spinner_item, genderOptions.map { it.second }
+        ).apply { setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item) }
+        val gender = Spinner(this).apply {
+            adapter = genderAdapter
+            setSelection(genderOptions.indexOfFirst { it.first == defaultGender }.coerceAtLeast(0))
+            isEnabled = !editDuringGame
         }
+        nameRow.addView(gender, LinearLayout.LayoutParams(dp(112), dp(48)).apply {
+            leftMargin = dp(8)
+        })
+        val gear = MaterialButton(this).apply {
+            text = "⚙"
+            textSize = 19f
+            minWidth = 0
+            insetTop = 0
+            insetBottom = 0
+            contentDescription = "Настройки игрока"
+            setPadding(0, 0, 0, 0)
+            setOnClickListener { showPlayerSettings(form) }
+        }
+        nameRow.addView(gear, LinearLayout.LayoutParams(dp(48), dp(48)).apply {
+            leftMargin = dp(6)
+        })
+        section.addView(nameRow)
 
-        if (!editDuringGame) {
-            section.addView(makeText("Ориентация", 15f, true, 0xFFEDE6FF.toInt(), 18))
-            section.addView(makeText("Можно выбрать несколько вариантов.", 12f, false, 0xFF9993AA.toInt(), 3))
+        val orientations = saved?.orientation?.toMutableList() ?: mutableListOf()
+        val permissions = ProvocationPlayerProfileStore.defaultPermissions().toMutableMap().apply {
+            saved?.permissions?.let { putAll(it) }
         }
+        val form = PlayerForm(name, gender, orientations, permissions)
+        return form.also {
+            gear.setOnClickListener { showPlayerSettings(it) }
+        }
+    }
+
+    private fun showPlayerSettings(form: PlayerForm) {
+        val scroll = ScrollView(this)
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(8), dp(4), dp(8), dp(8))
+        }
+        scroll.addView(content)
+
+        content.addView(makeText("Ориентация", 15f, true, 0xFFEDE6FF.toInt()))
+        content.addView(makeText("Можно выбрать несколько вариантов.", 12f, false, 0xFF9993AA.toInt(), 3))
         val orientationChecks = orientationOptions.map { (key, label) ->
-            val check = CheckBox(this).apply {
+            CheckBox(this).apply {
                 text = label
                 textSize = 14f
                 setTextColor(0xFFEDE6FF.toInt())
                 buttonTintList = android.content.res.ColorStateList.valueOf(0xFFC9B5FF.toInt())
-                isChecked = saved?.orientation?.contains(key) == true
-            }
-            if (!editDuringGame) section.addView(check)
-            key to check
+                isChecked = key in form.orientations
+            }.also { content.addView(it) }.let { key to it }
         }
 
-        section.addView(makeText("Индивидуальные разрешения", 16f, true, 0xFFEDE6FF.toInt(), 20))
-        section.addView(makeText("Выбери, что участник готов делать или получать.", 12f, false, 0xFF9993AA.toInt(), 3))
-        val adapter = object : ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, permissionLabels) {
-            override fun getView(position: Int, convertView: View?, parent: android.view.ViewGroup): View {
-                return super.getView(position, convertView, parent).also { view ->
-                    (view as? TextView)?.apply {
-                        setTextColor(0xFFEDE6FF.toInt())
-                        textSize = 12f
-                    }
-                }
-            }
-
-            override fun getDropDownView(position: Int, convertView: View?, parent: android.view.ViewGroup): View {
-                return super.getDropDownView(position, convertView, parent).also { view ->
-                    (view as? TextView)?.apply {
-                        setTextColor(0xFFEDE6FF.toInt())
-                        setBackgroundColor(0xFF29263D.toInt())
-                        setPadding(dp(12), dp(10), dp(12), dp(10))
-                    }
-                }
-            }
-        }.apply {
-            setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-        }
-        val permissionSpinners = permissionOptions.map { (key, label) ->
+        content.addView(makeText("Разрешения", 16f, true, 0xFFEDE6FF.toInt(), 16))
+        content.addView(makeText("Все категории изначально имеют значение «Делать и получать».", 12f, false, 0xFF9993AA.toInt(), 3))
+        val spinners = mutableMapOf<String, Spinner>()
+        permissionOptions.forEach { (key, label) ->
             val row = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
                 gravity = Gravity.CENTER_VERTICAL
-                setPadding(0, dp(4), 0, dp(4))
+                setPadding(0, dp(3), 0, dp(3))
             }
-            row.addView(makeText(label, 13f, false, 0xFFEDE6FF.toInt()),
-                LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+            row.addView(makeText(label, 12f, false, 0xFFEDE6FF.toInt()),
+                LinearLayout.LayoutParams(0, -2, 1f))
+            val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, permissionLabels).apply {
+                setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+            }
             val spinner = Spinner(this).apply {
                 this.adapter = adapter
-                setSelection(when (saved?.permissions?.get(key)) {
-                    emptyList<String>() -> 1
-                    listOf("do") -> 2
-                    listOf("receive") -> 3
-                    listOf("do", "receive") -> 4
-                    else -> 0
-                })
+                val value = form.permissions[key] ?: listOf("do", "receive")
+                setSelection(permissionValues.indexOfFirst { it == value }.takeIf { it >= 0 } ?: 2)
             }
-            val help = TextView(this).apply {
+            row.addView(spinner, LinearLayout.LayoutParams(dp(170), dp(46)))
+            val info = TextView(this).apply {
                 text = "ⓘ"
-                textSize = 19f
+                textSize = 18f
                 gravity = Gravity.CENTER
                 setTextColor(0xFFC9B5FF.toInt())
-                contentDescription = "Справка: $label"
+                contentDescription = "Описание: $label"
                 setOnClickListener { showPermissionInfo(label, permissionHelp.getValue(key)) }
             }
-            row.addView(help, LinearLayout.LayoutParams(dp(34), dp(44)))
-            row.addView(spinner, LinearLayout.LayoutParams(dp(142), dp(48)))
-            section.addView(row)
-            key to spinner
+            row.addView(info, LinearLayout.LayoutParams(dp(30), dp(44)))
+            content.addView(row)
+            spinners[key] = spinner
         }
-        return PlayerForm(gender, name, orientationChecks, permissionSpinners)
+
+        MaterialAlertDialogBuilder(this)
+            .setTitle("Настройки игрока")
+            .setView(scroll)
+            .setNegativeButton("Отмена", null)
+            .setPositiveButton("Сохранить") { _, _ ->
+                val selected = orientationChecks.filter { it.second.isChecked }.map { it.first }
+                if (selected.isEmpty()) {
+                    Toast.makeText(this, "Выбери ориентацию участника.", Toast.LENGTH_LONG).show()
+                    return@setPositiveButton
+                }
+                form.orientations.clear()
+                form.orientations.addAll(selected)
+                permissionOptions.forEach { (key, _) ->
+                    val index = spinners.getValue(key).selectedItemPosition
+                    form.permissions[key] = permissionValues[index]
+                }
+                Toast.makeText(this, "Настройки игрока сохранены.", Toast.LENGTH_SHORT).show()
+            }
+            .show()
     }
 
     private fun saveProfiles() {
-        val profiles = mutableListOf<ProvocationPlayerProfileStore.Profile>()
-        for (form in forms) {
-            val savedProfile = if (editDuringGame) {
-                ProvocationPlayerProfileStore.load(this, form.gender)
-            } else null
-            val name = if (editDuringGame) savedProfile?.name.orEmpty()
-                else form.name.text.toString().trim()
-            if (name.isBlank()) {
-                form.name.error = "Укажи имя участника"
-                form.name.requestFocus()
-                return
+        val names = forms.map { it.name.text.toString().trim() }
+        if (names.any { it.isBlank() }) {
+            forms.firstOrNull { it.name.text.toString().isBlank() }?.name?.apply {
+                error = "Укажи имя участника"
+                requestFocus()
             }
-            val orientation = if (editDuringGame) savedProfile?.orientation.orEmpty()
-                else form.orientations.filter { it.second.isChecked }.map { it.first }
-            if (orientation.isEmpty()) {
-                Toast.makeText(this, "Не удалось загрузить ориентацию участника «$name»", Toast.LENGTH_LONG).show()
-                return
-            }
-            if (form.permissions.any { it.second.selectedItemPosition == 0 }) {
-                Toast.makeText(this, "Выбери разрешение для каждой категории участника «$name»", Toast.LENGTH_LONG).show()
-                return
-            }
-            val permissions = form.permissions.associate { (key, spinner) ->
-                key to when (spinner.selectedItemPosition) {
-                    2 -> listOf("do")
-                    3 -> listOf("receive")
-                    4 -> listOf("do", "receive")
-                    else -> emptyList()
-                }
-            }
-            profiles += ProvocationPlayerProfileStore.Profile(name, form.gender, orientation, permissions)
+            return
+        }
+        val genders = forms.map { genderOptions[it.gender.selectedItemPosition].first }
+        if (genders.toSet() != setOf("M", "F")) {
+            Toast.makeText(this, "Для игры нужны мужчина и женщина.", Toast.LENGTH_LONG).show()
+            return
+        }
+        val missingSettings = forms.indexOfFirst { it.orientations.isEmpty() }
+        if (missingSettings >= 0) {
+            Toast.makeText(this, "Открой настройки каждого игрока через ⚙ и выбери ориентацию.", Toast.LENGTH_LONG).show()
+            return
         }
 
-        // Validate both participants before writing either profile.
+        val profiles = forms.mapIndexed { index, form ->
+            ProvocationPlayerProfileStore.Profile(
+                name = names[index],
+                gender = genders[index],
+                orientation = form.orientations.toList(),
+                permissions = form.permissions.toMap()
+            )
+        }
         profiles.forEach { profile ->
             ProvocationPlayerProfileStore.save(this, profile)
             SavedPlayersStore.save(this, profile.name, profile.gender)
         }
+
         if (editDuringGame) {
             val session = ProvocationGameSessionStore.load(this)
             if (session != null) {
-                val loaded = ProvocationCardPackLoader.load(this)
-                val cards = loaded.decks.flatMap { it.cards }
+                val cards = ProvocationCardPackLoader.load(this).decks.flatMap { it.cards }
                 val man = ProvocationPlayerProfileStore.load(this, "M")
                 val woman = ProvocationPlayerProfileStore.load(this, "F")
                 val current = if (session.currentPlayer == "M") man else woman
                 val helper = if (session.currentPlayer == "M") woman else man
-                val openCardAllowed = session.openCardId?.let { openId ->
-                    cards.firstOrNull { it.id == openId }?.let { candidate ->
+                val openCardAllowed = session.openCardId?.let { id ->
+                    cards.firstOrNull { it.id == id }?.let { card ->
                         current != null && helper != null &&
-                            ProvocationCardEligibility.isEligibleWithOrgasmMarks(candidate, current, helper, session.orgasmMarks)
+                            ProvocationCardEligibility.isEligibleWithOrgasmMarks(card, current, helper, session.orgasmMarks)
                     } ?: false
                 } ?: true
                 if (!ProvocationGameSessionStore.applyEligibility(this, session, openCardAllowed)) {
@@ -270,22 +301,11 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
     }
 
     private fun showPermissionInfo(title: String, description: String) {
-        val dialog = MaterialAlertDialogBuilder(this)
+        MaterialAlertDialogBuilder(this)
             .setTitle(title)
             .setMessage(description)
             .setPositiveButton("Понятно", null)
             .show()
-        dialog.window?.setBackgroundDrawable(android.graphics.drawable.GradientDrawable().apply {
-            setColor(0xFF21183A.toInt())
-            cornerRadius = dp(20).toFloat()
-            setStroke(dp(1), 0x806C4AA1.toInt())
-        })
-        dialog.findViewById<TextView>(androidx.appcompat.R.id.alertTitle)
-            ?.setTextColor(0xFFEDE6FF.toInt())
-        dialog.findViewById<TextView>(android.R.id.message)
-            ?.setTextColor(0xFFD0C7E5.toInt())
-        dialog.getButton(androidx.appcompat.app.AlertDialog.BUTTON_POSITIVE)
-            ?.setTextColor(0xFFC9B5FF.toInt())
     }
 
     private fun makeText(value: String, size: Float, bold: Boolean, color: Int, top: Int = 0) =
