@@ -73,13 +73,14 @@ object ProvocationGameSessionStore {
         return session.openCardId
     }
 
-    fun resolve(context: Context, session: Session, cardId: String, completed: Boolean): Boolean {
+    fun resolve(context: Context, session: Session, cardId: String, cardStage: String, completed: Boolean): Boolean {
         if (cardId !in session.field || cardId in session.resolved) return false
         session.field.remove(cardId)
         session.resolved.add(cardId)
-        val stageStats = session.stats.getOrPut(session.currentStage) { mutableMapOf() }
+        val stageStats = session.stats.getOrPut(cardStage) { mutableMapOf() }
         val key = session.currentPlayer + if (completed) "_completed" else "_refused"
         stageStats[key] = (stageStats[key] ?: 0) + 1
+        session.field.shuffle()
         session.currentPlayer = if (session.currentPlayer == "M") "F" else "M"
         session.openCardId = null
         if (session.field.isEmpty() && !createNextField(session)) {

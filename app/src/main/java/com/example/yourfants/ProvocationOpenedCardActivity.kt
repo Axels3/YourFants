@@ -67,8 +67,10 @@ class ProvocationOpenedCardActivity : AppCompatActivity() {
                 val eligibleIds = session.field.filter { id ->
                     cards[id]?.let { ProvocationCardEligibility.isEligible(it, player, helper) } == true
                 }
-                val current = eligibleIds.indexOf(session.openCardId)
+                if (eligibleIds.isEmpty()) return false
+                val current = eligibleIds.indexOf(session.openCardId).takeIf { it >= 0 } ?: 0
                 val next = (current + if (e1.x > e2.x) 1 else -1).coerceIn(0, eligibleIds.lastIndex)
+                if (next == current) return false
                 val nextId = eligibleIds.getOrNull(next) ?: return false
                 ProvocationGameSessionStore.setOpenCard(this@ProvocationOpenedCardActivity, session, nextId)
                 card = cards[nextId] ?: return false
@@ -134,7 +136,7 @@ class ProvocationOpenedCardActivity : AppCompatActivity() {
     }
 
     private fun resolve(completed: Boolean) {
-        val more = ProvocationGameSessionStore.resolve(this, session, card.id, completed)
+        val more = ProvocationGameSessionStore.resolve(this, session, card.id, card.stage, completed)
         if (!more) {
             ProvocationGameSessionStore.finish(this, session)
             startActivity(android.content.Intent(this, ProvocationGameResultsActivity::class.java))
