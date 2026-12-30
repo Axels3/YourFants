@@ -53,7 +53,7 @@ object ProvocationCardEligibility {
                 val action = actions.getJSONObject(j)
                 val category = action.getString("category")
                 if ("M" in orgasmMarks && category in penetrative) return false
-                if (gender in orgasmMarks && action.getString("role") == "receive") return false
+                if (gender in orgasmMarks && (action.getString("role") == "receive" || category == "self_masturbation")) return false
             }
         }
         return true
