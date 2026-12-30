@@ -78,9 +78,7 @@ object ProvocationGameSessionStore {
         session: Session,
         cardId: String,
         cardStage: String,
-        completed: Boolean,
-        eligibleIds: Set<String> = emptySet(),
-        cardsById: Map<String, ProvocationCardPackLoader.Card> = emptyMap()
+        completed: Boolean
     ): Boolean {
         if (cardId !in session.field || cardId in session.resolved) return false
         session.field.remove(cardId)
@@ -88,76 +86,64 @@ object ProvocationGameSessionStore {
         val stageStats = session.stats.getOrPut(cardStage) { mutableMapOf() }
         val key = session.currentPlayer + if (completed) "_completed" else "_refused"
         stageStats[key] = (stageStats[key] ?: 0) + 1
-        session.field.shuffle()
         session.currentPlayer = if (session.currentPlayer == "M") "F" else "M"
         session.openCardId = null
-        if (cardsById.isNotEmpty()) reconcileField(session, eligibleIds, cardsById)
-        if (session.field.isEmpty()) {
-            if (!createNextField(session)) {
-                finish(context, session)
-                return false
-            }
-            if (cardsById.isNotEmpty()) reconcileField(session, eligibleIds, cardsById)
+        // The current field is fixed. Build the next one only after every
+        // card in this field has been resolved.
+        if (session.field.isEmpty() && !createNextField(session)) {
+            finish(context, session)
+            return false
         }
         save(context, session)
         return true
     }
 
-    /** Reconcile the live party with updated pair permissions. */
+    /**
+     * Permission edits affect availability, not field composition. Keep every
+     * unopened field card in place; only close the card that just became invalid.
+     */
     fun applyEligibility(
         context: Context,
         session: Session,
-        eligibleIds: Set<String>,
-        openCardEligible: Boolean = true,
-        cardsById: Map<String, ProvocationCardPackLoader.Card> = emptyMap()
+        openCardEligible: Boolean = true
     ): Boolean {
-        // Keep invalid cards in their stage pool so a later permission change can
-        // make them available again. Refill only from the current stage, preserving
-        // the approved stage-transition rules.
         if (session.openCardId != null &&
             (!openCardEligible || session.openCardId !in session.field)
         ) {
             session.openCardId = null
         }
-        if (cardsById.isNotEmpty()) reconcileField(session, eligibleIds, cardsById)
         save(context, session)
         return true
     }
 
-    private fun reconcileField(
+    /**
+     * Orgasm marks are permanent finale restrictions, unlike editable profile
+     * permissions. Remove finale cards that neither participant can use anymore.
+     */
+    fun applyOrgasmEligibility(
+        context: Context,
         session: Session,
-        eligibleIds: Set<String>,
+        eligiblePairIds: Set<String>,
+        openCardEligible: Boolean,
         cardsById: Map<String, ProvocationCardPackLoader.Card>
-    ) {
-        val currentStage = session.currentStage
-        val toReturn = session.field.filter { id ->
-            id !in eligibleIds && cardsById[id]?.stage == currentStage
+    ): Boolean {
+        val excludedFinaleIds = cardsById.values
+            .filter { it.stage == "finale" && it.id !in eligiblePairIds }
+            .map { it.id }
+            .toSet()
+        session.remaining["finale"]?.removeAll(excludedFinaleIds)
+        session.field.removeAll(excludedFinaleIds)
+        if (session.openCardId != null &&
+            (!openCardEligible || session.openCardId !in session.field)
+        ) {
+            session.openCardId = null
         }
-        toReturn.forEach { id ->
-            session.field.remove(id)
-            session.remaining.getOrPut(currentStage) { mutableListOf() }.add(id)
+        if (session.field.isEmpty() && !createNextField(session)) {
+            finish(context, session)
+            return false
         }
-
-        val capacity = session.boardSize * session.boardSize
-        val pool = session.remaining.getOrPut(currentStage) { mutableListOf() }
-        val candidates = pool.filter { it in eligibleIds && it !in session.field }.shuffled()
-        for (id in candidates) {
-            if (session.field.size >= capacity) break
-            pool.remove(id)
-            session.field.add(id)
-        }
-        // Keep a visible field even when the active participant currently has
-        // no eligible card; these fallback cards remain disabled until settings
-        // change, rather than causing the party to end or silently changing turn.
-        if (session.field.size < capacity) {
-            val fallback = pool.filter { it !in session.field }.shuffled()
-            for (id in fallback) {
-                if (session.field.size >= capacity) break
-                pool.remove(id)
-                session.field.add(id)
-            }
-        }
-        session.field.shuffle()
+        save(context, session)
+        return true
     }
 
     fun markOrgasm(context: Context, session: Session, gender: String) {
