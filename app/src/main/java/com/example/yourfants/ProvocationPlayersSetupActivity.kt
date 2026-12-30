@@ -3,6 +3,7 @@ package com.example.yourfants
 import android.os.Bundle
 import android.view.Gravity
 import android.view.View
+import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.CheckBox
 import android.widget.EditText
@@ -25,7 +26,8 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
         val name: EditText,
         val gender: Spinner,
         val orientations: MutableList<String>,
-        val permissions: MutableMap<String, List<String>>
+        val permissions: MutableMap<String, List<String>>,
+        var loadedGender: String
     )
 
     private val genderOptions = listOf("M" to "Мужчина", "F" to "Женщина")
@@ -162,10 +164,28 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
         val permissions = ProvocationPlayerProfileStore.defaultPermissions().toMutableMap().apply {
             saved?.permissions?.let { putAll(it) }
         }
-        val form = PlayerForm(name, gender, orientations, permissions)
-        return form.also {
-            gear.setOnClickListener { showPlayerSettings(it) }
+        val form = PlayerForm(name, gender, orientations, permissions, defaultGender)
+        gender.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onNothingSelected(parent: android.widget.AdapterView<*>?) = Unit
+            override fun onItemSelected(
+                parent: android.widget.AdapterView<*>?,
+                view: View?,
+                position: Int,
+                id: Long
+            ) {
+                val selectedGender = genderOptions[position].first
+                if (selectedGender == form.loadedGender) return
+                val selectedProfile = ProvocationPlayerProfileStore.load(this@ProvocationPlayersSetupActivity, selectedGender)
+                form.orientations.clear()
+                form.orientations.addAll(selectedProfile?.orientation.orEmpty())
+                form.permissions.clear()
+                form.permissions.putAll(ProvocationPlayerProfileStore.defaultPermissions())
+                form.permissions.putAll(selectedProfile?.permissions.orEmpty())
+                form.loadedGender = selectedGender
+            }
         }
+        gear.setOnClickListener { showPlayerSettings(form) }
+        return form
     }
 
     private fun showPlayerSettings(form: PlayerForm) {
