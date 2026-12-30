@@ -216,7 +216,7 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
             ProvocationPlayerProfileStore.save(this, profile)
             SavedPlayersStore.save(this, profile.name, profile.gender)
         }
-        Toast.makeText(this, "Профили участников сохранены", Toast.LENGTH_SHORT).show()
+        startActivity(android.content.Intent(this, ProvocationDeckSelectionActivity::class.java))
     }
 
     private fun showPermissionInfo(title: String, description: String) {

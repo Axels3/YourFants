@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_gradient">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="20dp">
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="48dp">
+            <ImageButton
+                android:id="@+id/btnBack"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:layout_alignParentStart="true"
+                android:background="@drawable/bg_player_row"
+                android:src="@android:drawable/ic_media_previous"
+                android:contentDescription="Назад"
+                app:tint="#C8C0D9"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_centerInParent="true"
+                android:gravity="center"
+                android:text="ПРОВОКАЦИЯ"
+                android:textColor="#BDB0E8"
+                android:textSize="11sp"
+                android:textStyle="bold"/>
+        </RelativeLayout>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="26dp"
+            android:text="Игровое поле"
+            android:textColor="#FFFFFF"
+            android:textSize="28sp"
+            android:textStyle="bold"/>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Выбери размер поля. После начала партии изменить его будет нельзя."
+            android:textColor="#9993AA"
+            android:textSize="14sp"/>
+        <RadioGroup
+            android:id="@+id/boardSizeGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:background="@drawable/bg_player_row">
+            <RadioButton
+                android:id="@+id/radio3"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="3 × 3"
+                android:textColor="#EDE6FF"
+                android:textSize="17sp"
+                android:buttonTint="#C9B5FF"/>
+            <RadioButton
+                android:id="@+id/radio4"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="4 × 4"
+                android:textColor="#EDE6FF"
+                android:textSize="17sp"
+                android:buttonTint="#C9B5FF"/>
+        </RadioGroup>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="Размер 3 × 3 требует не менее 9 подходящих карточек на каждом выбранном этапе. Для 4 × 4 необходимо не менее 16."
+            android:textColor="#9993AA"
+            android:textSize="13sp"/>
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"/>
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSaveBoard"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="Сохранить размер поля"
+            android:textAllCaps="false"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            app:backgroundTint="#7653B5"
+            app:cornerRadius="16dp"/>
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>
