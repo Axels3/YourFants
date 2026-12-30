@@ -79,32 +79,33 @@ class ProvocationGameActivity : AppCompatActivity() {
         val eligibleNow = session.field.mapNotNull { id -> allCards[id] }
             .filter { card -> currentProfile != null && otherProfile != null &&
                 ProvocationCardEligibility.isEligibleWithOrgasmMarks(card, currentProfile, otherProfile, session.orgasmMarks) }
-        if (eligibleNow.isEmpty()) {
-            val other = if (session.currentPlayer == "M") "F" else "M"
-            val otherProfileNow = if (other == "M") man else woman
-            val currentProfileNow = if (other == "M") woman else man
-            if (otherProfileNow != null && currentProfileNow != null &&
-                session.field.any { id -> allCards[id]?.let { ProvocationCardEligibility.isEligibleWithOrgasmMarks(it, otherProfileNow, currentProfileNow, session.orgasmMarks) } == true }) {
-                session.currentPlayer = other
-                ProvocationGameSessionStore.save(this, session)
-            }
-        }
         val activeProfile = if (session.currentPlayer == "M") man else woman
         val activeName = activeProfile?.name ?: "Участник"
         stageLabel.text = titles[session.currentStage].orEmpty() + "  ·  Поле " + session.fieldNumber
         turnLabel.text = "Ходит: " + activeName
+        findViewById<TextView>(R.id.turnHint).text = if (eligibleNow.isEmpty()) {
+            "Нет доступных карточек для текущего участника. Можно изменить разрешения."
+        } else {
+            "Выбери карточку. Недоступные карточки не подходят текущему участнику."
+        }
+        grid.post { renderGrid(activeProfile) }
+    }
+
+    private fun renderGrid(activeProfile: ProvocationPlayerProfileStore.Profile?) {
+        if (!::grid.isInitialized || grid.width <= 0 || grid.height <= 0) return
         grid.removeAllViews()
         grid.columnCount = session.boardSize
         grid.rowCount = session.boardSize
-        // GridLayout.LayoutParams dimensions and margins are pixels, not dp.
-        val cell = resources.displayMetrics.widthPixels
+        val count = session.boardSize
         val margin = dp(5)
+        val horizontalSpace = grid.width - margin * 2 * count
+        val verticalSpace = grid.height - margin * 2 * count
+        val size = minOf(horizontalSpace / count, verticalSpace / count).coerceAtLeast(dp(32))
+        val helper = if (session.currentPlayer == "M") woman else man
         session.field.forEachIndexed { index, id ->
             val card = allCards[id]
-            val allowed = card != null && activeProfile != null &&
-                (if (session.currentPlayer == "M") woman else man)?.let { helper ->
-                    ProvocationCardEligibility.isEligibleWithOrgasmMarks(card, activeProfile, helper, session.orgasmMarks)
-                } == true
+            val allowed = card != null && activeProfile != null && helper != null &&
+                ProvocationCardEligibility.isEligibleWithOrgasmMarks(card, activeProfile, helper, session.orgasmMarks)
             val tile = MaterialButton(this).apply {
                 text = if (card == null) "?" else String.format("%02d", index + 1)
                 textSize = if (session.boardSize == 4) 15f else 18f
@@ -121,13 +122,12 @@ class ProvocationGameActivity : AppCompatActivity() {
                     startActivity(Intent(this@ProvocationGameActivity, ProvocationOpenedCardActivity::class.java))
                 }
             }
-            val size = (cell - dp(56)) / session.boardSize
             val params = GridLayout.LayoutParams().apply {
                 width = size
                 height = size
                 setMargins(margin, margin, margin, margin)
-                rowSpec = GridLayout.spec(index / session.boardSize)
-                columnSpec = GridLayout.spec(index % session.boardSize)
+                rowSpec = GridLayout.spec(index / count)
+                columnSpec = GridLayout.spec(index % count)
             }
             grid.addView(tile, params)
         }
