@@ -25,7 +25,8 @@ object ProvocationCardPackLoader {
         ),
         "finale" to setOf(
             "vaginal_penetration", "anal_penetration", "oral_genital",
-            "mutual_masturbation", "masturbation", "roleplay"
+            "mutual_masturbation", "masturbation", "roleplay",
+            "clitoral_stimulation"
         )
     )
 
@@ -174,7 +175,7 @@ object ProvocationCardPackLoader {
             val idNumber = id.substringAfterLast('_').toIntOrNull()
                 ?: error("Card ID suffix must be numeric")
             previousIdNumber?.let { previous ->
-                require(idNumber == previous + 1) { "Card IDs must be sequential within a part" }
+                require(idNumber > previous) { "Card IDs must be in ascending order; gaps are allowed" }
             }
             previousIdNumber = idNumber
             if (!item.has("text")) continue
