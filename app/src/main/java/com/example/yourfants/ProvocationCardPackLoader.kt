@@ -191,6 +191,11 @@ object ProvocationCardPackLoader {
                 else -> error("card_categories must be an array")
             }
             require(cardCategories.all { it in categories.getValue(expectedStage) })
+            if (Regex("(?iu)клитор|clitor").containsMatchIn(text)) {
+                require("clitoral_stimulation" in cardCategories) {
+                    "Cards explicitly mentioning clitoral stimulation must be marked in card_categories"
+                }
+            }
 
             val requirements = if (expectedStage == "acquaintance") {
                 require(!item.has("requirements"))
