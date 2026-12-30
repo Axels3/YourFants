@@ -138,38 +138,10 @@ object ProvocationCardPackLoader {
         val filteredDecks = decks.filterNot { deck ->
             deck.cards.any { it.id in duplicateDeckIds }
         }
-        // Fully identical cards may be collapsed only across different decks.
-        // ID, text, categories and structurally equal requirements must all match.
-        // Two distinct available images are meaningful and therefore keep both.
-        val retainedCards = mutableListOf<Card>()
-        filteredDecks.forEach { deck ->
-            deck.cards.forEach { card ->
-                val duplicateIndex = retainedCards.indexOfFirst { existing ->
-                    existing.stage == card.stage &&
-                        existing.deck != card.deck &&
-                        existing.id == card.id &&
-                        existing.text == card.text &&
-                        existing.categories == card.categories &&
-                        canonicalJson(existing.requirements) == canonicalJson(card.requirements) &&
-                        !(existing.imagePath != null && card.imagePath != null &&
-                            existing.imagePath != card.imagePath)
-                }
-                if (duplicateIndex < 0) {
-                    retainedCards += card
-                } else {
-                    val existing = retainedCards[duplicateIndex]
-                    if (existing.imagePath == null && card.imagePath != null) {
-                        retainedCards[duplicateIndex] = card
-                    }
-                }
-            }
-        }
-        val uniqueCardsByDeck = retainedCards.groupBy { it.stage to it.deck }
-        val deduplicatedDecks = filteredDecks.mapNotNull { deck ->
-            val uniqueCards = uniqueCardsByDeck[deck.stage to deck.name].orEmpty()
-            if (uniqueCards.isEmpty()) null else deck.copy(cards = uniqueCards)
-        }
-        return LoadResult(deduplicatedDecks, rejected.distinct())
+        // Content duplicates are intentionally retained. ID collisions are
+        // handled above and take precedence: conflicting IDs invalidate their
+        // parts/decks, while cards with distinct IDs both remain selectable.
+        return LoadResult(filteredDecks, rejected.distinct())
     }
 
     /** Canonicalizes JSON objects without depending on their key insertion order. */

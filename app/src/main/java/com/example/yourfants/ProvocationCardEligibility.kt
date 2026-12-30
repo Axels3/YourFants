@@ -50,7 +50,14 @@ object ProvocationCardEligibility {
         if (!isEligible(card, player, helper)) return false
         if (card.stage != "finale" || orgasmMarks.isEmpty()) return true
         val requirements = card.requirements ?: return true
-        val penetrative = setOf("vaginal_penetration", "anal_penetration", "vaginal_fingering", "anal_fingering")
+        // Restrictions apply to the participant's actual role in each action,
+        // not to every action in which the participant appears.
+        val penetrationActions = setOf(
+            "vaginal_penetration", "anal_penetration", "vaginal_fingering", "anal_fingering"
+        )
+        val actionsUnavailableToWomanAfterOrgasm = setOf(
+            "manual_genital", "vaginal_fingering", "anal_fingering", "anal_penetration"
+        )
         for (i in 0 until requirements.length()) {
             val item = requirements.getJSONObject(i)
             val gender = if (item.getString("gender") == "man") "M" else "F"
@@ -58,8 +65,28 @@ object ProvocationCardEligibility {
             for (j in 0 until actions.length()) {
                 val action = actions.getJSONObject(j)
                 val category = action.getString("category")
-                if ("M" in orgasmMarks && category in penetrative) return false
-                if (gender in orgasmMarks && (action.getString("role") == "receive" || category == "self_masturbation")) return false
+                val role = action.getString("role")
+
+                // After his orgasm, a man cannot perform penetration. He may
+                // still receive anal penetration and continue non-penetrative
+                // actions for his partner.
+                if ("M" in orgasmMarks && gender == "M" &&
+                    role == "perform" && category in penetrationActions
+                ) return false
+
+                // After her orgasm, a woman cannot receive further manual
+                // genital stimulation or manual/anal penetration. Vaginal
+                // penetration and her performing oral actions for him remain
+                // available.
+                if ("F" in orgasmMarks && gender == "F" &&
+                    role == "receive" && category in actionsUnavailableToWomanAfterOrgasm
+                ) return false
+
+                // Self-masturbation is performed by the participant recorded
+                // with role=perform; the mirrored receive record is only a link.
+                if (gender in orgasmMarks &&
+                    category == "self_masturbation" && role == "perform"
+                ) return false
             }
         }
         return true
