@@ -256,7 +256,7 @@ object ProvocationGameSessionStore {
             ) continue
 
             val selected = linkedSetOf<String>()
-            selected.addAll(shared.take(minOf(shared.size, manRequired, womanRequired)))
+            selected.addAll(shared.take(minOf(shared.size, maxOf(manRequired, womanRequired))))
 
             val currentManCount = selected.count { it in eligibleForMan }
             manOnly.take((manRequired - currentManCount).coerceAtLeast(0))
