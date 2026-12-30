@@ -123,14 +123,9 @@ object ProvocationGameSessionStore {
     fun applyOrgasmEligibility(
         context: Context,
         session: Session,
-        eligiblePairIds: Set<String>,
-        openCardEligible: Boolean,
-        cardsById: Map<String, ProvocationCardPackLoader.Card>
+        excludedFinaleIds: Set<String>,
+        openCardEligible: Boolean
     ): Boolean {
-        val excludedFinaleIds = cardsById.values
-            .filter { it.stage == "finale" && it.id !in eligiblePairIds }
-            .map { it.id }
-            .toSet()
         session.remaining["finale"]?.removeAll(excludedFinaleIds)
         session.field.removeAll(excludedFinaleIds)
         if (session.openCardId != null &&
