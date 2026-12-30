@@ -64,13 +64,20 @@ class ProvocationBoardSetupActivity : AppCompatActivity() {
             }
             ProvocationDeckSelectionStore.saveBoardSize(this, size)
             val fresh = ProvocationCardPackLoader.load(this)
+            // Keep every selected card in the party pools. Eligibility is a live
+            // property of the profiles and may change while the party is running.
             val selectedCards = selectedStages.associateWith { stage ->
                 val names = ProvocationDeckSelectionStore.selectedDecks(this, stage)
                 fresh.decks.filter { it.stage == stage && it.name in names }.flatMap { it.cards }
-                    .filter { card -> man != null && woman != null &&
-                        ProvocationCardEligibility.isEligibleForPair(card, man, woman) }
             }
-            ProvocationGameSessionStore.start(this, selectedStages, selectedCards, size)
+            val session = ProvocationGameSessionStore.start(this, selectedStages, selectedCards, size)
+            if (man != null && woman != null) {
+                val allCards = selectedCards.values.flatten().associateBy { it.id }
+                val eligibleIds = allCards.values.filter { card ->
+                    ProvocationCardEligibility.isEligibleForPair(card, man, woman)
+                }.map { it.id }.toSet()
+                ProvocationGameSessionStore.applyEligibility(this, session, eligibleIds, true, allCards)
+            }
             startActivity(Intent(this, ProvocationGameActivity::class.java))
             finish()
         }
