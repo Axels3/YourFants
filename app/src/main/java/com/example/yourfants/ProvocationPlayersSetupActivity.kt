@@ -208,15 +208,20 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
     private fun saveProfiles() {
         val profiles = mutableListOf<ProvocationPlayerProfileStore.Profile>()
         for (form in forms) {
-            val name = form.name.text.toString().trim()
+            val savedProfile = if (editDuringGame) {
+                ProvocationPlayerProfileStore.load(this, form.gender)
+            } else null
+            val name = if (editDuringGame) savedProfile?.name.orEmpty()
+                else form.name.text.toString().trim()
             if (name.isBlank()) {
                 form.name.error = "Укажи имя участника"
                 form.name.requestFocus()
                 return
             }
-            val orientation = form.orientations.filter { it.second.isChecked }.map { it.first }
+            val orientation = if (editDuringGame) savedProfile?.orientation.orEmpty()
+                else form.orientations.filter { it.second.isChecked }.map { it.first }
             if (orientation.isEmpty()) {
-                Toast.makeText(this, "Выбери ориентацию для участника «$name»", Toast.LENGTH_LONG).show()
+                Toast.makeText(this, "Не удалось загрузить ориентацию участника «$name»", Toast.LENGTH_LONG).show()
                 return
             }
             if (form.permissions.any { it.second.selectedItemPosition == 0 }) {
