@@ -134,7 +134,7 @@ class ProvocationGameActivity : AppCompatActivity() {
             .setNegativeButton("Продолжить") { d, _ -> d.dismiss() }
             .setPositiveButton("Завершить") { _, _ ->
                 ProvocationGameSessionStore.finish(this, session)
-                finish()
+                returnToMain()
             }
             .show()
     }
@@ -142,6 +142,18 @@ class ProvocationGameActivity : AppCompatActivity() {
     private fun finishGame() {
         ProvocationGameSessionStore.finish(this, session)
         startActivity(Intent(this, ProvocationGameResultsActivity::class.java))
+        finish()
+    }
+
+    override fun onBackPressed() {
+        confirmExit()
+    }
+
+    private fun returnToMain() {
+        val intent = Intent(this, MainActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+        }
+        startActivity(intent)
         finish()
     }
 

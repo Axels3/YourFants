@@ -44,7 +44,14 @@ class ProvocationGameResultsActivity : AppCompatActivity() {
                 container.addView(section, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(10) })
             }
         }
-        findViewById<MaterialButton>(R.id.btnFinish).setOnClickListener { finish() }
+        findViewById<MaterialButton>(R.id.btnFinish).setOnClickListener {
+            val intent = android.content.Intent(this, MainActivity::class.java).apply {
+                flags = android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                    android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP
+            }
+            startActivity(intent)
+            finish()
+        }
     }
 
     private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()

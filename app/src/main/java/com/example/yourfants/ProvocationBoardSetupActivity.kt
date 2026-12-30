@@ -72,6 +72,7 @@ class ProvocationBoardSetupActivity : AppCompatActivity() {
             }
             ProvocationGameSessionStore.start(this, selectedStages, selectedCards, size)
             startActivity(Intent(this, ProvocationGameActivity::class.java))
+            finish()
         }
     }
 }
