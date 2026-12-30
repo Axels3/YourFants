@@ -152,7 +152,6 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
             insetBottom = 0
             contentDescription = "Настройки игрока"
             setPadding(0, 0, 0, 0)
-            setOnClickListener { showPlayerSettings(form) }
         }
         nameRow.addView(gear, LinearLayout.LayoutParams(dp(48), dp(48)).apply {
             leftMargin = dp(6)
