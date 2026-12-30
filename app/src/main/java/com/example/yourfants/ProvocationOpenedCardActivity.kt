@@ -134,6 +134,12 @@ class ProvocationOpenedCardActivity : AppCompatActivity() {
     private fun markOrgasm(gender: String) {
         ProvocationGameSessionStore.markOrgasm(this, session, gender)
         session.orgasmMarks.add(gender)
+        if (card.stage == "finale" && session.orgasmMarks.containsAll(setOf("M", "F"))) {
+            ProvocationGameSessionStore.finish(this, session)
+            startActivity(android.content.Intent(this, ProvocationGameResultsActivity::class.java))
+            finish()
+            return
+        }
         renderCard()
     }
 
