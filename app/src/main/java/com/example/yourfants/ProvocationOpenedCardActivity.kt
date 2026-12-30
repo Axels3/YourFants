@@ -157,7 +157,8 @@ class ProvocationOpenedCardActivity : AppCompatActivity() {
         val helper = if (session.currentPlayer == "M") woman else man
         val openCardAllowed = current != null && helper != null &&
             ProvocationCardEligibility.isEligibleWithOrgasmMarks(card, current, helper, session.orgasmMarks)
-        if (!ProvocationGameSessionStore.applyEligibility(this, session, eligibleIds, openCardAllowed)) {
+        val cardsById = cards
+        if (!ProvocationGameSessionStore.applyEligibility(this, session, eligibleIds, openCardAllowed, cardsById)) {
             startActivity(android.content.Intent(this, ProvocationGameResultsActivity::class.java))
             finish()
             return
@@ -170,7 +171,16 @@ class ProvocationOpenedCardActivity : AppCompatActivity() {
     }
 
     private fun resolve(completed: Boolean) {
-        val more = ProvocationGameSessionStore.resolve(this, session, card.id, card.stage, completed)
+        val man = ProvocationPlayerProfileStore.load(this, "M")
+        val woman = ProvocationPlayerProfileStore.load(this, "F")
+        val eligibleIds = if (man != null && woman != null) {
+            cards.values.filter { candidate ->
+                ProvocationCardEligibility.isEligibleForPair(candidate, man, woman)
+            }.map { it.id }.toSet()
+        } else emptySet()
+        val more = ProvocationGameSessionStore.resolve(
+            this, session, card.id, card.stage, completed, eligibleIds, cards
+        )
         if (!more) {
             ProvocationGameSessionStore.finish(this, session)
             startActivity(android.content.Intent(this, ProvocationGameResultsActivity::class.java))
