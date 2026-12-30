@@ -29,13 +29,18 @@ class ProvocationBoardSetupActivity : AppCompatActivity() {
         val woman = ProvocationPlayerProfileStore.load(this, "F")
         val result = ProvocationCardPackLoader.load(this)
         val selectedStages = ProvocationDeckSelectionStore.selectedStages(this)
-        val counts = selectedStages.associateWith { stage ->
+        val selectedCardsForCheck = selectedStages.flatMap { stage ->
             val selected = ProvocationDeckSelectionStore.selectedDecks(this, stage)
-            val cards = result.decks.filter { it.stage == stage && it.name in selected }.flatMap { it.cards }
-            if (man == null || woman == null) 0 else ProvocationCardEligibility.countEligible(cards, man, woman)
+            result.decks.filter { it.stage == stage && it.name in selected }.flatMap { it.cards }
         }
-        allowed3 = selectedStages.isNotEmpty() && counts.values.all { it >= 9 }
-        allowed4 = selectedStages.isNotEmpty() && counts.values.all { it >= 16 }
+        // A card may be intended for either participant because player/helper
+        // roles alternate during the party. Count the whole selected card pool,
+        // not a separate minimum for every stage.
+        val eligibleCount = if (man != null && woman != null) {
+            ProvocationCardEligibility.countEligible(selectedCardsForCheck, man, woman)
+        } else 0
+        allowed3 = selectedStages.isNotEmpty() && eligibleCount >= 9
+        allowed4 = selectedStages.isNotEmpty() && eligibleCount >= 16
 
         val radio3 = findViewById<RadioButton>(R.id.radio3)
         val radio4 = findViewById<RadioButton>(R.id.radio4)
