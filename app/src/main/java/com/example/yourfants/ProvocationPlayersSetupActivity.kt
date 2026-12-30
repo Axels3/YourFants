@@ -251,11 +251,13 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
                 val cards = loaded.decks.flatMap { it.cards }
                 val man = ProvocationPlayerProfileStore.load(this, "M")
                 val woman = ProvocationPlayerProfileStore.load(this, "F")
-                val eligibleIds = if (man != null && woman != null) {
-                    cards.filter { candidate -> ProvocationCardEligibility.isEligibleWithOrgasmMarks(candidate, man, woman, session.orgasmMarks) || ProvocationCardEligibility.isEligibleWithOrgasmMarks(candidate, woman, man, session.orgasmMarks) }.map { it.id }.toSet()
-                } else emptySet()
                 val current = if (session.currentPlayer == "M") man else woman
                 val helper = if (session.currentPlayer == "M") woman else man
+                val eligibleIds = if (current != null && helper != null) {
+                    cards.filter { candidate ->
+                        ProvocationCardEligibility.isEligibleWithOrgasmMarks(candidate, current, helper, session.orgasmMarks)
+                    }.map { it.id }.toSet()
+                } else emptySet()
                 val openCardAllowed = session.openCardId?.let { openId ->
                     cards.firstOrNull { it.id == openId }?.let { candidate ->
                         current != null && helper != null && ProvocationCardEligibility.isEligibleWithOrgasmMarks(candidate, current, helper, session.orgasmMarks)
