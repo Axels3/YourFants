@@ -30,7 +30,9 @@ object ProvocationGameSessionStore {
         context: Context,
         stages: List<String>,
         cardsByStage: Map<String, List<ProvocationCardPackLoader.Card>>,
-        boardSize: Int
+        boardSize: Int,
+        eligibleForMan: Set<String>,
+        eligibleForWoman: Set<String>
     ): Session {
         require(stages.isNotEmpty())
         require(boardSize == 3 || boardSize == 4)
@@ -44,7 +46,7 @@ object ProvocationGameSessionStore {
             stages.associateWith { mutableMapOf("M_completed" to 0, "M_refused" to 0, "F_completed" to 0, "F_refused" to 0) }.toMutableMap(),
             boardSize, 0
         )
-        check(createNextField(session))
+        check(createNextField(session, eligibleForMan, eligibleForWoman))
         save(context, session)
         return session
     }
@@ -78,7 +80,9 @@ object ProvocationGameSessionStore {
         session: Session,
         cardId: String,
         cardStage: String,
-        completed: Boolean
+        completed: Boolean,
+        eligibleForMan: Set<String>,
+        eligibleForWoman: Set<String>
     ): Boolean {
         if (cardId !in session.field || cardId in session.resolved) return false
         session.field.remove(cardId)
@@ -90,7 +94,7 @@ object ProvocationGameSessionStore {
         session.openCardId = null
         // The current field is fixed. Build the next one only after every
         // card in this field has been resolved.
-        if (session.field.isEmpty() && !createNextField(session)) {
+        if (session.field.isEmpty() && !createNextField(session, eligibleForMan, eligibleForWoman)) {
             finish(context, session)
             return false
         }
@@ -124,7 +128,9 @@ object ProvocationGameSessionStore {
         context: Context,
         session: Session,
         excludedFinaleIds: Set<String>,
-        openCardEligible: Boolean
+        openCardEligible: Boolean,
+        eligibleForMan: Set<String>,
+        eligibleForWoman: Set<String>
     ): Boolean {
         session.remaining["finale"]?.removeAll(excludedFinaleIds)
         session.field.removeAll(excludedFinaleIds)
@@ -133,7 +139,7 @@ object ProvocationGameSessionStore {
         ) {
             session.openCardId = null
         }
-        if (session.field.isEmpty() && !createNextField(session)) {
+        if (session.field.isEmpty() && !createNextField(session, eligibleForMan, eligibleForWoman)) {
             finish(context, session)
             return false
         }
@@ -158,50 +164,111 @@ object ProvocationGameSessionStore {
             raw != null && JSONObject(raw).optBoolean("active", true)
         }.getOrDefault(false)
 
-    private fun createNextField(session: Session): Boolean {
+    private fun createNextField(
+        session: Session,
+        eligibleForMan: Set<String>,
+        eligibleForWoman: Set<String>
+    ): Boolean {
         val capacity = session.boardSize * session.boardSize
         while (session.stageIndex < session.stages.size) {
             val stage = session.stages[session.stageIndex]
             val pool = session.remaining.getOrPut(stage) { mutableListOf() }
-            if (pool.size >= capacity) {
-                session.field.addAll(pool.shuffled().take(capacity))
-                session.field.forEach { pool.remove(it) }
-                session.fieldNumber++
-                return true
-            }
-            if (session.stageIndex == session.stages.lastIndex) {
-                if (pool.isEmpty()) return false
-                session.field.addAll(pool.shuffled())
-                pool.clear()
+            val eligibleCount = pool.count { it in eligibleForMan || it in eligibleForWoman }
+
+            if (eligibleCount >= capacity) {
+                val field = selectBalancedField(
+                    pool, capacity, session.currentPlayer, eligibleForMan, eligibleForWoman
+                ) ?: return false
+                session.field.addAll(field)
+                pool.removeAll(field.toSet())
                 session.fieldNumber++
                 return true
             }
 
-            // Carry the previous stage's short remainder into only the first field of the next stage.
-            val oldRemainder = pool.toMutableList()
-            pool.clear()
-            session.stageIndex++
-            val nextStage = session.stages[session.stageIndex]
-            val nextPool = session.remaining.getOrPut(nextStage) { mutableListOf() }
-            val field = mutableListOf<String>()
-            while (field.size < capacity && (oldRemainder.isNotEmpty() || nextPool.isNotEmpty())) {
-                val takeOld = when {
-                    oldRemainder.isEmpty() -> false
-                    nextPool.isEmpty() -> true
-                    else -> Random.nextInt(100) < 80
-                }
-                val source = if (takeOld) oldRemainder else nextPool
-                val picked = source.removeAt(Random.nextInt(source.size))
-                field += picked
+            if (session.stageIndex == session.stages.lastIndex) {
+                val field = selectBalancedField(
+                    pool, capacity, session.currentPlayer, eligibleForMan, eligibleForWoman
+                ) ?: return false
+                if (field.isEmpty()) return false
+                session.field.addAll(field)
+                pool.removeAll(field.toSet())
+                session.fieldNumber++
+                return true
             }
-            // Any old-stage cards not selected for this transition field are discarded.
-            session.field.addAll(field)
-            if (session.field.isNotEmpty()) {
+
+            // Only the first field of the next selected stage may contain leftovers
+            // from the previous stage. Four weighted copies preserve the 80/20 draw odds.
+            val oldRemainder = pool.toList()
+            val nextStage = session.stages[session.stageIndex + 1]
+            val nextPool = session.remaining.getOrPut(nextStage) { mutableListOf() }
+            val weightedCandidates = (
+                oldRemainder.flatMap { listOf(it, it, it, it) } + nextPool
+            ).shuffled().distinct()
+            val field = selectBalancedField(
+                weightedCandidates, capacity, session.currentPlayer, eligibleForMan, eligibleForWoman
+            ) ?: return false
+
+            // Old-stage leftovers not chosen for this transition field are discarded.
+            pool.clear()
+            nextPool.removeAll(field.filter { it in nextPool }.toSet())
+            session.stageIndex++
+            if (field.isNotEmpty()) {
+                session.field.addAll(field)
                 session.fieldNumber++
                 return true
             }
         }
         return false
+    }
+
+    /**
+     * Select a field with enough cards for each participant's alternating turns.
+     * Shared cards count for both roles; role-specific cards fill the remaining quotas.
+     */
+    private fun selectBalancedField(
+        candidates: List<String>,
+        capacity: Int,
+        firstPlayer: String,
+        eligibleForMan: Set<String>,
+        eligibleForWoman: Set<String>
+    ): List<String>? {
+        val eligible = candidates.distinct().filter {
+            it in eligibleForMan || it in eligibleForWoman
+        }
+        val size = minOf(capacity, eligible.size)
+        if (size == 0) return emptyList()
+
+        val manRequired = if (firstPlayer == "M") (size + 1) / 2 else size / 2
+        val womanRequired = size - manRequired
+        val selected = linkedSetOf<String>()
+
+        val shared = eligible.filter { it in eligibleForMan && it in eligibleForWoman }
+        selected.addAll(shared.take(minOf(manRequired, womanRequired)))
+
+        var manCount = selected.count { it in eligibleForMan }
+        for (id in eligible) {
+            if (manCount >= manRequired) break
+            if (id !in selected && id in eligibleForMan) {
+                selected.add(id)
+                manCount++
+            }
+        }
+
+        var womanCount = selected.count { it in eligibleForWoman }
+        for (id in eligible) {
+            if (womanCount >= womanRequired) break
+            if (id !in selected && id in eligibleForWoman) {
+                selected.add(id)
+                womanCount++
+            }
+        }
+
+        if (manCount < manRequired || womanCount < womanRequired) return null
+        for (id in eligible) {
+            if (selected.size >= size) break
+            selected.add(id)
+        }
+        return selected.takeIf { it.size == size }?.toList()
     }
 
     private fun toJson(session: Session): JSONObject {

@@ -32,13 +32,20 @@ class ProvocationBoardSetupActivity : AppCompatActivity() {
         val counts = selectedStages.associateWith { stage ->
             val selected = ProvocationDeckSelectionStore.selectedDecks(this, stage)
             val cards = result.decks.filter { it.stage == stage && it.name in selected }.flatMap { it.cards }
-            if (man == null || woman == null) 0
-            else ProvocationCardEligibility.countEligibleForPlayer(cards, man, woman)
+            if (man == null || woman == null) Triple(0, 0, 0)
+            else Triple(
+                ProvocationCardEligibility.countEligibleForPair(cards, man, woman),
+                ProvocationCardEligibility.countEligibleForPlayer(cards, man, woman),
+                ProvocationCardEligibility.countEligibleForPlayer(cards, woman, man)
+            )
         }
-        // The man opens the first card, so the selected pool must contain
-        // enough cards valid for that exact player/helper assignment.
-        allowed3 = selectedStages.isNotEmpty() && counts.values.all { it >= 9 }
-        allowed4 = selectedStages.isNotEmpty() && counts.values.all { it >= 16 }
+        // A field is used over alternating turns; validate both role assignments.
+        allowed3 = selectedStages.isNotEmpty() && counts.values.all {
+            it.first >= 9 && it.second >= 5 && it.third >= 4
+        }
+        allowed4 = selectedStages.isNotEmpty() && counts.values.all {
+            it.first >= 16 && it.second >= 8 && it.third >= 8
+        }
 
         val radio3 = findViewById<RadioButton>(R.id.radio3)
         val radio4 = findViewById<RadioButton>(R.id.radio4)
@@ -73,7 +80,17 @@ class ProvocationBoardSetupActivity : AppCompatActivity() {
                 val names = ProvocationDeckSelectionStore.selectedDecks(this, stage)
                 fresh.decks.filter { it.stage == stage && it.name in names }.flatMap { it.cards }
             }
-            ProvocationGameSessionStore.start(this, selectedStages, selectedCards, size)
+            val eligibleForMan = selectedCards.values.flatten().filter { card ->
+                man != null && woman != null &&
+                    ProvocationCardEligibility.isEligibleWithOrgasmMarks(card, man, woman, emptySet())
+            }.map { it.id }.toSet()
+            val eligibleForWoman = selectedCards.values.flatten().filter { card ->
+                woman != null && man != null &&
+                    ProvocationCardEligibility.isEligibleWithOrgasmMarks(card, woman, man, emptySet())
+            }.map { it.id }.toSet()
+            ProvocationGameSessionStore.start(
+                this, selectedStages, selectedCards, size, eligibleForMan, eligibleForWoman
+            )
             startActivity(Intent(this, ProvocationGameActivity::class.java))
             finish()
         }

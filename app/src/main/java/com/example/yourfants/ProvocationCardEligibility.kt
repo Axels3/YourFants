@@ -97,9 +97,18 @@ object ProvocationCardEligibility {
                 for (i in 0 until actions.length()) {
                     val action = actions.getJSONObject(i)
                     val categories = actionPermissions[action.getString("category")].orEmpty()
-                    val needed = if (action.getString("role") == "perform") "do" else "receive"
-                    categories.forEach { category ->
-                        if (needed !in profile.permissions.getOrDefault(category, emptyList())) return false
+                    val role = action.getString("role")
+                    // The mirror receive record identifies the second participant;
+                    // it does not mean that person receives physical stimulation.
+                    val needed = when {
+                        action.getString("category") == "self_masturbation" && role == "receive" -> null
+                        role == "perform" -> "do"
+                        else -> "receive"
+                    }
+                    if (needed != null) {
+                        categories.forEach { category ->
+                            if (needed !in profile.permissions.getOrDefault(category, emptyList())) return false
+                        }
                     }
                 }
             }

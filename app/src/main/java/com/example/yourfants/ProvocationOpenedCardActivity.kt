@@ -166,8 +166,14 @@ class ProvocationOpenedCardActivity : AppCompatActivity() {
         } else emptySet()
         val openCardAllowed = current != null && helper != null &&
             ProvocationCardEligibility.isEligibleWithOrgasmMarks(card, current, helper, session.orgasmMarks)
+        val eligibleForMan = if (man != null && woman != null) cards.values.filter {
+            ProvocationCardEligibility.isEligibleWithOrgasmMarks(it, man, woman, session.orgasmMarks)
+        }.map { it.id }.toSet() else emptySet()
+        val eligibleForWoman = if (man != null && woman != null) cards.values.filter {
+            ProvocationCardEligibility.isEligibleWithOrgasmMarks(it, woman, man, session.orgasmMarks)
+        }.map { it.id }.toSet() else emptySet()
         if (!ProvocationGameSessionStore.applyOrgasmEligibility(
-                this, session, excludedFinaleIds, openCardAllowed
+                this, session, excludedFinaleIds, openCardAllowed, eligibleForMan, eligibleForWoman
             )
         ) {
             startActivity(android.content.Intent(this, ProvocationGameResultsActivity::class.java))
@@ -182,8 +188,16 @@ class ProvocationOpenedCardActivity : AppCompatActivity() {
     }
 
     private fun resolve(completed: Boolean) {
+        val man = ProvocationPlayerProfileStore.load(this, "M")
+        val woman = ProvocationPlayerProfileStore.load(this, "F")
+        val eligibleForMan = if (man != null && woman != null) cards.values.filter {
+            ProvocationCardEligibility.isEligibleWithOrgasmMarks(it, man, woman, session.orgasmMarks)
+        }.map { it.id }.toSet() else emptySet()
+        val eligibleForWoman = if (man != null && woman != null) cards.values.filter {
+            ProvocationCardEligibility.isEligibleWithOrgasmMarks(it, woman, man, session.orgasmMarks)
+        }.map { it.id }.toSet() else emptySet()
         val more = ProvocationGameSessionStore.resolve(
-            this, session, card.id, card.stage, completed
+            this, session, card.id, card.stage, completed, eligibleForMan, eligibleForWoman
         )
         if (!more) {
             ProvocationGameSessionStore.finish(this, session)
