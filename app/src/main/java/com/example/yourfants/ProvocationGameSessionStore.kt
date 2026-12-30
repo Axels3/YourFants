@@ -91,6 +91,7 @@ object ProvocationGameSessionStore {
         session.field.shuffle()
         session.currentPlayer = if (session.currentPlayer == "M") "F" else "M"
         session.openCardId = null
+        if (cardsById.isNotEmpty()) reconcileField(session, eligibleIds, cardsById)
         if (session.field.isEmpty()) {
             if (!createNextField(session)) {
                 finish(context, session)
