@@ -199,7 +199,7 @@ object ProvocationGameSessionStore {
             }
 
             // Only the first field of the next selected stage may contain leftovers
-            // from the previous stage. Four weighted copies preserve the 80/20 draw odds.
+            // from the previous stage; source draws use the specified 80/20 odds.
             val oldRemainder = pool.toList()
             val nextStage = session.stages[session.stageIndex + 1]
             val nextPool = session.remaining.getOrPut(nextStage) { mutableListOf() }
@@ -265,9 +265,8 @@ object ProvocationGameSessionStore {
         eligibleForMan: Set<String>,
         eligibleForWoman: Set<String>
     ): List<String>? {
-        // candidates may be a weighted order (old-stage IDs occur four times
-        // before distinct(), current-stage IDs once). Preserve that order while
-        // finding the largest field that can serve both alternating turns.
+        // Preserve the weighted candidate order while finding the largest
+        // field that can serve both participants' alternating turns.
         val eligible = candidates.distinct().filter {
             it in eligibleForMan || it in eligibleForWoman
         }
