@@ -53,6 +53,17 @@
             android:text="Выбери карточку"
             android:textColor="#9993AA"
             android:textSize="13sp"/>
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnPermissions"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_gravity="center"
+            android:layout_marginTop="8dp"
+            android:text="Изменить разрешения"
+            android:textAllCaps="false"
+            android:textSize="12sp"
+            app:backgroundTint="#49366E"
+            app:cornerRadius="12dp"/>
         <GridLayout
             android:id="@+id/cardGrid"
             android:layout_width="match_parent"
