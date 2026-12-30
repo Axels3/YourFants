@@ -88,7 +88,7 @@
             android:id="@+id/btnSaveBoard"
             android:layout_width="match_parent"
             android:layout_height="56dp"
-            android:text="Сохранить размер поля"
+            android:text="Начать игру"
             android:textAllCaps="false"
             android:textSize="16sp"
             android:textStyle="bold"

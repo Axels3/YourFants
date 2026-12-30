@@ -20,6 +20,9 @@
         <activity android:name=".ProvocationPlayersSetupActivity" android:exported="false" android:windowSoftInputMode="adjustResize"/>
         <activity android:name=".ProvocationDeckSelectionActivity" android:exported="false" android:windowSoftInputMode="adjustResize"/>
         <activity android:name=".ProvocationBoardSetupActivity" android:exported="false" android:windowSoftInputMode="adjustResize"/>
+        <activity android:name=".ProvocationGameActivity" android:exported="false" android:windowSoftInputMode="adjustResize"/>
+        <activity android:name=".ProvocationOpenedCardActivity" android:exported="false" android:windowSoftInputMode="adjustResize"/>
+        <activity android:name=".ProvocationGameResultsActivity" android:exported="false" android:windowSoftInputMode="adjustResize"/>
         <activity android:name=".GameSelectionActivity" android:exported="false"/>
         <activity android:name=".CrocodileGameActivity" android:exported="false" android:windowSoftInputMode="adjustResize"/>
         <activity android:name=".FamilyGameActivity" android:exported="false" android:windowSoftInputMode="adjustResize"/>

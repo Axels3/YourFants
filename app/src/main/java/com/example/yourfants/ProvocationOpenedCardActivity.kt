@@ -1,0 +1,148 @@
+package com.example.yourfants
+
+import android.os.Bundle
+import android.view.GestureDetector
+import android.view.MotionEvent
+import android.view.View
+import android.widget.ImageView
+import android.widget.TextView
+import android.widget.Toast
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import com.google.android.material.button.MaterialButton
+import kotlin.math.abs
+
+class ProvocationOpenedCardActivity : AppCompatActivity() {
+    private lateinit var session: ProvocationGameSessionStore.Session
+    private lateinit var card: ProvocationCardPackLoader.Card
+    private lateinit var cards: Map<String, ProvocationCardPackLoader.Card>
+    private lateinit var gestureDetector: GestureDetector
+    private lateinit var cardText: TextView
+    private lateinit var image: ImageView
+    private lateinit var imageButton: MaterialButton
+    private var imageVisible = false
+    private val titles = mapOf(
+        "acquaintance" to "Знакомство", "seduction" to "Соблазнение",
+        "foreplay" to "Прелюдия", "edge" to "На грани", "finale" to "Финал"
+    )
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContentView(R.layout.activity_provocation_opened_card)
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { view, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+            insets
+        }
+        val loaded = ProvocationCardPackLoader.load(this)
+        cards = loaded.decks.flatMap { it.cards }.associateBy { it.id }
+        session = ProvocationGameSessionStore.load(this) ?: run { finish(); return }
+        val id = session.openCardId ?: session.field.firstOrNull() ?: run { finish(); return }
+        card = cards[id] ?: run {
+            Toast.makeText(this, "Карточка больше недоступна.", Toast.LENGTH_SHORT).show()
+            finish()
+            return
+        }
+        cardText = findViewById(R.id.cardText)
+        image = findViewById(R.id.cardImage)
+        imageButton = findViewById(R.id.btnImage)
+        renderCard()
+        findViewById<View>(R.id.btnBack).setOnClickListener { finish() }
+        findViewById<MaterialButton>(R.id.btnComplete).setOnClickListener { resolve(true) }
+        findViewById<MaterialButton>(R.id.btnRefuse).setOnClickListener { resolve(false) }
+        imageButton.setOnClickListener { toggleImage() }
+        findViewById<MaterialButton>(R.id.btnManOrgasm).setOnClickListener { markOrgasm("M") }
+        findViewById<MaterialButton>(R.id.btnWomanOrgasm).setOnClickListener { markOrgasm("F") }
+        gestureDetector = GestureDetector(this, object : GestureDetector.SimpleOnGestureListener() {
+            override fun onFling(e1: MotionEvent?, e2: MotionEvent, velocityX: Float, velocityY: Float): Boolean {
+                if (e1 == null || abs(e1.x - e2.x) < dp(70) || abs(velocityX) < dp(120)) return false
+                val delta = if (e1.x > e2.x) 1 else -1
+                val nextId = ProvocationGameSessionStore.moveOpenCard(this@ProvocationOpenedCardActivity, session, delta)
+                if (nextId != null) {
+                    card = cards[nextId] ?: return false
+                    imageVisible = false
+                    renderCard()
+                    return true
+                }
+                return false
+            }
+        })
+        findViewById<View>(R.id.cardTouchArea).setOnTouchListener { _, event ->
+            gestureDetector.onTouchEvent(event)
+        }
+    }
+
+    private fun renderCard() {
+        findViewById<TextView>(R.id.cardStage).text = titles[card.stage].orEmpty()
+        cardText.text = card.text
+        image.visibility = View.GONE
+        imageButton.visibility = if (card.imagePath != null) View.VISIBLE else View.GONE
+        imageButton.text = "Показать изображение"
+        val finale = card.stage == "finale"
+        findViewById<MaterialButton>(R.id.btnManOrgasm).apply {
+            visibility = if (finale) View.VISIBLE else View.GONE
+            isEnabled = "M" !in session.orgasmMarks
+            text = if ("M" in session.orgasmMarks) "Мужчина кончил ✓" else "Мужчина кончил"
+        }
+        findViewById<MaterialButton>(R.id.btnWomanOrgasm).apply {
+            visibility = if (finale) View.VISIBLE else View.GONE
+            isEnabled = "F" !in session.orgasmMarks
+            text = if ("F" in session.orgasmMarks) "Женщина кончила ✓" else "Женщина кончила"
+        }
+        val completed = findViewById<MaterialButton>(R.id.btnComplete)
+        val refused = findViewById<MaterialButton>(R.id.btnRefuse)
+        if (card.stage == "acquaintance") {
+            completed.text = "Ответил"
+            refused.text = "Пропустить"
+        } else {
+            completed.text = "Выполнено"
+            refused.text = "Отказ"
+        }
+        findViewById<TextView>(R.id.swipeHint).text = "Свайп влево — следующая карточка · вправо — предыдущая"
+    }
+
+    private fun toggleImage() {
+        if (card.imagePath == null) return
+        if (imageVisible) {
+            image.visibility = View.GONE
+            imageVisible = false
+            imageButton.text = "Показать изображение"
+            return
+        }
+        val bitmap = runCatching { assets.open(card.imagePath).use { android.graphics.BitmapFactory.decodeStream(it) } }.getOrNull()
+        if (bitmap == null) {
+            Toast.makeText(this, "Изображение недоступно.", Toast.LENGTH_SHORT).show()
+            return
+        }
+        image.setImageBitmap(bitmap)
+        image.visibility = View.VISIBLE
+        imageVisible = true
+        imageButton.text = "Скрыть изображение"
+    }
+
+    private fun markOrgasm(gender: String) {
+        ProvocationGameSessionStore.markOrgasm(this, session, gender)
+        session.orgasmMarks.add(gender)
+        renderCard()
+    }
+
+    private fun resolve(completed: Boolean) {
+        val more = ProvocationGameSessionStore.resolve(this, session, card.id, completed)
+        if (!more) {
+            startActivity(android.content.Intent(this, ProvocationGameResultsActivity::class.java))
+            finish()
+            return
+        }
+        finish()
+    }
+
+    override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
+        if (::gestureDetector.isInitialized && gestureDetector.onTouchEvent(ev)) return true
+        return super.dispatchTouchEvent(ev)
+    }
+
+    private fun dp(value: Int): Float = value * resources.displayMetrics.density
+}

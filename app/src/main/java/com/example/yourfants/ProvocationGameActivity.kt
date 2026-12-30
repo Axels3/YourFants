@@ -1,0 +1,146 @@
+package com.example.yourfants
+
+import android.app.AlertDialog
+import android.content.Intent
+import android.os.Bundle
+import android.view.Gravity
+import android.view.View
+import android.widget.GridLayout
+import android.widget.LinearLayout
+import android.widget.TextView
+import android.widget.Toast
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import com.google.android.material.button.MaterialButton
+
+class ProvocationGameActivity : AppCompatActivity() {
+    private lateinit var session: ProvocationGameSessionStore.Session
+    private lateinit var allCards: Map<String, ProvocationCardPackLoader.Card>
+    private var man: ProvocationPlayerProfileStore.Profile? = null
+    private var woman: ProvocationPlayerProfileStore.Profile? = null
+    private lateinit var grid: GridLayout
+    private lateinit var stageLabel: TextView
+    private lateinit var turnLabel: TextView
+    private val titles = mapOf(
+        "acquaintance" to "Знакомство", "seduction" to "Соблазнение",
+        "foreplay" to "Прелюдия", "edge" to "На грани", "finale" to "Финал"
+    )
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContentView(R.layout.activity_provocation_game)
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { view, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+            insets
+        }
+        val loaded = ProvocationCardPackLoader.load(this)
+        allCards = loaded.decks.flatMap { it.cards }.associateBy { it.id }
+        man = ProvocationPlayerProfileStore.load(this, "M")
+        woman = ProvocationPlayerProfileStore.load(this, "F")
+        session = ProvocationGameSessionStore.load(this) ?: run {
+            Toast.makeText(this, "Нет сохранённой партии. Начни новую игру.", Toast.LENGTH_LONG).show()
+            finish()
+            return
+        }
+        grid = findViewById(R.id.cardGrid)
+        stageLabel = findViewById(R.id.stageLabel)
+        turnLabel = findViewById(R.id.turnLabel)
+        findViewById<View>(R.id.btnExit).setOnClickListener { confirmExit() }
+        render()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (::session.isInitialized && ProvocationGameSessionStore.isActive(this)) {
+            ProvocationGameSessionStore.load(this)?.let { session = it }
+            if (::grid.isInitialized) render()
+        }
+    }
+
+    private fun render() {
+        if (session.field.isEmpty()) {
+            finishGame()
+            return
+        }
+        val currentProfile = if (session.currentPlayer == "M") man else woman
+        val otherProfile = if (session.currentPlayer == "M") woman else man
+        val eligibleNow = session.field.mapNotNull { id -> allCards[id] }
+            .filter { card -> currentProfile != null && otherProfile != null &&
+                ProvocationCardEligibility.isEligible(card, currentProfile, otherProfile) }
+        if (eligibleNow.isEmpty()) {
+            val other = if (session.currentPlayer == "M") "F" else "M"
+            val otherProfileNow = if (other == "M") man else woman
+            val currentProfileNow = if (other == "M") woman else man
+            if (otherProfileNow != null && currentProfileNow != null &&
+                session.field.any { id -> allCards[id]?.let { ProvocationCardEligibility.isEligible(it, otherProfileNow, currentProfileNow) } == true }) {
+                session.currentPlayer = other
+                ProvocationGameSessionStore.save(this, session)
+            }
+        }
+        val activeProfile = if (session.currentPlayer == "M") man else woman
+        val activeName = activeProfile?.name ?: "Участник"
+        stageLabel.text = titles[session.currentStage].orEmpty() + "  ·  Поле " + session.fieldNumber
+        turnLabel.text = "Ходит: " + activeName
+        grid.removeAllViews()
+        grid.columnCount = session.boardSize
+        grid.rowCount = session.boardSize
+        val cell = (resources.displayMetrics.widthPixels / resources.displayMetrics.density).toInt()
+        val margin = dp(5)
+        session.field.forEachIndexed { index, id ->
+            val card = allCards[id]
+            val allowed = card != null && activeProfile != null &&
+                (if (session.currentPlayer == "M") woman else man)?.let { helper ->
+                    ProvocationCardEligibility.isEligible(card, activeProfile, helper)
+                } == true
+            val tile = MaterialButton(this).apply {
+                text = if (card == null) "?" else String.format("%02d", index + 1)
+                textSize = if (session.boardSize == 4) 15f else 18f
+                setTextColor(0xFFF4EEFF.toInt())
+                isAllCaps = false
+                isEnabled = allowed
+                alpha = if (allowed) 1f else 0.32f
+                cornerRadius = dp(14)
+                backgroundTintList = android.content.res.ColorStateList.valueOf(0xFF49366E.toInt())
+                strokeWidth = dp(1)
+                strokeColor = android.content.res.ColorStateList.valueOf(0xFF9276C8.toInt())
+                setOnClickListener {
+                    ProvocationGameSessionStore.setOpenCard(this@ProvocationGameActivity, session, id)
+                    startActivity(Intent(this@ProvocationGameActivity, ProvocationOpenedCardActivity::class.java))
+                }
+            }
+            val size = (cell - dp(56)) / session.boardSize
+            val params = GridLayout.LayoutParams().apply {
+                width = size
+                height = size
+                setMargins(margin, margin, margin, margin)
+                rowSpec = GridLayout.spec(index / session.boardSize)
+                columnSpec = GridLayout.spec(index % session.boardSize)
+            }
+            grid.addView(tile, params)
+        }
+    }
+
+    private fun confirmExit() {
+        AlertDialog.Builder(this, R.style.Theme_YourFants)
+            .setTitle("Завершить партию?")
+            .setMessage("Текущая партия будет завершена. Продолжить её позже не получится.")
+            .setNegativeButton("Продолжить") { d, _ -> d.dismiss() }
+            .setPositiveButton("Завершить") { _, _ ->
+                ProvocationGameSessionStore.finish(this, session)
+                finish()
+            }
+            .show()
+    }
+
+    private fun finishGame() {
+        ProvocationGameSessionStore.finish(this, session)
+        startActivity(Intent(this, ProvocationGameResultsActivity::class.java))
+        finish()
+    }
+
+    private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
+}

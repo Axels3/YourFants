@@ -3,7 +3,7 @@ package com.example.yourfants
 import org.json.JSONArray
 import org.json.JSONObject
 
-/** Applies the pair's saved profiles to a card's participant requirements. */
+/** Evaluates requirements for a concrete player/helper role assignment. */
 object ProvocationCardEligibility {
     private val actionPermissions = mapOf(
         "vaginal_penetration" to listOf("classic_sex"),
@@ -25,12 +25,18 @@ object ProvocationCardEligibility {
         cards: List<ProvocationCardPackLoader.Card>,
         man: ProvocationPlayerProfileStore.Profile,
         woman: ProvocationPlayerProfileStore.Profile
-    ): Int = cards.count { isEligible(it, man, woman) }
+    ): Int = cards.count { isEligibleForPair(it, man, woman) }
 
-    fun isEligible(
+    fun isEligibleForPair(
         card: ProvocationCardPackLoader.Card,
         man: ProvocationPlayerProfileStore.Profile,
         woman: ProvocationPlayerProfileStore.Profile
+    ): Boolean = isEligible(card, man, woman) || isEligible(card, woman, man)
+
+    fun isEligible(
+        card: ProvocationCardPackLoader.Card,
+        player: ProvocationPlayerProfileStore.Profile,
+        helper: ProvocationPlayerProfileStore.Profile
     ): Boolean {
         val requirements = card.requirements ?: return card.stage == "acquaintance"
         return runCatching {
@@ -40,38 +46,26 @@ object ProvocationCardEligibility {
                 byRole[item.getString("participant")] = item
             }
             if (byRole.keys != setOf("player", "helper_1")) return false
-
-            val profilesByRole = mutableMapOf<String, ProvocationPlayerProfileStore.Profile>()
+            val profiles = mapOf("player" to player, "helper_1" to helper)
             byRole.forEach { (role, requirement) ->
-                val requiredGender = requirement.getString("gender")
-                val profile = when (requiredGender) {
-                    "man" -> man
-                    "woman" -> woman
-                    else -> return false
-                }
-                if (profile.gender != if (requiredGender == "man") "M" else "F") return false
-                val allowedOrientation = stringArray(requirement.getJSONArray("orientation")).toSet()
-                if (allowedOrientation.intersect(profile.orientation.toSet()).isEmpty()) return false
-
-                val permissionArray = requirement.getJSONArray("permissions")
-                for (i in 0 until permissionArray.length()) {
-                    val permission = permissionArray.getJSONObject(i)
+                val profile = profiles.getValue(role)
+                val expectedGender = if (requirement.getString("gender") == "man") "M" else "F"
+                if (profile.gender != expectedGender) return false
+                val orientation = stringArray(requirement.getJSONArray("orientation")).toSet()
+                if (orientation.intersect(profile.orientation.toSet()).isEmpty()) return false
+                val permissions = requirement.getJSONArray("permissions")
+                for (i in 0 until permissions.length()) {
+                    val permission = permissions.getJSONObject(i)
                     val category = permission.getString("category")
                     val required = stringArray(permission.getJSONArray("value"))
                     if (required.isNotEmpty() &&
                         !profile.permissions.getOrDefault(category, emptyList()).containsAll(required)
                     ) return false
                 }
-                profilesByRole[role] = profile
-            }
-
-            byRole.forEach { (role, requirement) ->
-                val profile = profilesByRole.getValue(role)
                 val actions = requirement.getJSONArray("actions")
                 for (i in 0 until actions.length()) {
                     val action = actions.getJSONObject(i)
                     val categories = actionPermissions[action.getString("category")].orEmpty()
-                    if (categories.isEmpty()) continue
                     val needed = if (action.getString("role") == "perform") "do" else "receive"
                     categories.forEach { category ->
                         if (needed !in profile.permissions.getOrDefault(category, emptyList())) return false

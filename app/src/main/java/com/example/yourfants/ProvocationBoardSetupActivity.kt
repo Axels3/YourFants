@@ -1,5 +1,6 @@
 package com.example.yourfants
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.RadioButton
 import android.widget.Toast
@@ -31,8 +32,7 @@ class ProvocationBoardSetupActivity : AppCompatActivity() {
         val counts = selectedStages.associateWith { stage ->
             val selected = ProvocationDeckSelectionStore.selectedDecks(this, stage)
             val cards = result.decks.filter { it.stage == stage && it.name in selected }.flatMap { it.cards }
-            if (man == null || woman == null) 0 else
-                ProvocationCardEligibility.countEligible(cards, man, woman)
+            if (man == null || woman == null) 0 else ProvocationCardEligibility.countEligible(cards, man, woman)
         }
         allowed3 = selectedStages.isNotEmpty() && counts.values.all { it >= 9 }
         allowed4 = selectedStages.isNotEmpty() && counts.values.all { it >= 16 }
@@ -43,10 +43,8 @@ class ProvocationBoardSetupActivity : AppCompatActivity() {
         radio4.isEnabled = allowed4
         radio3.alpha = if (allowed3) 1f else 0.4f
         radio4.alpha = if (allowed4) 1f else 0.4f
-
-        val saved = ProvocationDeckSelectionStore.boardSize(this)
         when {
-            saved == 4 && allowed4 -> radio4.isChecked = true
+            ProvocationDeckSelectionStore.boardSize(this) == 4 && allowed4 -> radio4.isChecked = true
             allowed3 -> radio3.isChecked = true
             else -> {
                 Toast.makeText(this, "Недостаточно карточек для выбранных этапов.", Toast.LENGTH_LONG).show()
@@ -65,8 +63,15 @@ class ProvocationBoardSetupActivity : AppCompatActivity() {
                 }
             }
             ProvocationDeckSelectionStore.saveBoardSize(this, size)
-            Toast.makeText(this, "Размер поля сохранён: " + size + "×" + size, Toast.LENGTH_SHORT).show()
-            finish()
+            val fresh = ProvocationCardPackLoader.load(this)
+            val selectedCards = selectedStages.associateWith { stage ->
+                val names = ProvocationDeckSelectionStore.selectedDecks(this, stage)
+                fresh.decks.filter { it.stage == stage && it.name in names }.flatMap { it.cards }
+                    .filter { card -> man != null && woman != null &&
+                        ProvocationCardEligibility.isEligibleForPair(card, man, woman) }
+            }
+            ProvocationGameSessionStore.start(this, selectedStages, selectedCards, size)
+            startActivity(Intent(this, ProvocationGameActivity::class.java))
         }
     }
 }
