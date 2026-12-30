@@ -75,14 +75,7 @@ class ProvocationBoardSetupActivity : AppCompatActivity() {
                 val names = ProvocationDeckSelectionStore.selectedDecks(this, stage)
                 fresh.decks.filter { it.stage == stage && it.name in names }.flatMap { it.cards }
             }
-            val session = ProvocationGameSessionStore.start(this, selectedStages, selectedCards, size)
-            if (man != null && woman != null) {
-                val allCards = selectedCards.values.flatten().associateBy { it.id }
-                val eligibleIds = allCards.values.filter { card ->
-                    ProvocationCardEligibility.isEligible(card, man, woman)
-                }.map { it.id }.toSet()
-                ProvocationGameSessionStore.applyEligibility(this, session, eligibleIds, true, allCards)
-            }
+            ProvocationGameSessionStore.start(this, selectedStages, selectedCards, size)
             startActivity(Intent(this, ProvocationGameActivity::class.java))
             finish()
         }
