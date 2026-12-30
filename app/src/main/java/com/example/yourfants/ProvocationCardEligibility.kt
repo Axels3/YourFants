@@ -43,11 +43,6 @@ object ProvocationCardEligibility {
         if (!isEligible(card, player, helper)) return false
         if (card.stage != "finale" || orgasmMarks.isEmpty()) return true
         val requirements = card.requirements ?: return true
-        val rolesByGender = mutableMapOf<String, String>()
-        for (i in 0 until requirements.length()) {
-            val item = requirements.getJSONObject(i)
-            rolesByGender[item.getString("gender")] = item.getString("participant")
-        }
         val penetrative = setOf("vaginal_penetration", "anal_penetration", "vaginal_fingering", "anal_fingering")
         if ("M" in orgasmMarks && (card.cardCategories.any { it in penetrative })) return false
         for (i in 0 until requirements.length()) {
