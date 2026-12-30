@@ -49,6 +49,14 @@ class ProvocationGameActivity : AppCompatActivity() {
         grid = findViewById(R.id.cardGrid)
         stageLabel = findViewById(R.id.stageLabel)
         turnLabel = findViewById(R.id.turnLabel)
+        grid.addOnLayoutChangeListener { _, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom ->
+            val sizeChanged = (right - left) != (oldRight - oldLeft) ||
+                (bottom - top) != (oldBottom - oldTop)
+            if (sizeChanged) {
+                val active = if (session.currentPlayer == "M") man else woman
+                grid.post { renderGrid(active) }
+            }
+        }
         findViewById<View>(R.id.btnExit).setOnClickListener { confirmExit() }
         findViewById<View>(R.id.btnPermissions).setOnClickListener {
             startActivity(Intent(this, ProvocationPlayersSetupActivity::class.java).putExtra("edit_during_game", true))
