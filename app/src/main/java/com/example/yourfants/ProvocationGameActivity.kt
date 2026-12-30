@@ -78,13 +78,13 @@ class ProvocationGameActivity : AppCompatActivity() {
         val otherProfile = if (session.currentPlayer == "M") woman else man
         val eligibleNow = session.field.mapNotNull { id -> allCards[id] }
             .filter { card -> currentProfile != null && otherProfile != null &&
-                ProvocationCardEligibility.isEligible(card, currentProfile, otherProfile) }
+                ProvocationCardEligibility.isEligibleWithOrgasmMarks(card, currentProfile, otherProfile, session.orgasmMarks) }
         if (eligibleNow.isEmpty()) {
             val other = if (session.currentPlayer == "M") "F" else "M"
             val otherProfileNow = if (other == "M") man else woman
             val currentProfileNow = if (other == "M") woman else man
             if (otherProfileNow != null && currentProfileNow != null &&
-                session.field.any { id -> allCards[id]?.let { ProvocationCardEligibility.isEligible(it, otherProfileNow, currentProfileNow) } == true }) {
+                session.field.any { id -> allCards[id]?.let { ProvocationCardEligibility.isEligibleWithOrgasmMarks(it, otherProfileNow, currentProfileNow, session.orgasmMarks) } == true }) {
                 session.currentPlayer = other
                 ProvocationGameSessionStore.save(this, session)
             }
@@ -102,7 +102,7 @@ class ProvocationGameActivity : AppCompatActivity() {
             val card = allCards[id]
             val allowed = card != null && activeProfile != null &&
                 (if (session.currentPlayer == "M") woman else man)?.let { helper ->
-                    ProvocationCardEligibility.isEligible(card, activeProfile, helper)
+                    ProvocationCardEligibility.isEligibleWithOrgasmMarks(card, activeProfile, helper, session.orgasmMarks)
                 } == true
             val tile = MaterialButton(this).apply {
                 text = if (card == null) "?" else String.format("%02d", index + 1)
