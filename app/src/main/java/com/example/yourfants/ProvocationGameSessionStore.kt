@@ -91,6 +91,19 @@ object ProvocationGameSessionStore {
         return true
     }
 
+    /** Reconcile the live party with updated pair permissions. */
+    fun applyEligibility(context: Context, session: Session, eligibleIds: Set<String>): Boolean {
+        session.remaining.values.forEach { pool -> pool.removeAll { it !in eligibleIds } }
+        session.field.removeAll { it !in eligibleIds }
+        if (session.openCardId != null && session.openCardId !in session.field) session.openCardId = null
+        if (session.field.isEmpty() && !createNextField(session)) {
+            finish(context, session)
+            return false
+        }
+        save(context, session)
+        return true
+    }
+
     fun markOrgasm(context: Context, session: Session, gender: String) {
         require(gender == "M" || gender == "F")
         session.orgasmMarks.add(gender)
