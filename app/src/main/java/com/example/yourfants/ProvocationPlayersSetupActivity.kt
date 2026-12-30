@@ -15,6 +15,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.google.android.material.button.MaterialButton
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 class ProvocationPlayersSetupActivity : AppCompatActivity() {
     private data class PlayerForm(
@@ -44,7 +45,22 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
         "domination" to "Доминирование и подчинение",
         "same_sex_interaction" to "Однополые взаимодействия"
     )
-    private val permissionLabels = listOf("Не разрешаю", "Делать", "Получать", "Всё равно")
+    private val permissionLabels = listOf("Выбрать", "Не разрешаю", "Делать", "Получать", "Всё равно")
+    private val permissionHelp = mapOf(
+        "classic_sex" to "Вагинальное проникновение пенисом во влагалище.",
+        "oral_genital" to "Оральная стимуляция гениталий партнёра.",
+        "vaginal_fingering" to "Проникновение одним или несколькими пальцами во влагалище партнёра.",
+        "masturbation" to "Самостоятельная стимуляция собственных гениталий.",
+        "mutual_masturbation" to "Ручная стимуляция гениталий партнёра.",
+        "anal_caress" to "Внешняя стимуляция анальной области, включая прикосновения пальцами, без проникновения.",
+        "anilingus" to "Стимуляция анальной области партнёра ртом и языком.",
+        "anal_fingering" to "Проникновение одним или несколькими пальцами в анальное отверстие партнёра.",
+        "anal_sex" to "Проникновение пенисом в анальное отверстие партнёра.",
+        "cross_dressing" to "Ношение одежды, обычно ассоциируемой с другим полом.",
+        "deep_oral" to "Оральная стимуляция пениса с глубоким введением в рот.",
+        "domination" to "Лёгкие ролевые взаимодействия с распоряжениями и их выполнением, без экстремальных действий и серьёзного физического воздействия.",
+        "same_sex_interaction" to "Сексуальные действия между участниками одного пола."
+    )
     private val forms = mutableListOf<PlayerForm>()
     private lateinit var profilesContainer: LinearLayout
 
@@ -142,13 +158,23 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
                 LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
             val spinner = Spinner(this).apply {
                 this.adapter = adapter
-                selection = when (saved?.permissions?.get(key).orEmpty()) {
-                    listOf("do") -> 1
-                    listOf("receive") -> 2
-                    listOf("do", "receive") -> 3
+                selection = when (saved?.permissions?.get(key)) {
+                    emptyList<String>() -> 1
+                    listOf("do") -> 2
+                    listOf("receive") -> 3
+                    listOf("do", "receive") -> 4
                     else -> 0
                 }
             }
+            val help = TextView(this).apply {
+                text = "ⓘ"
+                textSize = 19f
+                gravity = Gravity.CENTER
+                setTextColor(0xFFC9B5FF.toInt())
+                contentDescription = "Справка: $label"
+                setOnClickListener { showPermissionInfo(label, permissionHelp.getValue(key)) }
+            }
+            row.addView(help, LinearLayout.LayoutParams(dp(34), dp(44)))
             row.addView(spinner, LinearLayout.LayoutParams(dp(142), dp(48)))
             section.addView(row)
             key to spinner
@@ -170,11 +196,15 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
                 Toast.makeText(this, "Выбери ориентацию для участника «$name»", Toast.LENGTH_LONG).show()
                 return
             }
+            if (form.permissions.any { it.second.selectedItemPosition == 0 }) {
+                Toast.makeText(this, "Выбери разрешение для каждой категории участника «$name»", Toast.LENGTH_LONG).show()
+                return
+            }
             val permissions = form.permissions.associate { (key, spinner) ->
                 key to when (spinner.selectedItemPosition) {
-                    1 -> listOf("do")
-                    2 -> listOf("receive")
-                    3 -> listOf("do", "receive")
+                    2 -> listOf("do")
+                    3 -> listOf("receive")
+                    4 -> listOf("do", "receive")
                     else -> emptyList()
                 }
             }
@@ -187,6 +217,25 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
             SavedPlayersStore.save(this, profile.name, profile.gender)
         }
         Toast.makeText(this, "Профили участников сохранены", Toast.LENGTH_SHORT).show()
+    }
+
+    private fun showPermissionInfo(title: String, description: String) {
+        val dialog = MaterialAlertDialogBuilder(this)
+            .setTitle(title)
+            .setMessage(description)
+            .setPositiveButton("Понятно", null)
+            .show()
+        dialog.window?.setBackgroundDrawable(android.graphics.drawable.GradientDrawable().apply {
+            setColor(0xFF21183A.toInt())
+            cornerRadius = dp(20).toFloat()
+            setStroke(dp(1), 0x806C4AA1.toInt())
+        })
+        dialog.findViewById<TextView>(androidx.appcompat.R.id.alertTitle)
+            ?.setTextColor(0xFFEDE6FF.toInt())
+        dialog.findViewById<TextView>(android.R.id.message)
+            ?.setTextColor(0xFFD0C7E5.toInt())
+        dialog.getButton(androidx.appcompat.app.AlertDialog.BUTTON_POSITIVE)
+            ?.setTextColor(0xFFC9B5FF.toInt())
     }
 
     private fun makeText(value: String, size: Float, bold: Boolean, color: Int, top: Int = 0) =
