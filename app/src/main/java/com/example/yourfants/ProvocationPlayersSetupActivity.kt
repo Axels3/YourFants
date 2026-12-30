@@ -125,12 +125,16 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
             background = getDrawable(R.drawable.bg_player_row)
             setPadding(dp(12), dp(8), dp(12), dp(8))
         }
-        section.addView(name, LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.MATCH_PARENT, dp(50)
-        ).apply { topMargin = dp(14) })
+        if (!editDuringGame) {
+            section.addView(name, LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, dp(50)
+            ).apply { topMargin = dp(14) })
+        }
 
-        section.addView(makeText("Ориентация", 15f, true, 0xFFEDE6FF.toInt(), 18))
-        section.addView(makeText("Можно выбрать несколько вариантов.", 12f, false, 0xFF9993AA.toInt(), 3))
+        if (!editDuringGame) {
+            section.addView(makeText("Ориентация", 15f, true, 0xFFEDE6FF.toInt(), 18))
+            section.addView(makeText("Можно выбрать несколько вариантов.", 12f, false, 0xFF9993AA.toInt(), 3))
+        }
         val orientationChecks = orientationOptions.map { (key, label) ->
             val check = CheckBox(this).apply {
                 text = label
@@ -139,7 +143,7 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
                 buttonTintList = android.content.res.ColorStateList.valueOf(0xFFC9B5FF.toInt())
                 isChecked = saved?.orientation?.contains(key) == true
             }
-            section.addView(check)
+            if (!editDuringGame) section.addView(check)
             key to check
         }
 
