@@ -81,12 +81,10 @@ class ProvocationOpenedCardActivity : AppCompatActivity() {
                 return true
             }
         })
-        // Gestures are observed only on the card text area. Buttons and image controls
-        // never participate in swipe recognition.
+        // The card body owns the gesture stream; clickable controls remain independent.
         cardText.isClickable = false
         findViewById<View>(R.id.cardContent).setOnTouchListener { _, event ->
             gestureDetector.onTouchEvent(event)
-            false
         }
     }
 
