@@ -44,6 +44,16 @@
         android:contentDescription="Настройки игрока"
         app:tint="#C9B9F5" />
 
+    <ImageButton
+        android:id="@+id/btnSavedPlayers"
+        android:layout_width="30dp"
+        android:layout_height="36dp"
+        android:layout_marginStart="2dp"
+        android:background="@android:color/transparent"
+        android:src="@android:drawable/arrow_down_float"
+        android:contentDescription="Выбрать сохранённого игрока"
+        app:tint="#C9B9F5" />
+
     <RadioGroup
         android:id="@+id/genderGroup"
         android:layout_width="wrap_content"
