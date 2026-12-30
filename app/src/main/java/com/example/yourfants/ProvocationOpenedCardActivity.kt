@@ -81,6 +81,12 @@ class ProvocationOpenedCardActivity : AppCompatActivity() {
                 return true
             }
         })
+        // Gestures are observed only on the card text area. Buttons and image controls
+        // never participate in swipe recognition.
+        cardText.setOnTouchListener { _, event ->
+            gestureDetector.onTouchEvent(event)
+            false
+        }
     }
 
     private fun renderCard() {
@@ -171,13 +177,6 @@ class ProvocationOpenedCardActivity : AppCompatActivity() {
             return
         }
         finish()
-    }
-
-    override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
-        // Observe the stream for horizontal flings, but never consume it here:
-        // child buttons must still receive their own DOWN/UP events and clicks.
-        if (::gestureDetector.isInitialized) gestureDetector.onTouchEvent(ev)
-        return super.dispatchTouchEvent(ev)
     }
 
     private fun dp(value: Int): Float = value * resources.displayMetrics.density
