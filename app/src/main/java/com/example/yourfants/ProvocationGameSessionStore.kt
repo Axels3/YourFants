@@ -275,37 +275,44 @@ object ProvocationGameSessionStore {
         for (size in minOf(capacity, eligible.size) downTo 1) {
             val manRequired = if (firstPlayer == "M") (size + 1) / 2 else size / 2
             val womanRequired = size - manRequired
-            val shared = eligible.filter { it in eligibleForMan && it in eligibleForWoman }
-            val manOnly = eligible.filter { it in eligibleForMan && it !in eligibleForWoman }
-            val womanOnly = eligible.filter { it in eligibleForWoman && it !in eligibleForMan }
+            val selected = mutableListOf<String>()
 
-            if (shared.size + manOnly.size < manRequired ||
-                shared.size + womanOnly.size < womanRequired
-            ) continue
+            for (index in eligible.indices) {
+                if (selected.size == size) break
+                val candidate = eligible[index]
+                val trial = selected + candidate
+                val remaining = eligible.drop(index + 1)
+                val slotsLeft = size - trial.size
+                val manCount = trial.count { it in eligibleForMan }
+                val womanCount = trial.count { it in eligibleForWoman }
+                val manDeficit = (manRequired - manCount).coerceAtLeast(0)
+                val womanDeficit = (womanRequired - womanCount).coerceAtLeast(0)
 
-            val selected = linkedSetOf<String>()
-            selected.addAll(shared.take(minOf(shared.size, maxOf(manRequired, womanRequired))))
+                val sharedAvailable = remaining.count {
+                    it in eligibleForMan && it in eligibleForWoman
+                }
+                val manOnlyAvailable = remaining.count {
+                    it in eligibleForMan && it !in eligibleForWoman
+                }
+                val womanOnlyAvailable = remaining.count {
+                    it in eligibleForWoman && it !in eligibleForMan
+                }
+                val minimumAdditional = manDeficit + womanDeficit -
+                    minOf(sharedAvailable, manDeficit, womanDeficit)
 
-            val currentManCount = selected.count { it in eligibleForMan }
-            manOnly.take((manRequired - currentManCount).coerceAtLeast(0))
-                .forEach { selected.add(it) }
+                val canComplete =
+                    sharedAvailable + manOnlyAvailable >= manDeficit &&
+                    sharedAvailable + womanOnlyAvailable >= womanDeficit &&
+                    minimumAdditional <= slotsLeft &&
+                    remaining.size >= slotsLeft
 
-            val currentWomanCount = selected.count { it in eligibleForWoman }
-            womanOnly.take((womanRequired - currentWomanCount).coerceAtLeast(0))
-                .forEach { selected.add(it) }
-
-            if (selected.count { it in eligibleForMan } < manRequired ||
-                selected.count { it in eligibleForWoman } < womanRequired
-            ) continue
-
-            for (id in eligible) {
-                if (selected.size >= size) break
-                selected.add(id)
+                if (canComplete) selected.add(candidate)
             }
+
             if (selected.size == size &&
                 selected.count { it in eligibleForMan } >= manRequired &&
                 selected.count { it in eligibleForWoman } >= womanRequired
-            ) return selected.toList()
+            ) return selected
         }
         return null
     }
