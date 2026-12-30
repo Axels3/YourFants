@@ -60,7 +60,11 @@ class ProvocationOpenedCardActivity : AppCompatActivity() {
             override fun onDown(e: MotionEvent): Boolean = true
 
             override fun onFling(e1: MotionEvent?, e2: MotionEvent, velocityX: Float, velocityY: Float): Boolean {
-                if (e1 == null || abs(e1.x - e2.x) < dp(70) || abs(velocityX) < dp(120)) return false
+                if (e1 == null ||
+                    abs(e1.x - e2.x) < dp(70) ||
+                    abs(velocityX) < dp(120) ||
+                    abs(e1.y - e2.y) > abs(e1.x - e2.x) * 0.8f
+                ) return false
                 val player = if (session.currentPlayer == "M") ProvocationPlayerProfileStore.load(this@ProvocationOpenedCardActivity, "M")
                     else ProvocationPlayerProfileStore.load(this@ProvocationOpenedCardActivity, "F")
                 val helper = if (session.currentPlayer == "M") ProvocationPlayerProfileStore.load(this@ProvocationOpenedCardActivity, "F")
@@ -81,10 +85,12 @@ class ProvocationOpenedCardActivity : AppCompatActivity() {
                 return true
             }
         })
-        // The card body owns the gesture stream; clickable controls remain independent.
+        // Observe gestures on the scroll container without consuming touch events,
+        // so vertical scrolling continues to work normally.
         cardText.isClickable = false
-        findViewById<View>(R.id.cardContent).setOnTouchListener { _, event ->
+        findViewById<View>(R.id.cardScroll).setOnTouchListener { _, event ->
             gestureDetector.onTouchEvent(event)
+            false
         }
     }
 
