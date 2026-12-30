@@ -1,0 +1,225 @@
+package com.example.yourfants
+
+import android.content.Context
+import org.json.JSONArray
+import org.json.JSONObject
+import java.io.IOException
+
+/**
+ * Independent loader for the Provocation decks.
+ * It deliberately does not use PackCatalogStore.
+ */
+object ProvocationCardPackLoader {
+    private const val ROOT = "provication"
+
+    val stages = listOf("acquaintance", "seduction", "foreplay", "edge", "finale")
+
+    private val categories = mapOf(
+        "acquaintance" to emptySet(),
+        "seduction" to setOf("kissing", "touching", "hugging", "petting", "roleplay"),
+        "foreplay" to setOf("intimate_touching", "petting", "blindfold", "roleplay"),
+        "edge" to setOf(
+            "petting", "intimate_touching", "manual_stimulation", "oral_pleasure",
+            "manual_penetration", "anal_caress", "anal_fingering", "blindfold",
+            "roleplay", "mutual_masturbation", "masturbation"
+        ),
+        "finale" to setOf(
+            "vaginal_penetration", "anal_penetration", "oral_genital",
+            "mutual_masturbation", "masturbation", "roleplay"
+        )
+    )
+
+    data class Card(
+        val id: String,
+        val text: String,
+        val categories: List<String>,
+        val requirements: JSONArray?,
+        val imagePath: String?,
+        val stage: String,
+        val deck: String
+    )
+
+    data class Deck(
+        val stage: String,
+        val name: String,
+        val cards: List<Card>,
+        val partPaths: List<String>
+    )
+
+    data class LoadResult(
+        val decks: List<Deck>,
+        val rejectedParts: List<String>
+    )
+
+    fun load(context: Context): LoadResult {
+        val rejected = mutableListOf<String>()
+        val byDeck = linkedMapOf<Pair<String, String>, MutableList<Pair<Int, Pair<String, List<Card>>>>>()
+
+        stages.forEach { stage ->
+            val stagePath = "$ROOT/$stage"
+            val deckNames = try {
+                context.assets.list(stagePath).orEmpty().sorted()
+            } catch (_: IOException) {
+                emptyList()
+            }
+            deckNames.forEach { deckName ->
+                val deckPath = "$stagePath/$deckName"
+                val files = try {
+                    context.assets.list(deckPath).orEmpty()
+                        .filter { it.endsWith(".json") }
+                        .sorted()
+                } catch (_: IOException) {
+                    emptyList()
+                }
+                files.forEach { fileName ->
+                    val match = Regex("^([a-z0-9_]+)_part_(\\d+)\\.json$").matchEntire(fileName)
+                    if (match == null || match.groupValues[1] != deckName) {
+                        rejected += "$deckPath/$fileName"
+                        return@forEach
+                    }
+                    val partNumber = match.groupValues[2].toIntOrNull()
+                    if (partNumber == null || partNumber <= 0) {
+                        rejected += "$deckPath/$fileName"
+                        return@forEach
+                    }
+                    val path = "$deckPath/$fileName"
+                    val parsed = runCatching { parsePart(context, path, stage, deckName) }.getOrNull()
+                    if (parsed == null) {
+                        rejected += path
+                        return@forEach
+                    }
+                    byDeck.getOrPut(stage to deckName) { mutableListOf() }
+                        .add(partNumber to (path to parsed))
+                }
+            }
+        }
+
+        val decks = mutableListOf<Deck>()
+        byDeck.toSortedMap(compareBy<Pair<String, String>> { it.first }.thenBy { it.second })
+            .forEach { (key, parts) ->
+                val sorted = parts.sortedBy { it.first }
+                val duplicateParts = sorted.groupBy { it.first }.filterValues { it.size > 1 }.keys
+                val validParts = sorted.filter { part ->
+                    if (part.first in duplicateParts) {
+                        rejected += part.second.first
+                        false
+                    } else true
+                }
+                val ids = mutableSetOf<String>()
+                val cards = mutableListOf<Card>()
+                val paths = mutableListOf<String>()
+                validParts.forEach { (_, pair) ->
+                    val partCards = pair.second
+                    if (partCards.any { it.id in ids }) {
+                        rejected += pair.first
+                    } else {
+                        ids += partCards.map { it.id }
+                        cards += partCards
+                        paths += pair.first
+                    }
+                }
+                if (cards.isNotEmpty()) decks += Deck(key.first, key.second, cards, paths)
+            }
+
+        val duplicateDeckIds = decks.flatMap { deck -> deck.cards.map { it.id to deck.name } }
+            .groupBy { it.first }.filterValues { it.map { pair -> pair.second }.distinct().size > 1 }.keys
+        val filteredDecks = decks.filterNot { deck ->
+            deck.cards.any { it.id in duplicateDeckIds }
+        }
+        return LoadResult(filteredDecks, rejected.distinct())
+    }
+
+    private fun parsePart(
+        context: Context,
+        path: String,
+        expectedStage: String,
+        expectedDeck: String
+    ): List<Card> {
+        val json = context.assets.open(path).bufferedReader().use { JSONObject(it.readText()) }
+        requireExactKeys(json, setOf("stage", "deck", "cards"))
+        require(json.optString("stage") == expectedStage)
+        require(json.optString("deck") == expectedDeck)
+        val cards = json.opt("cards") as? JSONArray ?: error("cards must be an array")
+        require(cards.length() > 0)
+
+        val result = mutableListOf<Card>()
+        val ids = mutableSetOf<String>()
+        for (index in 0 until cards.length()) {
+            val item = cards.opt(index) as? JSONObject ?: error("card must be an object")
+            val allowed = if (expectedStage == "acquaintance") {
+                setOf("id", "text")
+            } else {
+                setOf("id", "text", "card_categories", "requirements", "image")
+            }
+            require(item.keys().asSequence().all { it in allowed }) { "Unknown card field" }
+            val id = item.opt("id") as? String ?: error("id is required")
+            require(Regex("^[a-z0-9_]+_\\d{3,}$").matches(id))
+            require(ids.add(id)) { "Duplicate ID in part" }
+            val text = item.opt("text") as? String ?: ""
+            if (text.isBlank()) continue
+
+            val categoryArray = item.opt("card_categories")
+            val cardCategories = when (categoryArray) {
+                null -> emptyList()
+                is JSONArray -> List(categoryArray.length()) { i ->
+                    categoryArray.opt(i) as? String ?: error("Category must be string")
+                }
+                else -> error("card_categories must be an array")
+            }
+            require(cardCategories.all { it in categories.getValue(expectedStage) })
+
+            val requirements = if (expectedStage == "acquaintance") {
+                require(!item.has("requirements"))
+                null
+            } else {
+                item.opt("requirements") as? JSONArray ?: error("requirements is required")
+            }
+            if (expectedStage != "acquaintance") validateRequirements(requirements!!)
+
+            val image = item.opt("image")?.let { value ->
+                require(value is String)
+                require(value.endsWith(".jpg", ignoreCase = false))
+                val deckFolder = path.substringBeforeLast('/')
+                "$deckFolder/pictures/$value"
+            }
+            val imagePath = image?.takeIf { candidate ->
+                runCatching { context.assets.open(candidate).close(); true }.getOrDefault(false)
+            }
+            result += Card(id, text, cardCategories, requirements, imagePath, expectedStage, expectedDeck)
+        }
+        return result
+    }
+
+    private fun validateRequirements(requirements: JSONArray) {
+        require(requirements.length() == 2)
+        val participants = mutableMapOf<String, JSONObject>()
+        for (index in 0 until requirements.length()) {
+            val participant = requirements.opt(index) as? JSONObject ?: error("Requirement must be object")
+            requireExactKeys(
+                participant,
+                setOf("participant", "gender", "orientation", "actions", "permissions")
+            )
+            val role = participant.optString("participant")
+            require(role in setOf("player", "helper_1"))
+            require(!participants.containsKey(role))
+            require(participant.optString("gender") in setOf("man", "woman"))
+            val orientations = participant.opt("orientation") as? JSONArray ?: error("orientation must be array")
+            require(orientations.length() > 0)
+            for (i in 0 until orientations.length()) {
+                require(orientations.opt(i) in setOf("heterosexual", "homosexual", "bisexual"))
+            }
+            require(participant.opt("actions") is JSONArray)
+            val permissions = participant.opt("permissions") as? JSONArray ?: error("permissions must be array")
+            require(permissions.length() == 13)
+            participants[role] = participant
+        }
+        require(participants.keys == setOf("player", "helper_1"))
+        require(participants.getValue("player").optString("gender") !=
+            participants.getValue("helper_1").optString("gender"))
+    }
+
+    private fun requireExactKeys(json: JSONObject, allowed: Set<String>) {
+        require(json.keys().asSequence().all { it in allowed }) { "Unknown JSON field" }
+        require(allowed.all { json.has(it) }) { "Missing required JSON field" }
+    }
+}
