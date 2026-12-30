@@ -258,7 +258,7 @@ object ProvocationGameSessionStore {
      * Select a field with enough cards for each participant's alternating turns.
      * Shared cards count for both roles; role-specific cards fill the remaining quotas.
      */
-    private fun selectBalancedField(
+    internal fun selectBalancedField(
         candidates: List<String>,
         capacity: Int,
         firstPlayer: String,
