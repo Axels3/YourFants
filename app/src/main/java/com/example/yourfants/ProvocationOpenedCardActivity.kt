@@ -149,10 +149,11 @@ class ProvocationOpenedCardActivity : AppCompatActivity() {
         }
         val man = ProvocationPlayerProfileStore.load(this, "M")
         val woman = ProvocationPlayerProfileStore.load(this, "F")
-        val eligibleIds = if (man != null && woman != null) cards.values.filter { candidate ->
-            ProvocationCardEligibility.isEligibleWithOrgasmMarks(candidate, man, woman, session.orgasmMarks) ||
-                ProvocationCardEligibility.isEligibleWithOrgasmMarks(candidate, woman, man, session.orgasmMarks)
-        }.map { it.id }.toSet() else emptySet()
+        val current = if (session.currentPlayer == "M") man else woman
+        val helper = if (session.currentPlayer == "M") woman else man
+        val eligibleIds = if (current != null && helper != null) cards.values.filter { candidate ->
+            ProvocationCardEligibility.isEligibleWithOrgasmMarks(candidate, current, helper, session.orgasmMarks)
+        }.map { it.id }.toSet() else emptySet() else emptySet()
         val current = if (session.currentPlayer == "M") man else woman
         val helper = if (session.currentPlayer == "M") woman else man
         val openCardAllowed = current != null && helper != null &&
@@ -173,9 +174,11 @@ class ProvocationOpenedCardActivity : AppCompatActivity() {
     private fun resolve(completed: Boolean) {
         val man = ProvocationPlayerProfileStore.load(this, "M")
         val woman = ProvocationPlayerProfileStore.load(this, "F")
-        val eligibleIds = if (man != null && woman != null) {
+        val nextPlayer = if (session.currentPlayer == "M") man else woman
+        val nextHelper = if (session.currentPlayer == "M") woman else man
+        val eligibleIds = if (nextPlayer != null && nextHelper != null) {
             cards.values.filter { candidate ->
-                ProvocationCardEligibility.isEligibleForPair(candidate, man, woman)
+                ProvocationCardEligibility.isEligibleWithOrgasmMarks(candidate, nextPlayer, nextHelper, session.orgasmMarks)
             }.map { it.id }.toSet()
         } else emptySet()
         val more = ProvocationGameSessionStore.resolve(
