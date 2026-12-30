@@ -40,8 +40,10 @@ class ProvocationBoardSetupActivity : AppCompatActivity() {
             )
         }
         // A field is used over alternating turns; validate both role assignments.
+        // A 3x3 field can begin with either participant after earlier odd-sized
+        // fields, so both players must be eligible for at least five cards.
         allowed3 = selectedStages.isNotEmpty() && counts.values.all {
-            it.first >= 9 && it.second >= 5 && it.third >= 4
+            it.first >= 9 && it.second >= 5 && it.third >= 5
         }
         allowed4 = selectedStages.isNotEmpty() && counts.values.all {
             it.first >= 16 && it.second >= 8 && it.third >= 8
