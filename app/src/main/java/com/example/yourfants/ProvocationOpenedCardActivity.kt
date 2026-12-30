@@ -57,6 +57,8 @@ class ProvocationOpenedCardActivity : AppCompatActivity() {
         findViewById<MaterialButton>(R.id.btnManOrgasm).setOnClickListener { markOrgasm("M") }
         findViewById<MaterialButton>(R.id.btnWomanOrgasm).setOnClickListener { markOrgasm("F") }
         gestureDetector = GestureDetector(this, object : GestureDetector.SimpleOnGestureListener() {
+            override fun onDown(e: MotionEvent): Boolean = true
+
             override fun onFling(e1: MotionEvent?, e2: MotionEvent, velocityX: Float, velocityY: Float): Boolean {
                 if (e1 == null || abs(e1.x - e2.x) < dp(70) || abs(velocityX) < dp(120)) return false
                 val player = if (session.currentPlayer == "M") ProvocationPlayerProfileStore.load(this@ProvocationOpenedCardActivity, "M")
