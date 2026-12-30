@@ -149,13 +149,18 @@ class ProvocationOpenedCardActivity : AppCompatActivity() {
         val woman = ProvocationPlayerProfileStore.load(this, "F")
         val current = if (session.currentPlayer == "M") man else woman
         val helper = if (session.currentPlayer == "M") woman else man
-        val eligibleIds = if (current != null && helper != null) cards.values.filter { candidate ->
-            ProvocationCardEligibility.isEligibleWithOrgasmMarks(candidate, current, helper, session.orgasmMarks)
-        }.map { it.id }.toSet() else emptySet()
+        val eligiblePairIds = if (man != null && woman != null) {
+            cards.values.filter { candidate ->
+                ProvocationCardEligibility.isEligibleWithOrgasmMarks(candidate, man, woman, session.orgasmMarks) ||
+                    ProvocationCardEligibility.isEligibleWithOrgasmMarks(candidate, woman, man, session.orgasmMarks)
+            }.map { it.id }.toSet()
+        } else emptySet()
         val openCardAllowed = current != null && helper != null &&
             ProvocationCardEligibility.isEligibleWithOrgasmMarks(card, current, helper, session.orgasmMarks)
-        val cardsById = cards
-        if (!ProvocationGameSessionStore.applyEligibility(this, session, eligibleIds, openCardAllowed, cardsById)) {
+        if (!ProvocationGameSessionStore.applyOrgasmEligibility(
+                this, session, eligiblePairIds, openCardAllowed, cards
+            )
+        ) {
             startActivity(android.content.Intent(this, ProvocationGameResultsActivity::class.java))
             finish()
             return
@@ -168,18 +173,8 @@ class ProvocationOpenedCardActivity : AppCompatActivity() {
     }
 
     private fun resolve(completed: Boolean) {
-        val man = ProvocationPlayerProfileStore.load(this, "M")
-        val woman = ProvocationPlayerProfileStore.load(this, "F")
-        // resolve() passes the turn to the other participant.
-        val nextPlayer = if (session.currentPlayer == "M") woman else man
-        val nextHelper = if (session.currentPlayer == "M") man else woman
-        val eligibleIds = if (nextPlayer != null && nextHelper != null) {
-            cards.values.filter { candidate ->
-                ProvocationCardEligibility.isEligibleWithOrgasmMarks(candidate, nextPlayer, nextHelper, session.orgasmMarks)
-            }.map { it.id }.toSet()
-        } else emptySet()
         val more = ProvocationGameSessionStore.resolve(
-            this, session, card.id, card.stage, completed, eligibleIds, cards
+            this, session, card.id, card.stage, completed
         )
         if (!more) {
             ProvocationGameSessionStore.finish(this, session)
