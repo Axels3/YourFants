@@ -56,7 +56,8 @@ object ProvocationCardEligibility {
             "vaginal_penetration", "anal_penetration", "vaginal_fingering", "anal_fingering"
         )
         val actionsUnavailableToWomanAfterOrgasm = setOf(
-            "manual_genital", "vaginal_fingering", "anal_fingering", "anal_penetration"
+            "manual_genital", "oral_genital", "deep_oral", "vaginal_fingering",
+            "anal_caress", "anilingus", "anal_fingering", "anal_penetration"
         )
         for (i in 0 until requirements.length()) {
             val item = requirements.getJSONObject(i)
@@ -74,10 +75,9 @@ object ProvocationCardEligibility {
                     role == "perform" && category in penetrationActions
                 ) return false
 
-                // After her orgasm, a woman cannot receive further manual
-                // genital stimulation or manual/anal penetration. Vaginal
-                // penetration and her performing oral actions for him remain
-                // available.
+                // After her orgasm, a woman cannot receive further sexual
+                // stimulation from her partner, except vaginal penetration.
+                // Her performing oral actions for him remains available.
                 if ("F" in orgasmMarks && gender == "F" &&
                     role == "receive" && category in actionsUnavailableToWomanAfterOrgasm
                 ) return false
