@@ -34,13 +34,16 @@ object ProvocationGameSessionStore {
         boardSize: Int,
         eligibleForMan: Set<String>,
         eligibleForWoman: Set<String>,
-        boardCountsByStage: Map<String, Int> = emptyMap()
+        boardCountsByStage: Map<String, Int> = emptyMap(),
+        gameCountsByStage: Map<String, Int> = emptyMap()
     ): Session {
         require(stages.isNotEmpty())
         require(boardSize == 3 || boardSize == 4)
         val pools = mutableMapOf<String, MutableList<String>>()
         stages.forEach { stage ->
-            pools[stage] = cardsByStage[stage].orEmpty().map { it.id }.shuffled().toMutableList()
+            val shuffled = cardsByStage[stage].orEmpty().shuffled()
+            val requested = gameCountsByStage[stage] ?: shuffled.size
+            pools[stage] = shuffled.take(requested.coerceIn(0, shuffled.size)).map { it.id }.toMutableList()
         }
         val session = Session(
             stages.toMutableList(), 0, pools, mutableListOf(), mutableSetOf(),
