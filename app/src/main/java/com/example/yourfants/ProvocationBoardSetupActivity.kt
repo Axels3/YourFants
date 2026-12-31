@@ -125,22 +125,22 @@ class ProvocationBoardSetupActivity : AppCompatActivity() {
         findViewById<View>(R.id.equivokiMethodsSection).visibility = View.GONE
         findViewById<View>(R.id.tvFantsHint).visibility = View.GONE
 
-        val root = findViewById<ViewGroup>(R.id.main)
-        val scroll = root.getChildAt(0) as? ViewGroup
-        val content = scroll?.getChildAt(0) as? ViewGroup
-        content?.let { group ->
-            for (i in 0 until group.childCount) {
-                val child = group.getChildAt(i)
-                if (child is TextView && child.text?.toString() == "Ориентация экрана") {
-                    (child.parent as? View)?.visibility = View.GONE
-                }
-            }
-        }
+        hideTextSection(findViewById(R.id.main), "Ориентация экрана")
 
         findViewById<TextView>(R.id.tvSetsTitle).text = "Колоды этапа"
         findViewById<TextView>(R.id.tvSetsSubtitle).text = "Выбери одну или несколько колод."
         findViewById<TextView>(R.id.tvAvailableCards).text = "Доступно карточек: 0"
         findViewById<View>(R.id.btnStartGame).isEnabled = false
+    }
+
+    private fun hideTextSection(view: View, text: String) {
+        if (view is TextView && view.text?.toString() == text) {
+            (view.parent as? View)?.visibility = View.GONE
+            return
+        }
+        if (view is ViewGroup) {
+            for (index in 0 until view.childCount) hideTextSection(view.getChildAt(index), text)
+        }
     }
 
     private fun hideSection(view: View, precedingSiblings: Int) {
