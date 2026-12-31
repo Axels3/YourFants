@@ -199,7 +199,7 @@ class ProvocationBoardSetupActivity : AppCompatActivity() {
         val manCount = ProvocationCardEligibility.countEligibleForPlayer(cards, m, f)
         val womanCount = ProvocationCardEligibility.countEligibleForPlayer(cards, f, m)
         availableCards = ProvocationCardEligibility.countEligibleForPair(cards, m, f)
-        maxGameCards = minOf(availableCards, 2 * minOf(manCount, womanCount) + 1)
+        maxGameCards = minOf(availableCards, 2 * minOf(manCount, womanCount))
         availableLabel.text = "Подходящих карточек: $availableCards · Для партии: до $maxGameCards · Мужчина: $manCount · Женщина: $womanCount"
 
         options.forEach { option ->
