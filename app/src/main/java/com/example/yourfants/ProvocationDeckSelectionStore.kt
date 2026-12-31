@@ -65,6 +65,20 @@ object ProvocationDeckSelectionStore {
     fun boardSize(context: Context): Int =
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getInt(BOARD_SIZE, 4)
 
+    fun saveBoardCardCount(context: Context, stage: String, count: Int) {
+        require(stage in ProvocationCardPackLoader.stages)
+        require(count in setOf(9, 12, 15, 16, 20, 25))
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+            .putInt("board_count_" + stage, count).apply()
+    }
+
+    fun boardCardCount(context: Context, stage: String): Int {
+        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val legacy = prefs.getInt(BOARD_SIZE, 4).let { it * it }
+        return prefs.getInt("board_count_" + stage, legacy)
+            .takeIf { it in setOf(9, 12, 15, 16, 20, 25) } ?: 16
+    }
+
     private fun readSet(raw: String?): MutableSet<String> {
         if (raw == null) return mutableSetOf()
         return runCatching {
