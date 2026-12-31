@@ -13,9 +13,7 @@
           "participant": "player",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -72,9 +70,7 @@
           "participant": "helper_1",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -140,9 +136,7 @@
           "participant": "player",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -199,9 +193,7 @@
           "participant": "helper_1",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -267,9 +259,7 @@
           "participant": "player",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -326,9 +316,7 @@
           "participant": "helper_1",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -394,9 +382,7 @@
           "participant": "player",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -453,9 +439,7 @@
           "participant": "helper_1",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -521,9 +505,7 @@
           "participant": "player",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -580,9 +562,7 @@
           "participant": "helper_1",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -648,9 +628,7 @@
           "participant": "player",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -707,9 +685,7 @@
           "participant": "helper_1",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -775,9 +751,7 @@
           "participant": "player",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -834,9 +808,7 @@
           "participant": "helper_1",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -902,9 +874,7 @@
           "participant": "player",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -961,9 +931,7 @@
           "participant": "helper_1",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -1029,9 +997,7 @@
           "participant": "player",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -1088,9 +1054,7 @@
           "participant": "helper_1",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -1156,9 +1120,7 @@
           "participant": "player",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -1215,9 +1177,7 @@
           "participant": "helper_1",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -1283,9 +1243,7 @@
           "participant": "player",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -1342,9 +1300,7 @@
           "participant": "helper_1",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -1410,9 +1366,7 @@
           "participant": "player",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -1469,9 +1423,7 @@
           "participant": "helper_1",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -1537,9 +1489,7 @@
           "participant": "player",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -1596,9 +1546,7 @@
           "participant": "helper_1",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -1664,9 +1612,7 @@
           "participant": "player",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -1723,9 +1669,7 @@
           "participant": "helper_1",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -1791,9 +1735,7 @@
           "participant": "player",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -1850,9 +1792,7 @@
           "participant": "helper_1",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -1918,9 +1858,7 @@
           "participant": "player",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -1977,9 +1915,7 @@
           "participant": "helper_1",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -2045,9 +1981,7 @@
           "participant": "player",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -2104,9 +2038,7 @@
           "participant": "helper_1",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -2172,9 +2104,7 @@
           "participant": "player",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -2231,9 +2161,7 @@
           "participant": "helper_1",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -2299,9 +2227,7 @@
           "participant": "player",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -2358,9 +2284,7 @@
           "participant": "helper_1",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -2426,9 +2350,7 @@
           "participant": "player",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -2485,9 +2407,7 @@
           "participant": "helper_1",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -2553,9 +2473,7 @@
           "participant": "player",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -2612,9 +2530,7 @@
           "participant": "helper_1",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -2680,9 +2596,7 @@
           "participant": "player",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -2739,9 +2653,7 @@
           "participant": "helper_1",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -2807,9 +2719,7 @@
           "participant": "player",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -2866,9 +2776,7 @@
           "participant": "helper_1",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -2934,9 +2842,7 @@
           "participant": "player",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -2993,9 +2899,7 @@
           "participant": "helper_1",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -3061,9 +2965,7 @@
           "participant": "player",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -3120,9 +3022,7 @@
           "participant": "helper_1",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -3188,9 +3088,7 @@
           "participant": "player",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -3247,9 +3145,7 @@
           "participant": "helper_1",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -3315,9 +3211,7 @@
           "participant": "player",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -3374,9 +3268,7 @@
           "participant": "helper_1",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -3442,9 +3334,7 @@
           "participant": "player",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -3501,9 +3391,7 @@
           "participant": "helper_1",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -3569,9 +3457,7 @@
           "participant": "player",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -3628,9 +3514,7 @@
           "participant": "helper_1",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -3696,9 +3580,7 @@
           "participant": "player",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -3755,9 +3637,7 @@
           "participant": "helper_1",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -3823,9 +3703,7 @@
           "participant": "player",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -3882,9 +3760,7 @@
           "participant": "helper_1",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -3950,9 +3826,7 @@
           "participant": "player",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -4009,9 +3883,7 @@
           "participant": "helper_1",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -4077,9 +3949,7 @@
           "participant": "player",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -4136,9 +4006,7 @@
           "participant": "helper_1",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -4204,9 +4072,7 @@
           "participant": "player",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -4263,9 +4129,7 @@
           "participant": "helper_1",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -4331,9 +4195,7 @@
           "participant": "player",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -4390,9 +4252,7 @@
           "participant": "helper_1",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -4458,9 +4318,7 @@
           "participant": "player",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -4517,9 +4375,7 @@
           "participant": "helper_1",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -4585,9 +4441,7 @@
           "participant": "player",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -4644,9 +4498,7 @@
           "participant": "helper_1",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -4712,9 +4564,7 @@
           "participant": "player",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -4771,9 +4621,7 @@
           "participant": "helper_1",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -4839,9 +4687,7 @@
           "participant": "player",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -4898,9 +4744,7 @@
           "participant": "helper_1",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -4966,9 +4810,7 @@
           "participant": "player",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -5025,9 +4867,7 @@
           "participant": "helper_1",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -5093,9 +4933,7 @@
           "participant": "player",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -5152,9 +4990,7 @@
           "participant": "helper_1",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -5220,9 +5056,7 @@
           "participant": "player",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -5279,9 +5113,7 @@
           "participant": "helper_1",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -5347,9 +5179,7 @@
           "participant": "player",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -5406,9 +5236,7 @@
           "participant": "helper_1",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -5474,9 +5302,7 @@
           "participant": "player",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -5533,9 +5359,7 @@
           "participant": "helper_1",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -5601,9 +5425,7 @@
           "participant": "player",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -5660,9 +5482,7 @@
           "participant": "helper_1",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -5728,9 +5548,7 @@
           "participant": "player",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -5787,9 +5605,7 @@
           "participant": "helper_1",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -5855,9 +5671,7 @@
           "participant": "player",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -5914,9 +5728,7 @@
           "participant": "helper_1",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -5982,9 +5794,7 @@
           "participant": "player",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -6041,9 +5851,7 @@
           "participant": "helper_1",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -6109,9 +5917,7 @@
           "participant": "player",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -6168,9 +5974,7 @@
           "participant": "helper_1",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -6236,9 +6040,7 @@
           "participant": "player",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -6295,9 +6097,7 @@
           "participant": "helper_1",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -6363,9 +6163,7 @@
           "participant": "player",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -6422,9 +6220,7 @@
           "participant": "helper_1",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -6490,9 +6286,7 @@
           "participant": "player",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -6549,9 +6343,7 @@
           "participant": "helper_1",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -6617,9 +6409,7 @@
           "participant": "player",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -6676,9 +6466,7 @@
           "participant": "helper_1",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -6744,9 +6532,7 @@
           "participant": "player",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -6803,9 +6589,7 @@
           "participant": "helper_1",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -6871,9 +6655,7 @@
           "participant": "player",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -6930,9 +6712,7 @@
           "participant": "helper_1",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [
             {
@@ -6998,9 +6778,7 @@
           "participant": "player",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [],
           "permissions": [
@@ -7050,9 +6828,7 @@
           "participant": "helper_1",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [],
           "permissions": [
@@ -7111,9 +6887,7 @@
           "participant": "player",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [],
           "permissions": [
@@ -7163,9 +6937,7 @@
           "participant": "helper_1",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [],
           "permissions": [
@@ -7224,9 +6996,7 @@
           "participant": "player",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [],
           "permissions": [
@@ -7276,9 +7046,7 @@
           "participant": "helper_1",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [],
           "permissions": [
@@ -7337,9 +7105,7 @@
           "participant": "player",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [],
           "permissions": [
@@ -7389,9 +7155,7 @@
           "participant": "helper_1",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [],
           "permissions": [
@@ -7450,9 +7214,7 @@
           "participant": "player",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [],
           "permissions": [
@@ -7502,9 +7264,7 @@
           "participant": "helper_1",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [],
           "permissions": [
@@ -7563,9 +7323,7 @@
           "participant": "player",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [],
           "permissions": [
@@ -7615,9 +7373,7 @@
           "participant": "helper_1",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [],
           "permissions": [
@@ -7676,9 +7432,7 @@
           "participant": "player",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [],
           "permissions": [
@@ -7728,9 +7482,7 @@
           "participant": "helper_1",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [],
           "permissions": [
@@ -7789,9 +7541,7 @@
           "participant": "player",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [],
           "permissions": [
@@ -7841,9 +7591,7 @@
           "participant": "helper_1",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [],
           "permissions": [
@@ -7902,9 +7650,7 @@
           "participant": "player",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [],
           "permissions": [
@@ -7954,9 +7700,7 @@
           "participant": "helper_1",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [],
           "permissions": [
@@ -8015,9 +7759,7 @@
           "participant": "player",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [],
           "permissions": [
@@ -8067,9 +7809,7 @@
           "participant": "helper_1",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [],
           "permissions": [
@@ -8128,9 +7868,7 @@
           "participant": "player",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [],
           "permissions": [
@@ -8180,9 +7918,7 @@
           "participant": "helper_1",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [],
           "permissions": [
@@ -8241,9 +7977,7 @@
           "participant": "player",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [],
           "permissions": [
@@ -8293,9 +8027,7 @@
           "participant": "helper_1",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [],
           "permissions": [
@@ -8354,9 +8086,7 @@
           "participant": "player",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [],
           "permissions": [
@@ -8406,9 +8136,7 @@
           "participant": "helper_1",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [],
           "permissions": [
@@ -8467,9 +8195,7 @@
           "participant": "player",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [],
           "permissions": [
@@ -8519,9 +8245,7 @@
           "participant": "helper_1",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [],
           "permissions": [
@@ -8580,9 +8304,7 @@
           "participant": "player",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [],
           "permissions": [
@@ -8632,9 +8354,7 @@
           "participant": "helper_1",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [],
           "permissions": [
@@ -8693,9 +8413,7 @@
           "participant": "player",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [],
           "permissions": [
@@ -8745,9 +8463,7 @@
           "participant": "helper_1",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [],
           "permissions": [
@@ -8806,9 +8522,7 @@
           "participant": "player",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [],
           "permissions": [
@@ -8858,9 +8572,7 @@
           "participant": "helper_1",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [],
           "permissions": [
@@ -8919,9 +8631,7 @@
           "participant": "player",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [],
           "permissions": [
@@ -8971,9 +8681,7 @@
           "participant": "helper_1",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [],
           "permissions": [
@@ -9032,9 +8740,7 @@
           "participant": "player",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [],
           "permissions": [
@@ -9084,9 +8790,7 @@
           "participant": "helper_1",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [],
           "permissions": [
@@ -9145,9 +8849,7 @@
           "participant": "player",
           "gender": "man",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [],
           "permissions": [
@@ -9197,9 +8899,7 @@
           "participant": "helper_1",
           "gender": "woman",
           "orientation": [
-            "heterosexual",
-            "homosexual",
-            "bisexual"
+            "heterosexual"
           ],
           "actions": [],
           "permissions": [
