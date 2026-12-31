@@ -110,7 +110,12 @@ object ProvocationGameSessionStore {
         val stageStats = session.stats.getOrPut(cardStage) { mutableMapOf() }
         val key = session.currentPlayer + if (completed) "_completed" else "_refused"
         stageStats[key] = (stageStats[key] ?: 0) + 1
-        session.currentPlayer = if (session.currentPlayer == "M") "F" else "M"
+        val otherPlayer = if (session.currentPlayer == "M") "F" else "M"
+        val otherHasFieldCard = session.field.any { id ->
+            id !in session.resolved && session.personalPools[otherPlayer]
+                ?.get(cardStage)?.contains(id) == true
+        }
+        session.currentPlayer = if (otherHasFieldCard) otherPlayer else session.currentPlayer
         session.openCardId = null
         // Keep the completed field visible until every tile is resolved.
         if (session.field.isNotEmpty() && session.resolved.containsAll(session.field)) {
@@ -208,10 +213,30 @@ object ProvocationGameSessionStore {
             val womanPool = session.personalPools["F"]?.get(stage).orEmpty()
             // The shared field is drawn from the union of personal pools. IDs are
             // distinct on the field, but remain in both personal pools until used.
-            val candidates = (manPool + womanPool).distinct().shuffled()
+            if (manPool.isEmpty() && womanPool.isNotEmpty()) session.currentPlayer = "F"
+            if (womanPool.isEmpty() && manPool.isNotEmpty()) session.currentPlayer = "M"
+            val manDraw = manPool.shuffled()
+            val womanDraw = womanPool.shuffled()
+            val candidates = mutableListOf<String>()
+            var manIndex = 0
+            var womanIndex = 0
+            while (candidates.size < capacity &&
+                (manIndex < manDraw.size || womanIndex < womanDraw.size)
+            ) {
+                if (manIndex < manDraw.size) {
+                    val id = manDraw[manIndex++]
+                    if (id !in candidates) candidates += id
+                }
+                if (candidates.size < capacity && womanIndex < womanDraw.size) {
+                    val id = womanDraw[womanIndex++]
+                    if (id !in candidates) candidates += id
+                }
+            }
             if (candidates.isNotEmpty()) {
-                val field = candidates.take(capacity)
-                session.field.addAll(field)
+                session.field.addAll(candidates)
+                // Start with a player who has at least one card on this field.
+                val activeHasCard = candidates.any { it in session.personalPools[session.currentPlayer]?.get(stage).orEmpty() }
+                if (!activeHasCard) session.currentPlayer = if (session.currentPlayer == "M") "F" else "M"
                 session.fieldNumber++
                 return true
             }
