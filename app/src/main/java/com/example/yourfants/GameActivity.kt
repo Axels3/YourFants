@@ -892,18 +892,16 @@ class GameActivity : AppCompatActivity() {
         return currentPlayerIndex == 0
     }
 
-    // Отказ возвращает карточку в общую колоду.
-    // Колода перемешивается, а на поле выкладывается случайная карточка.
+    // При отказе выбывает исходная карточка, с которой начался ход.
+    // Она не возвращается в запас и не может выпасть повторно.
     private fun returnRefusedCard(position: Int) {
+        if (position !in cards.indices) return
 
-        val refusedCard = cards[position]
+        cards[position].isOpened = true
 
-        refusedCard.isOpened = false
-
-        availableCards.add(refusedCard)
-        availableCards.shuffle()
-
-        cards[position] = availableCards.removeAt(0)
+        if (availableCards.isNotEmpty()) {
+            cards[position] = availableCards.removeAt(0)
+        }
     }
 
     // Считает все карточки, которые ещё не использованы:
