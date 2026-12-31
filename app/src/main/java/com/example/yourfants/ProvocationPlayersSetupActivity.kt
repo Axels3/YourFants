@@ -121,7 +121,7 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
             isEnabled = !editDuringGame
         }
         val gender = row.findViewById<RadioGroup>(R.id.genderGroup)
-        val initialGender = saved?.gender ?: defaultGender
+        val initialGender = defaultGender
         gender.check(if (initialGender == "M") R.id.maleOption else R.id.femaleOption)
         if (editDuringGame) {
             for (index in 0 until gender.childCount) gender.getChildAt(index).isEnabled = false
