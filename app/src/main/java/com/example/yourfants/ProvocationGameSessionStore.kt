@@ -219,8 +219,9 @@ object ProvocationGameSessionStore {
             val weightedCandidates = weightedTransitionOrder(
                 oldRemainder, nextPool, eligibleForMan, eligibleForWoman
             )
+            val nextCapacity = session.boardCountsByStage[nextStage] ?: session.boardSize * session.boardSize
             val field = selectBalancedField(
-                weightedCandidates, capacity, session.currentPlayer, eligibleForMan, eligibleForWoman
+                weightedCandidates, nextCapacity, session.currentPlayer, eligibleForMan, eligibleForWoman
             )
 
             // Old-stage leftovers not chosen for this transition field are discarded.
