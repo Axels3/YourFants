@@ -59,7 +59,15 @@ class ProvocationGameActivity : AppCompatActivity() {
         }
         findViewById<View>(R.id.btnExit).setOnClickListener { confirmExit() }
         findViewById<View>(R.id.btnPermissions).setOnClickListener {
-            startActivity(Intent(this, ProvocationPlayersSetupActivity::class.java).putExtra("edit_during_game", true))
+            if (session.openCardId != null) {
+                Toast.makeText(this, "Сначала закрой открытую карточку.", Toast.LENGTH_SHORT).show()
+            } else {
+                startActivity(
+                    Intent(this, ProvocationPlayersSetupActivity::class.java)
+                        .putExtra("edit_during_game", true)
+                        .putExtra("current_player", session.currentPlayer)
+                )
+            }
         }
         render()
         if (savedInstanceState == null && session.openCardId != null) {
@@ -84,13 +92,17 @@ class ProvocationGameActivity : AppCompatActivity() {
         }
         val currentProfile = if (session.currentPlayer == "M") man else woman
         val otherProfile = if (session.currentPlayer == "M") woman else man
-        val eligibleNow = session.field.mapNotNull { id -> allCards[id] }
+        val eligibleNow = session.field.filterNot { it in session.resolved }.mapNotNull { id -> allCards[id] }
             .filter { card -> currentProfile != null && otherProfile != null &&
                 ProvocationCardEligibility.isEligibleWithOrgasmMarks(card, currentProfile, otherProfile, session.orgasmMarks) }
         val activeProfile = if (session.currentPlayer == "M") man else woman
         val activeName = activeProfile?.name ?: "Участник"
         stageLabel.text = titles[session.currentStage].orEmpty() + "  ·  Поле " + session.fieldNumber
         turnLabel.text = "Ходит: " + activeName
+        findViewById<View>(R.id.btnPermissions).apply {
+            isEnabled = session.openCardId == null
+            alpha = if (isEnabled) 1f else 0.45f
+        }
         findViewById<TextView>(R.id.turnHint).text = if (eligibleNow.isEmpty()) {
             "Нет доступных карточек для текущего участника. Можно изменить разрешения."
         } else {
@@ -117,17 +129,24 @@ class ProvocationGameActivity : AppCompatActivity() {
         val helper = if (session.currentPlayer == "M") woman else man
         session.field.forEachIndexed { index, id ->
             val card = allCards[id]
-            val allowed = card != null && activeProfile != null && helper != null &&
+            val played = id in session.resolved
+            val allowed = !played && card != null && activeProfile != null && helper != null &&
                 ProvocationCardEligibility.isEligibleWithOrgasmMarks(card, activeProfile, helper, session.orgasmMarks)
             val tile = MaterialButton(this).apply {
-                text = if (card == null) "?" else String.format("%02d", index + 1)
+                text = when {
+                    card == null -> "?"
+                    played -> "✓"
+                    else -> String.format("%02d", index + 1)
+                }
                 textSize = if (session.boardSize == 4) 15f else 18f
                 setTextColor(0xFFF4EEFF.toInt())
                 isAllCaps = false
                 isEnabled = allowed
-                alpha = if (allowed) 1f else 0.32f
+                alpha = when { played -> 0.72f; allowed -> 1f; else -> 0.32f }
                 cornerRadius = dp(14)
-                backgroundTintList = android.content.res.ColorStateList.valueOf(0xFF49366E.toInt())
+                backgroundTintList = android.content.res.ColorStateList.valueOf(
+                    if (played) 0xFF302A40.toInt() else 0xFF49366E.toInt()
+                )
                 strokeWidth = dp(1)
                 strokeColor = android.content.res.ColorStateList.valueOf(0xFF9276C8.toInt())
                 setOnClickListener {
