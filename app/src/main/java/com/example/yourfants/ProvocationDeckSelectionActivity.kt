@@ -46,7 +46,7 @@ class ProvocationDeckSelectionActivity : AppCompatActivity() {
         content = findViewById(R.id.stagesContainer)
         status = findViewById(R.id.selectionStatus)
         findViewById<View>(R.id.btnBack).setOnClickListener { finish() }
-        findViewById<MaterialButton>(R.id.btnContinue).setOnClickListener { continueToBoard() }
+        findViewById<MaterialButton>(R.id.btnContinue).apply { text = "Настроить этапы"; setOnClickListener { continueToBoard() } }
         renderStages()
         updateStatus()
     }
@@ -54,15 +54,6 @@ class ProvocationDeckSelectionActivity : AppCompatActivity() {
     private fun renderStages() {
         content.removeAllViews()
         ProvocationCardPackLoader.stages.forEach { stage ->
-            val section = LinearLayout(this).apply {
-                orientation = LinearLayout.VERTICAL
-                setPadding(dp(16), dp(12), dp(16), dp(12))
-                background = getDrawable(R.drawable.bg_player_row)
-            }
-            content.addView(section, LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
-            ).apply { bottomMargin = dp(14) })
-
             val stageCheck = CheckBox(this).apply {
                 text = stageTitles.getValue(stage)
                 textSize = 17f
@@ -70,33 +61,12 @@ class ProvocationDeckSelectionActivity : AppCompatActivity() {
                 setTextColor(0xFFEDE6FF.toInt())
                 buttonTintList = android.content.res.ColorStateList.valueOf(0xFFC9B5FF.toInt())
                 isChecked = stage in selection.stages
+                setPadding(dp(14), dp(12), dp(14), dp(12))
+                background = getDrawable(R.drawable.bg_player_row)
             }
-            section.addView(stageCheck)
-            val deckList = LinearLayout(this).apply {
-                orientation = LinearLayout.VERTICAL
-                setPadding(dp(28), dp(4), 0, 0)
-            }
-            section.addView(deckList)
-            val decks = loadResult.decks.filter { it.stage == stage }.sortedBy { it.name }
-            if (decks.isEmpty()) {
-                deckList.addView(makeText("Пока нет доступных колод", 13f, false, 0xFF8F879F.toInt()))
-            } else {
-                decks.forEach { deck ->
-                    val deckCheck = CheckBox(this).apply {
-                        text = deck.name
-                        textSize = 14f
-                        setTextColor(0xFFD8D0E8.toInt())
-                        buttonTintList = android.content.res.ColorStateList.valueOf(0xFFC9B5FF.toInt())
-                        isChecked = selection.decksByStage[stage]?.contains(deck.name) == true
-                    }
-                    deckList.addView(deckCheck)
-                    deckCheck.setOnCheckedChangeListener { _, checked ->
-                        val set = selection.decksByStage.getOrPut(stage) { mutableSetOf() }
-                        if (checked) set.add(deck.name) else set.remove(deck.name)
-                        updateStatus()
-                    }
-                }
-            }
+            content.addView(stageCheck, LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { bottomMargin = dp(12) })
             stageCheck.setOnCheckedChangeListener { _, checked ->
                 if (checked) selection.stages.add(stage) else selection.stages.remove(stage)
                 updateStatus()
@@ -106,19 +76,7 @@ class ProvocationDeckSelectionActivity : AppCompatActivity() {
 
     private fun updateStatus() {
         val problem = validationMessage()
-        val counts = selection.stages.sortedBy { ProvocationCardPackLoader.stages.indexOf(it) }.map { stage ->
-            val names = selection.decksByStage[stage].orEmpty()
-            val cards = loadResult.decks.filter { it.stage == stage && it.name in names }.flatMap { it.cards }
-            val count = if (male != null && female != null) {
-                ProvocationCardEligibility.countEligibleForPair(cards, male!!, female!!)
-            } else 0
-            stageTitles.getValue(stage) + ": " + count
-        }
-        status.text = problem ?: if (counts.isEmpty()) {
-            "Выбери этапы и колоды, которые войдут в партию."
-        } else {
-            "Доступно карточек по этапам: " + counts.joinToString(" · ")
-        }
+        status.text = problem ?: "Выбери этапы, которые войдут в партию. Колоды и параметры каждого этапа настраиваются отдельно."
         status.setTextColor(if (problem == null) 0xFFAAA2BC.toInt() else 0xFFFFB4AB.toInt())
         val button = findViewById<MaterialButton>(R.id.btnContinue)
         button.isEnabled = problem == null
@@ -127,16 +85,6 @@ class ProvocationDeckSelectionActivity : AppCompatActivity() {
 
     private fun validationMessage(): String? {
         if (selection.stages.isEmpty()) return "Выбери хотя бы один этап."
-        val manProfile = male ?: return "Не найден профиль мужчины."
-        val womanProfile = female ?: return "Не найден профиль женщины."
-        for (stage in ProvocationCardPackLoader.stages.filter { it in selection.stages }) {
-            val selectedNames = selection.decksByStage[stage].orEmpty()
-            val decks = loadResult.decks.filter { it.stage == stage && it.name in selectedNames }
-            if (decks.isEmpty()) return "В этапе «" + stageTitles.getValue(stage) + "» включи хотя бы одну колоду."
-            val cards = decks.flatMap { it.cards }
-            val eligible = ProvocationCardEligibility.countEligible(cards, manProfile, womanProfile)
-            if (eligible < 9) return "В этапе «" + stageTitles.getValue(stage) + "» недостаточно подходящих карточек. Нужно не менее 9."
-        }
         return null
     }
 
@@ -148,7 +96,7 @@ class ProvocationDeckSelectionActivity : AppCompatActivity() {
             return
         }
         ProvocationDeckSelectionStore.save(this, selection, loadResult.decks)
-        startActivity(Intent(this, ProvocationBoardSetupActivity::class.java))
+        startActivity(Intent(this, ProvocationBoardSetupActivity::class.java).putExtra("stage_index", 0))
     }
 
     private fun makeText(value: String, size: Float, bold: Boolean, color: Int) =
