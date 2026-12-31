@@ -198,6 +198,9 @@ object ProvocationGameSessionStore {
         eligibleForMan: Set<String>,
         eligibleForWoman: Set<String>
     ): Boolean {
+        // Resolved markers belong to the previous field only. A card retained in
+        // the other player's pool may legitimately appear again on a later field.
+        session.resolved.clear()
         while (session.stageIndex < session.stages.size) {
             val stage = session.stages[session.stageIndex]
             val capacity = session.boardCountsByStage[stage] ?: session.boardSize * session.boardSize
@@ -311,6 +314,19 @@ object ProvocationGameSessionStore {
             personalPools[player] = byStage
         }
         val fieldArray = json.getJSONArray("field")
+        // Migrate old sessions: legacy fields were drawn from a shared pool and
+        // therefore were eligible for both participants.
+        if (personalPoolsJson == null) {
+            for (player in listOf("M", "F")) {
+                stages.forEach { stage ->
+                    val stageIds = personalPools[player]?.get(stage) ?: mutableListOf()
+                    val unresolvedOnField = MutableList(fieldArray.length()) { fieldArray.getString(it) }
+                        .filter { id -> id !in stageIds }
+                    stageIds.addAll(unresolvedOnField)
+                    personalPools[player]?.set(stage, stageIds)
+                }
+            }
+        }
         val resolvedArray = json.getJSONArray("resolved")
         val marksArray = json.getJSONArray("orgasmMarks")
         val statsJson = json.getJSONObject("stats")
