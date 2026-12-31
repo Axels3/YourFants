@@ -73,16 +73,34 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
             insets
         }
         if (!editDuringGame && ProvocationGameSessionStore.isActive(this)) {
-            MaterialAlertDialogBuilder(this)
-                .setTitle("Есть незавершённая партия")
-                .setMessage("Можно продолжить с того же поля и карточки или начать настройку новой партии.")
+            val dialog = MaterialAlertDialogBuilder(this)
+                .setTitle("Сохранённая игра")
+                .setMessage("Для этой игры есть незавершённая партия. Продолжить её или начать новую?")
+                .setNegativeButton("Новая игра") { _, _ -> showPlayerForms() }
                 .setPositiveButton("Продолжить") { _, _ ->
                     startActivity(android.content.Intent(this, ProvocationGameActivity::class.java))
                     finish()
                 }
-                .setNegativeButton("Новая партия") { _, _ -> showPlayerForms() }
+                .setNeutralButton("Отмена") { _, _ -> finish() }
                 .setOnCancelListener { finish() }
                 .show()
+
+            dialog.window?.setBackgroundDrawable(
+                android.graphics.drawable.GradientDrawable().apply {
+                    setColor(0xFF21183A.toInt())
+                    cornerRadius = 24f
+                    setStroke(1, 0x806C4AA1.toInt())
+                }
+            )
+            dialog.findViewById<android.widget.TextView>(androidx.appcompat.R.id.alertTitle)
+                ?.setTextColor(0xFFEDE6FF.toInt())
+            dialog.findViewById<android.widget.TextView>(android.R.id.message)
+                ?.setTextColor(0xFFD0C7E5.toInt())
+            listOf(
+                androidx.appcompat.app.AlertDialog.BUTTON_POSITIVE,
+                androidx.appcompat.app.AlertDialog.BUTTON_NEGATIVE,
+                androidx.appcompat.app.AlertDialog.BUTTON_NEUTRAL
+            ).forEach { dialog.getButton(it)?.setTextColor(0xFFC9B5FF.toInt()) }
         } else {
             showPlayerForms()
         }
