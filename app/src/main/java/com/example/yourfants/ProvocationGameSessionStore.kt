@@ -182,9 +182,9 @@ object ProvocationGameSessionStore {
         eligibleForMan: Set<String>,
         eligibleForWoman: Set<String>
     ): Boolean {
-        val capacity = session.boardCountsByStage[session.currentStage] ?: session.boardSize * session.boardSize
         while (session.stageIndex < session.stages.size) {
             val stage = session.stages[session.stageIndex]
+            val capacity = session.boardCountsByStage[stage] ?: session.boardSize * session.boardSize
             val pool = session.remaining.getOrPut(stage) { mutableListOf() }
             val eligibleCount = pool.count { it in eligibleForMan || it in eligibleForWoman }
 
