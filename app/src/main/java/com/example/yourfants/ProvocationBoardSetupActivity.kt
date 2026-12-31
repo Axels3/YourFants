@@ -198,15 +198,18 @@ class ProvocationBoardSetupActivity : AppCompatActivity() {
         val f = woman ?: return
         val manCount = ProvocationCardEligibility.countEligibleForPlayer(cards, m, f)
         val womanCount = ProvocationCardEligibility.countEligibleForPlayer(cards, f, m)
-        availableCards = ProvocationCardEligibility.countEligibleForPair(cards, m, f)
-        maxGameCards = minOf(availableCards, 2 * minOf(manCount, womanCount))
-        availableLabel.text = "Подходящих карточек: $availableCards · Для партии: до $maxGameCards · Мужчина: $manCount · Женщина: $womanCount"
+        val manIds = ProvocationCardEligibility.eligibleCardsForPlayer(cards, m, f).toSet()
+        val womanIds = ProvocationCardEligibility.eligibleCardsForPlayer(cards, f, m).toSet()
+        availableCards = (manIds + womanIds).size
+        // The configured game-card count is a separate quota for EACH player.
+        maxGameCards = minOf(manCount, womanCount)
+        availableLabel.text = "Карточек в общем пуле: $availableCards · Ходов каждому: до $maxGameCards · Мужчина: $manCount · Женщина: $womanCount"
 
         options.forEach { option ->
             val radio = findViewById<RadioButton>(option.id)
             val allowed = availableCards >= option.cards &&
-                manCount >= (option.cards + 1) / 2 &&
-                womanCount >= (option.cards + 1) / 2
+                manCount >= option.cards &&
+                womanCount >= option.cards
             radio.isEnabled = allowed
             radio.alpha = if (allowed) 1f else 0.35f
         }
@@ -214,8 +217,8 @@ class ProvocationBoardSetupActivity : AppCompatActivity() {
         val chosen = selectedBoardOption()
         val allowedOptions = options.filter { option ->
             availableCards >= option.cards &&
-                manCount >= (option.cards + 1) / 2 &&
-                womanCount >= (option.cards + 1) / 2
+                manCount >= option.cards &&
+                womanCount >= option.cards
         }
         if (chosen != null && chosen !in allowedOptions) {
             allowedOptions.lastOrNull()?.let { boardGroup.check(it.id) }
@@ -230,7 +233,7 @@ class ProvocationBoardSetupActivity : AppCompatActivity() {
             countInput.setSelection(countInput.text.length)
             updatingCount = false
         }
-        val valid = maxGameCards >= minimum && manCount >= ((minimum + 1) / 2) && womanCount >= ((minimum + 1) / 2)
+        val valid = maxGameCards >= minimum
         continueButton.isEnabled = valid
         continueButton.alpha = if (valid) 1f else 0.45f
     }
