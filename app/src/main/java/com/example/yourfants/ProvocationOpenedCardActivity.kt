@@ -20,7 +20,6 @@ class ProvocationOpenedCardActivity : AppCompatActivity() {
     private lateinit var cards: Map<String, ProvocationCardPackLoader.Card>
     private lateinit var gestureDetector: GestureDetector
     private lateinit var cardText: TextView
-    private lateinit var cardContent: View
     private lateinit var image: ImageView
     private lateinit var imageButton: MaterialButton
     private var imageVisible = false
@@ -48,7 +47,6 @@ class ProvocationOpenedCardActivity : AppCompatActivity() {
             return
         }
         cardText = findViewById(R.id.tvTask)
-        cardContent = findViewById(R.id.taskCard)
         image = findViewById(R.id.cardImage)
         imageButton = findViewById(R.id.btnImage)
         renderCard()
@@ -63,7 +61,7 @@ class ProvocationOpenedCardActivity : AppCompatActivity() {
 
             override fun onFling(e1: MotionEvent?, e2: MotionEvent, velocityX: Float, velocityY: Float): Boolean {
                 if (e1 == null ||
-                    abs(e1.x - e2.x) < dp(70) ||
+                    abs(e1.x - e2.x) < dp(55) ||
                     abs(e1.y - e2.y) > abs(e1.x - e2.x) * 0.8f
                 ) return false
                 return navigateCard(if (e1.x > e2.x) 1 else -1)
