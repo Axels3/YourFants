@@ -20,7 +20,7 @@ object ProvocationCardPackLoader {
         "foreplay" to setOf("intimate_touching", "petting", "blindfold", "roleplay"),
         "edge" to setOf(
             "petting", "intimate_touching", "manual_stimulation", "oral_pleasure",
-            "manual_penetration", "anal_caress", "anal_fingering", "blindfold",
+            "manual_penetration", "anal_caress", "anilingus", "anal_fingering", "blindfold",
             "roleplay", "mutual_masturbation", "masturbation"
         ),
         "finale" to setOf(
