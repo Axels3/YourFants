@@ -35,8 +35,8 @@ object ProvocationPlayerProfileStore {
             .getString(key, null) ?: return null
         return runCatching {
             val json = JSONObject(raw)
-            val orientationArray = json.getJSONArray("orientation")
-            val orientation = List(orientationArray.length()) { orientationArray.getString(it) }
+            // Orientation is fixed in the first version; normalize old profiles.
+            val orientation = listOf("heterosexual")
             val permissionArray = json.getJSONArray("permissions")
             val stored = mutableMapOf<String, List<String>>()
             for (i in 0 until permissionArray.length()) {
@@ -57,8 +57,7 @@ object ProvocationPlayerProfileStore {
     fun save(context: Context, profile: Profile) {
         require(profile.gender in setOf("M", "F"))
         require(profile.name.isNotBlank())
-        require(profile.orientation.isNotEmpty())
-        require(profile.orientation.all { it in setOf("heterosexual", "homosexual", "bisexual") })
+        // Persist the fixed first-version default; saved legacy values are ignored.
         require(profile.permissions.keys == permissionCategories.toSet())
 
         val permissions = JSONArray()
@@ -67,8 +66,7 @@ object ProvocationPlayerProfileStore {
             require(values in allowedValues)
             permissions.put(JSONObject().put("category", category).put("value", JSONArray(values)))
         }
-        val orientation = JSONArray()
-        profile.orientation.forEach { orientation.put(it) }
+        val orientation = JSONArray().put("heterosexual")
         val json = JSONObject()
             .put("name", profile.name.trim())
             .put("gender", profile.gender)
