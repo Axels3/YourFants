@@ -1,44 +1,45 @@
 package com.example.yourfants
 
-import android.app.AlertDialog
 import android.content.Intent
+import android.graphics.Color
 import android.os.Bundle
-import android.view.Gravity
 import android.view.View
-import android.widget.GridLayout
-import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.google.android.material.button.MaterialButton
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 
 class ProvocationGameActivity : AppCompatActivity() {
     private lateinit var session: ProvocationGameSessionStore.Session
     private lateinit var allCards: Map<String, ProvocationCardPackLoader.Card>
+    private lateinit var recyclerView: RecyclerView
+    private lateinit var adapter: GameCardAdapter
+    private val boardCards = mutableListOf<GameCard>()
     private var man: ProvocationPlayerProfileStore.Profile? = null
     private var woman: ProvocationPlayerProfileStore.Profile? = null
-    private lateinit var grid: GridLayout
     private lateinit var stageLabel: TextView
     private lateinit var turnLabel: TextView
     private val titles = mapOf(
         "acquaintance" to "Знакомство", "seduction" to "Соблазнение",
         "foreplay" to "Прелюдия", "edge" to "На грани", "finale" to "Финал"
     )
+    private val tileColors = listOf("#7652B5", "#963F68", "#267B65", "#247F91", "#A65B43")
+    private val tileSymbols = listOf("✦", "♥", "♠", "♦", "✧")
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContentView(R.layout.activity_provocation_game)
+        setContentView(R.layout.activity_game)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { view, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
             insets
         }
-        val loaded = ProvocationCardPackLoader.load(this)
-        allCards = loaded.decks.flatMap { it.cards }.associateBy { it.id }
+        allCards = ProvocationCardPackLoader.load(this).decks.flatMap { it.cards }.associateBy { it.id }
         man = ProvocationPlayerProfileStore.load(this, "M")
         woman = ProvocationPlayerProfileStore.load(this, "F")
         session = ProvocationGameSessionStore.load(this) ?: run {
@@ -46,33 +47,37 @@ class ProvocationGameActivity : AppCompatActivity() {
             finish()
             return
         }
-        grid = findViewById(R.id.cardGrid)
-        stageLabel = findViewById(R.id.stageLabel)
-        turnLabel = findViewById(R.id.turnLabel)
-        grid.addOnLayoutChangeListener { _, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom ->
-            val sizeChanged = (right - left) != (oldRight - oldLeft) ||
-                (bottom - top) != (oldBottom - oldTop)
-            if (sizeChanged) {
-                val active = if (session.currentPlayer == "M") man else woman
-                grid.post { renderGrid(active) }
+
+        recyclerView = findViewById(R.id.rvGameBoard)
+        stageLabel = findViewById(R.id.tvBoardLabel)
+        turnLabel = findViewById(R.id.tvActivePlayer)
+        findViewById<TextView>(R.id.tvAppTitle).text = "ПРОВОКАЦИЯ"
+        findViewById<TextView>(R.id.tvChooseCard).text = "Выбери карточку"
+        findViewById<View>(R.id.btnBack).setOnClickListener { confirmExit() }
+        findViewById<View>(R.id.btnFinishGame).setOnClickListener { confirmExit() }
+        findViewById<View>(R.id.btnPermissions).apply {
+            visibility = View.VISIBLE
+            setOnClickListener {
+                if (session.openCardId != null) {
+                    Toast.makeText(this@ProvocationGameActivity, "Сначала закрой открытую карточку.", Toast.LENGTH_SHORT).show()
+                } else {
+                    startActivity(
+                        Intent(this@ProvocationGameActivity, ProvocationPlayersSetupActivity::class.java)
+                            .putExtra("edit_during_game", true)
+                            .putExtra("current_player", session.currentPlayer)
+                    )
+                }
             }
         }
-        findViewById<View>(R.id.btnExit).setOnClickListener { confirmExit() }
-        findViewById<View>(R.id.btnPermissions).setOnClickListener {
-            if (session.openCardId != null) {
-                Toast.makeText(this, "Сначала закрой открытую карточку.", Toast.LENGTH_SHORT).show()
-            } else {
-                startActivity(
-                    Intent(this, ProvocationPlayersSetupActivity::class.java)
-                        .putExtra("edit_during_game", true)
-                        .putExtra("current_player", session.currentPlayer)
-                )
-            }
-        }
-        render()
-        if (savedInstanceState == null && session.openCardId != null) {
+        adapter = GameCardAdapter(boardCards) { position ->
+            val id = boardCards.getOrNull(position)?.task?.id ?: return@GameCardAdapter
+            if (id in session.resolved) return@GameCardAdapter
+            ProvocationGameSessionStore.setOpenCard(this, session, id)
             startActivity(Intent(this, ProvocationOpenedCardActivity::class.java))
         }
+        recyclerView.adapter = adapter
+        recyclerView.itemAnimator = androidx.recyclerview.widget.DefaultItemAnimator()
+        render()
     }
 
     override fun onResume() {
@@ -81,7 +86,7 @@ class ProvocationGameActivity : AppCompatActivity() {
             ProvocationGameSessionStore.load(this)?.let { session = it }
             man = ProvocationPlayerProfileStore.load(this, "M")
             woman = ProvocationPlayerProfileStore.load(this, "F")
-            if (::grid.isInitialized) render()
+            if (::recyclerView.isInitialized) render()
         }
     }
 
@@ -90,91 +95,54 @@ class ProvocationGameActivity : AppCompatActivity() {
             finishGame()
             return
         }
-        val currentProfile = if (session.currentPlayer == "M") man else woman
-        val otherProfile = if (session.currentPlayer == "M") woman else man
-        val eligibleNow = session.field.filterNot { it in session.resolved }.mapNotNull { id -> allCards[id] }
-            .filter { card -> currentProfile != null && otherProfile != null &&
-                ProvocationCardEligibility.isEligibleWithOrgasmMarks(card, currentProfile, otherProfile, session.orgasmMarks) }
-        val activeProfile = if (session.currentPlayer == "M") man else woman
-        val activeName = activeProfile?.name ?: "Участник"
-        stageLabel.text = titles[session.currentStage].orEmpty() + "  ·  Поле " + session.fieldNumber
-        turnLabel.text = "Ходит: " + activeName
+        val active = if (session.currentPlayer == "M") man else woman
+        val helper = if (session.currentPlayer == "M") woman else man
+        val activeName = active?.name ?: "Участник"
+        stageLabel.text = titles[session.currentStage].orEmpty() + " · Поле " + session.fieldNumber
+        turnLabel.text = activeName
+        findViewById<TextView>(R.id.tvOpenedCards).text =
+            "Отмечено: ${session.resolved.count { it in session.field }} из ${session.field.size}"
+        findViewById<TextView>(R.id.tvPageIndicator).text = "Этап: " + titles[session.currentStage].orEmpty()
+        findViewById<TextView>(R.id.tvPageIndicator).visibility = View.VISIBLE
         findViewById<View>(R.id.btnPermissions).apply {
             isEnabled = session.openCardId == null
             alpha = if (isEnabled) 1f else 0.45f
         }
-        findViewById<TextView>(R.id.turnHint).text = if (eligibleNow.isEmpty()) {
-            "Нет доступных карточек для текущего участника. Можно изменить разрешения."
-        } else {
-            "Выбери карточку. Недоступные карточки не подходят текущему участнику."
-        }
-        grid.post { renderGrid(activeProfile) }
-    }
-
-    private fun renderGrid(activeProfile: ProvocationPlayerProfileStore.Profile?) {
-        if (!::grid.isInitialized || grid.width <= 0 || grid.height <= 0) return
-        grid.removeAllViews()
-        val cardCount = session.boardCountsByStage[session.currentStage] ?: session.boardSize * session.boardSize
-        val (columns, rows) = when (cardCount) {
-            9 -> 3 to 3
-            12 -> 4 to 3
-            15 -> 5 to 3
-            16 -> 4 to 4
-            20 -> 5 to 4
-            25 -> 5 to 5
-            else -> 4 to 4
-        }
-        grid.columnCount = columns
-        grid.rowCount = rows
-        val margin = dp(4)
-        val horizontalSpace = grid.width - margin * 2 * columns
-        val verticalSpace = grid.height - margin * 2 * rows
-        val size = minOf(horizontalSpace / columns, verticalSpace / rows)
-        if (size < dp(40)) {
-            findViewById<TextView>(R.id.turnHint).text =
-                "Недостаточно места для игрового поля. Уменьши масштаб интерфейса или поверни экран."
-            return
-        }
-        val helper = if (session.currentPlayer == "M") woman else man
+        findViewById<TextView>(R.id.tvChooseCard).text =
+            if (active == null || helper == null) "Нет профиля игрока" else "Выбери карточку"
+        val count = session.boardCountsByStage[session.currentStage] ?: 16
+        val columns = when (count) { 9 -> 3; 12 -> 4; 15 -> 5; 16 -> 4; 20, 25 -> 5; else -> 4 }
+        recyclerView.layoutManager = GridLayoutManager(this, columns)
+        boardCards.clear()
         session.field.forEachIndexed { index, id ->
-            val card = allCards[id]
-            val played = id in session.resolved
-            val allowed = !played && card != null && activeProfile != null && helper != null &&
-                ProvocationCardEligibility.isEligibleWithOrgasmMarks(card, activeProfile, helper, session.orgasmMarks)
-            val tile = MaterialButton(this).apply {
-                text = when {
-                    card == null -> "?"
-                    played -> "✓"
-                    else -> String.format("%02d", index + 1)
-                }
-                textSize = if (columns >= 5) 12f else 15f
-                setTextColor(0xFFF4EEFF.toInt())
-                isAllCaps = false
-                isEnabled = allowed
-                alpha = when { played -> 0.72f; allowed -> 1f; else -> 0.32f }
-                cornerRadius = dp(18)
-                elevation = dp(5).toFloat()
-                backgroundTintList = android.content.res.ColorStateList.valueOf(
-                    if (played) 0xFF302A40.toInt() else 0xFF191A30.toInt()
-                )
-                strokeWidth = dp(1)
-                strokeColor = android.content.res.ColorStateList.valueOf(
-                    if (played) 0xFF62577A.toInt() else 0xFF7E6BBD.toInt()
-                )
-                setOnClickListener {
-                    ProvocationGameSessionStore.setOpenCard(this@ProvocationGameActivity, session, id)
-                    startActivity(Intent(this@ProvocationGameActivity, ProvocationOpenedCardActivity::class.java))
-                }
-            }
-            val params = GridLayout.LayoutParams().apply {
-                width = size
-                height = size
-                setMargins(margin, margin, margin, margin)
-                rowSpec = GridLayout.spec(index / columns)
-                columnSpec = GridLayout.spec(index % columns)
-            }
-            grid.addView(tile, params)
+            val source = allCards[id]
+            val resolved = id in session.resolved
+            val allowed = !resolved && source != null && active != null && helper != null &&
+                ProvocationCardEligibility.isEligibleWithOrgasmMarks(source, active, helper, session.orgasmMarks)
+            val task = TaskCardData(
+                id = id,
+                packName = source?.let { titles[it.stage] }.orEmpty(),
+                text = source?.text ?: "",
+                description = "",
+                forbidden = emptyList(),
+                required = emptyList()
+            )
+            boardCards += GameCard(
+                task = task,
+                color = Color.parseColor(tileColors[index % tileColors.size]),
+                symbol = tileSymbols[index % tileSymbols.size],
+                isOpened = resolved,
+                isAvailable = allowed
+            )
         }
+        adapter.notifyDataSetChanged()
+        recyclerView.post {
+            if (recyclerView.width <= 0) return@post
+            val cellWidth = recyclerView.width / columns
+            val cardWidth = cellWidth - dp(8)
+            adapter.setCardHeight((cardWidth * 1.25f).toInt())
+        }
+        findViewById<TextView>(R.id.turnHint).visibility = View.GONE
     }
 
     private fun confirmExit() {
