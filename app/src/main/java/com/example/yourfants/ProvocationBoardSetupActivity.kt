@@ -2,6 +2,13 @@ package com.example.yourfants
 
 import android.content.Intent
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
+import android.view.View
+import android.view.ViewGroup
+import android.widget.CheckBox
+import android.widget.EditText
+import android.widget.GridLayout
 import android.widget.RadioButton
 import android.widget.RadioGroup
 import android.widget.TextView
@@ -13,139 +20,300 @@ import androidx.core.view.WindowInsetsCompat
 import com.google.android.material.button.MaterialButton
 
 class ProvocationBoardSetupActivity : AppCompatActivity() {
-    private data class BoardOption(val id: Int, val cards: Int)
+    private data class BoardOption(val id: Int, val columns: Int, val rows: Int, val cards: Int)
 
     private val options = listOf(
-        BoardOption(R.id.radio9, 9),
-        BoardOption(R.id.radio12, 12),
-        BoardOption(R.id.radio15, 15),
-        BoardOption(R.id.radio16, 16),
-        BoardOption(R.id.radio20, 20),
-        BoardOption(R.id.radio25, 25)
+        BoardOption(R.id.size3x3, 3, 3, 9),
+        BoardOption(R.id.size3x4, 4, 3, 12),
+        BoardOption(R.id.size5x3, 5, 3, 15),
+        BoardOption(R.id.size4x4, 4, 4, 16),
+        BoardOption(R.id.size5x4, 5, 4, 20),
+        BoardOption(R.id.size5x5, 5, 5, 25)
     )
     private val titles = mapOf(
         "acquaintance" to "Знакомство", "seduction" to "Соблазнение",
         "foreplay" to "Прелюдия", "edge" to "На грани", "finale" to "Финал"
     )
+    private lateinit var selection: ProvocationDeckSelectionStore.Selection
+    private lateinit var stage: String
+    private lateinit var stageList: List<String>
+    private lateinit var decksGrid: GridLayout
+    private lateinit var boardGroup: RadioGroup
+    private lateinit var countInput: EditText
+    private lateinit var availableLabel: TextView
+    private lateinit var continueButton: android.widget.Button
+    private var man: ProvocationPlayerProfileStore.Profile? = null
+    private var woman: ProvocationPlayerProfileStore.Profile? = null
+    private var availableCards = 0
+    private var updatingCount = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContentView(R.layout.activity_provocation_board)
+        setContentView(R.layout.activity_game_setup)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { view, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+            val barsInsets = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            view.setPadding(barsInsets.left, barsInsets.top, barsInsets.right, barsInsets.bottom)
             insets
         }
-        findViewById<android.view.View>(R.id.btnBack).setOnClickListener { finish() }
 
-        val stages = ProvocationDeckSelectionStore.selectedStages(this)
-        if (stages.isEmpty()) {
+        val loaded = ProvocationCardPackLoader.load(this)
+        selection = ProvocationDeckSelectionStore.load(this, loaded.decks)
+        stageList = ProvocationCardPackLoader.stages.filter { it in selection.stages }
+        if (stageList.isEmpty()) {
             Toast.makeText(this, "Сначала выбери этапы игры.", Toast.LENGTH_LONG).show()
             finish()
             return
         }
-        val stageIndex = intent.getIntExtra("stage_index", 0).coerceIn(0, stages.lastIndex)
-        val stage = stages[stageIndex]
-        findViewById<TextView>(R.id.boardStageTitle).text = titles[stage].orEmpty()
-        findViewById<TextView>(R.id.boardStageSubtitle).text =
-            "Выбери количество карточек для этапа " + (stageIndex + 1) + " из " + stages.size + "."
-
-        val man = ProvocationPlayerProfileStore.load(this, "M")
-        val woman = ProvocationPlayerProfileStore.load(this, "F")
+        val index = intent.getIntExtra("stage_index", 0)
+        if (index !in stageList.indices) {
+            finish()
+            return
+        }
+        stage = stageList[index]
+        man = ProvocationPlayerProfileStore.load(this, "M")
+        woman = ProvocationPlayerProfileStore.load(this, "F")
         if (man == null || woman == null) {
             Toast.makeText(this, "Не найдены профили обоих участников.", Toast.LENGTH_LONG).show()
             finish()
             return
         }
-        val load = ProvocationCardPackLoader.load(this)
-        val selected = ProvocationDeckSelectionStore.selectedDecks(this, stage)
-        val cards = load.decks.filter { it.stage == stage && it.name in selected }.flatMap { it.cards }
-        val pairCount = ProvocationCardEligibility.countEligibleForPair(cards, man, woman)
-        val manCount = ProvocationCardEligibility.countEligibleForPlayer(cards, man, woman)
-        val womanCount = ProvocationCardEligibility.countEligibleForPlayer(cards, woman, man)
 
-        val group = findViewById<RadioGroup>(R.id.boardSizeGroup)
-        val labels = mapOf(
-            9 to "3 × 3  ·  9 карточек",
-            12 to "4 × 3  ·  12 карточек",
-            15 to "5 × 3  ·  15 карточек",
-            16 to "4 × 4  ·  16 карточек",
-            20 to "5 × 4  ·  20 карточек",
-            25 to "5 × 5  ·  25 карточек"
-        )
+        findViewById<TextView>(R.id.tvSetupHeader).text = "ПРОВОКАЦИЯ"
+        findViewById<TextView>(R.id.tvSetupTitle).text = titles.getValue(stage)
+        findViewById<TextView>(R.id.tvSetupSubtitle).text =
+            "Этап ${index + 1} из ${stageList.size}. Выбери колоды, поле и количество карточек."
+        findViewById<View>(R.id.btnBack).setOnClickListener {
+            if (index > 0) {
+                startActivity(Intent(this, ProvocationBoardSetupActivity::class.java).putExtra("stage_index", index - 1))
+            } else {
+                startActivity(Intent(this, ProvocationDeckSelectionActivity::class.java))
+            }
+            finish()
+        }
+
+        configureSharedSetupLayout()
+        decksGrid = findViewById(R.id.setsGrid)
+        boardGroup = findViewById(R.id.boardSizeGroup)
+        countInput = findViewById(R.id.etGameCardCount)
+        availableLabel = findViewById(R.id.tvAvailableCards)
+        continueButton = findViewById(R.id.btnStartGame)
+
+        renderDecks(loaded.decks.filter { it.stage == stage })
+        boardGroup.setOnCheckedChangeListener { _, _ ->
+            updateLimits()
+            persistCurrentSelection()
+        }
+        setupCountControls()
+        updateLimits()
+        val savedBoard = ProvocationDeckSelectionStore.boardCardCount(this, stage)
+        val savedOption = options.firstOrNull { it.cards == savedBoard }
+        if (savedOption != null) boardGroup.check(savedOption.id)
+        val savedCount = ProvocationDeckSelectionStore.gameCardCount(this, stage)
+            .takeIf { it != Int.MAX_VALUE } ?: availableCards
+        countInput.setText(savedCount.toString())
+        continueButton.text = if (index == stageList.lastIndex) "Начать игру" else "Далее"
+        continueButton.setOnClickListener { saveAndContinue(index) }
+        findViewById<View>(R.id.btnStartGame).setOnClickListener { saveAndContinue(index) }
+    }
+
+    private fun configureSharedSetupLayout() {
+        findViewById<View>(R.id.playerSetupSection).visibility = View.GONE
+        findViewById<RadioGroup>(R.id.gameModeGroup).let { hideSection(it, 2) }
+        findViewById<View>(R.id.switchPairMM).let { hideSection(it, 2) }
+        findViewById<View>(R.id.equivokiMethodsSection).visibility = View.GONE
+        findViewById<View>(R.id.tvFantsHint).visibility = View.GONE
+
+        val root = findViewById<ViewGroup>(R.id.main)
+        val scroll = root.getChildAt(0) as? ViewGroup
+        val content = scroll?.getChildAt(0) as? ViewGroup
+        content?.let { group ->
+            for (i in 0 until group.childCount) {
+                val child = group.getChildAt(i)
+                if (child is TextView && child.text?.toString() == "Ориентация экрана") {
+                    (child.parent as? View)?.visibility = View.GONE
+                }
+            }
+        }
+
+        findViewById<TextView>(R.id.tvSetsTitle).text = "Колоды этапа"
+        findViewById<TextView>(R.id.tvSetsSubtitle).text = "Выбери одну или несколько колод."
+        findViewById<TextView>(R.id.tvAvailableCards).text = "Доступно карточек: 0"
+        findViewById<View>(R.id.btnStartGame).isEnabled = false
+    }
+
+    private fun hideSection(view: View, precedingSiblings: Int) {
+        val parent = view.parent as? ViewGroup ?: run {
+            view.visibility = View.GONE
+            return
+        }
+        val index = parent.indexOfChild(view)
+        view.visibility = View.GONE
+        for (offset in 1..precedingSiblings) {
+            val previous = index - offset
+            if (previous >= 0) parent.getChildAt(previous).visibility = View.GONE
+        }
+    }
+
+    private fun renderDecks(decks: List<ProvocationCardPackLoader.Deck>) {
+        decksGrid.removeAllViews()
+        decksGrid.columnCount = 2
+        decks.forEach { deck ->
+            val check = CheckBox(this).apply {
+                text = deck.name
+                tag = deck.name
+                textSize = 13f
+                setTextColor(0xFFE4D9FF.toInt())
+                buttonTintList = android.content.res.ColorStateList.valueOf(0xFFB69AFB.toInt())
+                isChecked = selection.decksByStage[stage]?.contains(deck.name) == true
+            }
+            val params = GridLayout.LayoutParams().apply {
+                width = 0
+                height = dp(48)
+                columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f)
+                setMargins(dp(4), dp(4), dp(4), dp(4))
+            }
+            decksGrid.addView(check, params)
+            check.setOnCheckedChangeListener { _, checked ->
+                val selected = selection.decksByStage.getOrPut(stage) { mutableSetOf() }
+                if (checked) selected.add(deck.name) else selected.remove(deck.name)
+                updateLimits()
+            }
+        }
+    }
+
+    private fun selectedCards(): List<ProvocationCardPackLoader.Card> {
+        val loaded = ProvocationCardPackLoader.load(this)
+        val selected = selection.decksByStage[stage].orEmpty()
+        return loaded.decks.filter { it.stage == stage && it.name in selected }.flatMap { it.cards }
+    }
+
+    private fun selectedBoardOption(): BoardOption? =
+        options.firstOrNull { it.id == boardGroup.checkedRadioButtonId }
+
+    private fun updateLimits() {
+        val cards = selectedCards()
+        val m = man ?: return
+        val f = woman ?: return
+        val manCount = ProvocationCardEligibility.countEligibleForPlayer(cards, m, f)
+        val womanCount = ProvocationCardEligibility.countEligibleForPlayer(cards, f, m)
+        availableCards = ProvocationCardEligibility.countEligibleForPair(cards, m, f)
+        availableLabel.text = "Доступно карточек: $availableCards · Мужчина: $manCount · Женщина: $womanCount"
+
         options.forEach { option ->
             val radio = findViewById<RadioButton>(option.id)
-            val requiredPerPlayer = (option.cards + 1) / 2
-            val allowed = pairCount >= option.cards &&
-                manCount >= requiredPerPlayer && womanCount >= requiredPerPlayer
-            radio.isEnabled = allowed
-            radio.alpha = if (allowed) 1f else 0.38f
-            radio.text = labels.getValue(option.cards) +
-                if (allowed) "" else "  ·  недостаточно карточек"
-        }
-        val available = options.filter { option ->
-            pairCount >= option.cards &&
+            val allowed = availableCards >= option.cards &&
                 manCount >= (option.cards + 1) / 2 &&
-                womanCount >= (option.cards + 1) / 2
+                womanCount >= option.cards / 2
+            radio.isEnabled = allowed
+            radio.alpha = if (allowed) 1f else 0.35f
         }
-        findViewById<TextView>(R.id.availableCardsInfo).text =
-            "Доступно: " + pairCount + " карточек. Мужчина: " + manCount + ", женщина: " + womanCount + "."
-        if (available.isEmpty()) {
-            Toast.makeText(this, "Для этапа «" + titles[stage] + "» недостаточно карточек.", Toast.LENGTH_LONG).show()
+
+        val chosen = selectedBoardOption()
+        if (chosen != null && !chosen.let { availableCards >= it.cards }) {
+            val fallback = options.lastOrNull { availableCards >= it.cards }
+            if (fallback != null) boardGroup.check(fallback.id)
+        }
+        val minimum = selectedBoardOption()?.cards ?: 9
+        val max = availableCards
+        val current = countInput.text.toString().toIntOrNull() ?: minimum
+        val corrected = if (max == 0) 0 else current.coerceIn(minOf(minimum, max), max)
+        if (countInput.text.toString() != corrected.toString()) {
+            updatingCount = true
+            countInput.setText(corrected.toString())
+            countInput.setSelection(countInput.text.length)
+            updatingCount = false
+        }
+        val valid = max >= minimum && manCount >= ((minimum + 1) / 2) && womanCount >= (minimum / 2)
+        continueButton.isEnabled = valid
+        continueButton.alpha = if (valid) 1f else 0.45f
+    }
+
+    private fun setupCountControls() {
+        countInput.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) = Unit
+            override fun afterTextChanged(s: Editable?) {
+                if (updatingCount) return
+                val value = s?.toString()?.toIntOrNull() ?: return
+                val minimum = selectedBoardOption()?.cards ?: 9
+                val corrected = value.coerceIn(minOf(minimum, availableCards), availableCards.coerceAtLeast(0))
+                if (corrected.toString() != s.toString()) {
+                    updatingCount = true
+                    countInput.setText(corrected.toString())
+                    countInput.setSelection(countInput.text.length)
+                    updatingCount = false
+                }
+            }
+        })
+        findViewById<View>(R.id.btnDecreaseCards).setOnClickListener { changeCount(-1) }
+        findViewById<View>(R.id.btnIncreaseCards).setOnClickListener { changeCount(1) }
+    }
+
+    private fun changeCount(delta: Int) {
+        val minimum = selectedBoardOption()?.cards ?: 9
+        val current = countInput.text.toString().toIntOrNull() ?: minimum
+        val next = (current + delta).coerceIn(minOf(minimum, availableCards), availableCards.coerceAtLeast(0))
+        countInput.setText(next.toString())
+        countInput.setSelection(countInput.text.length)
+    }
+
+    private fun persistCurrentSelection() {
+        val option = selectedBoardOption() ?: return
+        val count = countInput.text.toString().toIntOrNull() ?: option.cards
+        ProvocationDeckSelectionStore.saveBoardCardCount(this, stage, option.cards)
+        if (count > 0) ProvocationDeckSelectionStore.saveGameCardCount(this, stage, count)
+        ProvocationDeckSelectionStore.save(this, selection, ProvocationCardPackLoader.load(this).decks)
+    }
+
+    private fun saveAndContinue(index: Int) {
+        updateLimits()
+        val option = selectedBoardOption()
+        val count = countInput.text.toString().toIntOrNull()
+        if (option == null || count == null || count < option.cards || count > availableCards) {
+            Toast.makeText(this, "Проверь размер поля и количество доступных карточек.", Toast.LENGTH_LONG).show()
+            return
+        }
+        if (selection.decksByStage[stage].isNullOrEmpty()) {
+            Toast.makeText(this, "Выбери хотя бы одну колоду этапа.", Toast.LENGTH_LONG).show()
+            return
+        }
+        persistCurrentSelection()
+        if (index < stageList.lastIndex) {
+            startActivity(Intent(this, ProvocationBoardSetupActivity::class.java).putExtra("stage_index", index + 1))
             finish()
             return
         }
 
-        val savedCount = ProvocationDeckSelectionStore.boardCardCount(this, stage)
-        val selectedOption = available.firstOrNull { it.cards == savedCount } ?: available.last()
-        group.check(selectedOption.id)
-
-        findViewById<MaterialButton>(R.id.btnSaveBoard).apply {
-            text = if (stageIndex == stages.lastIndex) "Начать игру" else "Далее"
-            setOnClickListener {
-                val option = options.firstOrNull { it.id == group.checkedRadioButtonId }
-                if (option == null || option !in available) {
-                    Toast.makeText(this@ProvocationBoardSetupActivity, "Выбери доступное количество карточек.", Toast.LENGTH_SHORT).show()
-                    return@setOnClickListener
-                }
-                ProvocationDeckSelectionStore.saveBoardCardCount(this@ProvocationBoardSetupActivity, stage, option.cards)
-                if (stageIndex < stages.lastIndex) {
-                    startActivity(
-                        Intent(this@ProvocationBoardSetupActivity, ProvocationBoardSetupActivity::class.java)
-                            .putExtra("stage_index", stageIndex + 1)
-                    )
-                    finish()
-                    return@setOnClickListener
-                }
-
-                val fresh = ProvocationCardPackLoader.load(this@ProvocationBoardSetupActivity)
-                val selectedCards = stages.associateWith { selectedStage ->
-                    val names = ProvocationDeckSelectionStore.selectedDecks(this@ProvocationBoardSetupActivity, selectedStage)
-                    fresh.decks.filter { it.stage == selectedStage && it.name in names }.flatMap { it.cards }
-                }
-                val eligibleForMan = selectedCards.values.flatten().filter { card ->
-                    ProvocationCardEligibility.isEligibleWithOrgasmMarks(card, man, woman, emptySet())
-                }.map { it.id }.toSet()
-                val eligibleForWoman = selectedCards.values.flatten().filter { card ->
-                    ProvocationCardEligibility.isEligibleWithOrgasmMarks(card, woman, man, emptySet())
-                }.map { it.id }.toSet()
-                val largest = stages.maxOf { ProvocationDeckSelectionStore.boardCardCount(this@ProvocationBoardSetupActivity, it) }
-                val legacySize = if (largest <= 15) 3 else 4
-                ProvocationGameSessionStore.start(
-                    this@ProvocationBoardSetupActivity,
-                    stages,
-                    selectedCards,
-                    legacySize,
-                    eligibleForMan,
-                    eligibleForWoman,
-                    stages.associateWith { selectedStage ->
-                        ProvocationDeckSelectionStore.boardCardCount(this@ProvocationBoardSetupActivity, selectedStage)
-                    }
-                )
-                startActivity(Intent(this@ProvocationBoardSetupActivity, ProvocationGameActivity::class.java))
-                finish()
-            }
+        val manProfile = man ?: return
+        val womanProfile = woman ?: return
+        val fresh = ProvocationCardPackLoader.load(this)
+        val selectedCardsByStage = stageList.associateWith { selectedStage ->
+            val names = selection.decksByStage[selectedStage].orEmpty()
+            fresh.decks.filter { it.stage == selectedStage && it.name in names }.flatMap { it.cards }
         }
+        val eligibleForMan = selectedCardsByStage.values.flatten().filter {
+            ProvocationCardEligibility.isEligibleWithOrgasmMarks(it, manProfile, womanProfile, emptySet())
+        }.map { it.id }.toSet()
+        val eligibleForWoman = selectedCardsByStage.values.flatten().filter {
+            ProvocationCardEligibility.isEligibleWithOrgasmMarks(it, womanProfile, manProfile, emptySet())
+        }.map { it.id }.toSet()
+        val boardCounts = stageList.associateWith { ProvocationDeckSelectionStore.boardCardCount(this, it) }
+        val gameCounts = stageList.associateWith { stageName ->
+            ProvocationDeckSelectionStore.gameCardCount(this, stageName)
+                .takeIf { it != Int.MAX_VALUE } ?: selectedCardsByStage[stageName].orEmpty().size
+        }
+        val largest = boardCounts.values.maxOrNull() ?: 16
+        ProvocationGameSessionStore.start(
+            this, stageList, selectedCardsByStage,
+            if (largest <= 15) 3 else 4,
+            eligibleForMan, eligibleForWoman,
+            boardCounts, gameCounts
+        )
+        startActivity(Intent(this, ProvocationGameActivity::class.java))
+        finish()
     }
+
+    private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
 }
