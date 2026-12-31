@@ -1,5 +1,6 @@
 package com.example.yourfants
 
+import android.app.AlertDialog
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
@@ -142,7 +143,6 @@ class ProvocationGameActivity : AppCompatActivity() {
             val cardWidth = cellWidth - dp(8)
             adapter.setCardHeight((cardWidth * 1.25f).toInt())
         }
-        findViewById<TextView>(R.id.turnHint).visibility = View.GONE
     }
 
     private fun confirmExit() {
