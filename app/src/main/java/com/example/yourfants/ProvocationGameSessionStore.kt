@@ -22,7 +22,8 @@ object ProvocationGameSessionStore {
         val stats: MutableMap<String, MutableMap<String, Int>>,
         val boardSize: Int,
         var fieldNumber: Int,
-        val boardCountsByStage: MutableMap<String, Int> = mutableMapOf()
+        val boardCountsByStage: MutableMap<String, Int> = mutableMapOf(),
+        val personalPools: MutableMap<String, MutableMap<String, MutableList<String>>> = mutableMapOf()
     ) {
         val currentStage: String get() = stages.getOrElse(stageIndex) { stages.lastOrNull().orEmpty() }
     }
@@ -39,14 +40,18 @@ object ProvocationGameSessionStore {
     ): Session {
         require(stages.isNotEmpty())
         require(boardSize == 3 || boardSize == 4)
-        val pools = mutableMapOf<String, MutableList<String>>()
-        stages.forEach { stage ->
-            val eligibleIds = cardsByStage[stage].orEmpty().map { it.id }.filter {
-                it in eligibleForMan && it in eligibleForWoman
-            }.shuffled()
-            val requested = (gameCountsByStage[stage] ?: eligibleIds.size).coerceIn(0, eligibleIds.size)
-            pools[stage] = eligibleIds.take(requested).toMutableList()
+        val personalPools = mutableMapOf<String, MutableMap<String, MutableList<String>>>()
+        listOf("M" to eligibleForMan, "F" to eligibleForWoman).forEach { (player, eligible) ->
+            val byStage = mutableMapOf<String, MutableList<String>>()
+            stages.forEach { stage ->
+                val eligibleIds = cardsByStage[stage].orEmpty().map { it.id }
+                    .filter { it in eligible }.distinct().shuffled()
+                val requested = (gameCountsByStage[stage] ?: eligibleIds.size).coerceIn(0, eligibleIds.size)
+                byStage[stage] = eligibleIds.take(requested).toMutableList()
+            }
+            personalPools[player] = byStage
         }
+        val pools = stages.associateWith { mutableListOf<String>() }.toMutableMap()
         val session = Session(
             stages.toMutableList(), 0, pools, mutableListOf(), mutableSetOf(),
             "M", null, mutableSetOf(),
@@ -54,7 +59,8 @@ object ProvocationGameSessionStore {
             boardSize, 0,
             stages.associateWith { stage ->
                 boardCountsByStage[stage]?.takeIf { it in setOf(9, 12, 15, 16, 20, 25) } ?: boardSize * boardSize
-            }.toMutableMap()
+            }.toMutableMap(),
+            personalPools
         )
         check(createNextField(session, eligibleForMan, eligibleForWoman))
         save(context, session)
@@ -95,6 +101,10 @@ object ProvocationGameSessionStore {
         eligibleForWoman: Set<String>
     ): Boolean {
         if (cardId !in session.field || cardId in session.resolved) return false
+        val playerPool = session.personalPools[session.currentPlayer]?.get(cardStage)
+            ?: return false
+        // A selected card is consumed only from the active player's personal pool.
+        if (!playerPool.remove(cardId)) return false
         // Keep completed cards on the field; resolved controls their visual state.
         session.resolved.add(cardId)
         val stageStats = session.stats.getOrPut(cardStage) { mutableMapOf() }
@@ -144,6 +154,7 @@ object ProvocationGameSessionStore {
         eligibleForMan: Set<String>,
         eligibleForWoman: Set<String>
     ): Boolean {
+        session.personalPools.values.forEach { it["finale"]?.removeAll(excludedFinaleIds) }
         session.remaining["finale"]?.removeAll(excludedFinaleIds)
         // Cards made unavailable by an orgasm stay visible, but are marked as
         // resolved so the field can finish without silently removing tiles.
@@ -190,93 +201,43 @@ object ProvocationGameSessionStore {
         while (session.stageIndex < session.stages.size) {
             val stage = session.stages[session.stageIndex]
             val capacity = session.boardCountsByStage[stage] ?: session.boardSize * session.boardSize
-            val pool = session.remaining.getOrPut(stage) { mutableListOf() }
-            val eligibleCount = pool.count { it in eligibleForMan && it in eligibleForWoman }
-
-            if (eligibleCount >= capacity) {
-                val field = selectBalancedField(
-                    pool, capacity, session.currentPlayer, eligibleForMan, eligibleForWoman
-                )
-                if (field != null && field.size == capacity) {
-                    session.field.addAll(field)
-                    pool.removeAll(field.toSet())
-                    session.fieldNumber++
-                    return true
-                }
-            }
-
-            if (session.stageIndex == session.stages.lastIndex) {
-                val field = selectBalancedField(
-                    pool, capacity, session.currentPlayer, eligibleForMan, eligibleForWoman
-                ) ?: return false
-                if (field.isEmpty()) return false
+            val manPool = session.personalPools["M"]?.get(stage).orEmpty()
+            val womanPool = session.personalPools["F"]?.get(stage).orEmpty()
+            // The shared field is drawn from the union of personal pools. IDs are
+            // distinct on the field, but remain in both personal pools until used.
+            val candidates = (manPool + womanPool).distinct().shuffled()
+            if (candidates.isNotEmpty()) {
+                val field = candidates.take(capacity)
                 session.field.addAll(field)
-                pool.removeAll(field.toSet())
                 session.fieldNumber++
                 return true
             }
-
-            // Only the first field of the next selected stage may contain leftovers
-            // from the previous stage; source draws use the specified 80/20 odds.
-            val oldRemainder = pool.toList()
-            val nextStage = session.stages[session.stageIndex + 1]
-            val nextPool = session.remaining.getOrPut(nextStage) { mutableListOf() }
-            val weightedCandidates = weightedTransitionOrder(
-                oldRemainder, nextPool, eligibleForMan, eligibleForWoman
-            )
-            val nextCapacity = session.boardCountsByStage[nextStage] ?: session.boardSize * session.boardSize
-            val field = selectBalancedField(
-                weightedCandidates, nextCapacity, session.currentPlayer, eligibleForMan, eligibleForWoman
-            )
-
-            // Old-stage leftovers not chosen for this transition field are discarded.
-            // If the combined pools cannot serve the player whose turn is next,
-            // advance again instead of prematurely ending the whole party.
-            pool.clear()
             session.stageIndex++
-            if (field == null || field.isEmpty()) continue
-
-            nextPool.removeAll(field.filter { it in nextPool }.toSet())
-            session.field.addAll(field)
-            session.fieldNumber++
-            return true
         }
         return false
     }
 
-    /**
-     * Draws a weighted candidate order from the two stage pools. While both
-     * pools contain eligible cards, each draw chooses the old stage with 80%
-     * probability and the next stage with 20%. Once either pool is exhausted,
-     * all remaining eligible cards come from the other pool.
-     */
-    private fun weightedTransitionOrder(
-        oldPool: List<String>,
-        nextPool: List<String>,
-        eligibleForMan: Set<String>,
-        eligibleForWoman: Set<String>
-    ): List<String> {
-        val isEligible = { id: String -> id in eligibleForMan && id in eligibleForWoman }
-        val old = oldPool.filter(isEligible).distinct().shuffled().toMutableList()
-        val next = nextPool.filter(isEligible).distinct().shuffled().toMutableList()
-        val result = mutableListOf<String>()
-
-        while (old.isNotEmpty() && next.isNotEmpty()) {
-            if (Random.nextInt(100) < 80) {
-                result += old.removeAt(Random.nextInt(old.size))
-            } else {
-                result += next.removeAt(Random.nextInt(next.size))
-            }
-        }
-        result += old
-        result += next
-        return result
+    /** Return a swiped card to the active player's pool and replace its field slot. */
+    fun returnSwipedCard(
+        context: Context,
+        session: Session,
+        cardId: String,
+        cardStage: String,
+        eligibleForActivePlayer: Set<String>
+    ): String? {
+        if (cardId !in session.field || cardId in session.resolved) return null
+        val playerPool = session.personalPools[session.currentPlayer]?.get(cardStage) ?: return null
+        if (cardId !in playerPool) return null
+        val slot = session.field.indexOf(cardId)
+        val replacement = playerPool.firstOrNull { it in eligibleForActivePlayer && it !in session.field }
+            ?: return null
+        session.field[slot] = replacement
+        session.openCardId = replacement
+        // The swiped card remains in the player's pool and is eligible to reappear.
+        save(context, session)
+        return replacement
     }
 
-    /**
-     * Select a stage pool that can support either participant starting the stage.
-     * For odd pool sizes both participants must have at least the rounded-up half.
-     */
     internal fun selectBalancedPool(
         candidates: List<String>,
         requestedCount: Int,
@@ -284,16 +245,10 @@ object ProvocationGameSessionStore {
         eligibleForWoman: Set<String>
     ): List<String>? {
         if (requestedCount <= 0) return emptyList()
-        return candidates.distinct()
-            .filter { it in eligibleForMan && it in eligibleForWoman }
-            .take(requestedCount)
-            .takeIf { it.isNotEmpty() }
+        return candidates.distinct().filter { it in eligibleForMan || it in eligibleForWoman }
+            .take(requestedCount).takeIf { it.isNotEmpty() }
     }
 
-    /**
-     * Select only cards that are eligible for both participants. The turn
-     * alternates, but every card on the field must remain playable by either one.
-     */
     internal fun selectBalancedField(
         candidates: List<String>,
         capacity: Int,
@@ -302,15 +257,18 @@ object ProvocationGameSessionStore {
         eligibleForWoman: Set<String>
     ): List<String>? {
         if (capacity <= 0) return null
-        return candidates.distinct()
-            .filter { it in eligibleForMan && it in eligibleForWoman }
-            .take(capacity)
-            .takeIf { it.isNotEmpty() }
+        return candidates.distinct().filter { it in eligibleForMan || it in eligibleForWoman }
+            .take(capacity).takeIf { it.isNotEmpty() }
     }
 
     private fun toJson(session: Session): JSONObject {
         val remaining = JSONObject()
         session.remaining.forEach { (stage, ids) -> remaining.put(stage, JSONArray(ids)) }
+        val personalPools = JSONObject().apply {
+            session.personalPools.forEach { (player, byStage) ->
+                put(player, JSONObject().apply { byStage.forEach { (stage, ids) -> put(stage, JSONArray(ids)) } })
+            }
+        }
         val stats = JSONObject()
         session.stats.forEach { (stage, values) -> stats.put(stage, JSONObject(values as Map<*, *>)) }
         return JSONObject()
@@ -318,6 +276,7 @@ object ProvocationGameSessionStore {
             .put("stages", JSONArray(session.stages))
             .put("stageIndex", session.stageIndex)
             .put("remaining", remaining)
+            .put("personalPools", personalPools)
             .put("field", JSONArray(session.field))
             .put("resolved", JSONArray(session.resolved))
             .put("currentPlayer", session.currentPlayer)
@@ -339,6 +298,17 @@ object ProvocationGameSessionStore {
         stages.forEach { stage ->
             val array = remainingJson.optJSONArray(stage) ?: JSONArray()
             remaining[stage] = MutableList(array.length()) { array.getString(it) }
+        }
+        val personalPoolsJson = json.optJSONObject("personalPools")
+        val personalPools = mutableMapOf<String, MutableMap<String, MutableList<String>>>()
+        listOf("M", "F").forEach { player ->
+            val playerJson = personalPoolsJson?.optJSONObject(player)
+            val byStage = mutableMapOf<String, MutableList<String>>()
+            stages.forEach { stage ->
+                val array = playerJson?.optJSONArray(stage) ?: remainingJson.optJSONArray(stage) ?: JSONArray()
+                byStage[stage] = MutableList(array.length()) { array.getString(it) }
+            }
+            personalPools[player] = byStage
         }
         val fieldArray = json.getJSONArray("field")
         val resolvedArray = json.getJSONArray("resolved")
@@ -367,7 +337,7 @@ object ProvocationGameSessionStore {
             json.optString("openCardId").takeIf { it.isNotBlank() && it != "null" },
             MutableList(marksArray.length()) { marksArray.getString(it) }.toMutableSet(),
             stats, json.optInt("boardSize", 4), json.optInt("fieldNumber", 1),
-            boardCounts
+            boardCounts, personalPools
         )
     }
 }
