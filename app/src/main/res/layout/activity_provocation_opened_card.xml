@@ -44,7 +44,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="300dp"
-                android:padding="24dp"
                 app:cardBackgroundColor="#191A30"
                 app:cardCornerRadius="28dp"
                 app:cardElevation="12dp"
