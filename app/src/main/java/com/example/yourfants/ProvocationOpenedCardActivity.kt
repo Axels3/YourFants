@@ -35,7 +35,7 @@ class ProvocationOpenedCardActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContentView(R.layout.activity_provocation_opened_card)
+        setContentView(R.layout.activity_family_task)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { view, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
@@ -50,14 +50,14 @@ class ProvocationOpenedCardActivity : AppCompatActivity() {
             finish()
             return
         }
-        cardText = findViewById(R.id.cardText)
-        cardContent = findViewById(R.id.cardContent)
+        cardText = findViewById(R.id.tvTask)
+        cardContent = findViewById(R.id.taskCard)
         image = findViewById(R.id.cardImage)
         imageButton = findViewById(R.id.btnImage)
         renderCard()
         findViewById<View>(R.id.btnBack).setOnClickListener { closeCard() }
-        findViewById<MaterialButton>(R.id.btnComplete).setOnClickListener { resolve(true) }
-        findViewById<MaterialButton>(R.id.btnRefuse).setOnClickListener { resolve(false) }
+        findViewById<MaterialButton>(R.id.btnGuessed).setOnClickListener { resolve(true) }
+        findViewById<MaterialButton>(R.id.btnSkip).setOnClickListener { resolve(false) }
         imageButton.setOnClickListener { toggleImage() }
         findViewById<MaterialButton>(R.id.btnManOrgasm).setOnClickListener { markOrgasm("M") }
         findViewById<MaterialButton>(R.id.btnWomanOrgasm).setOnClickListener { markOrgasm("F") }
@@ -75,7 +75,7 @@ class ProvocationOpenedCardActivity : AppCompatActivity() {
         // Observe gestures on the scroll container without consuming touch events,
         // so vertical scrolling continues to work normally.
         cardText.isClickable = false
-        findViewById<View>(R.id.cardScroll).setOnTouchListener { _, event ->
+        findViewById<View>(R.id.taskCard).setOnTouchListener { _, event ->
             gestureDetector.onTouchEvent(event)
             when (event.actionMasked) {
                 MotionEvent.ACTION_DOWN -> {
@@ -158,7 +158,7 @@ class ProvocationOpenedCardActivity : AppCompatActivity() {
     }
 
     private fun renderCard() {
-        findViewById<TextView>(R.id.cardStage).text = titles[card.stage].orEmpty()
+        findViewById<TextView>(R.id.tvVariantIndicator).text = titles[card.stage].orEmpty()
         cardText.text = card.text
         image.visibility = View.GONE
         imageButton.visibility = if (card.imagePath != null) View.VISIBLE else View.GONE
@@ -174,8 +174,8 @@ class ProvocationOpenedCardActivity : AppCompatActivity() {
             isEnabled = "F" !in session.orgasmMarks
             text = if ("F" in session.orgasmMarks) "Женщина кончила ✓" else "Женщина кончила"
         }
-        val completed = findViewById<MaterialButton>(R.id.btnComplete)
-        val refused = findViewById<MaterialButton>(R.id.btnRefuse)
+        val completed = findViewById<MaterialButton>(R.id.btnGuessed)
+        val refused = findViewById<MaterialButton>(R.id.btnSkip)
         if (card.stage == "acquaintance") {
             completed.text = "Ответил"
             refused.text = "Пропустить"
@@ -183,7 +183,18 @@ class ProvocationOpenedCardActivity : AppCompatActivity() {
             completed.text = "Выполнено"
             refused.text = "Отказ"
         }
-        findViewById<TextView>(R.id.swipeHint).text = "Свайп влево — следующая карточка · вправо — предыдущая"
+        findViewById<TextView>(R.id.tvCurrentPlayer).text =
+            "Ходит: " + (if (session.currentPlayer == "M") ProvocationPlayerProfileStore.load(this, "M")?.name else ProvocationPlayerProfileStore.load(this, "F")?.name).orEmpty()
+        findViewById<TextView>(R.id.tvInstruction).visibility = View.GONE
+        findViewById<TextView>(R.id.tvForbiddenLabel).visibility = View.GONE
+        findViewById<TextView>(R.id.tvForbidden).visibility = View.GONE
+        findViewById<TextView>(R.id.tvRequiredLabel).visibility = View.GONE
+        findViewById<TextView>(R.id.tvRequired).visibility = View.GONE
+        findViewById<TextView>(R.id.tvSwipeHint).apply {
+            visibility = View.VISIBLE
+            text = "Свайп влево — следующая карточка · вправо — предыдущая"
+        }
+        findViewById<View>(R.id.orgasmButtons).visibility = if (finale) View.VISIBLE else View.GONE
     }
 
     private fun toggleImage() {
