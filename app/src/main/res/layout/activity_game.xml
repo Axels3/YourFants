@@ -115,7 +115,7 @@
         android:text="Игровое поле"
         android:textColor="#A6A1B5"
         android:textSize="13sp"
-        app:layout_constraintTop_toBottomOf="@id/playerIndicator"
+        app:layout_constraintTop_toBottomOf="@id/btnPermissions"
         app:layout_constraintStart_toStartOf="parent" />
 
     <TextView
