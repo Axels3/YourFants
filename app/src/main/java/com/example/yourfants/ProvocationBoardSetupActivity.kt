@@ -206,7 +206,7 @@ class ProvocationBoardSetupActivity : AppCompatActivity() {
             val radio = findViewById<RadioButton>(option.id)
             val allowed = availableCards >= option.cards &&
                 manCount >= (option.cards + 1) / 2 &&
-                womanCount >= option.cards / 2
+                womanCount >= (option.cards + 1) / 2
             radio.isEnabled = allowed
             radio.alpha = if (allowed) 1f else 0.35f
         }
@@ -215,7 +215,7 @@ class ProvocationBoardSetupActivity : AppCompatActivity() {
         val allowedOptions = options.filter { option ->
             availableCards >= option.cards &&
                 manCount >= (option.cards + 1) / 2 &&
-                womanCount >= option.cards / 2
+                womanCount >= (option.cards + 1) / 2
         }
         if (chosen != null && chosen !in allowedOptions) {
             allowedOptions.lastOrNull()?.let { boardGroup.check(it.id) }
@@ -230,7 +230,7 @@ class ProvocationBoardSetupActivity : AppCompatActivity() {
             countInput.setSelection(countInput.text.length)
             updatingCount = false
         }
-        val valid = maxGameCards >= minimum && manCount >= ((minimum + 1) / 2) && womanCount >= (minimum / 2)
+        val valid = maxGameCards >= minimum && manCount >= ((minimum + 1) / 2) && womanCount >= ((minimum + 1) / 2)
         continueButton.isEnabled = valid
         continueButton.alpha = if (valid) 1f else 0.45f
     }
