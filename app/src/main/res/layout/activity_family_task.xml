@@ -60,7 +60,7 @@
         app:strokeColor="#55C7B5FF"
         app:strokeWidth="1dp"
         app:layout_constraintTop_toBottomOf="@id/tvVariantIndicator"
-        app:layout_constraintBottom_toTopOf="@id/actionButtons"
+        app:layout_constraintBottom_toTopOf="@id/orgasmButtons"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
