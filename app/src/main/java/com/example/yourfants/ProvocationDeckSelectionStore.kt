@@ -9,6 +9,7 @@ object ProvocationDeckSelectionStore {
     private const val INITIALIZED = "initialized"
     private const val STAGES = "selected_stages"
     private const val BOARD_SIZE = "board_size"
+    private const val GAME_COUNT_PREFIX = "game_count_"
 
     data class Selection(
         val stages: MutableSet<String>,
@@ -70,6 +71,18 @@ object ProvocationDeckSelectionStore {
         require(count in setOf(9, 12, 15, 16, 20, 25))
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
             .putInt("board_count_" + stage, count).apply()
+    }
+
+    fun saveGameCardCount(context: Context, stage: String, count: Int) {
+        require(stage in ProvocationCardPackLoader.stages)
+        require(count >= 1)
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+            .putInt(GAME_COUNT_PREFIX + stage, count).apply()
+    }
+
+    fun gameCardCount(context: Context, stage: String): Int {
+        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        return prefs.getInt(GAME_COUNT_PREFIX + stage, Int.MAX_VALUE)
     }
 
     fun boardCardCount(context: Context, stage: String): Int {
