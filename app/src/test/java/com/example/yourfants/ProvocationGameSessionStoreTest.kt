@@ -74,9 +74,10 @@ class ProvocationGameSessionStoreTest {
             eligibleForWoman = womanOnly.toSet() + shared
         )
         assertNotNull(pool)
-        assertEquals(9, pool!!.size)
-        assertTrue(pool.count { it in manOnly || it == shared } >= 5)
-        assertTrue(pool.count { it in womanOnly || it == shared } >= 5)
+        val selected = pool.orEmpty()
+        assertEquals(9, selected.size)
+        assertTrue(selected.count { it in manOnly || it == shared } >= 5)
+        assertTrue(selected.count { it in womanOnly || it == shared } >= 5)
     }
 
     @Test
@@ -90,9 +91,10 @@ class ProvocationGameSessionStoreTest {
             eligibleForWoman = womanOnly.toSet()
         )
         assertNotNull(pool)
-        assertEquals(6, pool!!.size)
-        assertEquals(3, pool.count { it in manOnly })
-        assertEquals(3, pool.count { it in womanOnly })
+        val selected = pool.orEmpty()
+        assertEquals(6, selected.size)
+        assertEquals(3, selected.count { it in manOnly })
+        assertEquals(3, selected.count { it in womanOnly })
     }
 
     @Test
