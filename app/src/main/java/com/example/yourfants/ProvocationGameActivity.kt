@@ -119,8 +119,9 @@ class ProvocationGameActivity : AppCompatActivity() {
         session.field.forEachIndexed { index, id ->
             val source = allCards[id]
             val resolved = id in session.resolved
-            val allowed = !resolved && source != null && active != null && helper != null &&
-                ProvocationCardEligibility.isEligibleWithOrgasmMarks(source, active, helper, session.orgasmMarks)
+            val allowed = !resolved && source != null && man != null && woman != null &&
+                ProvocationCardEligibility.isEligibleWithOrgasmMarks(source, man!!, woman!!, session.orgasmMarks) &&
+                ProvocationCardEligibility.isEligibleWithOrgasmMarks(source, woman!!, man!!, session.orgasmMarks)
             val task = TaskCardData(
                 id = id,
                 packName = source?.let { titles[it.stage] }.orEmpty(),
