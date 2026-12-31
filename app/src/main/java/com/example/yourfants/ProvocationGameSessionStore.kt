@@ -42,13 +42,10 @@ object ProvocationGameSessionStore {
         val pools = mutableMapOf<String, MutableList<String>>()
         stages.forEach { stage ->
             val eligibleIds = cardsByStage[stage].orEmpty().map { it.id }.filter {
-                it in eligibleForMan || it in eligibleForWoman
+                it in eligibleForMan && it in eligibleForWoman
             }.shuffled()
             val requested = (gameCountsByStage[stage] ?: eligibleIds.size).coerceIn(0, eligibleIds.size)
-            val balanced = selectBalancedPool(
-                eligibleIds, requested, eligibleForMan, eligibleForWoman
-            ).orEmpty()
-            pools[stage] = balanced.toMutableList()
+            pools[stage] = eligibleIds.take(requested).toMutableList()
         }
         val session = Session(
             stages.toMutableList(), 0, pools, mutableListOf(), mutableSetOf(),
@@ -194,7 +191,7 @@ object ProvocationGameSessionStore {
             val stage = session.stages[session.stageIndex]
             val capacity = session.boardCountsByStage[stage] ?: session.boardSize * session.boardSize
             val pool = session.remaining.getOrPut(stage) { mutableListOf() }
-            val eligibleCount = pool.count { it in eligibleForMan || it in eligibleForWoman }
+            val eligibleCount = pool.count { it in eligibleForMan && it in eligibleForWoman }
 
             if (eligibleCount >= capacity) {
                 val field = selectBalancedField(
@@ -259,7 +256,7 @@ object ProvocationGameSessionStore {
         eligibleForMan: Set<String>,
         eligibleForWoman: Set<String>
     ): List<String> {
-        val isEligible = { id: String -> id in eligibleForMan || id in eligibleForWoman }
+        val isEligible = { id: String -> id in eligibleForMan && id in eligibleForWoman }
         val old = oldPool.filter(isEligible).distinct().shuffled().toMutableList()
         val next = nextPool.filter(isEligible).distinct().shuffled().toMutableList()
         val result = mutableListOf<String>()
@@ -286,43 +283,16 @@ object ProvocationGameSessionStore {
         eligibleForMan: Set<String>,
         eligibleForWoman: Set<String>
     ): List<String>? {
-        val eligible = candidates.distinct().filter {
-            it in eligibleForMan || it in eligibleForWoman
-        }
-        for (size in minOf(requestedCount, eligible.size) downTo 1) {
-            val requiredForEach = (size + 1) / 2
-            val selected = mutableListOf<String>()
-            for (index in eligible.indices) {
-                if (selected.size == size) break
-                val candidate = eligible[index]
-                val trial = selected + candidate
-                val remaining = eligible.drop(index + 1)
-                val slotsLeft = size - trial.size
-                val manDeficit = (requiredForEach - trial.count { it in eligibleForMan }).coerceAtLeast(0)
-                val womanDeficit = (requiredForEach - trial.count { it in eligibleForWoman }).coerceAtLeast(0)
-                val sharedAvailable = remaining.count { it in eligibleForMan && it in eligibleForWoman }
-                val manOnlyAvailable = remaining.count { it in eligibleForMan && it !in eligibleForWoman }
-                val womanOnlyAvailable = remaining.count { it in eligibleForWoman && it !in eligibleForMan }
-                val minimumAdditional = manDeficit + womanDeficit -
-                    minOf(sharedAvailable, manDeficit, womanDeficit)
-                val canComplete =
-                    sharedAvailable + manOnlyAvailable >= manDeficit &&
-                    sharedAvailable + womanOnlyAvailable >= womanDeficit &&
-                    minimumAdditional <= slotsLeft &&
-                    remaining.size >= slotsLeft
-                if (canComplete) selected.add(candidate)
-            }
-            if (selected.size == size &&
-                selected.count { it in eligibleForMan } >= requiredForEach &&
-                selected.count { it in eligibleForWoman } >= requiredForEach
-            ) return selected
-        }
-        return null
+        if (requestedCount <= 0) return emptyList()
+        return candidates.distinct()
+            .filter { it in eligibleForMan && it in eligibleForWoman }
+            .take(requestedCount)
+            .takeIf { it.isNotEmpty() }
     }
 
     /**
-     * Select a field with enough cards for each participant's alternating turns.
-     * Shared cards count for both roles; role-specific cards fill the remaining quotas.
+     * Select only cards that are eligible for both participants. The turn
+     * alternates, but every card on the field must remain playable by either one.
      */
     internal fun selectBalancedField(
         candidates: List<String>,
@@ -331,56 +301,11 @@ object ProvocationGameSessionStore {
         eligibleForMan: Set<String>,
         eligibleForWoman: Set<String>
     ): List<String>? {
-        // Preserve the weighted candidate order while finding the largest
-        // field that can serve both participants' alternating turns.
-        val eligible = candidates.distinct().filter {
-            it in eligibleForMan || it in eligibleForWoman
-        }
-        if (eligible.isEmpty()) return null
-
-        for (size in minOf(capacity, eligible.size) downTo 1) {
-            val manRequired = if (firstPlayer == "M") (size + 1) / 2 else size / 2
-            val womanRequired = size - manRequired
-            val selected = mutableListOf<String>()
-
-            for (index in eligible.indices) {
-                if (selected.size == size) break
-                val candidate = eligible[index]
-                val trial = selected + candidate
-                val remaining = eligible.drop(index + 1)
-                val slotsLeft = size - trial.size
-                val manCount = trial.count { it in eligibleForMan }
-                val womanCount = trial.count { it in eligibleForWoman }
-                val manDeficit = (manRequired - manCount).coerceAtLeast(0)
-                val womanDeficit = (womanRequired - womanCount).coerceAtLeast(0)
-
-                val sharedAvailable = remaining.count {
-                    it in eligibleForMan && it in eligibleForWoman
-                }
-                val manOnlyAvailable = remaining.count {
-                    it in eligibleForMan && it !in eligibleForWoman
-                }
-                val womanOnlyAvailable = remaining.count {
-                    it in eligibleForWoman && it !in eligibleForMan
-                }
-                val minimumAdditional = manDeficit + womanDeficit -
-                    minOf(sharedAvailable, manDeficit, womanDeficit)
-
-                val canComplete =
-                    sharedAvailable + manOnlyAvailable >= manDeficit &&
-                    sharedAvailable + womanOnlyAvailable >= womanDeficit &&
-                    minimumAdditional <= slotsLeft &&
-                    remaining.size >= slotsLeft
-
-                if (canComplete) selected.add(candidate)
-            }
-
-            if (selected.size == size &&
-                selected.count { it in eligibleForMan } >= manRequired &&
-                selected.count { it in eligibleForWoman } >= womanRequired
-            ) return selected
-        }
-        return null
+        if (capacity <= 0) return null
+        return candidates.distinct()
+            .filter { it in eligibleForMan && it in eligibleForWoman }
+            .take(capacity)
+            .takeIf { it.isNotEmpty() }
     }
 
     private fun toJson(session: Session): JSONObject {
