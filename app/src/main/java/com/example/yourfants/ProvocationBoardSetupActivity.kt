@@ -88,8 +88,6 @@ class ProvocationBoardSetupActivity : AppCompatActivity() {
         findViewById<View>(R.id.btnBack).setOnClickListener {
             if (index > 0) {
                 startActivity(Intent(this, ProvocationBoardSetupActivity::class.java).putExtra("stage_index", index - 1))
-            } else {
-                startActivity(Intent(this, ProvocationDeckSelectionActivity::class.java))
             }
             finish()
         }
@@ -112,7 +110,7 @@ class ProvocationBoardSetupActivity : AppCompatActivity() {
         val savedOption = options.firstOrNull { it.cards == savedBoard }
         if (savedOption != null) boardGroup.check(savedOption.id)
         val savedCount = ProvocationDeckSelectionStore.gameCardCount(this, stage)
-            .takeIf { it != Int.MAX_VALUE } ?: minOf(30, availableCards)
+            .takeIf { it != Int.MAX_VALUE } ?: minOf(30, maxGameCards)
         countInput.setText(savedCount.toString())
         continueButton.text = if (index == stageList.lastIndex) "Начать игру" else "Далее"
         continueButton.setOnClickListener { saveAndContinue(index) }
