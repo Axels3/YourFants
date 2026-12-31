@@ -50,6 +50,11 @@
                 app:cardElevation="12dp"
                 app:strokeColor="#407E6BBD"
                 app:strokeWidth="1dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="24dp">
                 <TextView
                     android:id="@+id/cardText"
                     android:layout_width="match_parent"
@@ -76,6 +81,7 @@
                     android:visibility="gone"
                     app:backgroundTint="#49366E"
                     app:cornerRadius="12dp"/>
+                </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
         </ScrollView>
         <TextView
