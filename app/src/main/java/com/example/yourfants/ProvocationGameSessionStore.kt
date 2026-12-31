@@ -346,7 +346,7 @@ object ProvocationGameSessionStore {
         if (personalPoolsJson == null) {
             val cardStages = ProvocationCardPackLoader.load(context).decks
                 .flatMap { it.cards }.associate { it.id to it.stage }
-            val resolvedIds = MutableSet(resolvedArray.length()) { resolvedArray.getString(it) }.toSet()
+            val resolvedIds = (0 until resolvedArray.length()).map { index -> resolvedArray.getString(index) }.toSet()
             for (i in 0 until fieldArray.length()) {
                 val id = fieldArray.getString(i)
                 if (id in resolvedIds) continue
