@@ -111,7 +111,7 @@ class ProvocationBoardSetupActivity : AppCompatActivity() {
         val savedOption = options.firstOrNull { it.cards == savedBoard }
         if (savedOption != null) boardGroup.check(savedOption.id)
         val savedCount = ProvocationDeckSelectionStore.gameCardCount(this, stage)
-            .takeIf { it != Int.MAX_VALUE } ?: availableCards
+            .takeIf { it != Int.MAX_VALUE } ?: minOf(30, availableCards)
         countInput.setText(savedCount.toString())
         continueButton.text = if (index == stageList.lastIndex) "Начать игру" else "Далее"
         continueButton.setOnClickListener { saveAndContinue(index) }
@@ -211,9 +211,13 @@ class ProvocationBoardSetupActivity : AppCompatActivity() {
         }
 
         val chosen = selectedBoardOption()
-        if (chosen != null && !chosen.let { availableCards >= it.cards }) {
-            val fallback = options.lastOrNull { availableCards >= it.cards }
-            if (fallback != null) boardGroup.check(fallback.id)
+        val allowedOptions = options.filter { option ->
+            availableCards >= option.cards &&
+                manCount >= (option.cards + 1) / 2 &&
+                womanCount >= option.cards / 2
+        }
+        if (chosen != null && chosen !in allowedOptions) {
+            allowedOptions.lastOrNull()?.let { boardGroup.check(it.id) }
         }
         val minimum = selectedBoardOption()?.cards ?: 9
         val max = availableCards
