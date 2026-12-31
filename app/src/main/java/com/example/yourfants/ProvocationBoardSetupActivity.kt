@@ -198,8 +198,8 @@ class ProvocationBoardSetupActivity : AppCompatActivity() {
         val f = woman ?: return
         val manCount = ProvocationCardEligibility.countEligibleForPlayer(cards, m, f)
         val womanCount = ProvocationCardEligibility.countEligibleForPlayer(cards, f, m)
-        val manIds = ProvocationCardEligibility.eligibleCardsForPlayer(cards, m, f).toSet()
-        val womanIds = ProvocationCardEligibility.eligibleCardsForPlayer(cards, f, m).toSet()
+        val manIds = cards.filter { ProvocationCardEligibility.isEligible(it, m, f) }.map { it.id }.toSet()
+        val womanIds = cards.filter { ProvocationCardEligibility.isEligible(it, f, m) }.map { it.id }.toSet()
         availableCards = (manIds + womanIds).size
         // The configured game-card count is a separate quota for EACH player.
         maxGameCards = minOf(manCount, womanCount)
