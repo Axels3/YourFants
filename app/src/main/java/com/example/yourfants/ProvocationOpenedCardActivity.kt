@@ -76,35 +76,24 @@ class ProvocationOpenedCardActivity : AppCompatActivity() {
     }
 
     private fun navigateCard(direction: Int): Boolean {
-        val player = if (session.currentPlayer == "M") {
-            ProvocationPlayerProfileStore.load(this, "M")
-        } else {
-            ProvocationPlayerProfileStore.load(this, "F")
+        val man = ProvocationPlayerProfileStore.load(this, "M") ?: return false
+        val woman = ProvocationPlayerProfileStore.load(this, "F") ?: return false
+        val active = if (session.currentPlayer == "M") man else woman
+        val helper = if (session.currentPlayer == "M") woman else man
+        val eligibleIds = cards.values.filter { candidate ->
+            ProvocationCardEligibility.isEligibleWithOrgasmMarks(
+                candidate, active, helper, session.orgasmMarks
+            )
+        }.map { it.id }.toSet()
+        val replacementId = ProvocationGameSessionStore.returnSwipedCard(
+            this, session, card.id, card.stage, eligibleIds
+        )
+        if (replacementId == null) {
+            Toast.makeText(this, "Нет свободной карточки для замены. Свайп не засчитан.", Toast.LENGTH_SHORT).show()
+            return false
         }
-        val helper = if (session.currentPlayer == "M") {
-            ProvocationPlayerProfileStore.load(this, "F")
-        } else {
-            ProvocationPlayerProfileStore.load(this, "M")
-        }
-        if (player == null || helper == null) return false
-        val man = ProvocationPlayerProfileStore.load(this, "M")
-        val woman = ProvocationPlayerProfileStore.load(this, "F")
-        if (man == null || woman == null) return false
-        val eligibleIds = session.field.filter { id ->
-            id !in session.resolved &&
-                cards[id]?.let {
-                    ProvocationCardEligibility.isEligibleWithOrgasmMarks(it, man, woman, session.orgasmMarks) &&
-                        ProvocationCardEligibility.isEligibleWithOrgasmMarks(it, woman, man, session.orgasmMarks)
-                } == true
-        }
-        if (eligibleIds.isEmpty()) return false
-        val current = eligibleIds.indexOf(session.openCardId).takeIf { it >= 0 } ?: 0
-        val next = (current + direction).coerceIn(0, eligibleIds.lastIndex)
-        if (next == current) return false
-        val nextId = eligibleIds.getOrNull(next) ?: return false
-        val nextCard = cards[nextId] ?: return false
-        ProvocationGameSessionStore.setOpenCard(this, session, nextId)
-        card = nextCard
+        session = ProvocationGameSessionStore.load(this) ?: session
+        card = cards[replacementId] ?: return false
         imageVisible = false
         renderCard()
         return true
