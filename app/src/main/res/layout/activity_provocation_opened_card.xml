@@ -39,20 +39,25 @@
             android:layout_height="0dp"
             android:layout_weight="1"
             android:layout_marginTop="16dp">
-            <LinearLayout
+            <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardContent"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="20dp"
-                android:background="@drawable/bg_player_row">
+                android:minHeight="300dp"
+                android:padding="24dp"
+                app:cardBackgroundColor="#191A30"
+                app:cardCornerRadius="28dp"
+                app:cardElevation="12dp"
+                app:strokeColor="#407E6BBD"
+                app:strokeWidth="1dp">
                 <TextView
                     android:id="@+id/cardText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:gravity="center"
                     android:textColor="#FFFFFF"
-                    android:textSize="21sp"
-                    android:lineSpacingExtra="5dp"/>
+                    android:textSize="24sp"
+                    android:lineSpacingExtra="6dp"/>
                 <ImageView
                     android:id="@+id/cardImage"
                     android:layout_width="match_parent"
@@ -71,7 +76,7 @@
                     android:visibility="gone"
                     app:backgroundTint="#49366E"
                     app:cornerRadius="12dp"/>
-            </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
         </ScrollView>
         <TextView
             android:id="@+id/swipeHint"
