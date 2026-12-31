@@ -98,16 +98,81 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
         }
         forms.clear()
         if (editDuringGame) {
-            val currentGender = intent.getStringExtra("current_player")?.takeIf { it == "M" || it == "F" } ?: "M"
-            forms += createPlayerForm(currentGender, 1)
+            renderCurrentPlayerPermissions()
+            return
         } else {
             forms += createPlayerForm("M", 1)
             forms += createPlayerForm("F", 2)
         }
         findViewById<View>(R.id.btnBack).setOnClickListener { finish() }
         findViewById<android.widget.Button>(R.id.btnSaveProfiles).apply {
-            text = if (editDuringGame) "Сохранить настройки" else "Сохранить и продолжить"
+            text = "Сохранить и продолжить"
             setOnClickListener { saveProfiles() }
+        }
+    }
+
+    private fun renderCurrentPlayerPermissions() {
+        val gender = intent.getStringExtra("current_player")?.takeIf { it == "M" || it == "F" } ?: "M"
+        val profile = ProvocationPlayerProfileStore.load(this, gender)
+        if (profile == null) {
+            Toast.makeText(this, "Профиль текущего игрока не найден.", Toast.LENGTH_LONG).show()
+            finish()
+            return
+        }
+        findViewById<TextView>(R.id.tvPlayersTitle).text = "Разрешения игрока"
+        findViewById<TextView>(R.id.tvPlayersSubtitle).text =
+            "Ходит: ${profile.name}. Измени разрешения и вернись к тому же игровому полю."
+        profilesContainer.removeAllViews()
+        val values = profile.permissions.toMutableMap()
+        permissionOptions.forEach { (key, label) ->
+            val row = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = android.view.Gravity.CENTER_VERTICAL
+                setPadding(dp(14), dp(8), dp(10), dp(8))
+                background = getDrawable(R.drawable.bg_player_row)
+            }
+            val labelView = TextView(this).apply {
+                text = label
+                textSize = 13f
+                setTextColor(0xFFEDE6FF.toInt())
+            }
+            row.addView(labelView, LinearLayout.LayoutParams(0, dp(52), 1f))
+            val current = values[key] ?: listOf("do", "receive")
+            val selectedIndex = permissionValues.indexOfFirst { it == current }.takeIf { it >= 0 } ?: 2
+            val choice = com.google.android.material.button.MaterialButton(this).apply {
+                text = permissionLabels[selectedIndex]
+                textAllCaps = false
+                textSize = 11f
+                setTextColor(0xFFEDE6FF.toInt())
+                backgroundTintList = android.content.res.ColorStateList.valueOf(0xFF49366E.toInt())
+                cornerRadius = dp(12)
+                setOnClickListener {
+                    val currentIndex = permissionValues.indexOfFirst { it == (values[key] ?: listOf("do", "receive")) }
+                        .takeIf { it >= 0 } ?: 2
+                    val nextIndex = (currentIndex + 1) % permissionValues.size
+                    values[key] = permissionValues[nextIndex]
+                    text = permissionLabels[nextIndex]
+                }
+            }
+            row.addView(choice, LinearLayout.LayoutParams(dp(160), dp(48)))
+            profilesContainer.addView(row, LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { bottomMargin = dp(8) })
+        }
+        findViewById<View>(R.id.btnBack).setOnClickListener { finish() }
+        findViewById<android.widget.Button>(R.id.btnSaveProfiles).apply {
+            text = "Сохранить разрешения"
+            setOnClickListener {
+                ProvocationPlayerProfileStore.save(
+                    this@ProvocationPlayersSetupActivity,
+                    profile.copy(
+                        orientation = listOf("heterosexual"),
+                        permissions = values.toMap()
+                    )
+                )
+                Toast.makeText(this@ProvocationPlayersSetupActivity, "Разрешения сохранены.", Toast.LENGTH_SHORT).show()
+                finish()
+            }
         }
     }
 
