@@ -141,7 +141,7 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
             val selectedIndex = permissionValues.indexOfFirst { it == current }.takeIf { it >= 0 } ?: 2
             val choice = com.google.android.material.button.MaterialButton(this).apply {
                 text = permissionLabels[selectedIndex]
-                textAllCaps = false
+                isAllCaps = false
                 textSize = 11f
                 setTextColor(0xFFEDE6FF.toInt())
                 backgroundTintList = android.content.res.ColorStateList.valueOf(0xFF49366E.toInt())
