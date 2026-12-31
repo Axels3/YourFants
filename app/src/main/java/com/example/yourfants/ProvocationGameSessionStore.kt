@@ -129,7 +129,7 @@ object ProvocationGameSessionStore {
 
     /**
      * Orgasm marks are permanent finale restrictions, unlike editable profile
-     * permissions. Remove finale cards that neither participant can use anymore.
+     * permissions. Keep unavailable field tiles visible and mark them resolved.
      */
     fun applyOrgasmEligibility(
         context: Context,
