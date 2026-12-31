@@ -152,12 +152,15 @@ class ProvocationGameActivity : AppCompatActivity() {
                 isAllCaps = false
                 isEnabled = allowed
                 alpha = when { played -> 0.72f; allowed -> 1f; else -> 0.32f }
-                cornerRadius = dp(14)
+                cornerRadius = dp(18)
+                elevation = dp(5).toFloat()
                 backgroundTintList = android.content.res.ColorStateList.valueOf(
-                    if (played) 0xFF302A40.toInt() else 0xFF49366E.toInt()
+                    if (played) 0xFF302A40.toInt() else 0xFF191A30.toInt()
                 )
                 strokeWidth = dp(1)
-                strokeColor = android.content.res.ColorStateList.valueOf(0xFF9276C8.toInt())
+                strokeColor = android.content.res.ColorStateList.valueOf(
+                    if (played) 0xFF62577A.toInt() else 0xFF7E6BBD.toInt()
+                )
                 setOnClickListener {
                     ProvocationGameSessionStore.setOpenCard(this@ProvocationGameActivity, session, id)
                     startActivity(Intent(this@ProvocationGameActivity, ProvocationOpenedCardActivity::class.java))
