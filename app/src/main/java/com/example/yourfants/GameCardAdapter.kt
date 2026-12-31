@@ -14,7 +14,8 @@ data class GameCard(
     val truth: TaskCardData? = null,
     val color: Int,
     val symbol: String,
-    var isOpened: Boolean = false
+    var isOpened: Boolean = false,
+    var isAvailable: Boolean = true
 )
 
 class GameCardAdapter(
@@ -59,7 +60,7 @@ class GameCardAdapter(
         holder.itemView.scaleY = 1f
         holder.itemView.rotationY = 0f
         holder.itemView.alpha = 1f
-        holder.itemView.isEnabled = true
+        holder.itemView.isEnabled = !gameCard.isOpened && gameCard.isAvailable
         holder.itemView.cameraDistance = 8000f * holder.itemView.resources.displayMetrics.density
 
         holder.itemView.layoutParams = holder.itemView.layoutParams.apply {
@@ -71,6 +72,7 @@ class GameCardAdapter(
             holder.card.strokeColor = Color.parseColor("#303044")
             holder.symbol.visibility = View.GONE
             holder.check.visibility = View.VISIBLE
+            holder.itemView.alpha = 1f
 
             // При возвращении с экрана задания карточка плавно переворачивается
             // обратной стороной и показывает отметку использованной карточки.
@@ -91,6 +93,7 @@ class GameCardAdapter(
             holder.symbol.text = gameCard.symbol
             holder.symbol.visibility = View.VISIBLE
             holder.check.visibility = View.GONE
+            holder.itemView.alpha = if (gameCard.isAvailable) 1f else 0.34f
         }
 
         holder.card.setOnClickListener {
