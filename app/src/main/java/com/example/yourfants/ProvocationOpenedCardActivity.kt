@@ -50,7 +50,7 @@ class ProvocationOpenedCardActivity : AppCompatActivity() {
         image = findViewById(R.id.cardImage)
         imageButton = findViewById(R.id.btnImage)
         renderCard()
-        findViewById<View>(R.id.btnBack).setOnClickListener { finish() }
+        findViewById<View>(R.id.btnBack).setOnClickListener { closeCard() }
         findViewById<MaterialButton>(R.id.btnComplete).setOnClickListener { resolve(true) }
         findViewById<MaterialButton>(R.id.btnRefuse).setOnClickListener { resolve(false) }
         imageButton.setOnClickListener { toggleImage() }
@@ -71,7 +71,8 @@ class ProvocationOpenedCardActivity : AppCompatActivity() {
                     else ProvocationPlayerProfileStore.load(this@ProvocationOpenedCardActivity, "M")
                 if (player == null || helper == null) return false
                 val eligibleIds = session.field.filter { id ->
-                    cards[id]?.let { ProvocationCardEligibility.isEligibleWithOrgasmMarks(it, player, helper, session.orgasmMarks) } == true
+                    id !in session.resolved &&
+                        cards[id]?.let { ProvocationCardEligibility.isEligibleWithOrgasmMarks(it, player, helper, session.orgasmMarks) } == true
                 }
                 if (eligibleIds.isEmpty()) return false
                 val current = eligibleIds.indexOf(session.openCardId).takeIf { it >= 0 } ?: 0
@@ -210,6 +211,16 @@ class ProvocationOpenedCardActivity : AppCompatActivity() {
             return
         }
         finish()
+    }
+
+    private fun closeCard() {
+        // Closing the card returns to the field and unlocks the permission editor.
+        ProvocationGameSessionStore.setOpenCard(this, session, null)
+        finish()
+    }
+
+    override fun onBackPressed() {
+        closeCard()
     }
 
     private fun dp(value: Int): Float = value * resources.displayMetrics.density
