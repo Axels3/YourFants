@@ -115,9 +115,8 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
             isEnabled = !editDuringGame
         }
         val gender = row.findViewById<RadioGroup>(R.id.genderGroup)
-        if (saved != null) {
-            gender.check(if (defaultGender == "M") R.id.maleOption else R.id.femaleOption)
-        }
+        val initialGender = saved?.gender ?: defaultGender
+        gender.check(if (initialGender == "M") R.id.maleOption else R.id.femaleOption)
         if (editDuringGame) {
             for (index in 0 until gender.childCount) gender.getChildAt(index).isEnabled = false
         }
@@ -127,7 +126,7 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
         val permissions = ProvocationPlayerProfileStore.defaultPermissions().toMutableMap().apply {
             saved?.permissions?.let { putAll(it) }
         }
-        val form = PlayerForm(name, gender, orientations, permissions, saved?.gender)
+        val form = PlayerForm(name, gender, orientations, permissions, initialGender)
         gender.setOnCheckedChangeListener { _, checkedId ->
             val selectedGender = when (checkedId) {
                 R.id.maleOption -> "M"
