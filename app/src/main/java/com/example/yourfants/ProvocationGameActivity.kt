@@ -120,7 +120,7 @@ class ProvocationGameActivity : AppCompatActivity() {
             val source = allCards[id]
             val resolved = id in session.resolved
             val activeProfile = if (session.currentPlayer == "M") man else woman
-            val allowed = !resolved && source != null && activeProfile != null &&
+            val allowed = !resolved && source != null && activeProfile != null && man != null && woman != null &&
                 id in session.personalPools[session.currentPlayer]?.get(source.stage).orEmpty() &&
                 ProvocationCardEligibility.isEligibleWithOrgasmMarks(
                     source,
