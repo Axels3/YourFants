@@ -114,13 +114,22 @@ class ProvocationGameActivity : AppCompatActivity() {
     private fun renderGrid(activeProfile: ProvocationPlayerProfileStore.Profile?) {
         if (!::grid.isInitialized || grid.width <= 0 || grid.height <= 0) return
         grid.removeAllViews()
-        grid.columnCount = session.boardSize
-        grid.rowCount = session.boardSize
-        val count = session.boardSize
-        val margin = dp(5)
-        val horizontalSpace = grid.width - margin * 2 * count
-        val verticalSpace = grid.height - margin * 2 * count
-        val size = minOf(horizontalSpace / count, verticalSpace / count)
+        val cardCount = session.boardCountsByStage[session.currentStage] ?: session.boardSize * session.boardSize
+        val (columns, rows) = when (cardCount) {
+            9 -> 3 to 3
+            12 -> 4 to 3
+            15 -> 5 to 3
+            16 -> 4 to 4
+            20 -> 5 to 4
+            25 -> 5 to 5
+            else -> 4 to 4
+        }
+        grid.columnCount = columns
+        grid.rowCount = rows
+        val margin = dp(4)
+        val horizontalSpace = grid.width - margin * 2 * columns
+        val verticalSpace = grid.height - margin * 2 * rows
+        val size = minOf(horizontalSpace / columns, verticalSpace / rows)
         if (size < dp(40)) {
             findViewById<TextView>(R.id.turnHint).text =
                 "Недостаточно места для игрового поля. Уменьши масштаб интерфейса или поверни экран."
@@ -138,7 +147,7 @@ class ProvocationGameActivity : AppCompatActivity() {
                     played -> "✓"
                     else -> String.format("%02d", index + 1)
                 }
-                textSize = if (session.boardSize == 4) 15f else 18f
+                textSize = if (columns >= 5) 12f else 15f
                 setTextColor(0xFFF4EEFF.toInt())
                 isAllCaps = false
                 isEnabled = allowed
@@ -158,8 +167,8 @@ class ProvocationGameActivity : AppCompatActivity() {
                 width = size
                 height = size
                 setMargins(margin, margin, margin, margin)
-                rowSpec = GridLayout.spec(index / count)
-                columnSpec = GridLayout.spec(index % count)
+                rowSpec = GridLayout.spec(index / columns)
+                columnSpec = GridLayout.spec(index % columns)
             }
             grid.addView(tile, params)
         }
