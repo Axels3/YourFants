@@ -45,6 +45,7 @@ class ProvocationBoardSetupActivity : AppCompatActivity() {
     private var man: ProvocationPlayerProfileStore.Profile? = null
     private var woman: ProvocationPlayerProfileStore.Profile? = null
     private var availableCards = 0
+    private var maxGameCards = 0
     private var updatingCount = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -199,7 +200,8 @@ class ProvocationBoardSetupActivity : AppCompatActivity() {
         val manCount = ProvocationCardEligibility.countEligibleForPlayer(cards, m, f)
         val womanCount = ProvocationCardEligibility.countEligibleForPlayer(cards, f, m)
         availableCards = ProvocationCardEligibility.countEligibleForPair(cards, m, f)
-        availableLabel.text = "Доступно карточек: $availableCards · Мужчина: $manCount · Женщина: $womanCount"
+        maxGameCards = minOf(availableCards, 2 * minOf(manCount, womanCount) + 1)
+        availableLabel.text = "Подходящих карточек: $availableCards · Для партии: до $maxGameCards · Мужчина: $manCount · Женщина: $womanCount"
 
         options.forEach { option ->
             val radio = findViewById<RadioButton>(option.id)
@@ -220,7 +222,7 @@ class ProvocationBoardSetupActivity : AppCompatActivity() {
             allowedOptions.lastOrNull()?.let { boardGroup.check(it.id) }
         }
         val minimum = selectedBoardOption()?.cards ?: 9
-        val max = availableCards
+        val max = maxGameCards
         val current = countInput.text.toString().toIntOrNull() ?: minimum
         val corrected = if (max == 0) 0 else current.coerceIn(minOf(minimum, max), max)
         if (countInput.text.toString() != corrected.toString()) {
@@ -229,7 +231,7 @@ class ProvocationBoardSetupActivity : AppCompatActivity() {
             countInput.setSelection(countInput.text.length)
             updatingCount = false
         }
-        val valid = max >= minimum && manCount >= ((minimum + 1) / 2) && womanCount >= (minimum / 2)
+        val valid = maxGameCards >= minimum && manCount >= ((minimum + 1) / 2) && womanCount >= (minimum / 2)
         continueButton.isEnabled = valid
         continueButton.alpha = if (valid) 1f else 0.45f
     }
@@ -242,7 +244,7 @@ class ProvocationBoardSetupActivity : AppCompatActivity() {
                 if (updatingCount) return
                 val value = s?.toString()?.toIntOrNull() ?: return
                 val minimum = selectedBoardOption()?.cards ?: 9
-                val corrected = value.coerceIn(minOf(minimum, availableCards), availableCards.coerceAtLeast(0))
+                val corrected = value.coerceIn(minOf(minimum, maxGameCards), maxGameCards.coerceAtLeast(0))
                 if (corrected.toString() != s.toString()) {
                     updatingCount = true
                     countInput.setText(corrected.toString())
@@ -258,7 +260,7 @@ class ProvocationBoardSetupActivity : AppCompatActivity() {
     private fun changeCount(delta: Int) {
         val minimum = selectedBoardOption()?.cards ?: 9
         val current = countInput.text.toString().toIntOrNull() ?: minimum
-        val next = (current + delta).coerceIn(minOf(minimum, availableCards), availableCards.coerceAtLeast(0))
+        val next = (current + delta).coerceIn(minOf(minimum, maxGameCards), maxGameCards.coerceAtLeast(0))
         countInput.setText(next.toString())
         countInput.setSelection(countInput.text.length)
     }
@@ -275,7 +277,7 @@ class ProvocationBoardSetupActivity : AppCompatActivity() {
         updateLimits()
         val option = selectedBoardOption()
         val count = countInput.text.toString().toIntOrNull()
-        if (option == null || count == null || count < option.cards || count > availableCards) {
+        if (option == null || count == null || count < option.cards || count > maxGameCards) {
             Toast.makeText(this, "Проверь размер поля и количество доступных карточек.", Toast.LENGTH_LONG).show()
             return
         }
