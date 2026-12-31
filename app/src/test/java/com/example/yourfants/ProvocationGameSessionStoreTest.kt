@@ -63,6 +63,38 @@ class ProvocationGameSessionStoreTest {
     }
 
     @Test
+    fun selectBalancedPool_supportsEitherParticipantStarting() {
+        val manOnly = (1..5).map { "m$it" }
+        val womanOnly = (1..5).map { "w$it" }
+        val pool = ProvocationGameSessionStore.selectBalancedPool(
+            candidates = manOnly + womanOnly,
+            requestedCount = 9,
+            eligibleForMan = manOnly.toSet(),
+            eligibleForWoman = womanOnly.toSet()
+        )
+        assertNotNull(pool)
+        assertEquals(9, pool!!.size)
+        assertTrue(pool.count { it in manOnly } >= 5)
+        assertTrue(pool.count { it in womanOnly } >= 5)
+    }
+
+    @Test
+    fun selectBalancedPool_reducesCountWhenOneParticipantHasFewerEligibleCards() {
+        val manOnly = (1..8).map { "m$it" }
+        val womanOnly = (1..3).map { "w$it" }
+        val pool = ProvocationGameSessionStore.selectBalancedPool(
+            candidates = manOnly + womanOnly,
+            requestedCount = 11,
+            eligibleForMan = manOnly.toSet(),
+            eligibleForWoman = womanOnly.toSet()
+        )
+        assertNotNull(pool)
+        assertEquals(6, pool!!.size)
+        assertEquals(3, pool.count { it in manOnly })
+        assertEquals(3, pool.count { it in womanOnly })
+    }
+
+    @Test
     fun selectBalancedField_returnsNullWhenNoCardIsEligible() {
         val field = ProvocationGameSessionStore.selectBalancedField(
             candidates = listOf("a", "b", "c"),
