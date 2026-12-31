@@ -105,9 +105,12 @@ class FamilyGameActivity : AppCompatActivity() {
             }
             FamilyTaskActivity.OUTCOME_SKIP -> {
                 if (currentPlayerIndex in playerSkipped.indices) playerSkipped[currentPlayerIndex]++
-                // Пропуск не расходует задание: карточка возвращается в пул и может появиться снова.
+                // Выбывает исходная карточка, открытая в начале хода.
+                // Выбранная свайпом альтернатива не подменяет её при пропуске.
+                usedIds.add(mainId)
                 availablePool.removeAll { it.id == mainId }
-                availablePool.add(mainTask)
+                boardCompletedIds.add(mainId)
+                cards.firstOrNull { it.task.id == mainId }?.isOpened = true
                 replaceBoardCard(mainId)
             }
             else -> return@registerForActivityResult
