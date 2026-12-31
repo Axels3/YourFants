@@ -21,7 +21,8 @@ object ProvocationGameSessionStore {
         val orgasmMarks: MutableSet<String>,
         val stats: MutableMap<String, MutableMap<String, Int>>,
         val boardSize: Int,
-        var fieldNumber: Int
+        var fieldNumber: Int,
+        val boardCountsByStage: MutableMap<String, Int> = mutableMapOf()
     ) {
         val currentStage: String get() = stages.getOrElse(stageIndex) { stages.lastOrNull().orEmpty() }
     }
@@ -32,7 +33,8 @@ object ProvocationGameSessionStore {
         cardsByStage: Map<String, List<ProvocationCardPackLoader.Card>>,
         boardSize: Int,
         eligibleForMan: Set<String>,
-        eligibleForWoman: Set<String>
+        eligibleForWoman: Set<String>,
+        boardCountsByStage: Map<String, Int> = emptyMap()
     ): Session {
         require(stages.isNotEmpty())
         require(boardSize == 3 || boardSize == 4)
@@ -44,7 +46,10 @@ object ProvocationGameSessionStore {
             stages.toMutableList(), 0, pools, mutableListOf(), mutableSetOf(),
             "M", null, mutableSetOf(),
             stages.associateWith { mutableMapOf("M_completed" to 0, "M_refused" to 0, "F_completed" to 0, "F_refused" to 0) }.toMutableMap(),
-            boardSize, 0
+            boardSize, 0,
+            stages.associateWith { stage ->
+                boardCountsByStage[stage]?.takeIf { it in setOf(9, 12, 15, 16, 20, 25) } ?: boardSize * boardSize
+            }.toMutableMap()
         )
         check(createNextField(session, eligibleForMan, eligibleForWoman))
         save(context, session)
@@ -177,7 +182,7 @@ object ProvocationGameSessionStore {
         eligibleForMan: Set<String>,
         eligibleForWoman: Set<String>
     ): Boolean {
-        val capacity = session.boardSize * session.boardSize
+        val capacity = session.boardCountsByStage[session.currentStage] ?: session.boardSize * session.boardSize
         while (session.stageIndex < session.stages.size) {
             val stage = session.stages[session.stageIndex]
             val pool = session.remaining.getOrPut(stage) { mutableListOf() }
@@ -342,6 +347,9 @@ object ProvocationGameSessionStore {
             .put("orgasmMarks", JSONArray(session.orgasmMarks))
             .put("stats", stats)
             .put("boardSize", session.boardSize)
+            .put("boardCountsByStage", JSONObject().apply {
+                session.boardCountsByStage.forEach { (stage, count) -> put(stage, count) }
+            })
             .put("fieldNumber", session.fieldNumber)
     }
 
@@ -368,6 +376,11 @@ object ProvocationGameSessionStore {
                 "F_refused" to values.optInt("F_refused")
             )
         }
+        val boardCountsJson = json.optJSONObject("boardCountsByStage")
+        val boardCounts = stages.associateWith { stage ->
+            boardCountsJson?.optInt(stage, json.optInt("boardSize", 4).let { it * it })
+                ?.takeIf { it in setOf(9, 12, 15, 16, 20, 25) } ?: 16
+        }.toMutableMap()
         return Session(
             stages, json.getInt("stageIndex"), remaining,
             MutableList(fieldArray.length()) { fieldArray.getString(it) },
@@ -375,7 +388,8 @@ object ProvocationGameSessionStore {
             json.optString("currentPlayer", "M"),
             json.optString("openCardId").takeIf { it.isNotBlank() && it != "null" },
             MutableList(marksArray.length()) { marksArray.getString(it) }.toMutableSet(),
-            stats, json.optInt("boardSize", 4), json.optInt("fieldNumber", 1)
+            stats, json.optInt("boardSize", 4), json.optInt("fieldNumber", 1),
+            boardCounts
         )
     }
 }
