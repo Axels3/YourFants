@@ -85,18 +85,20 @@ object ProvocationGameSessionStore {
         eligibleForWoman: Set<String>
     ): Boolean {
         if (cardId !in session.field || cardId in session.resolved) return false
-        session.field.remove(cardId)
+        // Keep completed cards on the field; resolved controls their visual state.
         session.resolved.add(cardId)
         val stageStats = session.stats.getOrPut(cardStage) { mutableMapOf() }
         val key = session.currentPlayer + if (completed) "_completed" else "_refused"
         stageStats[key] = (stageStats[key] ?: 0) + 1
         session.currentPlayer = if (session.currentPlayer == "M") "F" else "M"
         session.openCardId = null
-        // The current field is fixed. Build the next one only after every
-        // card in this field has been resolved.
-        if (session.field.isEmpty() && !createNextField(session, eligibleForMan, eligibleForWoman)) {
-            finish(context, session)
-            return false
+        // Keep the completed field visible until every tile is resolved.
+        if (session.field.isNotEmpty() && session.resolved.containsAll(session.field)) {
+            session.field.clear()
+            if (!createNextField(session, eligibleForMan, eligibleForWoman)) {
+                finish(context, session)
+                return false
+            }
         }
         save(context, session)
         return true
@@ -133,15 +135,21 @@ object ProvocationGameSessionStore {
         eligibleForWoman: Set<String>
     ): Boolean {
         session.remaining["finale"]?.removeAll(excludedFinaleIds)
-        session.field.removeAll(excludedFinaleIds)
+        // Cards made unavailable by an orgasm stay visible, but are marked as
+        // resolved so the field can finish without silently removing tiles.
+        session.resolved.addAll(excludedFinaleIds.filter { it in session.field })
         if (session.openCardId != null &&
-            (!openCardEligible || session.openCardId !in session.field)
+            (!openCardEligible || session.openCardId !in session.field ||
+                session.openCardId in excludedFinaleIds)
         ) {
             session.openCardId = null
         }
-        if (session.field.isEmpty() && !createNextField(session, eligibleForMan, eligibleForWoman)) {
-            finish(context, session)
-            return false
+        if (session.field.isNotEmpty() && session.resolved.containsAll(session.field)) {
+            session.field.clear()
+            if (!createNextField(session, eligibleForMan, eligibleForWoman)) {
+                finish(context, session)
+                return false
+            }
         }
         save(context, session)
         return true
