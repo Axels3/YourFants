@@ -6,11 +6,16 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_gradient">
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="18dp"
+        android:paddingBottom="18dp">
+
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="48dp">
@@ -33,62 +38,104 @@
                 android:textSize="11sp"
                 android:textStyle="bold"/>
         </RelativeLayout>
+
         <TextView
+            android:id="@+id/boardStageTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="26dp"
-            android:text="Игровое поле"
+            android:layout_marginTop="22dp"
+            android:text="Знакомство"
             android:textColor="#FFFFFF"
-            android:textSize="28sp"
+            android:textSize="27sp"
             android:textStyle="bold"/>
+
         <TextView
+            android:id="@+id/boardStageSubtitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Выбери размер поля. После начала партии изменить его будет нельзя."
+            android:layout_marginTop="7dp"
+            android:text="Выбери количество карточек для этапа"
             android:textColor="#9993AA"
             android:textSize="14sp"/>
+
+        <TextView
+            android:id="@+id/availableCardsInfo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:padding="12dp"
+            android:background="@drawable/bg_player_row"
+            android:textColor="#D8C8FF"
+            android:textSize="13sp"/>
+
         <RadioGroup
             android:id="@+id/boardSizeGroup"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="14dp"
             android:orientation="vertical"
-            android:padding="16dp"
+            android:padding="12dp"
             android:background="@drawable/bg_player_row">
             <RadioButton
-                android:id="@+id/radio3"
+                android:id="@+id/radio9"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:text="3 × 3"
+                android:layout_height="48dp"
+                android:text="3 × 3 · 9 карточек"
                 android:textColor="#EDE6FF"
-                android:textSize="17sp"
+                android:textSize="15sp"
                 android:buttonTint="#C9B5FF"/>
             <RadioButton
-                android:id="@+id/radio4"
+                android:id="@+id/radio12"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:text="4 × 4"
+                android:layout_height="48dp"
+                android:text="4 × 3 · 12 карточек"
                 android:textColor="#EDE6FF"
-                android:textSize="17sp"
+                android:textSize="15sp"
+                android:buttonTint="#C9B5FF"/>
+            <RadioButton
+                android:id="@+id/radio15"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="5 × 3 · 15 карточек"
+                android:textColor="#EDE6FF"
+                android:textSize="15sp"
+                android:buttonTint="#C9B5FF"/>
+            <RadioButton
+                android:id="@+id/radio16"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="4 × 4 · 16 карточек"
+                android:textColor="#EDE6FF"
+                android:textSize="15sp"
+                android:buttonTint="#C9B5FF"/>
+            <RadioButton
+                android:id="@+id/radio20"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="5 × 4 · 20 карточек"
+                android:textColor="#EDE6FF"
+                android:textSize="15sp"
+                android:buttonTint="#C9B5FF"/>
+            <RadioButton
+                android:id="@+id/radio25"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="5 × 5 · 25 карточек"
+                android:textColor="#EDE6FF"
+                android:textSize="15sp"
                 android:buttonTint="#C9B5FF"/>
         </RadioGroup>
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:text="Размер 3 × 3 требует не менее 9 подходящих карточек на каждом выбранном этапе. Для 4 × 4 необходимо не менее 16."
-            android:textColor="#9993AA"
-            android:textSize="13sp"/>
+
         <View
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"/>
+
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSaveBoard"
             android:layout_width="match_parent"
             android:layout_height="56dp"
-            android:text="Начать игру"
+            android:text="Далее"
             android:textAllCaps="false"
             android:textSize="16sp"
             android:textStyle="bold"
