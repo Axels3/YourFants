@@ -64,18 +64,19 @@ class ProvocationGameSessionStoreTest {
 
     @Test
     fun selectBalancedPool_supportsEitherParticipantStarting() {
-        val manOnly = (1..5).map { "m$it" }
-        val womanOnly = (1..5).map { "w$it" }
+        val manOnly = (1..4).map { "m$it" }
+        val womanOnly = (1..4).map { "w$it" }
+        val shared = "shared"
         val pool = ProvocationGameSessionStore.selectBalancedPool(
-            candidates = manOnly + womanOnly,
+            candidates = manOnly + womanOnly + shared,
             requestedCount = 9,
-            eligibleForMan = manOnly.toSet(),
-            eligibleForWoman = womanOnly.toSet()
+            eligibleForMan = manOnly.toSet() + shared,
+            eligibleForWoman = womanOnly.toSet() + shared
         )
         assertNotNull(pool)
         assertEquals(9, pool!!.size)
-        assertTrue(pool.count { it in manOnly } >= 5)
-        assertTrue(pool.count { it in womanOnly } >= 5)
+        assertTrue(pool.count { it in manOnly || it == shared } >= 5)
+        assertTrue(pool.count { it in womanOnly || it == shared } >= 5)
     }
 
     @Test
