@@ -67,25 +67,9 @@ class ProvocationOpenedCardActivity : AppCompatActivity() {
             override fun onFling(e1: MotionEvent?, e2: MotionEvent, velocityX: Float, velocityY: Float): Boolean {
                 if (e1 == null ||
                     abs(e1.x - e2.x) < dp(70) ||
-                    abs(velocityX) < dp(120) ||
                     abs(e1.y - e2.y) > abs(e1.x - e2.x) * 0.8f
                 ) return false
-                val player = if (session.currentPlayer == "M") ProvocationPlayerProfileStore.load(this@ProvocationOpenedCardActivity, "M")
-                    else ProvocationPlayerProfileStore.load(this@ProvocationOpenedCardActivity, "F")
-                val helper = if (session.currentPlayer == "M") ProvocationPlayerProfileStore.load(this@ProvocationOpenedCardActivity, "F")
-                    else ProvocationPlayerProfileStore.load(this@ProvocationOpenedCardActivity, "M")
-                if (player == null || helper == null) return false
-                val eligibleIds = session.field.filter { id ->
-                    id !in session.resolved &&
-                        cards[id]?.let { ProvocationCardEligibility.isEligibleWithOrgasmMarks(it, player, helper, session.orgasmMarks) } == true
-                }
-                if (eligibleIds.isEmpty()) return false
-                val current = eligibleIds.indexOf(session.openCardId).takeIf { it >= 0 } ?: 0
-                val next = (current + if (e1.x > e2.x) 1 else -1).coerceIn(0, eligibleIds.lastIndex)
-                if (next == current) return false
-                val nextId = eligibleIds.getOrNull(next) ?: return false
-                animateToCard(nextId, if (e1.x > e2.x) 1 else -1)
-                return true
+                return navigateCard(if (e1.x > e2.x) 1 else -1)
             }
         })
         // Observe gestures on the scroll container without consuming touch events,
@@ -108,14 +92,49 @@ class ProvocationOpenedCardActivity : AppCompatActivity() {
                         cardContent.translationX = dx * 0.45f
                     }
                 }
-                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                MotionEvent.ACTION_UP -> {
+                    val dx = event.x - swipeStartX
+                    val dy = event.y - swipeStartY
+                    if (!swipeCommitted && abs(dx) >= dp(70) && abs(dx) > abs(dy) * 1.2f) {
+                        navigateCard(if (dx < 0f) 1 else -1)
+                    }
                     if (!swipeCommitted) {
                         cardContent.animate().translationX(0f).setDuration(150L).start()
                     }
                 }
+                MotionEvent.ACTION_CANCEL -> {
+                    if (!swipeCommitted) cardContent.animate().translationX(0f).setDuration(150L).start()
+                }
             }
             false
         }
+    }
+
+    private fun navigateCard(direction: Int): Boolean {
+        val player = if (session.currentPlayer == "M") {
+            ProvocationPlayerProfileStore.load(this, "M")
+        } else {
+            ProvocationPlayerProfileStore.load(this, "F")
+        }
+        val helper = if (session.currentPlayer == "M") {
+            ProvocationPlayerProfileStore.load(this, "F")
+        } else {
+            ProvocationPlayerProfileStore.load(this, "M")
+        }
+        if (player == null || helper == null) return false
+        val eligibleIds = session.field.filter { id ->
+            id !in session.resolved &&
+                cards[id]?.let {
+                    ProvocationCardEligibility.isEligibleWithOrgasmMarks(it, player, helper, session.orgasmMarks)
+                } == true
+        }
+        if (eligibleIds.isEmpty()) return false
+        val current = eligibleIds.indexOf(session.openCardId).takeIf { it >= 0 } ?: 0
+        val next = (current + direction).coerceIn(0, eligibleIds.lastIndex)
+        if (next == current) return false
+        val nextId = eligibleIds.getOrNull(next) ?: return false
+        animateToCard(nextId, direction)
+        return true
     }
 
     private fun animateToCard(nextId: String, direction: Int) {
