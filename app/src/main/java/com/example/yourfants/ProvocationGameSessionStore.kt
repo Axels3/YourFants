@@ -41,9 +41,14 @@ object ProvocationGameSessionStore {
         require(boardSize == 3 || boardSize == 4)
         val pools = mutableMapOf<String, MutableList<String>>()
         stages.forEach { stage ->
-            val shuffled = cardsByStage[stage].orEmpty().shuffled()
-            val requested = gameCountsByStage[stage] ?: shuffled.size
-            pools[stage] = shuffled.take(requested.coerceIn(0, shuffled.size)).map { it.id }.toMutableList()
+            val eligibleIds = cardsByStage[stage].orEmpty().map { it.id }.filter {
+                it in eligibleForMan || it in eligibleForWoman
+            }.shuffled()
+            val requested = (gameCountsByStage[stage] ?: eligibleIds.size).coerceIn(0, eligibleIds.size)
+            val balanced = selectBalancedField(
+                eligibleIds, requested, "M", eligibleForMan, eligibleForWoman
+            ).orEmpty()
+            pools[stage] = balanced.toMutableList()
         }
         val session = Session(
             stages.toMutableList(), 0, pools, mutableListOf(), mutableSetOf(),
