@@ -100,7 +100,7 @@ class ProvocationGameActivity : AppCompatActivity() {
         val helper = if (session.currentPlayer == "M") woman else man
         val activeName = active?.name ?: "Участник"
         stageLabel.text = titles[session.currentStage].orEmpty() + " · Поле " + session.fieldNumber
-        turnLabel.text = activeName
+        turnLabel.text = "Ходит: " + activeName
         findViewById<TextView>(R.id.tvOpenedCards).text =
             "Отмечено: ${session.resolved.count { it in session.field }} из ${session.field.size}"
         findViewById<TextView>(R.id.tvPageIndicator).text = "Этап: " + titles[session.currentStage].orEmpty()
