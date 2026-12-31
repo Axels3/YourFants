@@ -90,6 +90,21 @@
 
     </LinearLayout>
 
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnPermissions"
+        android:layout_width="wrap_content"
+        android:layout_height="38dp"
+        android:layout_marginTop="6dp"
+        android:text="Изменить разрешения"
+        android:textAllCaps="false"
+        android:textSize="12sp"
+        android:visibility="gone"
+        app:backgroundTint="#49366E"
+        app:cornerRadius="12dp"
+        app:layout_constraintTop_toBottomOf="@id/playerIndicator"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
     <!-- Заголовок игрового поля -->
 
     <TextView
