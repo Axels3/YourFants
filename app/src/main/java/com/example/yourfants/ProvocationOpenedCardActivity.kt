@@ -21,9 +21,6 @@ class ProvocationOpenedCardActivity : AppCompatActivity() {
     private lateinit var gestureDetector: GestureDetector
     private lateinit var cardText: TextView
     private lateinit var cardContent: View
-    private var swipeStartX = 0f
-    private var swipeStartY = 0f
-    private var swipeCommitted = false
     private lateinit var image: ImageView
     private lateinit var imageButton: MaterialButton
     private var imageVisible = false
@@ -72,40 +69,10 @@ class ProvocationOpenedCardActivity : AppCompatActivity() {
                 return navigateCard(if (e1.x > e2.x) 1 else -1)
             }
         })
-        // Observe gestures on the scroll container without consuming touch events,
-        // so vertical scrolling continues to work normally.
+        // The shared task screen handles horizontal swipes the same way as other games.
         cardText.isClickable = false
         findViewById<View>(R.id.taskCard).setOnTouchListener { _, event ->
             gestureDetector.onTouchEvent(event)
-            when (event.actionMasked) {
-                MotionEvent.ACTION_DOWN -> {
-                    swipeStartX = event.x
-                    swipeStartY = event.y
-                    swipeCommitted = false
-                    cardContent.animate().cancel()
-                    cardContent.translationX = 0f
-                }
-                MotionEvent.ACTION_MOVE -> {
-                    val dx = event.x - swipeStartX
-                    val dy = event.y - swipeStartY
-                    if (abs(dx) > abs(dy) && abs(dx) > dp(12)) {
-                        cardContent.translationX = dx * 0.45f
-                    }
-                }
-                MotionEvent.ACTION_UP -> {
-                    val dx = event.x - swipeStartX
-                    val dy = event.y - swipeStartY
-                    if (!swipeCommitted && abs(dx) >= dp(70) && abs(dx) > abs(dy) * 1.2f) {
-                        navigateCard(if (dx < 0f) 1 else -1)
-                    }
-                    if (!swipeCommitted) {
-                        cardContent.animate().translationX(0f).setDuration(150L).start()
-                    }
-                }
-                MotionEvent.ACTION_CANCEL -> {
-                    if (!swipeCommitted) cardContent.animate().translationX(0f).setDuration(150L).start()
-                }
-            }
             false
         }
     }
@@ -133,28 +100,12 @@ class ProvocationOpenedCardActivity : AppCompatActivity() {
         val next = (current + direction).coerceIn(0, eligibleIds.lastIndex)
         if (next == current) return false
         val nextId = eligibleIds.getOrNull(next) ?: return false
-        animateToCard(nextId, direction)
+        val nextCard = cards[nextId] ?: return false
+        ProvocationGameSessionStore.setOpenCard(this, session, nextId)
+        card = nextCard
+        imageVisible = false
+        renderCard()
         return true
-    }
-
-    private fun animateToCard(nextId: String, direction: Int) {
-        val nextCard = cards[nextId] ?: return
-        swipeCommitted = true
-        val width = cardContent.width.coerceAtLeast(dp(280).toInt()).toFloat()
-        val exitX = if (direction > 0) -width else width
-        cardContent.animate().cancel()
-        cardContent.animate()
-            .translationX(exitX)
-            .setDuration(150L)
-            .withEndAction {
-                ProvocationGameSessionStore.setOpenCard(this, session, nextId)
-                card = nextCard
-                imageVisible = false
-                renderCard()
-                cardContent.translationX = -exitX * 0.28f
-                cardContent.animate().translationX(0f).setDuration(190L).start()
-            }
-            .start()
     }
 
     private fun renderCard() {
