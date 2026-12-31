@@ -121,7 +121,7 @@ class ProvocationBoardSetupActivity : AppCompatActivity() {
     private fun configureSharedSetupLayout() {
         findViewById<View>(R.id.playerSetupSection).visibility = View.GONE
         findViewById<RadioGroup>(R.id.gameModeGroup).let { hideSection(it, 2) }
-        findViewById<View>(R.id.switchPairMM).let { hideSection(it, 2) }
+        findViewById<View>(R.id.switchPairMM).parent?.let { hideSection(it as View, 2) }
         findViewById<View>(R.id.equivokiMethodsSection).visibility = View.GONE
         findViewById<View>(R.id.tvFantsHint).visibility = View.GONE
 
