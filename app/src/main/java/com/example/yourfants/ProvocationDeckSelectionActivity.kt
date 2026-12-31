@@ -106,7 +106,19 @@ class ProvocationDeckSelectionActivity : AppCompatActivity() {
 
     private fun updateStatus() {
         val problem = validationMessage()
-        status.text = problem ?: "Выбери этапы и колоды, которые войдут в партию."
+        val counts = selection.stages.sortedBy { ProvocationCardPackLoader.stages.indexOf(it) }.map { stage ->
+            val names = selection.decksByStage[stage].orEmpty()
+            val cards = loadResult.decks.filter { it.stage == stage && it.name in names }.flatMap { it.cards }
+            val count = if (male != null && female != null) {
+                ProvocationCardEligibility.countEligibleForPair(cards, male!!, female!!)
+            } else 0
+            stageTitles.getValue(stage) + ": " + count
+        }
+        status.text = problem ?: if (counts.isEmpty()) {
+            "Выбери этапы и колоды, которые войдут в партию."
+        } else {
+            "Доступно карточек по этапам: " + counts.joinToString(" · ")
+        }
         status.setTextColor(if (problem == null) 0xFFAAA2BC.toInt() else 0xFFFFB4AB.toInt())
         val button = findViewById<MaterialButton>(R.id.btnContinue)
         button.isEnabled = problem == null
