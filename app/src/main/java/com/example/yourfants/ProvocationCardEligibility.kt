@@ -115,15 +115,6 @@ object ProvocationCardEligibility {
                 val profile = profiles.getValue(role)
                 val expectedGender = if (requirement.getString("gender") == "man") "M" else "F"
                 if (profile.gender != expectedGender) return false
-                val orientation = stringArray(requirement.getJSONArray("orientation")).toSet()
-                if (orientation.intersect(profile.orientation.toSet()).isEmpty()) return false
-                // A mutual-masturbation card has two independent gates:
-                // each participant must allow self-masturbation (checked by
-                // the self_masturbation action below) and mutual masturbation.
-                if ("mutual_masturbation" in card.categories &&
-                    "do" !in profile.permissions.getOrDefault("mutual_masturbation", emptyList())
-                ) return false
-
                 val permissions = requirement.getJSONArray("permissions")
                 for (i in 0 until permissions.length()) {
                     val permission = permissions.getJSONObject(i)
