@@ -134,7 +134,7 @@ class ProvocationOpenedCardActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.tvRequired).visibility = View.GONE
         findViewById<TextView>(R.id.tvSwipeHint).apply {
             visibility = View.VISIBLE
-            text = "Свайп влево — следующая карточка · вправо — предыдущая"
+            text = "Свайп — вернуть карточку в пул и заменить её"
         }
         findViewById<View>(R.id.orgasmButtons).visibility = if (finale) View.VISIBLE else View.GONE
     }
