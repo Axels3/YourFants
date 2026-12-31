@@ -314,19 +314,6 @@ object ProvocationGameSessionStore {
             personalPools[player] = byStage
         }
         val fieldArray = json.getJSONArray("field")
-        // Migrate old sessions: legacy fields were drawn from a shared pool and
-        // therefore were eligible for both participants.
-        if (personalPoolsJson == null) {
-            for (player in listOf("M", "F")) {
-                stages.forEach { stage ->
-                    val stageIds = personalPools[player]?.get(stage) ?: mutableListOf()
-                    val unresolvedOnField = MutableList(fieldArray.length()) { fieldArray.getString(it) }
-                        .filter { id -> id !in stageIds }
-                    stageIds.addAll(unresolvedOnField)
-                    personalPools[player]?.set(stage, stageIds)
-                }
-            }
-        }
         val resolvedArray = json.getJSONArray("resolved")
         val marksArray = json.getJSONArray("orgasmMarks")
         val statsJson = json.getJSONObject("stats")
