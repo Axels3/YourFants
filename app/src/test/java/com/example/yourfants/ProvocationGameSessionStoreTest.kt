@@ -9,92 +9,59 @@ import org.junit.Test
 class ProvocationGameSessionStoreTest {
 
     @Test
-    fun selectBalancedField_fillsBoardWithAlternatingRoleAvailability() {
+    fun selectBalancedField_excludesCardsAvailableToOnlyOneParticipant() {
         val manOnly = (1..5).map { "m$it" }
         val womanOnly = (1..4).map { "w$it" }
-        val candidates = manOnly + womanOnly
-
+        val shared = (1..3).map { "s$it" }
         val field = ProvocationGameSessionStore.selectBalancedField(
-            candidates = candidates,
+            candidates = manOnly + womanOnly + shared,
             capacity = 9,
             firstPlayer = "M",
-            eligibleForMan = manOnly.toSet(),
-            eligibleForWoman = womanOnly.toSet()
+            eligibleForMan = (manOnly + shared).toSet(),
+            eligibleForWoman = (womanOnly + shared).toSet()
         )
-
-        assertNotNull(field)
-        assertEquals(9, field!!.size)
-        assertEquals(5, field.count { it in manOnly })
-        assertEquals(4, field.count { it in womanOnly })
-        assertEquals(9, field.toSet().size)
+        assertEquals(shared.toSet(), field?.toSet())
     }
 
     @Test
-    fun selectBalancedField_sharedCardsCountForBothParticipants() {
-        val shared = (1..4).map { "s$it" }.toSet()
-
+    fun selectBalancedField_returnsOnlySharedCardsWhenBoardHasRoom() {
+        val shared = (1..4).map { "s$it" }
+        val manOnly = listOf("m1", "m2")
+        val womanOnly = listOf("w1", "w2")
         val field = ProvocationGameSessionStore.selectBalancedField(
-            candidates = shared.toList(),
-            capacity = 4,
+            candidates = shared + manOnly + womanOnly,
+            capacity = 9,
             firstPlayer = "F",
-            eligibleForMan = shared,
-            eligibleForWoman = shared
+            eligibleForMan = (shared + manOnly).toSet(),
+            eligibleForWoman = (shared + womanOnly).toSet()
         )
-
-        assertEquals(shared, field?.toSet())
+        assertEquals(shared.toSet(), field?.toSet())
     }
 
     @Test
-    fun selectBalancedField_returnsLargestAvailableBalancedField() {
-        val manOnly = (1..5).map { "m$it" }
-        val womanOnly = (1..4).map { "w$it" }
-
-        val field = ProvocationGameSessionStore.selectBalancedField(
-            candidates = manOnly + womanOnly,
-            capacity = 16,
-            firstPlayer = "M",
-            eligibleForMan = manOnly.toSet(),
-            eligibleForWoman = womanOnly.toSet()
-        )
-
-        assertEquals(9, field?.size)
-        assertTrue(field.orEmpty().count { it in manOnly } >= 5)
-        assertTrue(field.orEmpty().count { it in womanOnly } >= 4)
-    }
-
-    @Test
-    fun selectBalancedPool_supportsEitherParticipantStarting() {
-        val manOnly = (1..4).map { "m$it" }
-        val womanOnly = (1..4).map { "w$it" }
-        val shared = "shared"
+    fun selectBalancedPool_includesOnlyCardsEligibleForBothParticipants() {
+        val manOnly = listOf("m1", "m2")
+        val womanOnly = listOf("w1", "w2")
+        val shared = listOf("s1", "s2", "s3")
         val pool = ProvocationGameSessionStore.selectBalancedPool(
             candidates = manOnly + womanOnly + shared,
             requestedCount = 9,
-            eligibleForMan = manOnly.toSet() + shared,
-            eligibleForWoman = womanOnly.toSet() + shared
+            eligibleForMan = (manOnly + shared).toSet(),
+            eligibleForWoman = (womanOnly + shared).toSet()
         )
-        assertNotNull(pool)
-        val selected = pool.orEmpty()
-        assertEquals(9, selected.size)
-        assertTrue(selected.count { it in manOnly || it == shared } >= 5)
-        assertTrue(selected.count { it in womanOnly || it == shared } >= 5)
+        assertEquals(shared.toSet(), pool?.toSet())
     }
 
     @Test
-    fun selectBalancedPool_reducesCountWhenOneParticipantHasFewerEligibleCards() {
-        val manOnly = (1..8).map { "m$it" }
-        val womanOnly = (1..3).map { "w$it" }
+    fun selectBalancedPool_respectsRequestedCount() {
+        val shared = (1..5).map { "s$it" }.toSet()
         val pool = ProvocationGameSessionStore.selectBalancedPool(
-            candidates = manOnly + womanOnly,
-            requestedCount = 11,
-            eligibleForMan = manOnly.toSet(),
-            eligibleForWoman = womanOnly.toSet()
+            candidates = shared.toList(),
+            requestedCount = 3,
+            eligibleForMan = shared,
+            eligibleForWoman = shared
         )
-        assertNotNull(pool)
-        val selected = pool.orEmpty()
-        assertEquals(6, selected.size)
-        assertEquals(3, selected.count { it in manOnly })
-        assertEquals(3, selected.count { it in womanOnly })
+        assertEquals(3, pool?.size)
     }
 
     @Test
