@@ -87,9 +87,8 @@ object ProvocationDeckSelectionStore {
 
     fun boardCardCount(context: Context, stage: String): Int {
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        val legacy = prefs.getInt(BOARD_SIZE, 4).let { it * it }
-        return prefs.getInt("board_count_" + stage, legacy)
-            .takeIf { it in setOf(9, 12, 15, 16, 20, 25) } ?: 16
+        return prefs.getInt("board_count_" + stage, 15)
+            .takeIf { it in setOf(9, 12, 15, 16, 20, 25) } ?: 15
     }
 
     private fun readSet(raw: String?): MutableSet<String> {
