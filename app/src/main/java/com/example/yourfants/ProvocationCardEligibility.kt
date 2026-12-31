@@ -62,6 +62,9 @@ object ProvocationCardEligibility {
         for (i in 0 until requirements.length()) {
             val item = requirements.getJSONObject(i)
             val gender = if (item.getString("gender") == "man") "M" else "F"
+            if ("F" in orgasmMarks && gender == "F" &&
+                "clitoral_stimulation" in card.categories
+            ) return false
             val actions = item.getJSONArray("actions")
             for (j in 0 until actions.length()) {
                 val action = actions.getJSONObject(j)
@@ -82,12 +85,6 @@ object ProvocationCardEligibility {
                 if ("F" in orgasmMarks && gender == "F" &&
                     role == "perform" && category in manualPenetrationActions
                 ) return false
-                // Clitoral stimulation is marked structurally in card_categories,
-                // never inferred from wording in the card text.
-                if ("F" in orgasmMarks && gender == "F" &&
-                    role == "receive" && "clitoral_stimulation" in card.categories
-                ) return false
-
                 // Self-masturbation is performed by the participant recorded
                 // with role=perform; the mirrored receive record is only a link.
                 if (gender in orgasmMarks &&
