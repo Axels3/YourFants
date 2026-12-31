@@ -87,10 +87,14 @@ class ProvocationOpenedCardActivity : AppCompatActivity() {
             ProvocationPlayerProfileStore.load(this, "M")
         }
         if (player == null || helper == null) return false
+        val man = ProvocationPlayerProfileStore.load(this, "M")
+        val woman = ProvocationPlayerProfileStore.load(this, "F")
+        if (man == null || woman == null) return false
         val eligibleIds = session.field.filter { id ->
             id !in session.resolved &&
                 cards[id]?.let {
-                    ProvocationCardEligibility.isEligibleWithOrgasmMarks(it, player, helper, session.orgasmMarks)
+                    ProvocationCardEligibility.isEligibleWithOrgasmMarks(it, man, woman, session.orgasmMarks) &&
+                        ProvocationCardEligibility.isEligibleWithOrgasmMarks(it, woman, man, session.orgasmMarks)
                 } == true
         }
         if (eligibleIds.isEmpty()) return false
@@ -185,14 +189,15 @@ class ProvocationOpenedCardActivity : AppCompatActivity() {
         val excludedFinaleIds = if (man != null && woman != null) {
             cards.values.filter { candidate ->
                 candidate.stage == "finale" &&
-                    (ProvocationCardEligibility.isEligible(candidate, man, woman) ||
-                        ProvocationCardEligibility.isEligible(candidate, woman, man)) &&
-                    !(ProvocationCardEligibility.isEligibleWithOrgasmMarks(candidate, man, woman, session.orgasmMarks) ||
-                        ProvocationCardEligibility.isEligibleWithOrgasmMarks(candidate, woman, man, session.orgasmMarks))
+                    ProvocationCardEligibility.isEligible(candidate, man, woman) &&
+                    ProvocationCardEligibility.isEligible(candidate, woman, man) &&
+                    (!ProvocationCardEligibility.isEligibleWithOrgasmMarks(candidate, man, woman, session.orgasmMarks) ||
+                        !ProvocationCardEligibility.isEligibleWithOrgasmMarks(candidate, woman, man, session.orgasmMarks))
             }.map { it.id }.toSet()
         } else emptySet()
-        val openCardAllowed = current != null && helper != null &&
-            ProvocationCardEligibility.isEligibleWithOrgasmMarks(card, current, helper, session.orgasmMarks)
+        val openCardAllowed = man != null && woman != null &&
+            ProvocationCardEligibility.isEligibleWithOrgasmMarks(card, man, woman, session.orgasmMarks) &&
+            ProvocationCardEligibility.isEligibleWithOrgasmMarks(card, woman, man, session.orgasmMarks)
         val eligibleForMan = if (man != null && woman != null) cards.values.filter {
             ProvocationCardEligibility.isEligibleWithOrgasmMarks(it, man, woman, session.orgasmMarks)
         }.map { it.id }.toSet() else emptySet()
