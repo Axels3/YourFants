@@ -28,11 +28,6 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
         var loadedGender: String?
     )
 
-    private val orientationOptions = listOf(
-        "heterosexual" to "Гетеросексуальная",
-        "homosexual" to "Гомосексуальная",
-        "bisexual" to "Бисексуальная"
-    )
     private val permissionOptions = listOf(
         "classic_sex" to "Классический секс",
         "oral_genital" to "Минет / кунилингус",
@@ -65,6 +60,7 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
     )
 
     private val forms = mutableListOf<PlayerForm>()
+    private var syncingGender = false
     private lateinit var profilesContainer: LinearLayout
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -95,8 +91,13 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
     private fun showPlayerForms() {
         profilesContainer = findViewById(R.id.profilesContainer)
         forms.clear()
-        forms += createPlayerForm("M", 1)
-        forms += createPlayerForm("F", 2)
+        if (editDuringGame) {
+            val currentGender = intent.getStringExtra("current_player")?.takeIf { it == "M" || it == "F" } ?: "M"
+            forms += createPlayerForm(currentGender, 1)
+        } else {
+            forms += createPlayerForm("M", 1)
+            forms += createPlayerForm("F", 2)
+        }
         findViewById<View>(R.id.btnBack).setOnClickListener { finish() }
         findViewById<android.widget.Button>(R.id.btnSaveProfiles).apply {
             text = if (editDuringGame) "Сохранить настройки" else "Сохранить и продолжить"
@@ -122,7 +123,7 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
         }
         profilesContainer.addView(row)
 
-        val orientations = saved?.orientation?.toMutableList() ?: mutableListOf()
+        val orientations = mutableListOf("heterosexual")
         val permissions = ProvocationPlayerProfileStore.defaultPermissions().toMutableMap().apply {
             saved?.permissions?.let { putAll(it) }
         }
@@ -141,6 +142,15 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
             form.permissions.putAll(ProvocationPlayerProfileStore.defaultPermissions())
             form.permissions.putAll(selectedProfile?.permissions.orEmpty())
             form.loadedGender = selectedGender
+            if (!editDuringGame && !syncingGender && forms.size == 2) {
+                val other = forms.firstOrNull { it !== form }
+                val oppositeId = if (selectedGender == "M") R.id.femaleOption else R.id.maleOption
+                if (other != null && other.gender.checkedRadioButtonId != oppositeId) {
+                    syncingGender = true
+                    other.gender.check(oppositeId)
+                    syncingGender = false
+                }
+            }
         }
         row.findViewById<ImageButton>(R.id.btnPlayerSettings).setOnClickListener {
             if (form.loadedGender == null) {
@@ -149,8 +159,9 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
                 showPlayerSettings(form)
             }
         }
-        row.findViewById<ImageButton>(R.id.btnSavedPlayers).setOnClickListener {
-            showSavedPlayers(form)
+        row.findViewById<ImageButton>(R.id.btnSavedPlayers).apply {
+            visibility = if (editDuringGame) View.GONE else View.VISIBLE
+            setOnClickListener { showSavedPlayers(form) }
         }
         return form
     }
@@ -185,19 +196,7 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
         }
         scroll.addView(content)
 
-        content.addView(makeText("Ориентация", 15f, true, 0xFFEDE6FF.toInt()))
-        content.addView(makeText("Можно выбрать несколько вариантов.", 12f, false, 0xFF9993AA.toInt(), 3))
-        val orientationChecks = orientationOptions.map { (key, label) ->
-            CheckBox(this).apply {
-                text = label
-                textSize = 14f
-                setTextColor(0xFFEDE6FF.toInt())
-                buttonTintList = android.content.res.ColorStateList.valueOf(0xFFC9B5FF.toInt())
-                isChecked = key in form.orientations
-            }.also { content.addView(it) }.let { key to it }
-        }
-
-        content.addView(makeText("Разрешения", 16f, true, 0xFFEDE6FF.toInt(), 16))
+        content.addView(makeText("Разрешения", 16f, true, 0xFFEDE6FF.toInt(), 4))
         content.addView(makeText("Все категории изначально имеют значение «Делать и получать».", 12f, false, 0xFF9993AA.toInt(), 3))
         val spinners = mutableMapOf<String, android.widget.Spinner>()
         permissionOptions.forEach { (key, label) ->
@@ -235,13 +234,8 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
             .setView(scroll)
             .setNegativeButton("Отмена", null)
             .setPositiveButton("Сохранить") { _, _ ->
-                val selected = orientationChecks.filter { it.second.isChecked }.map { it.first }
-                if (selected.isEmpty()) {
-                    Toast.makeText(this, "Выбери ориентацию участника.", Toast.LENGTH_LONG).show()
-                    return@setPositiveButton
-                }
                 form.orientations.clear()
-                form.orientations.addAll(selected)
+                form.orientations.add("heterosexual")
                 permissionOptions.forEach { (key, _) ->
                     val index = spinners.getValue(key).selectedItemPosition
                     form.permissions[key] = permissionValues[index]
@@ -271,21 +265,15 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
             Toast.makeText(this, "Укажи пол каждого участника.", Toast.LENGTH_LONG).show()
             return
         }
-        if (genders.toSet() != setOf("M", "F")) {
+        if (!editDuringGame && genders.toSet() != setOf("M", "F")) {
             Toast.makeText(this, "Для игры нужны мужчина и женщина.", Toast.LENGTH_LONG).show()
             return
         }
-        val missingSettings = forms.indexOfFirst { it.orientations.isEmpty() }
-        if (missingSettings >= 0) {
-            Toast.makeText(this, "Открой настройки каждого игрока через ⚙ и выбери ориентацию.", Toast.LENGTH_LONG).show()
-            return
-        }
-
         val profiles = forms.mapIndexed { index, form ->
             ProvocationPlayerProfileStore.Profile(
                 name = names[index],
                 gender = genders[index],
-                orientation = form.orientations.toList(),
+                orientation = listOf("heterosexual"),
                 permissions = form.permissions.toMap()
             )
         }
