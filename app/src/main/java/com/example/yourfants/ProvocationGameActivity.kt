@@ -71,10 +71,11 @@ class ProvocationGameActivity : AppCompatActivity() {
             }
         }
         adapter = GameCardAdapter(boardCards) { position ->
-            val id = boardCards.getOrNull(position)?.task?.id ?: return@GameCardAdapter
-            if (id in session.resolved) return@GameCardAdapter
-            ProvocationGameSessionStore.setOpenCard(this, session, id)
-            startActivity(Intent(this, ProvocationOpenedCardActivity::class.java))
+            val id = boardCards.getOrNull(position)?.task?.id
+            if (id != null && id !in session.resolved) {
+                ProvocationGameSessionStore.setOpenCard(this, session, id)
+                startActivity(Intent(this, ProvocationOpenedCardActivity::class.java))
+            }
         }
         recyclerView.adapter = adapter
         recyclerView.itemAnimator = androidx.recyclerview.widget.DefaultItemAnimator()
