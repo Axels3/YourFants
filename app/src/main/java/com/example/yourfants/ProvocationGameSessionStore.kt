@@ -69,7 +69,7 @@ object ProvocationGameSessionStore {
 
     fun load(context: Context): Session? {
         val raw = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, null) ?: return null
-        return runCatching { fromJson(JSONObject(raw)) }.getOrNull()
+        return runCatching { fromJson(JSONObject(raw), context) }.getOrNull()
     }
 
     fun save(context: Context, session: Session) {
@@ -318,7 +318,7 @@ object ProvocationGameSessionStore {
             .put("fieldNumber", session.fieldNumber)
     }
 
-    private fun fromJson(json: JSONObject): Session {
+    private fun fromJson(json: JSONObject, context: Context): Session {
         val stagesArray = json.getJSONArray("stages")
         val stages = MutableList(stagesArray.length()) { stagesArray.getString(it) }
         val remainingJson = json.getJSONObject("remaining")
@@ -340,6 +340,23 @@ object ProvocationGameSessionStore {
         }
         val fieldArray = json.getJSONArray("field")
         val resolvedArray = json.getJSONArray("resolved")
+        // Migrate an older shared-pool save. Unresolved cards already placed on
+        // the field were removed from the legacy pool, so restore them to both
+        // personal pools using the authoritative card-to-stage mapping.
+        if (personalPoolsJson == null) {
+            val cardStages = ProvocationCardPackLoader.load(context).decks
+                .flatMap { it.cards }.associate { it.id to it.stage }
+            val resolvedIds = MutableSet(resolvedArray.length()) { resolvedArray.getString(it) }.toSet()
+            for (i in 0 until fieldArray.length()) {
+                val id = fieldArray.getString(i)
+                if (id in resolvedIds) continue
+                val stage = cardStages[id] ?: continue
+                listOf("M", "F").forEach { player ->
+                    val playerStagePool = personalPools[player]?.get(stage) ?: return@forEach
+                    if (id !in playerStagePool) playerStagePool.add(id)
+                }
+            }
+        }
         val marksArray = json.getJSONArray("orgasmMarks")
         val statsJson = json.getJSONObject("stats")
         val stats = mutableMapOf<String, MutableMap<String, Int>>()
