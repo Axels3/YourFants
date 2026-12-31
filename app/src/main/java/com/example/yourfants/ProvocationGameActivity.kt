@@ -72,7 +72,9 @@ class ProvocationGameActivity : AppCompatActivity() {
         }
         adapter = GameCardAdapter(boardCards) { position ->
             val id = boardCards.getOrNull(position)?.task?.id
-            if (id != null && id !in session.resolved) {
+            if (id != null && id !in session.resolved &&
+                boardCards.getOrNull(position)?.isAvailable == true
+            ) {
                 ProvocationGameSessionStore.setOpenCard(this, session, id)
                 startActivity(Intent(this, ProvocationOpenedCardActivity::class.java))
             }
