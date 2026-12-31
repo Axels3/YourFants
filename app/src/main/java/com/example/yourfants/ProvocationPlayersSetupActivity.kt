@@ -90,6 +90,12 @@ class ProvocationPlayersSetupActivity : AppCompatActivity() {
 
     private fun showPlayerForms() {
         profilesContainer = findViewById(R.id.profilesContainer)
+        findViewById<TextView>(R.id.tvPlayersTitle).apply {
+            if (editDuringGame) text = "Разрешения текущего игрока"
+        }
+        findViewById<TextView>(R.id.tvPlayersSubtitle).apply {
+            if (editDuringGame) text = "Измени разрешения участника, который сейчас ходит. Игровое поле и прогресс партии сохранятся."
+        }
         forms.clear()
         if (editDuringGame) {
             val currentGender = intent.getStringExtra("current_player")?.takeIf { it == "M" || it == "F" } ?: "M"
