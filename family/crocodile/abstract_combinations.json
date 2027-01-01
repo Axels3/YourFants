@@ -3,906 +3,756 @@
   "level": 1,
   "title": "Крокодил — абстрактные словосочетания",
   "name": "Абстрактные словосочетания",
-  "description": "Колода из 150 карточек со стартовыми подсказками.",
+  "description": "Колода из 150 абстрактных словосочетаний.",
   "cards": [
     {
       "id": "crocodile_abstract_combinations_001",
-      "text": "хрупкая надежда",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Горькое разочарование",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_002",
-      "text": "хрупкая уверенность",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Тихая радость",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_003",
-      "text": "хрупкая свобода",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Внезапная нежность",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_004",
-      "text": "хрупкая ревность",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Скрытая обида",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_005",
-      "text": "хрупкая обида",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Ложное спокойствие",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_006",
-      "text": "хрупкая радость",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Затяжная тревога",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_007",
-      "text": "хрупкая тревога",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Необъяснимая тоска",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_008",
-      "text": "хрупкая память",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Взаимная неприязнь",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_009",
-      "text": "хрупкая любовь",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Запоздалое раскаяние",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_010",
-      "text": "хрупкая вина",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Детское любопытство",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_011",
-      "text": "хрупкая гордость",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Безмолвная благодарность",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_012",
-      "text": "хрупкая усталость",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Неуместная гордость",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_013",
-      "text": "хрупкая мечта",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Тяжёлое предчувствие",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_014",
-      "text": "хрупкая привязанность",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Мимолётное счастье",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_015",
-      "text": "хрупкая ответственность",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Слепая ревность",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_016",
-      "text": "хрупкая иллюзия",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Подавленный гнев",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_017",
-      "text": "хрупкая победа",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Искренняя симпатия",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_018",
-      "text": "хрупкая потеря",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Внутреннее смятение",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_019",
-      "text": "хрупкая гармония",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Странное облегчение",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_020",
-      "text": "хрупкая справедливость",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Неизбывная печаль",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_021",
-      "text": "горькая надежда",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Неловкая радость",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_022",
-      "text": "горькая уверенность",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Взаимное доверие",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_023",
-      "text": "горькая свобода",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Тайное восхищение",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_024",
-      "text": "горькая ревность",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Лёгкое презрение",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_025",
-      "text": "горькая обида",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Привычный страх",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_026",
-      "text": "горькая радость",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Неожиданная обида",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_027",
-      "text": "горькая тревога",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Горькая зависть",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_028",
-      "text": "горькая память",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Безусловная любовь",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_029",
-      "text": "горькая любовь",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Смутная надежда",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_030",
-      "text": "горькая вина",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Притворное сочувствие",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_031",
-      "text": "горькая гордость",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Железная воля",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_032",
-      "text": "горькая усталость",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Двойственная натура",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_033",
-      "text": "горькая мечта",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Уязвимое самолюбие",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_034",
-      "text": "горькая привязанность",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Неукротимое упрямство",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_035",
-      "text": "горькая ответственность",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Мнимая скромность",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_036",
-      "text": "горькая иллюзия",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Природная хитрость",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_037",
-      "text": "горькая победа",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Непоколебимая вера",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_038",
-      "text": "горькая потеря",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Ложная уверенность",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_039",
-      "text": "горькая гармония",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Детская непосредственность",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_040",
-      "text": "горькая справедливость",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Врождённая осторожность",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_041",
-      "text": "ложная надежда",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Чужая совесть",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_042",
-      "text": "ложная уверенность",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Внутренний голос",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_043",
-      "text": "ложная свобода",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Раздвоение личности",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_044",
-      "text": "ложная ревность",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Кризис убеждений",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_045",
-      "text": "ложная обида",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Сила характера",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_046",
-      "text": "ложная радость",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Слабость духа",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_047",
-      "text": "ложная тревога",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Чувство собственного достоинства",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_048",
-      "text": "ложная память",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Противоречие натуры",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_049",
-      "text": "ложная любовь",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Моральный выбор",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_050",
-      "text": "ложная вина",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Личное призвание",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_051",
-      "text": "ложная гордость",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Утрата ориентиров",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_052",
-      "text": "ложная усталость",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Поиск себя",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_053",
-      "text": "ложная мечта",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Душевное равновесие",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_054",
-      "text": "ложная привязанность",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Груз ответственности",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_055",
-      "text": "ложная ответственность",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Цена принципов",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_056",
-      "text": "ложная иллюзия",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Предел терпения",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_057",
-      "text": "ложная победа",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Иллюзия контроля",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_058",
-      "text": "ложная потеря",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Свобода выбора",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_059",
-      "text": "ложная гармония",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Бремя прошлого",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_060",
-      "text": "ложная справедливость",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Испытание характера",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_061",
-      "text": "тихая надежда",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Хрупкий союз",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_062",
-      "text": "тихая уверенность",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Молчаливое согласие",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_063",
-      "text": "тихая свобода",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Вынужденная дружба",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_064",
-      "text": "тихая ревность",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Скрытый конфликт",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_065",
-      "text": "тихая обида",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Неравный обмен",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_066",
-      "text": "тихая радость",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Формальное примирение",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_067",
-      "text": "тихая тревога",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Негласное правило",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_068",
-      "text": "тихая память",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Общее прошлое",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_069",
-      "text": "тихая любовь",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Чужая тайна",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_070",
-      "text": "тихая вина",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Последнее предупреждение",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_071",
-      "text": "тихая гордость",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Пустое обещание",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_072",
-      "text": "тихая усталость",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Слепое доверие",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_073",
-      "text": "тихая мечта",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Взаимная зависимость",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_074",
-      "text": "тихая привязанность",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Дружеское соперничество",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_075",
-      "text": "тихая ответственность",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Невидимая граница",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_076",
-      "text": "тихая иллюзия",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Общественное мнение",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_077",
-      "text": "тихая победа",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Коллективная память",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_078",
-      "text": "тихая потеря",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Личная выгода",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_079",
-      "text": "тихая гармония",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Справедливое возмездие",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_080",
-      "text": "тихая справедливость",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Неписаный закон",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_081",
-      "text": "слепая надежда",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Социальная дистанция",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_082",
-      "text": "слепая уверенность",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Тайный сговор",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_083",
-      "text": "слепая свобода",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Разбитое доверие",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_084",
-      "text": "слепая ревность",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Неравные отношения",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_085",
-      "text": "слепая обида",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Публичное признание",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_086",
-      "text": "слепая радость",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Общая ответственность",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_087",
-      "text": "слепая тревога",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Семейная гордость",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_088",
-      "text": "слепая память",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Мнимая независимость",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_089",
-      "text": "слепая любовь",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Взаимное непонимание",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_090",
-      "text": "слепая вина",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Последняя надежда",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_091",
-      "text": "слепая гордость",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Упущенная возможность",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_092",
-      "text": "слепая усталость",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Неизбежная перемена",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_093",
-      "text": "слепая мечта",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Повторение ошибок",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_094",
-      "text": "слепая привязанность",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Случайное совпадение",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_095",
-      "text": "слепая ответственность",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Неотвратимый финал",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_096",
-      "text": "слепая иллюзия",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Несбывшееся желание",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_097",
-      "text": "слепая победа",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Переломный момент",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_098",
-      "text": "слепая потеря",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Затянувшееся ожидание",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_099",
-      "text": "слепая гармония",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Парадокс времени",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_100",
-      "text": "слепая справедливость",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Неизвестное будущее",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_101",
-      "text": "внезапная надежда",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Память поколений",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_102",
-      "text": "внезапная уверенность",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Вечный вопрос",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_103",
-      "text": "внезапная свобода",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Мимолётный миг",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_104",
-      "text": "внезапная ревность",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Последствия выбора",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_105",
-      "text": "внезапная обида",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Иллюзия прошлого",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_106",
-      "text": "внезапная радость",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Пустота после победы",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_107",
-      "text": "внезапная тревога",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Отложенное решение",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_108",
-      "text": "внезапная память",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Неожиданный поворот",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_109",
-      "text": "внезапная любовь",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Потерянный смысл",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_110",
-      "text": "внезапная вина",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Вторая попытка",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_111",
-      "text": "внезапная гордость",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Последний шанс",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_112",
-      "text": "внезапная усталость",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Замкнутый круг",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_113",
-      "text": "внезапная мечта",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Дорога домой",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_114",
-      "text": "внезапная привязанность",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Точка невозврата",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_115",
-      "text": "внезапная ответственность",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Время перемен",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_116",
-      "text": "внезапная иллюзия",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Цена ошибки",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_117",
-      "text": "внезапная победа",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Неясная перспектива",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_118",
-      "text": "внезапная потеря",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Случайная встреча",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_119",
-      "text": "внезапная гармония",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Несовпадение ожиданий",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_120",
-      "text": "внезапная справедливость",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Урок поражения",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_121",
-      "text": "запоздалая надежда",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Тонкая грань",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_122",
-      "text": "запоздалая уверенность",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Ложная дилемма",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_123",
-      "text": "запоздалая свобода",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Мнимая угроза",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_124",
-      "text": "запоздалая ревность",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Абсолютная истина",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_125",
-      "text": "запоздалая обида",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Относительная свобода",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_126",
-      "text": "запоздалая радость",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Парадокс справедливости",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_127",
-      "text": "запоздалая тревога",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Хрупкое равновесие",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_128",
-      "text": "запоздалая память",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Скрытый потенциал",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_129",
-      "text": "запоздалая любовь",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Неизвестная величина",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_130",
-      "text": "запоздалая вина",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Мнимая случайность",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_131",
-      "text": "запоздалая гордость",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Круговая порука",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_132",
-      "text": "запоздалая усталость",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Духовное наследие",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_133",
-      "text": "запоздалая мечта",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Тень сомнения",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_134",
-      "text": "запоздалая привязанность",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Кризис идентичности",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_135",
-      "text": "запоздалая ответственность",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Предел возможностей",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_136",
-      "text": "запоздалая иллюзия",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Невидимая сила",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_137",
-      "text": "запоздалая победа",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Внутренняя опора",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_138",
-      "text": "запоздалая потеря",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Обратная сторона",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_139",
-      "text": "запоздалая гармония",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Логическая ловушка",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_140",
-      "text": "запоздалая справедливость",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Цена свободы",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_141",
-      "text": "несбыточная надежда",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Неизбежность судьбы",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_142",
-      "text": "несбыточная уверенность",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Сила привычки",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_143",
-      "text": "несбыточная свобода",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Моральная дилемма",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_144",
-      "text": "несбыточная ревность",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Иллюзия величия",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_145",
-      "text": "несбыточная обида",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Скрытая закономерность",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_146",
-      "text": "несбыточная радость",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Предел дозволенного",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_147",
-      "text": "несбыточная тревога",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Отголосок прошлого",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_148",
-      "text": "несбыточная память",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Вечное противостояние",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_149",
-      "text": "несбыточная любовь",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Неоспоримое доказательство",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_abstract_combinations_150",
-      "text": "несбыточная вина",
-      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "text": "Хаос мыслей",
       "instruction": "Объясни без слов"
     }
   ],
