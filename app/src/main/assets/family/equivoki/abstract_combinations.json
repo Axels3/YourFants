@@ -1,0 +1,1209 @@
+{
+  "format_version": 1,
+  "game_id": "equivoki",
+  "category_id": "games",
+  "name": "Абстрактные словосочетания",
+  "description": "Колода из 150 карточек со стартовыми подсказками.",
+  "cards": [
+    {
+      "id": "equivoki_abstract_combinations_001",
+      "text": "хрупкая надежда",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_002",
+      "text": "хрупкая уверенность",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_003",
+      "text": "хрупкая свобода",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_004",
+      "text": "хрупкая ревность",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_005",
+      "text": "хрупкая обида",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_006",
+      "text": "хрупкая радость",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_007",
+      "text": "хрупкая тревога",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_008",
+      "text": "хрупкая память",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_009",
+      "text": "хрупкая любовь",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_010",
+      "text": "хрупкая вина",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_011",
+      "text": "хрупкая гордость",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_012",
+      "text": "хрупкая усталость",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_013",
+      "text": "хрупкая мечта",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_014",
+      "text": "хрупкая привязанность",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_015",
+      "text": "хрупкая ответственность",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_016",
+      "text": "хрупкая иллюзия",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_017",
+      "text": "хрупкая победа",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_018",
+      "text": "хрупкая потеря",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_019",
+      "text": "хрупкая гармония",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_020",
+      "text": "хрупкая справедливость",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_021",
+      "text": "горькая надежда",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_022",
+      "text": "горькая уверенность",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_023",
+      "text": "горькая свобода",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_024",
+      "text": "горькая ревность",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_025",
+      "text": "горькая обида",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_026",
+      "text": "горькая радость",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_027",
+      "text": "горькая тревога",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_028",
+      "text": "горькая память",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_029",
+      "text": "горькая любовь",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_030",
+      "text": "горькая вина",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_031",
+      "text": "горькая гордость",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_032",
+      "text": "горькая усталость",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_033",
+      "text": "горькая мечта",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_034",
+      "text": "горькая привязанность",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_035",
+      "text": "горькая ответственность",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_036",
+      "text": "горькая иллюзия",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_037",
+      "text": "горькая победа",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_038",
+      "text": "горькая потеря",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_039",
+      "text": "горькая гармония",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_040",
+      "text": "горькая справедливость",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_041",
+      "text": "ложная надежда",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_042",
+      "text": "ложная уверенность",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_043",
+      "text": "ложная свобода",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_044",
+      "text": "ложная ревность",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_045",
+      "text": "ложная обида",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_046",
+      "text": "ложная радость",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_047",
+      "text": "ложная тревога",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_048",
+      "text": "ложная память",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_049",
+      "text": "ложная любовь",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_050",
+      "text": "ложная вина",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_051",
+      "text": "ложная гордость",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_052",
+      "text": "ложная усталость",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_053",
+      "text": "ложная мечта",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_054",
+      "text": "ложная привязанность",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_055",
+      "text": "ложная ответственность",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_056",
+      "text": "ложная иллюзия",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_057",
+      "text": "ложная победа",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_058",
+      "text": "ложная потеря",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_059",
+      "text": "ложная гармония",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_060",
+      "text": "ложная справедливость",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_061",
+      "text": "тихая надежда",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_062",
+      "text": "тихая уверенность",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_063",
+      "text": "тихая свобода",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_064",
+      "text": "тихая ревность",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_065",
+      "text": "тихая обида",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_066",
+      "text": "тихая радость",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_067",
+      "text": "тихая тревога",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_068",
+      "text": "тихая память",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_069",
+      "text": "тихая любовь",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_070",
+      "text": "тихая вина",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_071",
+      "text": "тихая гордость",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_072",
+      "text": "тихая усталость",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_073",
+      "text": "тихая мечта",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_074",
+      "text": "тихая привязанность",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_075",
+      "text": "тихая ответственность",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_076",
+      "text": "тихая иллюзия",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_077",
+      "text": "тихая победа",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_078",
+      "text": "тихая потеря",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_079",
+      "text": "тихая гармония",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_080",
+      "text": "тихая справедливость",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_081",
+      "text": "слепая надежда",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_082",
+      "text": "слепая уверенность",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_083",
+      "text": "слепая свобода",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_084",
+      "text": "слепая ревность",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_085",
+      "text": "слепая обида",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_086",
+      "text": "слепая радость",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_087",
+      "text": "слепая тревога",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_088",
+      "text": "слепая память",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_089",
+      "text": "слепая любовь",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_090",
+      "text": "слепая вина",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_091",
+      "text": "слепая гордость",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_092",
+      "text": "слепая усталость",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_093",
+      "text": "слепая мечта",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_094",
+      "text": "слепая привязанность",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_095",
+      "text": "слепая ответственность",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_096",
+      "text": "слепая иллюзия",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_097",
+      "text": "слепая победа",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_098",
+      "text": "слепая потеря",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_099",
+      "text": "слепая гармония",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_100",
+      "text": "слепая справедливость",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_101",
+      "text": "внезапная надежда",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_102",
+      "text": "внезапная уверенность",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_103",
+      "text": "внезапная свобода",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_104",
+      "text": "внезапная ревность",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_105",
+      "text": "внезапная обида",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_106",
+      "text": "внезапная радость",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_107",
+      "text": "внезапная тревога",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_108",
+      "text": "внезапная память",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_109",
+      "text": "внезапная любовь",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_110",
+      "text": "внезапная вина",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_111",
+      "text": "внезапная гордость",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_112",
+      "text": "внезапная усталость",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_113",
+      "text": "внезапная мечта",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_114",
+      "text": "внезапная привязанность",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_115",
+      "text": "внезапная ответственность",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_116",
+      "text": "внезапная иллюзия",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_117",
+      "text": "внезапная победа",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_118",
+      "text": "внезапная потеря",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_119",
+      "text": "внезапная гармония",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_120",
+      "text": "внезапная справедливость",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_121",
+      "text": "запоздалая надежда",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_122",
+      "text": "запоздалая уверенность",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_123",
+      "text": "запоздалая свобода",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_124",
+      "text": "запоздалая ревность",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_125",
+      "text": "запоздалая обида",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_126",
+      "text": "запоздалая радость",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_127",
+      "text": "запоздалая тревога",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_128",
+      "text": "запоздалая память",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_129",
+      "text": "запоздалая любовь",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_130",
+      "text": "запоздалая вина",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_131",
+      "text": "запоздалая гордость",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_132",
+      "text": "запоздалая усталость",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_133",
+      "text": "запоздалая мечта",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_134",
+      "text": "запоздалая привязанность",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_135",
+      "text": "запоздалая ответственность",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_136",
+      "text": "запоздалая иллюзия",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_137",
+      "text": "запоздалая победа",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_138",
+      "text": "запоздалая потеря",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_139",
+      "text": "запоздалая гармония",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_140",
+      "text": "запоздалая справедливость",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_141",
+      "text": "несбыточная надежда",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_142",
+      "text": "несбыточная уверенность",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_143",
+      "text": "несбыточная свобода",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_144",
+      "text": "несбыточная ревность",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_145",
+      "text": "несбыточная обида",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_146",
+      "text": "несбыточная радость",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_147",
+      "text": "несбыточная тревога",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_148",
+      "text": "несбыточная память",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_149",
+      "text": "несбыточная любовь",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    },
+    {
+      "id": "equivoki_abstract_combinations_150",
+      "text": "несбыточная вина",
+      "description": "Здесь важнее внутреннее противоречие, чем буквальный смысл.",
+      "forbidden": [],
+      "required": [],
+      "note": ""
+    }
+  ]
+}
