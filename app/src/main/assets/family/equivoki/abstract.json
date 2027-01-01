@@ -7,7 +7,7 @@
   "cards": [
     {
       "id": "equivoki_abstract_words_001",
-      "text": "свобода",
+      "text": "абсурд",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -15,7 +15,7 @@
     },
     {
       "id": "equivoki_abstract_words_002",
-      "text": "зависть",
+      "text": "авантюризм",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -23,7 +23,7 @@
     },
     {
       "id": "equivoki_abstract_words_003",
-      "text": "вдохновение",
+      "text": "автономия",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -31,7 +31,7 @@
     },
     {
       "id": "equivoki_abstract_words_004",
-      "text": "справедливость",
+      "text": "авторитаризм",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -39,7 +39,7 @@
     },
     {
       "id": "equivoki_abstract_words_005",
-      "text": "одиночество",
+      "text": "адаптация",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -47,7 +47,7 @@
     },
     {
       "id": "equivoki_abstract_words_006",
-      "text": "предчувствие",
+      "text": "адекватность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -55,7 +55,7 @@
     },
     {
       "id": "equivoki_abstract_words_007",
-      "text": "компромисс",
+      "text": "альтруизм",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -63,7 +63,7 @@
     },
     {
       "id": "equivoki_abstract_words_008",
-      "text": "ностальгия",
+      "text": "амбициозность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -71,7 +71,7 @@
     },
     {
       "id": "equivoki_abstract_words_009",
-      "text": "случайность",
+      "text": "амнистия",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -79,7 +79,7 @@
     },
     {
       "id": "equivoki_abstract_words_010",
-      "text": "ответственность",
+      "text": "анархия",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -87,7 +87,7 @@
     },
     {
       "id": "equivoki_abstract_words_011",
-      "text": "доверие",
+      "text": "анонимность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -95,7 +95,7 @@
     },
     {
       "id": "equivoki_abstract_words_012",
-      "text": "привычка",
+      "text": "антагонизм",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -103,7 +103,7 @@
     },
     {
       "id": "equivoki_abstract_words_013",
-      "text": "иллюзия",
+      "text": "апелляция",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -111,7 +111,7 @@
     },
     {
       "id": "equivoki_abstract_words_014",
-      "text": "сомнение",
+      "text": "аргументация",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -119,7 +119,7 @@
     },
     {
       "id": "equivoki_abstract_words_015",
-      "text": "надежда",
+      "text": "архаичность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -127,7 +127,7 @@
     },
     {
       "id": "equivoki_abstract_words_016",
-      "text": "разочарование",
+      "text": "аскетизм",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -135,7 +135,7 @@
     },
     {
       "id": "equivoki_abstract_words_017",
-      "text": "любопытство",
+      "text": "ассимиляция",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -143,7 +143,7 @@
     },
     {
       "id": "equivoki_abstract_words_018",
-      "text": "тревога",
+      "text": "аутентичность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -151,7 +151,7 @@
     },
     {
       "id": "equivoki_abstract_words_019",
-      "text": "спокойствие",
+      "text": "безразличие",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -159,7 +159,7 @@
     },
     {
       "id": "equivoki_abstract_words_020",
-      "text": "гордость",
+      "text": "безысходность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -167,7 +167,7 @@
     },
     {
       "id": "equivoki_abstract_words_021",
-      "text": "стыд",
+      "text": "благополучие",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -175,7 +175,7 @@
     },
     {
       "id": "equivoki_abstract_words_022",
-      "text": "вина",
+      "text": "благородство",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -183,7 +183,7 @@
     },
     {
       "id": "equivoki_abstract_words_023",
-      "text": "обида",
+      "text": "бунтарство",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -191,7 +191,7 @@
     },
     {
       "id": "equivoki_abstract_words_024",
-      "text": "ревность",
+      "text": "бюрократия",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -199,7 +199,7 @@
     },
     {
       "id": "equivoki_abstract_words_025",
-      "text": "сочувствие",
+      "text": "вариативность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -207,7 +207,7 @@
     },
     {
       "id": "equivoki_abstract_words_026",
-      "text": "сострадание",
+      "text": "величие",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -215,7 +215,7 @@
     },
     {
       "id": "equivoki_abstract_words_027",
-      "text": "уважение",
+      "text": "взаимозависимость",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -223,7 +223,7 @@
     },
     {
       "id": "equivoki_abstract_words_028",
-      "text": "презрение",
+      "text": "властолюбие",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -231,7 +231,7 @@
     },
     {
       "id": "equivoki_abstract_words_029",
-      "text": "нежность",
+      "text": "вмешательство",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -239,7 +239,7 @@
     },
     {
       "id": "equivoki_abstract_words_030",
-      "text": "тоска",
+      "text": "волеизъявление",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -247,7 +247,7 @@
     },
     {
       "id": "equivoki_abstract_words_031",
-      "text": "эйфория",
+      "text": "вседозволенность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -255,7 +255,7 @@
     },
     {
       "id": "equivoki_abstract_words_032",
-      "text": "апатия",
+      "text": "вторичность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -263,7 +263,7 @@
     },
     {
       "id": "equivoki_abstract_words_033",
-      "text": "усталость",
+      "text": "вытеснение",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -271,7 +271,7 @@
     },
     {
       "id": "equivoki_abstract_words_034",
-      "text": "решимость",
+      "text": "гегемония",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -279,7 +279,7 @@
     },
     {
       "id": "equivoki_abstract_words_035",
-      "text": "растерянность",
+      "text": "гуманизм",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -287,7 +287,7 @@
     },
     {
       "id": "equivoki_abstract_words_036",
-      "text": "смятение",
+      "text": "деградация",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -295,7 +295,7 @@
     },
     {
       "id": "equivoki_abstract_words_037",
-      "text": "умиротворение",
+      "text": "демагогия",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -303,7 +303,7 @@
     },
     {
       "id": "equivoki_abstract_words_038",
-      "text": "воодушевление",
+      "text": "демократия",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -311,7 +311,7 @@
     },
     {
       "id": "equivoki_abstract_words_039",
-      "text": "раздражение",
+      "text": "депривация",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -319,7 +319,7 @@
     },
     {
       "id": "equivoki_abstract_words_040",
-      "text": "нетерпение",
+      "text": "деспотизм",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -327,7 +327,7 @@
     },
     {
       "id": "equivoki_abstract_words_041",
-      "text": "восхищение",
+      "text": "детерминизм",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -335,7 +335,7 @@
     },
     {
       "id": "equivoki_abstract_words_042",
-      "text": "удивление",
+      "text": "дисгармония",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -343,7 +343,7 @@
     },
     {
       "id": "equivoki_abstract_words_043",
-      "text": "изумление",
+      "text": "дискомфорт",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -351,7 +351,7 @@
     },
     {
       "id": "equivoki_abstract_words_044",
-      "text": "скука",
+      "text": "диссонанс",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -359,7 +359,7 @@
     },
     {
       "id": "equivoki_abstract_words_045",
-      "text": "интерес",
+      "text": "дифференциация",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -367,7 +367,7 @@
     },
     {
       "id": "equivoki_abstract_words_046",
-      "text": "азарт",
+      "text": "доминирование",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -375,7 +375,7 @@
     },
     {
       "id": "equivoki_abstract_words_047",
-      "text": "страсть",
+      "text": "достоверность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -383,7 +383,7 @@
     },
     {
       "id": "equivoki_abstract_words_048",
-      "text": "симпатия",
+      "text": "драматизм",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -391,7 +391,7 @@
     },
     {
       "id": "equivoki_abstract_words_049",
-      "text": "антипатия",
+      "text": "единомыслие",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -399,7 +399,7 @@
     },
     {
       "id": "equivoki_abstract_words_050",
-      "text": "привязанность",
+      "text": "жестокость",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -407,7 +407,7 @@
     },
     {
       "id": "equivoki_abstract_words_051",
-      "text": "отчуждение",
+      "text": "законность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -415,7 +415,7 @@
     },
     {
       "id": "equivoki_abstract_words_052",
-      "text": "близость",
+      "text": "закрытость",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -423,7 +423,7 @@
     },
     {
       "id": "equivoki_abstract_words_053",
-      "text": "дистанция",
+      "text": "зрелость",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -431,7 +431,7 @@
     },
     {
       "id": "equivoki_abstract_words_054",
-      "text": "гармония",
+      "text": "идеологичность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -439,7 +439,7 @@
     },
     {
       "id": "equivoki_abstract_words_055",
-      "text": "хаос",
+      "text": "идентичность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -447,7 +447,7 @@
     },
     {
       "id": "equivoki_abstract_words_056",
-      "text": "равновесие",
+      "text": "избирательность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -455,7 +455,7 @@
     },
     {
       "id": "equivoki_abstract_words_057",
-      "text": "перемена",
+      "text": "избыточность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -463,7 +463,7 @@
     },
     {
       "id": "equivoki_abstract_words_058",
-      "text": "постоянство",
+      "text": "изоляция",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -471,7 +471,7 @@
     },
     {
       "id": "equivoki_abstract_words_059",
-      "text": "неизбежность",
+      "text": "инертность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -479,7 +479,7 @@
     },
     {
       "id": "equivoki_abstract_words_060",
-      "text": "закономерность",
+      "text": "инициатива",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -487,7 +487,7 @@
     },
     {
       "id": "equivoki_abstract_words_061",
-      "text": "противоречие",
+      "text": "инновация",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -495,7 +495,7 @@
     },
     {
       "id": "equivoki_abstract_words_062",
-      "text": "парадокс",
+      "text": "интеграция",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -503,7 +503,7 @@
     },
     {
       "id": "equivoki_abstract_words_063",
-      "text": "ирония",
+      "text": "интерпретация",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -511,7 +511,7 @@
     },
     {
       "id": "equivoki_abstract_words_064",
-      "text": "сарказм",
+      "text": "инфантилизм",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -519,7 +519,7 @@
     },
     {
       "id": "equivoki_abstract_words_065",
-      "text": "тактичность",
+      "text": "инфляция",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -527,7 +527,7 @@
     },
     {
       "id": "equivoki_abstract_words_066",
-      "text": "искренность",
+      "text": "иррациональность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -535,7 +535,7 @@
     },
     {
       "id": "equivoki_abstract_words_067",
-      "text": "лицемерие",
+      "text": "исключительность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -543,7 +543,7 @@
     },
     {
       "id": "equivoki_abstract_words_068",
-      "text": "предвзятость",
+      "text": "искажение",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -551,7 +551,7 @@
     },
     {
       "id": "equivoki_abstract_words_069",
-      "text": "беспристрастность",
+      "text": "категоричность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -559,7 +559,7 @@
     },
     {
       "id": "equivoki_abstract_words_070",
-      "text": "двусмысленность",
+      "text": "классовость",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -567,7 +567,7 @@
     },
     {
       "id": "equivoki_abstract_words_071",
-      "text": "неопределённость",
+      "text": "коллективизм",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -575,7 +575,7 @@
     },
     {
       "id": "equivoki_abstract_words_072",
-      "text": "уверенность",
+      "text": "колониализм",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -583,7 +583,7 @@
     },
     {
       "id": "equivoki_abstract_words_073",
-      "text": "убеждение",
+      "text": "компетентность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -591,7 +591,7 @@
     },
     {
       "id": "equivoki_abstract_words_074",
-      "text": "предубеждение",
+      "text": "конформизм",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -599,7 +599,7 @@
     },
     {
       "id": "equivoki_abstract_words_075",
-      "text": "очевидность",
+      "text": "концепция",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -607,7 +607,7 @@
     },
     {
       "id": "equivoki_abstract_words_076",
-      "text": "вероятность",
+      "text": "корректность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -615,7 +615,7 @@
     },
     {
       "id": "equivoki_abstract_words_077",
-      "text": "возможность",
+      "text": "косность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -623,7 +623,7 @@
     },
     {
       "id": "equivoki_abstract_words_078",
-      "text": "необходимость",
+      "text": "критичность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -631,7 +631,7 @@
     },
     {
       "id": "equivoki_abstract_words_079",
-      "text": "желание",
+      "text": "легитимность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -639,7 +639,7 @@
     },
     {
       "id": "equivoki_abstract_words_080",
-      "text": "намерение",
+      "text": "лояльность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -647,7 +647,7 @@
     },
     {
       "id": "equivoki_abstract_words_081",
-      "text": "цель",
+      "text": "маргинальность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -655,7 +655,7 @@
     },
     {
       "id": "equivoki_abstract_words_082",
-      "text": "смысл",
+      "text": "материализм",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -663,7 +663,7 @@
     },
     {
       "id": "equivoki_abstract_words_083",
-      "text": "ценность",
+      "text": "меркантильность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -671,7 +671,7 @@
     },
     {
       "id": "equivoki_abstract_words_084",
-      "text": "принцип",
+      "text": "метафизика",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -679,7 +679,7 @@
     },
     {
       "id": "equivoki_abstract_words_085",
-      "text": "идеал",
+      "text": "милосердие",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -687,7 +687,7 @@
     },
     {
       "id": "equivoki_abstract_words_086",
-      "text": "мечта",
+      "text": "мнимость",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -695,7 +695,7 @@
     },
     {
       "id": "equivoki_abstract_words_087",
-      "text": "фантазия",
+      "text": "мобильность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -703,7 +703,7 @@
     },
     {
       "id": "equivoki_abstract_words_088",
-      "text": "воображение",
+      "text": "модернизация",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -711,7 +711,7 @@
     },
     {
       "id": "equivoki_abstract_words_089",
-      "text": "интуиция",
+      "text": "монополия",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -719,7 +719,7 @@
     },
     {
       "id": "equivoki_abstract_words_090",
-      "text": "осознанность",
+      "text": "мотивированность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -727,7 +727,7 @@
     },
     {
       "id": "equivoki_abstract_words_091",
-      "text": "самообман",
+      "text": "наивность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -735,7 +735,7 @@
     },
     {
       "id": "equivoki_abstract_words_092",
-      "text": "самокритика",
+      "text": "нарциссизм",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -743,7 +743,7 @@
     },
     {
       "id": "equivoki_abstract_words_093",
-      "text": "самоуважение",
+      "text": "недоверие",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -751,7 +751,7 @@
     },
     {
       "id": "equivoki_abstract_words_094",
-      "text": "самоирония",
+      "text": "недосказанность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -759,7 +759,7 @@
     },
     {
       "id": "equivoki_abstract_words_095",
-      "text": "самостоятельность",
+      "text": "недоступность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -767,7 +767,7 @@
     },
     {
       "id": "equivoki_abstract_words_096",
-      "text": "зависимость",
+      "text": "незрелость",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -775,7 +775,7 @@
     },
     {
       "id": "equivoki_abstract_words_097",
-      "text": "независимость",
+      "text": "необратимость",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -783,7 +783,7 @@
     },
     {
       "id": "equivoki_abstract_words_098",
-      "text": "взаимность",
+      "text": "неприкосновенность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -791,7 +791,7 @@
     },
     {
       "id": "equivoki_abstract_words_099",
-      "text": "взаимовыручка",
+      "text": "непоследовательность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -799,7 +799,7 @@
     },
     {
       "id": "equivoki_abstract_words_100",
-      "text": "соперничество",
+      "text": "непримиримость",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -807,7 +807,7 @@
     },
     {
       "id": "equivoki_abstract_words_101",
-      "text": "сотрудничество",
+      "text": "несовместимость",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -815,7 +815,7 @@
     },
     {
       "id": "equivoki_abstract_words_102",
-      "text": "конкуренция",
+      "text": "нигилизм",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -823,7 +823,7 @@
     },
     {
       "id": "equivoki_abstract_words_103",
-      "text": "солидарность",
+      "text": "обособленность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -831,7 +831,7 @@
     },
     {
       "id": "equivoki_abstract_words_104",
-      "text": "единство",
+      "text": "объективность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -839,7 +839,7 @@
     },
     {
       "id": "equivoki_abstract_words_105",
-      "text": "разобщённость",
+      "text": "ограниченность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -847,7 +847,7 @@
     },
     {
       "id": "equivoki_abstract_words_106",
-      "text": "верность",
+      "text": "одарённость",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -855,7 +855,7 @@
     },
     {
       "id": "equivoki_abstract_words_107",
-      "text": "предательство",
+      "text": "однородность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -863,7 +863,7 @@
     },
     {
       "id": "equivoki_abstract_words_108",
-      "text": "честность",
+      "text": "ожесточение",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -871,7 +871,7 @@
     },
     {
       "id": "equivoki_abstract_words_109",
-      "text": "честь",
+      "text": "опосредованность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -879,7 +879,7 @@
     },
     {
       "id": "equivoki_abstract_words_110",
-      "text": "достоинство",
+      "text": "организованность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -887,7 +887,7 @@
     },
     {
       "id": "equivoki_abstract_words_111",
-      "text": "репутация",
+      "text": "относительность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -895,7 +895,7 @@
     },
     {
       "id": "equivoki_abstract_words_112",
-      "text": "авторитет",
+      "text": "отстранённость",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -903,7 +903,7 @@
     },
     {
       "id": "equivoki_abstract_words_113",
-      "text": "влияние",
+      "text": "параллелизм",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -911,7 +911,7 @@
     },
     {
       "id": "equivoki_abstract_words_114",
-      "text": "давление",
+      "text": "патернализм",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -919,7 +919,7 @@
     },
     {
       "id": "equivoki_abstract_words_115",
-      "text": "сопротивление",
+      "text": "первичность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -927,7 +927,7 @@
     },
     {
       "id": "equivoki_abstract_words_116",
-      "text": "уступчивость",
+      "text": "переменчивость",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -935,7 +935,7 @@
     },
     {
       "id": "equivoki_abstract_words_117",
-      "text": "упрямство",
+      "text": "перспективность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -943,7 +943,7 @@
     },
     {
       "id": "equivoki_abstract_words_118",
-      "text": "гибкость",
+      "text": "плюрализм",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -951,7 +951,7 @@
     },
     {
       "id": "equivoki_abstract_words_119",
-      "text": "принципиальность",
+      "text": "поверхностность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -959,7 +959,7 @@
     },
     {
       "id": "equivoki_abstract_words_120",
-      "text": "терпение",
+      "text": "подлинность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -967,7 +967,7 @@
     },
     {
       "id": "equivoki_abstract_words_121",
-      "text": "выдержка",
+      "text": "подчинение",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -975,7 +975,7 @@
     },
     {
       "id": "equivoki_abstract_words_122",
-      "text": "самообладание",
+      "text": "поляризация",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -983,7 +983,7 @@
     },
     {
       "id": "equivoki_abstract_words_123",
-      "text": "невозмутимость",
+      "text": "посредственность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -991,7 +991,7 @@
     },
     {
       "id": "equivoki_abstract_words_124",
-      "text": "импульсивность",
+      "text": "прагматичность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -999,7 +999,7 @@
     },
     {
       "id": "equivoki_abstract_words_125",
-      "text": "рассудительность",
+      "text": "предопределённость",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -1007,7 +1007,7 @@
     },
     {
       "id": "equivoki_abstract_words_126",
-      "text": "осмотрительность",
+      "text": "предприимчивость",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -1015,7 +1015,7 @@
     },
     {
       "id": "equivoki_abstract_words_127",
-      "text": "безрассудство",
+      "text": "преемственность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -1023,7 +1023,7 @@
     },
     {
       "id": "equivoki_abstract_words_128",
-      "text": "риск",
+      "text": "пренебрежение",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -1031,7 +1031,7 @@
     },
     {
       "id": "equivoki_abstract_words_129",
-      "text": "осторожность",
+      "text": "привилегия",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -1039,7 +1039,7 @@
     },
     {
       "id": "equivoki_abstract_words_130",
-      "text": "смелость",
+      "text": "примирение",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -1047,7 +1047,7 @@
     },
     {
       "id": "equivoki_abstract_words_131",
-      "text": "трусость",
+      "text": "причастность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -1055,7 +1055,7 @@
     },
     {
       "id": "equivoki_abstract_words_132",
-      "text": "решительность",
+      "text": "противостояние",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -1063,7 +1063,7 @@
     },
     {
       "id": "equivoki_abstract_words_133",
-      "text": "колебание",
+      "text": "публичность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -1071,7 +1071,7 @@
     },
     {
       "id": "equivoki_abstract_words_134",
-      "text": "вера",
+      "text": "равноправие",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -1079,7 +1079,7 @@
     },
     {
       "id": "equivoki_abstract_words_135",
-      "text": "скептицизм",
+      "text": "радикализм",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -1087,7 +1087,7 @@
     },
     {
       "id": "equivoki_abstract_words_136",
-      "text": "цинизм",
+      "text": "раздвоенность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -1095,7 +1095,7 @@
     },
     {
       "id": "equivoki_abstract_words_137",
-      "text": "оптимизм",
+      "text": "размеренность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -1103,7 +1103,7 @@
     },
     {
       "id": "equivoki_abstract_words_138",
-      "text": "пессимизм",
+      "text": "рациональность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -1111,7 +1111,7 @@
     },
     {
       "id": "equivoki_abstract_words_139",
-      "text": "реализм",
+      "text": "реабилитация",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -1119,7 +1119,7 @@
     },
     {
       "id": "equivoki_abstract_words_140",
-      "text": "романтизм",
+      "text": "регламентация",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -1127,7 +1127,7 @@
     },
     {
       "id": "equivoki_abstract_words_141",
-      "text": "идеализм",
+      "text": "регресс",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -1135,7 +1135,7 @@
     },
     {
       "id": "equivoki_abstract_words_142",
-      "text": "прагматизм",
+      "text": "резонанс",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -1143,7 +1143,7 @@
     },
     {
       "id": "equivoki_abstract_words_143",
-      "text": "традиция",
+      "text": "реформаторство",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -1151,7 +1151,7 @@
     },
     {
       "id": "equivoki_abstract_words_144",
-      "text": "обычай",
+      "text": "самобытность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -1159,7 +1159,7 @@
     },
     {
       "id": "equivoki_abstract_words_145",
-      "text": "ритуал",
+      "text": "самодостаточность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -1167,7 +1167,7 @@
     },
     {
       "id": "equivoki_abstract_words_146",
-      "text": "предрассудок",
+      "text": "самоотверженность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -1175,7 +1175,7 @@
     },
     {
       "id": "equivoki_abstract_words_147",
-      "text": "суеверие",
+      "text": "сдержанность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -1183,7 +1183,7 @@
     },
     {
       "id": "equivoki_abstract_words_148",
-      "text": "мораль",
+      "text": "секулярность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -1191,7 +1191,7 @@
     },
     {
       "id": "equivoki_abstract_words_149",
-      "text": "этика",
+      "text": "сентиментальность",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
@@ -1199,7 +1199,7 @@
     },
     {
       "id": "equivoki_abstract_words_150",
-      "text": "совесть",
+      "text": "символизм",
       "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
       "forbidden": [],
       "required": [],
