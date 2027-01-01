@@ -1,0 +1,911 @@
+{
+  "game_id": "crocodile",
+  "level": 1,
+  "title": "Крокодил — абстрактные слова",
+  "name": "Абстрактные слова",
+  "description": "Колода из 150 карточек со стартовыми подсказками.",
+  "cards": [
+    {
+      "id": "crocodile_abstract_words_001",
+      "text": "свобода",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_002",
+      "text": "зависть",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_003",
+      "text": "вдохновение",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_004",
+      "text": "справедливость",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_005",
+      "text": "одиночество",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_006",
+      "text": "предчувствие",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_007",
+      "text": "компромисс",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_008",
+      "text": "ностальгия",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_009",
+      "text": "случайность",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_010",
+      "text": "ответственность",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_011",
+      "text": "доверие",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_012",
+      "text": "привычка",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_013",
+      "text": "иллюзия",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_014",
+      "text": "сомнение",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_015",
+      "text": "надежда",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_016",
+      "text": "разочарование",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_017",
+      "text": "любопытство",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_018",
+      "text": "тревога",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_019",
+      "text": "спокойствие",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_020",
+      "text": "гордость",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_021",
+      "text": "стыд",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_022",
+      "text": "вина",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_023",
+      "text": "обида",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_024",
+      "text": "ревность",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_025",
+      "text": "сочувствие",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_026",
+      "text": "сострадание",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_027",
+      "text": "уважение",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_028",
+      "text": "презрение",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_029",
+      "text": "нежность",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_030",
+      "text": "тоска",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_031",
+      "text": "эйфория",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_032",
+      "text": "апатия",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_033",
+      "text": "усталость",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_034",
+      "text": "решимость",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_035",
+      "text": "растерянность",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_036",
+      "text": "смятение",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_037",
+      "text": "умиротворение",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_038",
+      "text": "воодушевление",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_039",
+      "text": "раздражение",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_040",
+      "text": "нетерпение",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_041",
+      "text": "восхищение",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_042",
+      "text": "удивление",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_043",
+      "text": "изумление",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_044",
+      "text": "скука",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_045",
+      "text": "интерес",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_046",
+      "text": "азарт",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_047",
+      "text": "страсть",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_048",
+      "text": "симпатия",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_049",
+      "text": "антипатия",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_050",
+      "text": "привязанность",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_051",
+      "text": "отчуждение",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_052",
+      "text": "близость",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_053",
+      "text": "дистанция",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_054",
+      "text": "гармония",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_055",
+      "text": "хаос",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_056",
+      "text": "равновесие",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_057",
+      "text": "перемена",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_058",
+      "text": "постоянство",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_059",
+      "text": "неизбежность",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_060",
+      "text": "закономерность",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_061",
+      "text": "противоречие",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_062",
+      "text": "парадокс",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_063",
+      "text": "ирония",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_064",
+      "text": "сарказм",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_065",
+      "text": "тактичность",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_066",
+      "text": "искренность",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_067",
+      "text": "лицемерие",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_068",
+      "text": "предвзятость",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_069",
+      "text": "беспристрастность",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_070",
+      "text": "двусмысленность",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_071",
+      "text": "неопределённость",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_072",
+      "text": "уверенность",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_073",
+      "text": "убеждение",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_074",
+      "text": "предубеждение",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_075",
+      "text": "очевидность",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_076",
+      "text": "вероятность",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_077",
+      "text": "возможность",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_078",
+      "text": "необходимость",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_079",
+      "text": "желание",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_080",
+      "text": "намерение",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_081",
+      "text": "цель",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_082",
+      "text": "смысл",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_083",
+      "text": "ценность",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_084",
+      "text": "принцип",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_085",
+      "text": "идеал",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_086",
+      "text": "мечта",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_087",
+      "text": "фантазия",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_088",
+      "text": "воображение",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_089",
+      "text": "интуиция",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_090",
+      "text": "осознанность",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_091",
+      "text": "самообман",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_092",
+      "text": "самокритика",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_093",
+      "text": "самоуважение",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_094",
+      "text": "самоирония",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_095",
+      "text": "самостоятельность",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_096",
+      "text": "зависимость",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_097",
+      "text": "независимость",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_098",
+      "text": "взаимность",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_099",
+      "text": "взаимовыручка",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_100",
+      "text": "соперничество",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_101",
+      "text": "сотрудничество",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_102",
+      "text": "конкуренция",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_103",
+      "text": "солидарность",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_104",
+      "text": "единство",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_105",
+      "text": "разобщённость",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_106",
+      "text": "верность",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_107",
+      "text": "предательство",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_108",
+      "text": "честность",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_109",
+      "text": "честь",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_110",
+      "text": "достоинство",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_111",
+      "text": "репутация",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_112",
+      "text": "авторитет",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_113",
+      "text": "влияние",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_114",
+      "text": "давление",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_115",
+      "text": "сопротивление",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_116",
+      "text": "уступчивость",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_117",
+      "text": "упрямство",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_118",
+      "text": "гибкость",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_119",
+      "text": "принципиальность",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_120",
+      "text": "терпение",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_121",
+      "text": "выдержка",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_122",
+      "text": "самообладание",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_123",
+      "text": "невозмутимость",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_124",
+      "text": "импульсивность",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_125",
+      "text": "рассудительность",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_126",
+      "text": "осмотрительность",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_127",
+      "text": "безрассудство",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_128",
+      "text": "риск",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_129",
+      "text": "осторожность",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_130",
+      "text": "смелость",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_131",
+      "text": "трусость",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_132",
+      "text": "решительность",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_133",
+      "text": "колебание",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_134",
+      "text": "вера",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_135",
+      "text": "скептицизм",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_136",
+      "text": "цинизм",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_137",
+      "text": "оптимизм",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_138",
+      "text": "пессимизм",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_139",
+      "text": "реализм",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_140",
+      "text": "романтизм",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_141",
+      "text": "идеализм",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_142",
+      "text": "прагматизм",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_143",
+      "text": "традиция",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_144",
+      "text": "обычай",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_145",
+      "text": "ритуал",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_146",
+      "text": "предрассудок",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_147",
+      "text": "суеверие",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_148",
+      "text": "мораль",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_149",
+      "text": "этика",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_abstract_words_150",
+      "text": "совесть",
+      "description": "Вспомни ситуацию, в которой это ощущается особенно сильно.",
+      "instruction": "Объясни без слов"
+    }
+  ],
+  "format_version": 1,
+  "category_id": "games"
+}

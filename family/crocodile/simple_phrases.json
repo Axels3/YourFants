@@ -1,0 +1,1211 @@
+{
+  "game_id": "crocodile",
+  "level": 1,
+  "title": "Крокодил — простые фразы",
+  "name": "Простые фразы",
+  "description": "Колода из 150 карточек со стартовыми подсказками.",
+  "cards": [
+    {
+      "id": "crocodile_simple_phrases_001",
+      "text": "Мужчина нашёл старый ключ",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_002",
+      "text": "Мужчина потерял свой билет",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_003",
+      "text": "Мужчина забыл дома зонт",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_004",
+      "text": "Мужчина купил новый чемодан",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_005",
+      "text": "Мужчина опоздал на последний автобус",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_006",
+      "text": "Мужчина разбил любимую чашку",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_007",
+      "text": "Мужчина перепутал две посылки",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_008",
+      "text": "Мужчина поймал большую рыбу",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_009",
+      "text": "Мужчина забыл выключить утюг",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_010",
+      "text": "Мужчина принёс домой чужой пакет",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_011",
+      "text": "Женщина нашёл старый ключ",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_012",
+      "text": "Женщина потерял свой билет",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_013",
+      "text": "Женщина забыл дома зонт",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_014",
+      "text": "Женщина купил новый чемодан",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_015",
+      "text": "Женщина опоздал на последний автобус",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_016",
+      "text": "Женщина разбил любимую чашку",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_017",
+      "text": "Женщина перепутал две посылки",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_018",
+      "text": "Женщина поймал большую рыбу",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_019",
+      "text": "Женщина забыл выключить утюг",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_020",
+      "text": "Женщина принёс домой чужой пакет",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_021",
+      "text": "Сосед нашёл старый ключ",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_022",
+      "text": "Сосед потерял свой билет",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_023",
+      "text": "Сосед забыл дома зонт",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_024",
+      "text": "Сосед купил новый чемодан",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_025",
+      "text": "Сосед опоздал на последний автобус",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_026",
+      "text": "Сосед разбил любимую чашку",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_027",
+      "text": "Сосед перепутал две посылки",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_028",
+      "text": "Сосед поймал большую рыбу",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_029",
+      "text": "Сосед забыл выключить утюг",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_030",
+      "text": "Сосед принёс домой чужой пакет",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_031",
+      "text": "Почтальон нашёл старый ключ",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_032",
+      "text": "Почтальон потерял свой билет",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_033",
+      "text": "Почтальон забыл дома зонт",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_034",
+      "text": "Почтальон купил новый чемодан",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_035",
+      "text": "Почтальон опоздал на последний автобус",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_036",
+      "text": "Почтальон разбил любимую чашку",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_037",
+      "text": "Почтальон перепутал две посылки",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_038",
+      "text": "Почтальон поймал большую рыбу",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_039",
+      "text": "Почтальон забыл выключить утюг",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_040",
+      "text": "Почтальон принёс домой чужой пакет",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_041",
+      "text": "Водитель нашёл старый ключ",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_042",
+      "text": "Водитель потерял свой билет",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_043",
+      "text": "Водитель забыл дома зонт",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_044",
+      "text": "Водитель купил новый чемодан",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_045",
+      "text": "Водитель опоздал на последний автобус",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_046",
+      "text": "Водитель разбил любимую чашку",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_047",
+      "text": "Водитель перепутал две посылки",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_048",
+      "text": "Водитель поймал большую рыбу",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_049",
+      "text": "Водитель забыл выключить утюг",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_050",
+      "text": "Водитель принёс домой чужой пакет",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_051",
+      "text": "Повар нашёл старый ключ",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_052",
+      "text": "Повар потерял свой билет",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_053",
+      "text": "Повар забыл дома зонт",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_054",
+      "text": "Повар купил новый чемодан",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_055",
+      "text": "Повар опоздал на последний автобус",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_056",
+      "text": "Повар разбил любимую чашку",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_057",
+      "text": "Повар перепутал две посылки",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_058",
+      "text": "Повар поймал большую рыбу",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_059",
+      "text": "Повар забыл выключить утюг",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_060",
+      "text": "Повар принёс домой чужой пакет",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_061",
+      "text": "Турист нашёл старый ключ",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_062",
+      "text": "Турист потерял свой билет",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_063",
+      "text": "Турист забыл дома зонт",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_064",
+      "text": "Турист купил новый чемодан",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_065",
+      "text": "Турист опоздал на последний автобус",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_066",
+      "text": "Турист разбил любимую чашку",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_067",
+      "text": "Турист перепутал две посылки",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_068",
+      "text": "Турист поймал большую рыбу",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_069",
+      "text": "Турист забыл выключить утюг",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_070",
+      "text": "Турист принёс домой чужой пакет",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_071",
+      "text": "Ребёнок нашёл старый ключ",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_072",
+      "text": "Ребёнок потерял свой билет",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_073",
+      "text": "Ребёнок забыл дома зонт",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_074",
+      "text": "Ребёнок купил новый чемодан",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_075",
+      "text": "Ребёнок опоздал на последний автобус",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_076",
+      "text": "Ребёнок разбил любимую чашку",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_077",
+      "text": "Ребёнок перепутал две посылки",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_078",
+      "text": "Ребёнок поймал большую рыбу",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_079",
+      "text": "Ребёнок забыл выключить утюг",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_080",
+      "text": "Ребёнок принёс домой чужой пакет",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_081",
+      "text": "Пенсионер нашёл старый ключ",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_082",
+      "text": "Пенсионер потерял свой билет",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_083",
+      "text": "Пенсионер забыл дома зонт",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_084",
+      "text": "Пенсионер купил новый чемодан",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_085",
+      "text": "Пенсионер опоздал на последний автобус",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_086",
+      "text": "Пенсионер разбил любимую чашку",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_087",
+      "text": "Пенсионер перепутал две посылки",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_088",
+      "text": "Пенсионер поймал большую рыбу",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_089",
+      "text": "Пенсионер забыл выключить утюг",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_090",
+      "text": "Пенсионер принёс домой чужой пакет",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_091",
+      "text": "Продавец нашёл старый ключ",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_092",
+      "text": "Продавец потерял свой билет",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_093",
+      "text": "Продавец забыл дома зонт",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_094",
+      "text": "Продавец купил новый чемодан",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_095",
+      "text": "Продавец опоздал на последний автобус",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_096",
+      "text": "Продавец разбил любимую чашку",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_097",
+      "text": "Продавец перепутал две посылки",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_098",
+      "text": "Продавец поймал большую рыбу",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_099",
+      "text": "Продавец забыл выключить утюг",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_100",
+      "text": "Продавец принёс домой чужой пакет",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_101",
+      "text": "Учитель нашёл старый ключ",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_102",
+      "text": "Учитель потерял свой билет",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_103",
+      "text": "Учитель забыл дома зонт",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_104",
+      "text": "Учитель купил новый чемодан",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_105",
+      "text": "Учитель опоздал на последний автобус",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_106",
+      "text": "Учитель разбил любимую чашку",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_107",
+      "text": "Учитель перепутал две посылки",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_108",
+      "text": "Учитель поймал большую рыбу",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_109",
+      "text": "Учитель забыл выключить утюг",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_110",
+      "text": "Учитель принёс домой чужой пакет",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_111",
+      "text": "Музыкант нашёл старый ключ",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_112",
+      "text": "Музыкант потерял свой билет",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_113",
+      "text": "Музыкант забыл дома зонт",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_114",
+      "text": "Музыкант купил новый чемодан",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_115",
+      "text": "Музыкант опоздал на последний автобус",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_116",
+      "text": "Музыкант разбил любимую чашку",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_117",
+      "text": "Музыкант перепутал две посылки",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_118",
+      "text": "Музыкант поймал большую рыбу",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_119",
+      "text": "Музыкант забыл выключить утюг",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_120",
+      "text": "Музыкант принёс домой чужой пакет",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_121",
+      "text": "Рыбак нашёл старый ключ",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_122",
+      "text": "Рыбак потерял свой билет",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_123",
+      "text": "Рыбак забыл дома зонт",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_124",
+      "text": "Рыбак купил новый чемодан",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_125",
+      "text": "Рыбак опоздал на последний автобус",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_126",
+      "text": "Рыбак разбил любимую чашку",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_127",
+      "text": "Рыбак перепутал две посылки",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_128",
+      "text": "Рыбак поймал большую рыбу",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_129",
+      "text": "Рыбак забыл выключить утюг",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_130",
+      "text": "Рыбак принёс домой чужой пакет",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_131",
+      "text": "Садовник нашёл старый ключ",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_132",
+      "text": "Садовник потерял свой билет",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_133",
+      "text": "Садовник забыл дома зонт",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_134",
+      "text": "Садовник купил новый чемодан",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_135",
+      "text": "Садовник опоздал на последний автобус",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_136",
+      "text": "Садовник разбил любимую чашку",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_137",
+      "text": "Садовник перепутал две посылки",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_138",
+      "text": "Садовник поймал большую рыбу",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_139",
+      "text": "Садовник забыл выключить утюг",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_140",
+      "text": "Садовник принёс домой чужой пакет",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_141",
+      "text": "Пассажир нашёл старый ключ",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_142",
+      "text": "Пассажир потерял свой билет",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_143",
+      "text": "Пассажир забыл дома зонт",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_144",
+      "text": "Пассажир купил новый чемодан",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_145",
+      "text": "Пассажир опоздал на последний автобус",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_146",
+      "text": "Пассажир разбил любимую чашку",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_147",
+      "text": "Пассажир перепутал две посылки",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_148",
+      "text": "Пассажир поймал большую рыбу",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_149",
+      "text": "Пассажир забыл выключить утюг",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_simple_phrases_150",
+      "text": "Пассажир принёс домой чужой пакет",
+      "description": "Представь короткую сцену и обрати внимание на её поворот.",
+      "instruction": "Объясни без слов",
+      "forbidden": [],
+      "required": []
+    }
+  ],
+  "format_version": 1,
+  "category_id": "games"
+}
