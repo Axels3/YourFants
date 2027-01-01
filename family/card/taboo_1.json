@@ -1,0 +1,1168 @@
+{
+  "id": "taboo",
+  "name": "Элиас-табу",
+  "description": "Объясни не используя запрещенные слова, пока другие не угадают",
+  "sections": {
+    "action": [
+      {
+        "id": "taboo_action_001",
+        "text": "Отпуск",
+        "description": "",
+        "forbidden": [
+          "море",
+          "отдых",
+          "поездка",
+          "гостиница",
+          "работа"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_002",
+        "text": "Свадьба",
+        "description": "",
+        "forbidden": [
+          "жених",
+          "невеста",
+          "кольца",
+          "гости",
+          "ЗАГС"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_003",
+        "text": "Самогон",
+        "description": "",
+        "forbidden": [
+          "спирт",
+          "брага",
+          "перегонка",
+          "водка",
+          "виски"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_004",
+        "text": "Ревность",
+        "description": "",
+        "forbidden": [
+          "любовь",
+          "измена",
+          "подозрение",
+          "отношения",
+          "соперник"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_005",
+        "text": "Бензопила",
+        "description": "",
+        "forbidden": [
+          "дерево",
+          "бензин",
+          "цепь",
+          "лес",
+          "пилить"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_006",
+        "text": "Караоке",
+        "description": "",
+        "forbidden": [
+          "петь",
+          "микрофон",
+          "музыка",
+          "песня",
+          "телевизор"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_007",
+        "text": "Будильник",
+        "description": "",
+        "forbidden": [
+          "утро",
+          "звонок",
+          "просыпаться",
+          "время",
+          "часы"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_008",
+        "text": "Комар",
+        "description": "",
+        "forbidden": [
+          "укус",
+          "кровь",
+          "насекомое",
+          "зуд",
+          "лето"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_009",
+        "text": "Шашлык",
+        "description": "",
+        "forbidden": [
+          "мясо",
+          "мангал",
+          "шампур",
+          "угли",
+          "маринад"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_010",
+        "text": "Свекровь",
+        "description": "",
+        "forbidden": [
+          "жена",
+          "муж",
+          "мама",
+          "тёща",
+          "родственница"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_011",
+        "text": "Туалет",
+        "description": "",
+        "forbidden": [
+          "унитаз",
+          "ванная",
+          "бумага",
+          "смывать",
+          "нужда"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_012",
+        "text": "Храп",
+        "description": "",
+        "forbidden": [
+          "спать",
+          "нос",
+          "звук",
+          "ночь",
+          "муж"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_013",
+        "text": "Трусы",
+        "description": "",
+        "forbidden": [
+          "бельё",
+          "нижнее",
+          "надевать",
+          "резинка",
+          "попа"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_014",
+        "text": "Любовник",
+        "description": "",
+        "forbidden": [
+          "измена",
+          "мужчина",
+          "тайна",
+          "любовница",
+          "постель"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_015",
+        "text": "Презерватив",
+        "description": "",
+        "forbidden": [
+          "секс",
+          "защита",
+          "резина",
+          "контрацепция",
+          "упаковка"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_016",
+        "text": "Самолёт",
+        "description": "",
+        "forbidden": [
+          "крылья",
+          "летать",
+          "пилот",
+          "аэропорт",
+          "небо"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_017",
+        "text": "Библиотека",
+        "description": "",
+        "forbidden": [
+          "книги",
+          "читать",
+          "полки",
+          "тишина",
+          "здание"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_018",
+        "text": "Скрипка",
+        "description": "",
+        "forbidden": [
+          "музыка",
+          "струны",
+          "смычок",
+          "инструмент",
+          "играть"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_019",
+        "text": "Маяк",
+        "description": "",
+        "forbidden": [
+          "море",
+          "свет",
+          "берег",
+          "корабль",
+          "башня"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_020",
+        "text": "Пылесос",
+        "description": "",
+        "forbidden": [
+          "уборка",
+          "пыль",
+          "пол",
+          "шум",
+          "шланг"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_021",
+        "text": "Термометр",
+        "description": "",
+        "forbidden": [
+          "температура",
+          "градус",
+          "болезнь",
+          "измерять",
+          "ртуть"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_022",
+        "text": "Палатка",
+        "description": "",
+        "forbidden": [
+          "туризм",
+          "поход",
+          "спать",
+          "ткань",
+          "лагерь"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_023",
+        "text": "Аквариум",
+        "description": "",
+        "forbidden": [
+          "рыбы",
+          "вода",
+          "стекло",
+          "дом",
+          "корм"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_024",
+        "text": "Компас",
+        "description": "",
+        "forbidden": [
+          "север",
+          "стороны",
+          "направление",
+          "стрелка",
+          "путешествие"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_025",
+        "text": "Карусель",
+        "description": "",
+        "forbidden": [
+          "аттракцион",
+          "крутиться",
+          "парк",
+          "лошадки",
+          "дети"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_026",
+        "text": "Вертолёт",
+        "description": "",
+        "forbidden": [
+          "винт",
+          "летать",
+          "пилот",
+          "воздух",
+          "машина"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_027",
+        "text": "Театр",
+        "description": "",
+        "forbidden": [
+          "сцена",
+          "актёр",
+          "спектакль",
+          "зритель",
+          "занавес"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_028",
+        "text": "Глобус",
+        "description": "",
+        "forbidden": [
+          "земля",
+          "карта",
+          "шар",
+          "страны",
+          "вращать"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_029",
+        "text": "Молния",
+        "description": "",
+        "forbidden": [
+          "гроза",
+          "небо",
+          "вспышка",
+          "гром",
+          "погода"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_030",
+        "text": "Чемодан",
+        "description": "",
+        "forbidden": [
+          "багаж",
+          "вещи",
+          "поездка",
+          "ручка",
+          "собирать"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_031",
+        "text": "Календарь",
+        "description": "",
+        "forbidden": [
+          "дата",
+          "месяц",
+          "год",
+          "день",
+          "число"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_032",
+        "text": "Фонарик",
+        "description": "",
+        "forbidden": [
+          "свет",
+          "темнота",
+          "батарейка",
+          "луч",
+          "светить"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_033",
+        "text": "Шахматы",
+        "description": "",
+        "forbidden": [
+          "игра",
+          "король",
+          "фигура",
+          "доска",
+          "ход"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_034",
+        "text": "Кофемолка",
+        "description": "",
+        "forbidden": [
+          "кофе",
+          "зёрна",
+          "измельчать",
+          "кухня",
+          "прибор"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_035",
+        "text": "Парашют",
+        "description": "",
+        "forbidden": [
+          "прыгать",
+          "небо",
+          "падать",
+          "купол",
+          "самолёт"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_036",
+        "text": "Вулкан",
+        "description": "",
+        "forbidden": [
+          "лава",
+          "гора",
+          "извержение",
+          "огонь",
+          "пепел"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_037",
+        "text": "Секундомер",
+        "description": "",
+        "forbidden": [
+          "время",
+          "секунда",
+          "спорт",
+          "измерять",
+          "старт"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_038",
+        "text": "Аккордеон",
+        "description": "",
+        "forbidden": [
+          "музыка",
+          "клавиши",
+          "гармошка",
+          "играть",
+          "инструмент"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_039",
+        "text": "Теплица",
+        "description": "",
+        "forbidden": [
+          "растения",
+          "огород",
+          "стекло",
+          "овощи",
+          "выращивать"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_040",
+        "text": "Каска",
+        "description": "",
+        "forbidden": [
+          "голова",
+          "защита",
+          "строитель",
+          "шлем",
+          "надевать"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_041",
+        "text": "Эскалатор",
+        "description": "",
+        "forbidden": [
+          "лестница",
+          "двигаться",
+          "магазин",
+          "ступеньки",
+          "подниматься"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_042",
+        "text": "Микроскоп",
+        "description": "",
+        "forbidden": [
+          "увеличивать",
+          "линза",
+          "учёный",
+          "маленький",
+          "лаборатория"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_043",
+        "text": "Коралл",
+        "description": "",
+        "forbidden": [
+          "море",
+          "риф",
+          "подводный",
+          "камень",
+          "животное"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_044",
+        "text": "Почтальон",
+        "description": "",
+        "forbidden": [
+          "письмо",
+          "почта",
+          "доставка",
+          "сумка",
+          "адрес"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_045",
+        "text": "Бумеранг",
+        "description": "",
+        "forbidden": [
+          "возвращаться",
+          "бросать",
+          "австралия",
+          "оружие",
+          "изогнутый"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_046",
+        "text": "Сковорода",
+        "description": "",
+        "forbidden": [
+          "жарить",
+          "кухня",
+          "масло",
+          "еда",
+          "ручка"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_047",
+        "text": "Тоннель",
+        "description": "",
+        "forbidden": [
+          "дорога",
+          "подземный",
+          "проход",
+          "поезд",
+          "гора"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_048",
+        "text": "Дирижёр",
+        "description": "",
+        "forbidden": [
+          "оркестр",
+          "палочка",
+          "музыка",
+          "управлять",
+          "концерт"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_049",
+        "text": "Парус",
+        "description": "",
+        "forbidden": [
+          "ветер",
+          "корабль",
+          "лодка",
+          "ткань",
+          "море"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_050",
+        "text": "Лабиринт",
+        "description": "",
+        "forbidden": [
+          "путь",
+          "выход",
+          "коридор",
+          "запутанный",
+          "стены"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_051",
+        "text": "Кормушка",
+        "description": "",
+        "forbidden": [
+          "птицы",
+          "зерно",
+          "корм",
+          "двор",
+          "зима"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_052",
+        "text": "Манекен",
+        "description": "",
+        "forbidden": [
+          "одежда",
+          "магазин",
+          "человек",
+          "витрина",
+          "фигура"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_053",
+        "text": "Сирена",
+        "description": "",
+        "forbidden": [
+          "звук",
+          "сигнал",
+          "тревога",
+          "полиция",
+          "машина"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_054",
+        "text": "Клавиатура",
+        "description": "",
+        "forbidden": [
+          "компьютер",
+          "кнопки",
+          "печатать",
+          "буквы",
+          "набирать"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_055",
+        "text": "Снегоуборщик",
+        "description": "",
+        "forbidden": [
+          "снег",
+          "зима",
+          "дорога",
+          "убирать",
+          "машина"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_056",
+        "text": "Бинокль",
+        "description": "",
+        "forbidden": [
+          "смотреть",
+          "далеко",
+          "глаза",
+          "оптика",
+          "увеличивать"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_057",
+        "text": "Коллекция",
+        "description": "",
+        "forbidden": [
+          "собирать",
+          "предметы",
+          "набор",
+          "марки",
+          "хобби"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_058",
+        "text": "Прачечная",
+        "description": "",
+        "forbidden": [
+          "одежда",
+          "стирать",
+          "машина",
+          "вода",
+          "чистый"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_059",
+        "text": "Детектив",
+        "description": "",
+        "forbidden": [
+          "сыщик",
+          "расследование",
+          "преступление",
+          "улики",
+          "роман"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_060",
+        "text": "Трамвай",
+        "description": "",
+        "forbidden": [
+          "рельсы",
+          "город",
+          "вагон",
+          "транспорт",
+          "остановка"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_061",
+        "text": "Сувенир",
+        "description": "",
+        "forbidden": [
+          "подарок",
+          "память",
+          "покупать",
+          "поездка",
+          "вещь"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_062",
+        "text": "Черепаха",
+        "description": "",
+        "forbidden": [
+          "панцирь",
+          "медленная",
+          "животное",
+          "рептилия",
+          "ползать"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_063",
+        "text": "Планетарий",
+        "description": "",
+        "forbidden": [
+          "космос",
+          "звёзды",
+          "планеты",
+          "купол",
+          "астрономия"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_064",
+        "text": "Гантель",
+        "description": "",
+        "forbidden": [
+          "спорт",
+          "вес",
+          "рука",
+          "поднимать",
+          "тренировка"
+        ],
+        "required": [],
+        "note": ""
+      },
+      {
+        "id": "taboo_action_065",
+        "text": "Копилка",
+        "description": "",
+        "forbidden": [
+          "деньги",
+          "монеты",
+          "копить",
+          "свинья",
+          "сбережения"
+        ],
+        "required": [],
+        "note": ""
+      }
+    ],
+    "truth": [
+      {
+        "id": "taboo_truth_001",
+        "text": "Что бы ты хотел изменить в себе?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "taboo_truth_002",
+        "text": "Что ты считаешь своей самой большой ошибкой в жизни?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "taboo_truth_003",
+        "text": "О чём ты больше всего врёшь?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "taboo_truth_004",
+        "text": "Какую последнюю ложь ты сказал?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "taboo_truth_005",
+        "text": "О чём ты больше всего в жизни сожалеешь?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "taboo_truth_006",
+        "text": "О какой покупке ты сожалеешь?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "taboo_truth_007",
+        "text": "Что самое бесполезное ты покупал?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "taboo_truth_008",
+        "text": "От чего ты отказался или с кем расстался и ни разу не пожалел об этом?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "taboo_truth_009",
+        "text": "Что бы ты хотел поменять в своей жизни сейчас? А что — в прошлом?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "taboo_truth_010",
+        "text": "В чём ты больше всего не уверен?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "taboo_truth_011",
+        "text": "Какое самое худшее решение в жизни ты когда-либо принимал?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "taboo_truth_012",
+        "text": "Какая самая большая ошибка в жизни до сих пор не даёт тебе покоя?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "taboo_truth_013",
+        "text": "Есть ли что-то, за что ты до сих пор ощущаешь себя виноватым?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "taboo_truth_014",
+        "text": "Что ты никогда не сможешь себе простить?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "taboo_truth_015",
+        "text": "Что бы ты хотел напечатать на своём надгробии?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "taboo_truth_016",
+        "text": "Как думаешь, что будет после смерти?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "taboo_truth_017",
+        "text": "Боишься ли ты старости? Как представляешь себе идеальную и самую худшую старость?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "taboo_truth_018",
+        "text": "Если бы ты мог читать мысли людей, чьи мысли хотел бы прочитать?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "taboo_truth_019",
+        "text": "Если бы ты мог поменяться жизнью с кем-то на один день, кого бы выбрал?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "taboo_truth_020",
+        "text": "Если бы ты мог прожить один день заново, какой бы это был день?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "taboo_truth_021",
+        "text": "Если бы ты мог стереть одно воспоминание, какое бы выбрал?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "taboo_truth_022",
+        "text": "Если бы ты мог вернуться в прошлое и изменить одно своё решение, что бы изменил?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "taboo_truth_023",
+        "text": "Если бы ты мог узнать правду об одном событии своей жизни, что бы хотел узнать?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "taboo_truth_024",
+        "text": "Что самое смелое ты когда-либо делал?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "taboo_truth_025",
+        "text": "Какой поступок ты считаешь самым аморальным из тех, что совершал?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "taboo_truth_026",
+        "text": "Если бы ты мог избавиться от одного своего страха, какой бы выбрал?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "taboo_truth_027",
+        "text": "Если бы тебе пришлось выбрать между богатством и настоящей любовью, что бы выбрал?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "taboo_truth_028",
+        "text": "Если бы ты мог получить ответ на один вопрос о своём будущем, что бы спросил?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "taboo_truth_029",
+        "text": "Если бы ты мог начать жизнь с нуля в другой стране, куда бы отправился?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "taboo_truth_030",
+        "text": "Если бы ты мог оставить после себя только одно достижение, что бы это было?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      }
+    ],
+    "penalty": [
+      {
+        "id": "taboo_penalty_001",
+        "text": "Покажи танец, который компания должна будет угадать по движениям.",
+        "description": "Танец без музыки",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "taboo_penalty_002",
+        "text": "В течение минуты двигайся как робот, выполняя команды остальных участников.",
+        "description": "Человек-робот",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "taboo_penalty_003",
+        "text": "Выбери добровольца: он показывает последовательность из пяти движений, а ты должен её повторить.",
+        "description": "Повтори за мной",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "taboo_penalty_004",
+        "text": "Выбери добровольца и без слов изобразите совместное действие, которое загадает компания.",
+        "description": "Пантомима вдвоём",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "taboo_penalty_005",
+        "text": "Изобрази, что пользуешься невидимым предметом, а остальные должны угадать, что это.",
+        "description": "Невидимый предмет",
+        "forbidden": [],
+        "required": []
+      }
+    ]
+  }
+}
