@@ -1,0 +1,713 @@
+{
+  "id": "table",
+  "name": "Застольные",
+  "description": "Фант для выполнения за столом.",
+  "sections": {
+    "action": [
+      {
+        "id": "table_action_001",
+        "text": "Съешь что-нибудь, не используя руки.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_002",
+        "text": "Смешай напиток из трёх ингредиентов на столе и выпей его.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_003",
+        "text": "Опиши вкус того, что перед тобой, не называя сам продукт.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_004",
+        "text": "Придумай рекламный слоган для любого блюда на столе.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_005",
+        "text": "Попробуй с закрытыми глазами угадать ингредиенты блюда.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_006",
+        "text": "Сделай комплимент блюду так, будто оно приготовлено знаменитым шеф-поваром.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_007",
+        "text": "Объясни, почему обычный кусок хлеба достоин отдельного места в меню дорогого ресторана.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_008",
+        "text": "Выбери любой продукт на столе и прорекламируй его за 15 секунд.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_009",
+        "text": "Произнеси скороговорку, прижав язык к нёбу.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_010",
+        "text": "Придумай необычное сочетание двух продуктов, которое ты хотел бы попробовать.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_011",
+        "text": "Назови три блюда, которые можно приготовить из продуктов, стоящих сейчас на столе.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_012",
+        "text": "Попроси передать тебе любой предмет так, будто это самая важная просьба в твоей жизни.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_013",
+        "text": "Придумай тост из трёх предложений, в котором обязательно должны быть слова «огурец», «космос» и «победа».",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_014",
+        "text": "Выбери блюдо на столе и придумай историю происхождения этого блюда и расскажи её компании.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_015",
+        "text": "Попробуй описать вкус воды так, будто дегустируешь редкий напиток.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_016",
+        "text": "Придумай тост, в котором прозвучит тема «праздничный ужин».",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_017",
+        "text": "Придумай тост, в котором прозвучит тема «завтрак чемпиона».",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_018",
+        "text": "Придумай тост, в котором прозвучит тема «пикник на другой планете».",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_019",
+        "text": "Придумай тост, в котором прозвучит тема «ужин без посуды».",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_020",
+        "text": "Придумай тост, в котором прозвучит тема «ресторан будущего».",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_021",
+        "text": "Придумай тост, в котором прозвучит тема «уютное застолье».",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_022",
+        "text": "Представь праздничный ужин как блюдо высокой кухни и опиши подачу.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_023",
+        "text": "Представь завтрак чемпиона как блюдо высокой кухни и опиши подачу.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_024",
+        "text": "Представь пикник на другой планете как блюдо высокой кухни и опиши подачу.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_025",
+        "text": "Представь ужин без посуды как блюдо высокой кухни и опиши подачу.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_026",
+        "text": "Представь ресторан будущего как блюдо высокой кухни и опиши подачу.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_027",
+        "text": "Представь уютное застолье как блюдо высокой кухни и опиши подачу.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_028",
+        "text": "Прорекламируй предмет на столе как ингредиент для «праздничный ужин».",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_029",
+        "text": "Прорекламируй предмет на столе как ингредиент для «завтрак чемпиона».",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_030",
+        "text": "Прорекламируй предмет на столе как ингредиент для «пикник на другой планете».",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_031",
+        "text": "Прорекламируй предмет на столе как ингредиент для «ужин без посуды».",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_032",
+        "text": "Прорекламируй предмет на столе как ингредиент для «ресторан будущего».",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_033",
+        "text": "Прорекламируй предмет на столе как ингредиент для «уютное застолье».",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_034",
+        "text": "Объясни, почему праздничный ужин достоин меню дорогого ресторана.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_035",
+        "text": "Объясни, почему завтрак чемпиона достоин меню дорогого ресторана.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_036",
+        "text": "Объясни, почему пикник на другой планете достоин меню дорогого ресторана.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_037",
+        "text": "Объясни, почему ужин без посуды достоин меню дорогого ресторана.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_038",
+        "text": "Объясни, почему ресторан будущего достоин меню дорогого ресторана.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_039",
+        "text": "Объясни, почему уютное застолье достоин меню дорогого ресторана.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_040",
+        "text": "Придумай блюдо, вдохновлённое темой «праздничный ужин», и расскажи рецепт.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_041",
+        "text": "Придумай блюдо, вдохновлённое темой «завтрак чемпиона», и расскажи рецепт.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_042",
+        "text": "Придумай блюдо, вдохновлённое темой «пикник на другой планете», и расскажи рецепт.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_043",
+        "text": "Придумай блюдо, вдохновлённое темой «ужин без посуды», и расскажи рецепт.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_044",
+        "text": "Придумай блюдо, вдохновлённое темой «ресторан будущего», и расскажи рецепт.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_045",
+        "text": "Придумай блюдо, вдохновлённое темой «уютное застолье», и расскажи рецепт.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_046",
+        "text": "Опиши вкус продукта как критик, оценивающий «праздничный ужин».",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_047",
+        "text": "Опиши вкус продукта как критик, оценивающий «завтрак чемпиона».",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_048",
+        "text": "Опиши вкус продукта как критик, оценивающий «пикник на другой планете».",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_049",
+        "text": "Опиши вкус продукта как критик, оценивающий «ужин без посуды».",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_050",
+        "text": "Опиши вкус продукта как критик, оценивающий «ресторан будущего».",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_051",
+        "text": "Опиши вкус продукта как критик, оценивающий «уютное застолье».",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_052",
+        "text": "Составь из трёх продуктов меню для ситуации «праздничный ужин».",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_action_053",
+        "text": "Составь из трёх продуктов меню для ситуации «завтрак чемпиона».",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      }
+    ],
+    "truth": [
+      {
+        "id": "table_truth_001",
+        "text": "В каком возрасте ты впервые попробовал алкоголь?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_truth_002",
+        "text": "Расскажи самую постыдную историю, в которой есть ты и алкоголь.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_truth_003",
+        "text": "Опиши свой самый странный и неловкий поступок, совершённый в нетрезвом виде.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_truth_004",
+        "text": "Ты когда-нибудь напивался до потери сознания?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_truth_005",
+        "text": "Ты когда-нибудь мочился в бассейне или водоёме?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_truth_006",
+        "text": "Ты когда-нибудь купался обнажённым?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_truth_007",
+        "text": "Ты когда-нибудь пользовался чужой зубной щёткой? А твоей кто-то пользовался?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_truth_008",
+        "text": "Сколько дней подряд ты однажды не принимал душ? Расскажи о своём рекорде.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_truth_009",
+        "text": "Сколько дней ты не чистил зубы? Расскажи про свой рекорд.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_truth_010",
+        "text": "Как часто ты стираешь и гладишь простыни?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_truth_011",
+        "text": "Ты мочишься в ванну, когда принимаешь её?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_truth_012",
+        "text": "Что самое отвратительное из того, что ты делаешь в одиночестве?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_truth_013",
+        "text": "Как ты ведёшь себя во сне? Делаешь что-то странное?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_truth_014",
+        "text": "Ты когда-нибудь пробовал есть что-то необычное или отвратительное?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_truth_015",
+        "text": "Какое блюдо у тебя всегда получается хорошо?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_truth_016",
+        "text": "Какой продукт не любил в детстве, но полюбил позже?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_truth_017",
+        "text": "Какое необычное сочетание еды понравилось?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_truth_018",
+        "text": "Доедал тайком то, что оставили для другого?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_truth_019",
+        "text": "Какое блюдо напоминает о доме?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_truth_020",
+        "text": "Что первым выбираешь на праздничном столе?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_truth_021",
+        "text": "Какой кулинарный эксперимент закончился неудачей?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_truth_022",
+        "text": "Какой запах еды мгновенно вызывает аппетит?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_truth_023",
+        "text": "Готовишь по рецепту или импровизируешь?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_truth_024",
+        "text": "Какое блюдо хотел бы научиться готовить идеально?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_truth_025",
+        "text": "Что никогда не закажешь в ресторане?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_truth_026",
+        "text": "Какой необычный напиток пробовал?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_truth_027",
+        "text": "Какой продукт мог бы есть несколько дней подряд?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_truth_028",
+        "text": "Что важнее в еде: вкус, запах или вид?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_truth_029",
+        "text": "Пересаливал блюдо для гостей?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_truth_030",
+        "text": "Какое блюдо считаешь переоценённым?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_truth_031",
+        "text": "Какой семейный рецепт стоит сохранить?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_truth_032",
+        "text": "Какую еду выбираешь, чтобы себя порадовать?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_truth_033",
+        "text": "Что самое неожиданное пробовал на вкус?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_truth_034",
+        "text": "Какой десерт описывает твой характер?",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      }
+    ],
+    "penalty": [
+      {
+        "id": "table_penalty_001",
+        "text": "Съешь небольшой кусочек торта или другой мягкой еды без помощи рук.",
+        "description": "Безрукий гурман",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_penalty_002",
+        "text": "С закрытыми глазами попробуй три небольших кусочка разных блюд и угадай их.",
+        "description": "Слепой дегустатор",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_penalty_003",
+        "text": "Выбери добровольца, который с закрытыми глазами должен накормить тебя небольшим кусочком еды с ложки.",
+        "description": "Обслуживание VIP",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_penalty_004",
+        "text": "Съешь небольшую порцию салата без вилки и ложки.",
+        "description": "Непростая сервировка",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_penalty_005",
+        "text": "Выбери любое блюдо на столе и устрой ему ресторанную дегустацию с максимально серьёзными комментариями.",
+        "description": "Поварская критика",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_penalty_006",
+        "text": "Проведи дегустацию безопасного продукта как на королевском пиру.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_penalty_007",
+        "text": "Произнеси тост в честь самого скромного предмета на столе.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_penalty_008",
+        "text": "Придумай ресторанное название для простого бутерброда.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_penalty_009",
+        "text": "Опиши воду как редкий напиток с далёкого острова.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_penalty_010",
+        "text": "Устрой презентацию обычной салфетки.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_penalty_011",
+        "text": "Придумай блюдо из трёх доступных продуктов.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_penalty_012",
+        "text": "Похвали блюдо так, будто оно спасло вечер.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      },
+      {
+        "id": "table_penalty_013",
+        "text": "Изобрази ресторанного критика, пробующего хлеб.",
+        "description": "",
+        "forbidden": [],
+        "required": []
+      }
+    ]
+  }
+}
