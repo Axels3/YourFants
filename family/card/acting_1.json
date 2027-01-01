@@ -1,713 +1,714 @@
 {
   "id": "acting",
-  "name": "Актёрство",
+  "game_id": "truth_or_dare",
+  "category_id": "party",
+  "format_version": 1,
+  "name": "Актёрство — расширенная",
   "description": "Прояви свой актёрский талант.",
-  "sections": {
-    "action": [
-      {
-        "id": "acting_action_001",
-        "text": "Расскажи, как ты провёл день, голосом диктора новостей.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_002",
-        "text": "Произнеси торжественный тост в честь любого предмета в комнате.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_003",
-        "text": "Изобрази спортивного комментатора, который описывает, как кто-то пьёт чай.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_004",
-        "text": "Спой припев любой песни, заменив все слова на «ля».",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_005",
-        "text": "Прочитай короткое стихотворение, будто раскрываешь страшную тайну.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_006",
-        "text": "Объясни, почему ты опоздал на работу, голосом сказочного волшебника.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_007",
-        "text": "Произнеси фразу «Передайте соль» так, будто объявляешь чрезвычайное положение.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_008",
-        "text": "Объясни, как приготовить бутерброд, голосом ведущего кулинарного шоу.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_009",
-        "text": "Изобрази ведущего прогноза погоды, который сообщает о приближении нашествия пингвинов.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_010",
-        "text": "Поздравь {player} с днём рождения так, будто выступаешь на церемонии вручения международной премии.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_011",
-        "text": "Расскажи страшную историю, в которой главным героем будет обычная ложка.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_012",
-        "text": "Изобрази человека, который пытается убедить всех, что он совершенно не волнуется.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_013",
-        "text": "Расскажи о своём любимом блюде голосом продавца из телемагазина.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_014",
-        "text": "Произнеси фразу «Кажется, мы забыли что-то важное» с пятью разными эмоциями.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_015",
-        "text": "Объяви любой предмет в комнате главным открытием года, как ведущий научно-популярной передачи.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_016",
-        "text": "Продай компании зонта голосом ведущего телемагазина.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_017",
-        "text": "Продай компании потерянного носка голосом ведущего телемагазина.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_018",
-        "text": "Продай компании холодного супа голосом ведущего телемагазина.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_019",
-        "text": "Продай компании сломавшегося будильника голосом ведущего телемагазина.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_020",
-        "text": "Продай компании пустой коробки голосом ведущего телемагазина.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_021",
-        "text": "Объясни, как пользоваться зонта, будто читаешь инструкцию для космонавтов.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_022",
-        "text": "Объясни, как пользоваться потерянного носка, будто читаешь инструкцию для космонавтов.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_023",
-        "text": "Объясни, как пользоваться холодного супа, будто читаешь инструкцию для космонавтов.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_024",
-        "text": "Объясни, как пользоваться сломавшегося будильника, будто читаешь инструкцию для космонавтов.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_025",
-        "text": "Объясни, как пользоваться пустой коробки, будто читаешь инструкцию для космонавтов.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_026",
-        "text": "Расскажи историю о зонта голосом диктора новостей.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_027",
-        "text": "Расскажи историю о потерянного носка голосом диктора новостей.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_028",
-        "text": "Расскажи историю о холодного супа голосом диктора новостей.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_029",
-        "text": "Расскажи историю о сломавшегося будильника голосом диктора новостей.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_030",
-        "text": "Расскажи историю о пустой коробки голосом диктора новостей.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_031",
-        "text": "Устрой пресс-конференцию от имени зонта.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_032",
-        "text": "Устрой пресс-конференцию от имени потерянного носка.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_033",
-        "text": "Устрой пресс-конференцию от имени холодного супа.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_034",
-        "text": "Устрой пресс-конференцию от имени сломавшегося будильника.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_035",
-        "text": "Устрой пресс-конференцию от имени пустой коробки.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_036",
-        "text": "Изобрази встречу с зонта, будто это старый друг.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_037",
-        "text": "Изобрази встречу с потерянного носка, будто это старый друг.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_038",
-        "text": "Изобрази встречу с холодного супа, будто это старый друг.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_039",
-        "text": "Изобрази встречу с сломавшегося будильника, будто это старый друг.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_040",
-        "text": "Изобрази встречу с пустой коробки, будто это старый друг.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_041",
-        "text": "Произнеси торжественную речь в защиту зонта.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_042",
-        "text": "Произнеси торжественную речь в защиту потерянного носка.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_043",
-        "text": "Произнеси торжественную речь в защиту холодного супа.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_044",
-        "text": "Произнеси торжественную речь в защиту сломавшегося будильника.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_045",
-        "text": "Произнеси торжественную речь в защиту пустой коробки.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_046",
-        "text": "Представь зонта главным героем трейлера фильма.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_047",
-        "text": "Представь потерянного носка главным героем трейлера фильма.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_048",
-        "text": "Представь холодного супа главным героем трейлера фильма.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_049",
-        "text": "Представь сломавшегося будильника главным героем трейлера фильма.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_050",
-        "text": "Представь пустой коробки главным героем трейлера фильма.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_051",
-        "text": "Покажи без слов, как справиться с появлением зонта.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_052",
-        "text": "Покажи без слов, как справиться с появлением потерянного носка.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_053",
-        "text": "Покажи без слов, как справиться с появлением холодного супа.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_054",
-        "text": "Покажи без слов, как справиться с появлением сломавшегося будильника.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_action_055",
-        "text": "Покажи без слов, как справиться с появлением пустой коробки.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      }
-    ],
-    "truth": [
-      {
-        "id": "acting_truth_001",
-        "text": "Какие песни ты поёшь, когда никто не слышит?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_truth_002",
-        "text": "Какую песню ты чаще всего поёшь в душе? Ну хотя бы мысленно.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_truth_003",
-        "text": "Если бы ты мог всю оставшуюся жизнь слушать одну-единственную песню, какую бы выбрал?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_truth_004",
-        "text": "Над какой песней ты в последний раз плакал?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_truth_005",
-        "text": "Назови обладателя самого приятного и самого неприятного в мире голоса.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_truth_006",
-        "text": "Какой совет из тех, что тебе давали, был лучшим?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_truth_007",
-        "text": "Какой самый худший совет ты давал кому-то? А какой худший совет давали тебе?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_truth_008",
-        "text": "Если бы тебе пришлось выбрать пять слов, которые ты мог бы произносить до конца жизни, какие бы это были слова?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_truth_009",
-        "text": "Какую роль в кино ты хотел бы сыграть?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_truth_010",
-        "text": "Какой известный человек сыграл бы тебя лучше всего?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_truth_011",
-        "text": "Какую эмоцию тебе труднее всего изображать?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_truth_012",
-        "text": "Бывало ли, что репетировал разговор, а сказал совсем другое?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_truth_013",
-        "text": "Какую фразу произносишь с особенной интонацией?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_truth_014",
-        "text": "В какой ситуации неожиданно оказался в центре внимания?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_truth_015",
-        "text": "Какой твой талант окружающие недооценивают?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_truth_016",
-        "text": "Как назывался бы фильм о твоей жизни?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_truth_017",
-        "text": "Какую привычку приобрёл, подражая кому-то?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_truth_018",
-        "text": "Какой комплимент запомнился сильнее остальных?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_truth_019",
-        "text": "Когда изображал уверенность, хотя волновался?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_truth_020",
-        "text": "Какой персонаж похож на тебя манерой общения?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_truth_021",
-        "text": "Какую сцену из фильма мог бы разыграть?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_truth_022",
-        "text": "Что делаешь, когда говоришь что-то не к месту?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_truth_023",
-        "text": "Какой голос легко узнаёшь?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_truth_024",
-        "text": "Какую нелепую отговорку однажды придумал?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_truth_025",
-        "text": "В каком деле ты хороший импровизатор?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_truth_026",
-        "text": "Какое выступление вспоминаешь с улыбкой?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_truth_027",
-        "text": "Какую роль обычно играешь в компании?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_truth_028",
-        "text": "Что заставляет тебя смеяться во время серьёзного разговора?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_truth_029",
-        "text": "Какой персонаж был бы идеальным напарником?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_truth_030",
-        "text": "Что хотел бы попробовать на сцене?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      }
-    ],
-    "penalty": [
-      {
-        "id": "acting_penalty_001",
-        "text": "Спой название любого блюда на столе так, будто исполняешь оперную арию.",
-        "description": "Оперная закуска",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_penalty_002",
-        "text": "Объяви присутствующих и происходящее за столом голосом ведущего новостей.",
-        "description": "Голос диктора",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_penalty_003",
-        "text": "Спой вместе с {player} припев любой известной песни, меняясь словами через строчку.",
-        "description": "Дуэт поневоле",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_penalty_004",
-        "text": "{player} произносит обычную фразу, а ты переводишь её на язык выбранного животного.",
-        "description": "Переводчик животных",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_penalty_005",
-        "text": "Произнеси комплимент {partner} голосом разгневанного начальника.",
-        "description": "Серьёзный разговор",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_penalty_006",
-        "text": "Изобрази опоздание на важную встречу как трагедию.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_penalty_007",
-        "text": "Скажи «Я совершенно спокоен» голосом разгневанного начальника.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_penalty_008",
-        "text": "Изобрази победителя конкурса, не понимающего, за что получил награду.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_penalty_009",
-        "text": "Произнеси комплимент {partner} голосом диктора новостей.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_penalty_010",
-        "text": "Покажи человека, который скрывает удивление.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_penalty_011",
-        "text": "Сыграй интервью с собой через 30 лет.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_penalty_012",
-        "text": "Объяви любой предмет национальным достоянием.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_penalty_013",
-        "text": "Изобрази спор двух людей только мимикой.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_penalty_014",
-        "text": "Прочитай меню как признание в любви.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "acting_penalty_015",
-        "text": "Изобрази ведущего, потерявшего нить собственного шоу.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      }
-    ]
-  }
+  "action": [
+    {
+      "id": "acting_action_001",
+      "text": "Расскажи, как ты провёл день, голосом диктора новостей.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_002",
+      "text": "Произнеси торжественный тост в честь любого предмета в комнате.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_003",
+      "text": "Изобрази спортивного комментатора, который описывает, как кто-то пьёт чай.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_004",
+      "text": "Спой припев любой песни, заменив все слова на «ля».",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_005",
+      "text": "Прочитай короткое стихотворение, будто раскрываешь страшную тайну.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_006",
+      "text": "Объясни, почему ты опоздал на работу, голосом сказочного волшебника.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_007",
+      "text": "Произнеси фразу «Передайте соль» так, будто объявляешь чрезвычайное положение.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_008",
+      "text": "Объясни, как приготовить бутерброд, голосом ведущего кулинарного шоу.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_009",
+      "text": "Изобрази ведущего прогноза погоды, который сообщает о приближении нашествия пингвинов.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_010",
+      "text": "Поздравь {player} с днём рождения так, будто выступаешь на церемонии вручения международной премии.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_011",
+      "text": "Расскажи страшную историю, в которой главным героем будет обычная ложка.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_012",
+      "text": "Изобрази человека, который пытается убедить всех, что он совершенно не волнуется.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_013",
+      "text": "Расскажи о своём любимом блюде голосом продавца из телемагазина.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_014",
+      "text": "Произнеси фразу «Кажется, мы забыли что-то важное» с пятью разными эмоциями.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_015",
+      "text": "Объяви любой предмет в комнате главным открытием года, как ведущий научно-популярной передачи.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_016",
+      "text": "Продай компании зонта голосом ведущего телемагазина.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_017",
+      "text": "Продай компании потерянного носка голосом ведущего телемагазина.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_018",
+      "text": "Продай компании холодного супа голосом ведущего телемагазина.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_019",
+      "text": "Продай компании сломавшегося будильника голосом ведущего телемагазина.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_020",
+      "text": "Продай компании пустой коробки голосом ведущего телемагазина.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_021",
+      "text": "Объясни, как пользоваться зонта, будто читаешь инструкцию для космонавтов.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_022",
+      "text": "Объясни, как пользоваться потерянного носка, будто читаешь инструкцию для космонавтов.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_023",
+      "text": "Объясни, как пользоваться холодного супа, будто читаешь инструкцию для космонавтов.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_024",
+      "text": "Объясни, как пользоваться сломавшегося будильника, будто читаешь инструкцию для космонавтов.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_025",
+      "text": "Объясни, как пользоваться пустой коробки, будто читаешь инструкцию для космонавтов.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_026",
+      "text": "Расскажи историю о зонта голосом диктора новостей.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_027",
+      "text": "Расскажи историю о потерянного носка голосом диктора новостей.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_028",
+      "text": "Расскажи историю о холодного супа голосом диктора новостей.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_029",
+      "text": "Расскажи историю о сломавшегося будильника голосом диктора новостей.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_030",
+      "text": "Расскажи историю о пустой коробки голосом диктора новостей.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_031",
+      "text": "Устрой пресс-конференцию от имени зонта.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_032",
+      "text": "Устрой пресс-конференцию от имени потерянного носка.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_033",
+      "text": "Устрой пресс-конференцию от имени холодного супа.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_034",
+      "text": "Устрой пресс-конференцию от имени сломавшегося будильника.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_035",
+      "text": "Устрой пресс-конференцию от имени пустой коробки.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_036",
+      "text": "Изобрази встречу с зонта, будто это старый друг.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_037",
+      "text": "Изобрази встречу с потерянного носка, будто это старый друг.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_038",
+      "text": "Изобрази встречу с холодного супа, будто это старый друг.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_039",
+      "text": "Изобрази встречу с сломавшегося будильника, будто это старый друг.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_040",
+      "text": "Изобрази встречу с пустой коробки, будто это старый друг.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_041",
+      "text": "Произнеси торжественную речь в защиту зонта.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_042",
+      "text": "Произнеси торжественную речь в защиту потерянного носка.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_043",
+      "text": "Произнеси торжественную речь в защиту холодного супа.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_044",
+      "text": "Произнеси торжественную речь в защиту сломавшегося будильника.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_045",
+      "text": "Произнеси торжественную речь в защиту пустой коробки.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_046",
+      "text": "Представь зонта главным героем трейлера фильма.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_047",
+      "text": "Представь потерянного носка главным героем трейлера фильма.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_048",
+      "text": "Представь холодного супа главным героем трейлера фильма.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_049",
+      "text": "Представь сломавшегося будильника главным героем трейлера фильма.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_050",
+      "text": "Представь пустой коробки главным героем трейлера фильма.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_051",
+      "text": "Покажи без слов, как справиться с появлением зонта.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_052",
+      "text": "Покажи без слов, как справиться с появлением потерянного носка.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_053",
+      "text": "Покажи без слов, как справиться с появлением холодного супа.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_054",
+      "text": "Покажи без слов, как справиться с появлением сломавшегося будильника.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_action_055",
+      "text": "Покажи без слов, как справиться с появлением пустой коробки.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    }
+  ],
+  "truth": [
+    {
+      "id": "acting_truth_001",
+      "text": "Какие песни ты поёшь, когда никто не слышит?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_truth_002",
+      "text": "Какую песню ты чаще всего поёшь в душе? Ну хотя бы мысленно.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_truth_003",
+      "text": "Если бы ты мог всю оставшуюся жизнь слушать одну-единственную песню, какую бы выбрал?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_truth_004",
+      "text": "Над какой песней ты в последний раз плакал?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_truth_005",
+      "text": "Назови обладателя самого приятного и самого неприятного в мире голоса.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_truth_006",
+      "text": "Какой совет из тех, что тебе давали, был лучшим?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_truth_007",
+      "text": "Какой самый худший совет ты давал кому-то? А какой худший совет давали тебе?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_truth_008",
+      "text": "Если бы тебе пришлось выбрать пять слов, которые ты мог бы произносить до конца жизни, какие бы это были слова?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_truth_009",
+      "text": "Какую роль в кино ты хотел бы сыграть?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_truth_010",
+      "text": "Какой известный человек сыграл бы тебя лучше всего?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_truth_011",
+      "text": "Какую эмоцию тебе труднее всего изображать?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_truth_012",
+      "text": "Бывало ли, что репетировал разговор, а сказал совсем другое?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_truth_013",
+      "text": "Какую фразу произносишь с особенной интонацией?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_truth_014",
+      "text": "В какой ситуации неожиданно оказался в центре внимания?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_truth_015",
+      "text": "Какой твой талант окружающие недооценивают?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_truth_016",
+      "text": "Как назывался бы фильм о твоей жизни?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_truth_017",
+      "text": "Какую привычку приобрёл, подражая кому-то?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_truth_018",
+      "text": "Какой комплимент запомнился сильнее остальных?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_truth_019",
+      "text": "Когда изображал уверенность, хотя волновался?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_truth_020",
+      "text": "Какой персонаж похож на тебя манерой общения?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_truth_021",
+      "text": "Какую сцену из фильма мог бы разыграть?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_truth_022",
+      "text": "Что делаешь, когда говоришь что-то не к месту?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_truth_023",
+      "text": "Какой голос легко узнаёшь?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_truth_024",
+      "text": "Какую нелепую отговорку однажды придумал?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_truth_025",
+      "text": "В каком деле ты хороший импровизатор?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_truth_026",
+      "text": "Какое выступление вспоминаешь с улыбкой?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_truth_027",
+      "text": "Какую роль обычно играешь в компании?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_truth_028",
+      "text": "Что заставляет тебя смеяться во время серьёзного разговора?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_truth_029",
+      "text": "Какой персонаж был бы идеальным напарником?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_truth_030",
+      "text": "Что хотел бы попробовать на сцене?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    }
+  ],
+  "penalty": [
+    {
+      "id": "acting_penalty_001",
+      "text": "Спой название любого блюда на столе так, будто исполняешь оперную арию.",
+      "description": "Оперная закуска",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_penalty_002",
+      "text": "Объяви присутствующих и происходящее за столом голосом ведущего новостей.",
+      "description": "Голос диктора",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_penalty_003",
+      "text": "Спой вместе с {player} припев любой известной песни, меняясь словами через строчку.",
+      "description": "Дуэт поневоле",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_penalty_004",
+      "text": "{player} произносит обычную фразу, а ты переводишь её на язык выбранного животного.",
+      "description": "Переводчик животных",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_penalty_005",
+      "text": "Произнеси комплимент {partner} голосом разгневанного начальника.",
+      "description": "Серьёзный разговор",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_penalty_006",
+      "text": "Изобрази опоздание на важную встречу как трагедию.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_penalty_007",
+      "text": "Скажи «Я совершенно спокоен» голосом разгневанного начальника.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_penalty_008",
+      "text": "Изобрази победителя конкурса, не понимающего, за что получил награду.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_penalty_009",
+      "text": "Произнеси комплимент {partner} голосом диктора новостей.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_penalty_010",
+      "text": "Покажи человека, который скрывает удивление.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_penalty_011",
+      "text": "Сыграй интервью с собой через 30 лет.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_penalty_012",
+      "text": "Объяви любой предмет национальным достоянием.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_penalty_013",
+      "text": "Изобрази спор двух людей только мимикой.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_penalty_014",
+      "text": "Прочитай меню как признание в любви.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "acting_penalty_015",
+      "text": "Изобрази ведущего, потерявшего нить собственного шоу.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    }
+  ]
 }
