@@ -1,713 +1,714 @@
 {
   "id": "improvisation",
-  "name": "Импровизация",
+  "game_id": "truth_or_dare",
+  "category_id": "party",
+  "format_version": 1,
+  "name": "Импровизация — расширенная",
   "description": "Выполни фант, используя импровизацию.",
-  "sections": {
-    "action": [
-      {
-        "id": "improvisation_action_001",
-        "text": "Спой припев любой песни оперным голосом.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_action_002",
-        "text": "Покажи, как ты танцуешь, когда думаешь, что тебя никто не видит.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_action_003",
-        "text": "Изобрази утро понедельника одним выражением лица.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_action_004",
-        "text": "Расскажи анекдот, но постоянно забывай его продолжение и пытайся вспомнить по ходу рассказа.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_action_005",
-        "text": "Изобрази любое животное: покажи его походку и передай характерный звук. Животное выбирает компания.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_action_006",
-        "text": "Прочитай состав любого продукта с кухни так, будто признаёшься в любви.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_action_007",
-        "text": "Произнеси обычную фразу так, будто объявляешь победителя международного конкурса.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_action_008",
-        "text": "Изобрази человека, который пытается выглядеть бодрым после бессонной ночи.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_action_009",
-        "text": "Спой припев любой известной песни голосом оперного злодея.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_action_010",
-        "text": "Покажи, как человек пытается незаметно пробраться на кухню и что-нибудь съесть ночью.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_action_011",
-        "text": "Изобрази разговор двух людей, которые совершенно не понимают друг друга.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_action_012",
-        "text": "Произнеси фразу «Я всё контролирую» так, будто вокруг происходит катастрофа.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_action_013",
-        "text": "Покажи свою реакцию на неожиданную встречу со старым знакомым, которого ты не видел много лет.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_action_014",
-        "text": "Расскажи о любом предмете на столе голосом экскурсовода, представляющего экспонат знаменитого музея.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_action_015",
-        "text": "Прочитай любое короткое сообщение голосом драматического актёра.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_action_016",
-        "text": "Придумай историю, которая начинается словами «Я не ожидал, что твой тапок стал знаменитым».",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_action_017",
-        "text": "Придумай историю, которая начинается словами «Я не ожидал, что в холодильнике поселился дракон».",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_action_018",
-        "text": "Придумай историю, которая начинается словами «Я не ожидал, что сосед научился читать мысли».",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_action_019",
-        "text": "Придумай историю, которая начинается словами «Я не ожидал, что время остановилось на кухне».",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_action_020",
-        "text": "Придумай историю, которая начинается словами «Я не ожидал, что все предметы поменялись местами».",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_action_021",
-        "text": "Придумай историю, которая начинается словами «Я не ожидал, что ложка спасла город».",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_action_022",
-        "text": "Объясни, почему твой тапок стал знаменитым, используя три вымышленных аргумента.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_action_023",
-        "text": "Объясни, почему в холодильнике поселился дракон, используя три вымышленных аргумента.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_action_024",
-        "text": "Объясни, почему сосед научился читать мысли, используя три вымышленных аргумента.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_action_025",
-        "text": "Объясни, почему время остановилось на кухне, используя три вымышленных аргумента.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_action_026",
-        "text": "Объясни, почему все предметы поменялись местами, используя три вымышленных аргумента.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_action_027",
-        "text": "Объясни, почему ложка спасла город, используя три вымышленных аргумента.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_action_028",
-        "text": "Сыграй сцену, в которой твой тапок стал знаменитым, сохраняя серьёзный вид.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_action_029",
-        "text": "Сыграй сцену, в которой в холодильнике поселился дракон, сохраняя серьёзный вид.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_action_030",
-        "text": "Сыграй сцену, в которой сосед научился читать мысли, сохраняя серьёзный вид.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_action_031",
-        "text": "Сыграй сцену, в которой время остановилось на кухне, сохраняя серьёзный вид.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_action_032",
-        "text": "Сыграй сцену, в которой все предметы поменялись местами, сохраняя серьёзный вид.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_action_033",
-        "text": "Сыграй сцену, в которой ложка спасла город, сохраняя серьёзный вид.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_action_034",
-        "text": "Придумай рекламу, главная идея которой — твой тапок стал знаменитым.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_action_035",
-        "text": "Придумай рекламу, главная идея которой — в холодильнике поселился дракон.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_action_036",
-        "text": "Придумай рекламу, главная идея которой — сосед научился читать мысли.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_action_037",
-        "text": "Придумай рекламу, главная идея которой — время остановилось на кухне.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_action_038",
-        "text": "Придумай рекламу, главная идея которой — все предметы поменялись местами.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_action_039",
-        "text": "Придумай рекламу, главная идея которой — ложка спасла город.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_action_040",
-        "text": "Расскажи новость о том, что твой тапок стал знаменитым, в жанрах комедия и драма.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_action_041",
-        "text": "Расскажи новость о том, что в холодильнике поселился дракон, в жанрах комедия и драма.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_action_042",
-        "text": "Расскажи новость о том, что сосед научился читать мысли, в жанрах комедия и драма.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_action_043",
-        "text": "Расскажи новость о том, что время остановилось на кухне, в жанрах комедия и драма.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_action_044",
-        "text": "Расскажи новость о том, что все предметы поменялись местами, в жанрах комедия и драма.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_action_045",
-        "text": "Расскажи новость о том, что ложка спасла город, в жанрах комедия и драма.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      }
-    ],
-    "truth": [
-      {
-        "id": "improvisation_truth_001",
-        "text": "Вспомни самую бесполезную покупку в своей жизни.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_truth_002",
-        "text": "Вспомни самую глупую причину своего опоздания.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_truth_003",
-        "text": "Расскажи случай, за который тебе до сих пор стыдно.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_truth_004",
-        "text": "Перескажи самую нелепую сплетню о себе.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_truth_005",
-        "text": "У тебя есть какое-то странное или неловкое прозвище? Или было раньше?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_truth_006",
-        "text": "Какой фильм тебе нравится, хотя тебе немного стыдно в этом признаться?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_truth_007",
-        "text": "Какую знаменитость ты считаешь переоцененной?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_truth_008",
-        "text": "Назови группу или исполнителя, которые тебе на самом деле не нравятся, хотя ты делаешь вид, что они тебе нравятся.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_truth_009",
-        "text": "Какая песня тебе нравится, но ты стыдишься этого?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_truth_010",
-        "text": "Какая самая детская вещь, которую ты до сих пор делаешь?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_truth_011",
-        "text": "Какой самый бесполезный навык тебе бы хотелось освоить?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_truth_012",
-        "text": "Есть ли у тебя таланты, о которых никто в этой комнате не знает? Расскажи о них.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_truth_013",
-        "text": "Какой самый странный поступок ты совершал перед зеркалом?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_truth_014",
-        "text": "Что самое странное, неловкое или сумасшедшее ты делал в общественном транспорте?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_truth_015",
-        "text": "Что самое стремное, странное или безумное ты делал в кинотеатре?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_truth_016",
-        "text": "Что самое стремное ты делал в машине, пока никто не видел?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_truth_017",
-        "text": "Какой самый неуместный момент, когда тебя пробивало на смех?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_truth_018",
-        "text": "Какое самое неловкое сообщение ты когда-либо отправлял?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_truth_019",
-        "text": "Какое самое неловкое фото ты когда-либо публиковал в социальных сетях?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_truth_020",
-        "text": "Какой самый странный или ложный слух ты когда-нибудь слышал о себе?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_truth_021",
-        "text": "Какая самая нелепая вещь, к которой у тебя есть эмоциональная привязанность?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_truth_022",
-        "text": "Ты когда-нибудь пукал и обвинял в этом кого-то другого?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_truth_023",
-        "text": "Каким неприятным запахом ты втайне наслаждаешься?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_truth_024",
-        "text": "Какое слово тебе кажется противным по звучанию?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_truth_025",
-        "text": "Какой звук ты просто не можешь слышать — настолько он тебя бесит?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_truth_026",
-        "text": "Какая самая странная мысль посещала тебя, когда ты сидел на унитазе?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_truth_027",
-        "text": "Откуда исходит большинство твоих неприятных запахов?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_truth_028",
-        "text": "Если ты уронил кусок еды на пол, сколько времени он может пролежать, прежде чем ты его поднимешь и съешь?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_truth_029",
-        "text": "Ты когда-нибудь ковырял в носу на публике?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_truth_030",
-        "text": "Ты когда-нибудь мочился в штаны? Когда это было?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_truth_031",
-        "text": "Ты когда-нибудь испражнялся в штаны уже во взрослом возрасте?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_truth_032",
-        "text": "Ты когда-нибудь видел себя в настолько нелепой ситуации, что хотелось провалиться сквозь землю? Расскажи.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_truth_033",
-        "text": "Какую неожиданную идею предлагал всерьёз?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_truth_034",
-        "text": "Когда выкручивался из неловкой ситуации на ходу?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_truth_035",
-        "text": "Какой выдуманный факт мог бы убедительно рассказать?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_truth_036",
-        "text": "Какое занятие хотел бы освоить, не боясь выглядеть смешно?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_truth_037",
-        "text": "Что необычного сделал из любопытства?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_truth_038",
-        "text": "Какой случайный разговор оказался полезным?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_truth_039",
-        "text": "Какую роль выбираешь в командной игре?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_truth_040",
-        "text": "Когда менял планы в последнюю минуту?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_truth_041",
-        "text": "Что умеешь делать не так, как остальные?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_truth_042",
-        "text": "Какую смешную историю о себе рассказываешь новым знакомым?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_truth_043",
-        "text": "Какой навык хотел бы получить за минуту?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_truth_044",
-        "text": "Что придумываешь, когда нужно быстро решить?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      }
-    ],
-    "penalty": [
-      {
-        "id": "improvisation_penalty_001",
-        "text": "Реклама провала. Выбери любой предмет на столе и продай его компании так, будто это самое дорогое изобретение века.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_penalty_002",
-        "text": "Звезда мелодрамы. Изобрази сцену расставания с выбранным участником так, будто вы герои сериала.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_penalty_003",
-        "text": "Слепой стилист. Выбери добровольца, завяжи ему глаза и попроси сделать тебе причёску из того, что найдётся под рукой.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_penalty_004",
-        "text": "Немой дубляж. Один участник беззвучно изображает сцену, а ты озвучиваешь её от его имени.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_penalty_005",
-        "text": "Торжественное признание. Признайся в любви любому предмету на столе, как будто это любовь всей твоей жизни.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_penalty_006",
-        "text": "Убеди компанию, что случайно стал мэром города.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_penalty_007",
-        "text": "Расскажи историю, в которой нашёл портал в прошлое.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_penalty_008",
-        "text": "Сыграй сцену, в которой забыл собственное имя.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_penalty_009",
-        "text": "Придумай историю о говорящем холодильнике.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_penalty_010",
-        "text": "Изобрази ведущего конкурса, где приз — ложка.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "improvisation_penalty_011",
-        "text": "Объясни правила несуществующего вида спорта.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      }
-    ]
-  }
+  "action": [
+    {
+      "id": "improvisation_action_001",
+      "text": "Спой припев любой песни оперным голосом.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_action_002",
+      "text": "Покажи, как ты танцуешь, когда думаешь, что тебя никто не видит.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_action_003",
+      "text": "Изобрази утро понедельника одним выражением лица.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_action_004",
+      "text": "Расскажи анекдот, но постоянно забывай его продолжение и пытайся вспомнить по ходу рассказа.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_action_005",
+      "text": "Изобрази любое животное: покажи его походку и передай характерный звук. Животное выбирает компания.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_action_006",
+      "text": "Прочитай состав любого продукта с кухни так, будто признаёшься в любви.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_action_007",
+      "text": "Произнеси обычную фразу так, будто объявляешь победителя международного конкурса.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_action_008",
+      "text": "Изобрази человека, который пытается выглядеть бодрым после бессонной ночи.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_action_009",
+      "text": "Спой припев любой известной песни голосом оперного злодея.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_action_010",
+      "text": "Покажи, как человек пытается незаметно пробраться на кухню и что-нибудь съесть ночью.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_action_011",
+      "text": "Изобрази разговор двух людей, которые совершенно не понимают друг друга.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_action_012",
+      "text": "Произнеси фразу «Я всё контролирую» так, будто вокруг происходит катастрофа.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_action_013",
+      "text": "Покажи свою реакцию на неожиданную встречу со старым знакомым, которого ты не видел много лет.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_action_014",
+      "text": "Расскажи о любом предмете на столе голосом экскурсовода, представляющего экспонат знаменитого музея.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_action_015",
+      "text": "Прочитай любое короткое сообщение голосом драматического актёра.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_action_016",
+      "text": "Придумай историю, которая начинается словами «Я не ожидал, что твой тапок стал знаменитым».",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_action_017",
+      "text": "Придумай историю, которая начинается словами «Я не ожидал, что в холодильнике поселился дракон».",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_action_018",
+      "text": "Придумай историю, которая начинается словами «Я не ожидал, что сосед научился читать мысли».",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_action_019",
+      "text": "Придумай историю, которая начинается словами «Я не ожидал, что время остановилось на кухне».",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_action_020",
+      "text": "Придумай историю, которая начинается словами «Я не ожидал, что все предметы поменялись местами».",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_action_021",
+      "text": "Придумай историю, которая начинается словами «Я не ожидал, что ложка спасла город».",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_action_022",
+      "text": "Объясни, почему твой тапок стал знаменитым, используя три вымышленных аргумента.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_action_023",
+      "text": "Объясни, почему в холодильнике поселился дракон, используя три вымышленных аргумента.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_action_024",
+      "text": "Объясни, почему сосед научился читать мысли, используя три вымышленных аргумента.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_action_025",
+      "text": "Объясни, почему время остановилось на кухне, используя три вымышленных аргумента.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_action_026",
+      "text": "Объясни, почему все предметы поменялись местами, используя три вымышленных аргумента.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_action_027",
+      "text": "Объясни, почему ложка спасла город, используя три вымышленных аргумента.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_action_028",
+      "text": "Сыграй сцену, в которой твой тапок стал знаменитым, сохраняя серьёзный вид.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_action_029",
+      "text": "Сыграй сцену, в которой в холодильнике поселился дракон, сохраняя серьёзный вид.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_action_030",
+      "text": "Сыграй сцену, в которой сосед научился читать мысли, сохраняя серьёзный вид.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_action_031",
+      "text": "Сыграй сцену, в которой время остановилось на кухне, сохраняя серьёзный вид.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_action_032",
+      "text": "Сыграй сцену, в которой все предметы поменялись местами, сохраняя серьёзный вид.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_action_033",
+      "text": "Сыграй сцену, в которой ложка спасла город, сохраняя серьёзный вид.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_action_034",
+      "text": "Придумай рекламу, главная идея которой — твой тапок стал знаменитым.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_action_035",
+      "text": "Придумай рекламу, главная идея которой — в холодильнике поселился дракон.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_action_036",
+      "text": "Придумай рекламу, главная идея которой — сосед научился читать мысли.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_action_037",
+      "text": "Придумай рекламу, главная идея которой — время остановилось на кухне.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_action_038",
+      "text": "Придумай рекламу, главная идея которой — все предметы поменялись местами.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_action_039",
+      "text": "Придумай рекламу, главная идея которой — ложка спасла город.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_action_040",
+      "text": "Расскажи новость о том, что твой тапок стал знаменитым, в жанрах комедия и драма.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_action_041",
+      "text": "Расскажи новость о том, что в холодильнике поселился дракон, в жанрах комедия и драма.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_action_042",
+      "text": "Расскажи новость о том, что сосед научился читать мысли, в жанрах комедия и драма.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_action_043",
+      "text": "Расскажи новость о том, что время остановилось на кухне, в жанрах комедия и драма.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_action_044",
+      "text": "Расскажи новость о том, что все предметы поменялись местами, в жанрах комедия и драма.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_action_045",
+      "text": "Расскажи новость о том, что ложка спасла город, в жанрах комедия и драма.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    }
+  ],
+  "truth": [
+    {
+      "id": "improvisation_truth_001",
+      "text": "Вспомни самую бесполезную покупку в своей жизни.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_truth_002",
+      "text": "Вспомни самую глупую причину своего опоздания.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_truth_003",
+      "text": "Расскажи случай, за который тебе до сих пор стыдно.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_truth_004",
+      "text": "Перескажи самую нелепую сплетню о себе.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_truth_005",
+      "text": "У тебя есть какое-то странное или неловкое прозвище? Или было раньше?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_truth_006",
+      "text": "Какой фильм тебе нравится, хотя тебе немного стыдно в этом признаться?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_truth_007",
+      "text": "Какую знаменитость ты считаешь переоцененной?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_truth_008",
+      "text": "Назови группу или исполнителя, которые тебе на самом деле не нравятся, хотя ты делаешь вид, что они тебе нравятся.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_truth_009",
+      "text": "Какая песня тебе нравится, но ты стыдишься этого?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_truth_010",
+      "text": "Какая самая детская вещь, которую ты до сих пор делаешь?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_truth_011",
+      "text": "Какой самый бесполезный навык тебе бы хотелось освоить?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_truth_012",
+      "text": "Есть ли у тебя таланты, о которых никто в этой комнате не знает? Расскажи о них.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_truth_013",
+      "text": "Какой самый странный поступок ты совершал перед зеркалом?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_truth_014",
+      "text": "Что самое странное, неловкое или сумасшедшее ты делал в общественном транспорте?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_truth_015",
+      "text": "Что самое стремное, странное или безумное ты делал в кинотеатре?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_truth_016",
+      "text": "Что самое стремное ты делал в машине, пока никто не видел?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_truth_017",
+      "text": "Какой самый неуместный момент, когда тебя пробивало на смех?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_truth_018",
+      "text": "Какое самое неловкое сообщение ты когда-либо отправлял?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_truth_019",
+      "text": "Какое самое неловкое фото ты когда-либо публиковал в социальных сетях?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_truth_020",
+      "text": "Какой самый странный или ложный слух ты когда-нибудь слышал о себе?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_truth_021",
+      "text": "Какая самая нелепая вещь, к которой у тебя есть эмоциональная привязанность?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_truth_022",
+      "text": "Ты когда-нибудь пукал и обвинял в этом кого-то другого?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_truth_023",
+      "text": "Каким неприятным запахом ты втайне наслаждаешься?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_truth_024",
+      "text": "Какое слово тебе кажется противным по звучанию?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_truth_025",
+      "text": "Какой звук ты просто не можешь слышать — настолько он тебя бесит?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_truth_026",
+      "text": "Какая самая странная мысль посещала тебя, когда ты сидел на унитазе?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_truth_027",
+      "text": "Откуда исходит большинство твоих неприятных запахов?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_truth_028",
+      "text": "Если ты уронил кусок еды на пол, сколько времени он может пролежать, прежде чем ты его поднимешь и съешь?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_truth_029",
+      "text": "Ты когда-нибудь ковырял в носу на публике?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_truth_030",
+      "text": "Ты когда-нибудь мочился в штаны? Когда это было?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_truth_031",
+      "text": "Ты когда-нибудь испражнялся в штаны уже во взрослом возрасте?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_truth_032",
+      "text": "Ты когда-нибудь видел себя в настолько нелепой ситуации, что хотелось провалиться сквозь землю? Расскажи.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_truth_033",
+      "text": "Какую неожиданную идею предлагал всерьёз?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_truth_034",
+      "text": "Когда выкручивался из неловкой ситуации на ходу?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_truth_035",
+      "text": "Какой выдуманный факт мог бы убедительно рассказать?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_truth_036",
+      "text": "Какое занятие хотел бы освоить, не боясь выглядеть смешно?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_truth_037",
+      "text": "Что необычного сделал из любопытства?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_truth_038",
+      "text": "Какой случайный разговор оказался полезным?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_truth_039",
+      "text": "Какую роль выбираешь в командной игре?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_truth_040",
+      "text": "Когда менял планы в последнюю минуту?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_truth_041",
+      "text": "Что умеешь делать не так, как остальные?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_truth_042",
+      "text": "Какую смешную историю о себе рассказываешь новым знакомым?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_truth_043",
+      "text": "Какой навык хотел бы получить за минуту?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_truth_044",
+      "text": "Что придумываешь, когда нужно быстро решить?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    }
+  ],
+  "penalty": [
+    {
+      "id": "improvisation_penalty_001",
+      "text": "Реклама провала. Выбери любой предмет на столе и продай его компании так, будто это самое дорогое изобретение века.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_penalty_002",
+      "text": "Звезда мелодрамы. Изобрази сцену расставания с выбранным участником так, будто вы герои сериала.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_penalty_003",
+      "text": "Слепой стилист. Выбери добровольца, завяжи ему глаза и попроси сделать тебе причёску из того, что найдётся под рукой.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_penalty_004",
+      "text": "Немой дубляж. Один участник беззвучно изображает сцену, а ты озвучиваешь её от его имени.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_penalty_005",
+      "text": "Торжественное признание. Признайся в любви любому предмету на столе, как будто это любовь всей твоей жизни.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_penalty_006",
+      "text": "Убеди компанию, что случайно стал мэром города.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_penalty_007",
+      "text": "Расскажи историю, в которой нашёл портал в прошлое.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_penalty_008",
+      "text": "Сыграй сцену, в которой забыл собственное имя.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_penalty_009",
+      "text": "Придумай историю о говорящем холодильнике.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_penalty_010",
+      "text": "Изобрази ведущего конкурса, где приз — ложка.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "improvisation_penalty_011",
+      "text": "Объясни правила несуществующего вида спорта.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    }
+  ]
 }
