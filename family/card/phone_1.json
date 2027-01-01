@@ -1,713 +1,714 @@
 {
   "id": "phone",
-  "name": "Телефон",
+  "game_id": "truth_or_dare",
+  "category_id": "party",
+  "format_version": 1,
+  "name": "Телефон — расширенная",
   "description": "Выполни фант используя свой телефон.",
-  "sections": {
-    "action": [
-      {
-        "id": "phone_action_001",
-        "text": "Отправь смешной стикер в семейный или дружеский чат.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_002",
-        "text": "Включи любой трек из своего плейлиста и изобрази клип на эту песню.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_003",
-        "text": "Покажи компании самую забавную фотографию из своей галереи.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_004",
-        "text": "Найди в телефоне фотографию с самым странным ракурсом и покажи её компании.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_005",
-        "text": "Сделай самое нелепое селфи за 10 секунд.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_006",
-        "text": "Придумай смешное прозвище для себя, под которым ты мог бы записать себя в телефоне.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_007",
-        "text": "Запиши самому себе торжественное поздравление с событием которое сегодня произошло.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_008",
-        "text": "Включи фронтальную камеру и изобрази реакцию человека, который неожиданно увидел привидение.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_009",
-        "text": "Открой калькулятор, набери любое число и предложи компании угадать его по трём подсказкам.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_010",
-        "text": "Выбери любую фотографию из галереи и придумай ей название, как у картины в художественном музее.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_011",
-        "text": "Найди в телефоне приложение с самым смешным названием и объясни компании, зачем оно тебе нужно.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_012",
-        "text": "Открой прогноз погоды и представь, что ты ведущий, который сообщает о погоде на другой планете.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_013",
-        "text": "Открой переводчик, введи фразу «Сегодня отличный вечер», переведи её на три языка и прочитай результат с серьёзным видом.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_014",
-        "text": "Открой галерею, выбери случайную фотографию и придумай к ней рекламный слоган.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_015",
-        "text": "Сфотографируй любой предмет на столе так, чтобы он выглядел как дорогой товар из рекламного каталога.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_016",
-        "text": "Открой заметки и составь список на тему «идеальный выходной».",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_017",
-        "text": "Открой заметки и составь список на тему «нелепая покупка».",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_018",
-        "text": "Открой заметки и составь список на тему «путешествие мечты».",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_019",
-        "text": "Открой заметки и составь список на тему «неожиданный подарок».",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_020",
-        "text": "Открой заметки и составь список на тему «день без интернета».",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_021",
-        "text": "Запиши объявление о том, что идеальный выходной, голосом диктора.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_022",
-        "text": "Запиши объявление о том, что нелепая покупка, голосом диктора.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_023",
-        "text": "Запиши объявление о том, что путешествие мечты, голосом диктора.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_024",
-        "text": "Запиши объявление о том, что неожиданный подарок, голосом диктора.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_025",
-        "text": "Запиши объявление о том, что день без интернета, голосом диктора.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_026",
-        "text": "Сними короткий рекламный ролик про идеальный выходной.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_027",
-        "text": "Сними короткий рекламный ролик про нелепая покупка.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_028",
-        "text": "Сними короткий рекламный ролик про путешествие мечты.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_029",
-        "text": "Сними короткий рекламный ролик про неожиданный подарок.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_030",
-        "text": "Сними короткий рекламный ролик про день без интернета.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_031",
-        "text": "Найди эмодзи для ситуации «идеальный выходной» и объясни выбор.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_032",
-        "text": "Найди эмодзи для ситуации «нелепая покупка» и объясни выбор.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_033",
-        "text": "Найди эмодзи для ситуации «путешествие мечты» и объясни выбор.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_034",
-        "text": "Найди эмодзи для ситуации «неожиданный подарок» и объясни выбор.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_035",
-        "text": "Найди эмодзи для ситуации «день без интернета» и объясни выбор.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_036",
-        "text": "Создай заметку «идеальный выходной» и придумай к ней три пункта.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_037",
-        "text": "Создай заметку «нелепая покупка» и придумай к ней три пункта.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_038",
-        "text": "Создай заметку «путешествие мечты» и придумай к ней три пункта.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_039",
-        "text": "Создай заметку «неожиданный подарок» и придумай к ней три пункта.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_040",
-        "text": "Создай заметку «день без интернета» и придумай к ней три пункта.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_041",
-        "text": "Найди безопасный для показа пример того, как выглядит идеальный выходной.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_042",
-        "text": "Найди безопасный для показа пример того, как выглядит нелепая покупка.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_043",
-        "text": "Найди безопасный для показа пример того, как выглядит путешествие мечты.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_044",
-        "text": "Найди безопасный для показа пример того, как выглядит неожиданный подарок.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_045",
-        "text": "Найди безопасный для показа пример того, как выглядит день без интернета.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_046",
-        "text": "С помощью калькулятора придумай задачу на тему «идеальный выходной».",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_047",
-        "text": "С помощью калькулятора придумай задачу на тему «нелепая покупка».",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_048",
-        "text": "С помощью калькулятора придумай задачу на тему «путешествие мечты».",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_049",
-        "text": "С помощью калькулятора придумай задачу на тему «неожиданный подарок».",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_050",
-        "text": "С помощью калькулятора придумай задачу на тему «день без интернета».",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_051",
-        "text": "Найди в телефоне изображение по теме «идеальный выходной», не показывая личных данных.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_052",
-        "text": "Найди в телефоне изображение по теме «нелепая покупка», не показывая личных данных.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_053",
-        "text": "Найди в телефоне изображение по теме «путешествие мечты», не показывая личных данных.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_054",
-        "text": "Найди в телефоне изображение по теме «неожиданный подарок», не показывая личных данных.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_action_055",
-        "text": "Найди в телефоне изображение по теме «день без интернета», не показывая личных данных.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      }
-    ],
-    "truth": [
-      {
-        "id": "phone_truth_001",
-        "text": "Кого ты лайкаешь в соцсетях чаще всего?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_truth_002",
-        "text": "В каком приложении ты проводишь больше всего времени?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_truth_003",
-        "text": "Если бы тебе пришлось удалить все приложения с телефона, кроме одного, что бы ты оставил?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_truth_004",
-        "text": "Сколько селфи ты сделал за последнюю неделю?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_truth_005",
-        "text": "Какое фото ты ни за что и никогда не выложишь в социальные сети?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_truth_006",
-        "text": "Расскажи, как ты ретушируешь фотографии перед публикацией.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_truth_007",
-        "text": "Назови десять последних поисковых запросов в своём браузере.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_truth_008",
-        "text": "Какое последнее видео на YouTube ты смотрел?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_truth_009",
-        "text": "Ты когда-нибудь гуглил малознакомого человека, не знаменитость? Кто это был?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_truth_010",
-        "text": "Покажи историю своего калькулятора.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_truth_011",
-        "text": "Ты когда-нибудь отправлял эротичное или флиртующее сообщение не тому контакту?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_truth_012",
-        "text": "Ты когда-нибудь отправлял нюдсы?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_truth_013",
-        "text": "Ты когда-нибудь занимался виртуальным сексом?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_truth_014",
-        "text": "Ты следишь за бывшими в социальных сетях?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_truth_015",
-        "text": "Признавайся, какие сплетни о знаменитостях ты читаешь?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_truth_016",
-        "text": "Кто последний человек, который тебе звонил?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_truth_017",
-        "text": "Какое самое неловкое сообщение ты отправлял не тому человеку?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_truth_018",
-        "text": "Какое приложение открываешь первым утром?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_truth_019",
-        "text": "Какое уведомление чаще всего откладываешь?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_truth_020",
-        "text": "Какое приложение оказалось полезнее, чем ожидал?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_truth_021",
-        "text": "Какую фотографию чаще пересматриваешь?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_truth_022",
-        "text": "Отправлял сообщение не в тот чат?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_truth_023",
-        "text": "Какой контакт подписан необычнее остальных?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_truth_024",
-        "text": "Что чаще ищешь в интернете?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_truth_025",
-        "text": "Какое приложение давно собираешься удалить?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_truth_026",
-        "text": "Предпочитаешь звонки или сообщения?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_truth_027",
-        "text": "Какой странный поисковый запрос помнишь?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_truth_028",
-        "text": "Какой звук уведомления раздражает?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_truth_029",
-        "text": "Какую функцию телефона почти не используешь?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_truth_030",
-        "text": "Сколько снимков делаешь, прежде чем выбрать один?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_truth_031",
-        "text": "Какое приложение установил из любопытства и оставил?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_truth_032",
-        "text": "Что никогда не стал бы публиковать открыто?",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      }
-    ],
-    "penalty": [
-      {
-        "id": "phone_penalty_001",
-        "text": "Покажи компании последнее фото в галерее, которое не является личным или конфиденциальным.",
-        "description": "Последнее фото",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_penalty_002",
-        "text": "Запиши голосовое сообщение выбранному другу с максимально нелепым, но безобидным признанием.",
-        "description": "Голосовое послание",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_penalty_003",
-        "text": "Сделай селфи с самым серьёзным лицом и покажи результат компании.",
-        "description": "Случайный портрет",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_penalty_004",
-        "text": "Напиши выбранному добровольцу короткое сообщение, используя только подсказки автозамены.",
-        "description": "Автозамена",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_penalty_005",
-        "text": "Сними короткое видео, в котором любой предмет со стола становится главным героем драматического фильма.",
-        "description": "Режиссёр клипа",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_penalty_006",
-        "text": "Создай заметку о том, что телефон объявил забастовку, и прочитай как пресс-релиз.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_penalty_007",
-        "text": "Сними видео, будто зарядка стала предметом роскоши.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_penalty_008",
-        "text": "Запиши объявление от лица смартфона, уставшего от хозяина.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_penalty_009",
-        "text": "Найди эмодзи для своего настроения и объясни выбор.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_penalty_010",
-        "text": "Составь инструкцию для человека, впервые увидевшего смартфон.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_penalty_011",
-        "text": "Сними ролик о дне без интернета.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_penalty_012",
-        "text": "Придумай смешное название для нового приложения.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      },
-      {
-        "id": "phone_penalty_013",
-        "text": "Запиши прогноз погоды для вымышленной планеты.",
-        "description": "",
-        "forbidden": [],
-        "required": []
-      }
-    ]
-  }
+  "action": [
+    {
+      "id": "phone_action_001",
+      "text": "Отправь смешной стикер в семейный или дружеский чат.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_002",
+      "text": "Включи любой трек из своего плейлиста и изобрази клип на эту песню.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_003",
+      "text": "Покажи компании самую забавную фотографию из своей галереи.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_004",
+      "text": "Найди в телефоне фотографию с самым странным ракурсом и покажи её компании.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_005",
+      "text": "Сделай самое нелепое селфи за 10 секунд.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_006",
+      "text": "Придумай смешное прозвище для себя, под которым ты мог бы записать себя в телефоне.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_007",
+      "text": "Запиши самому себе торжественное поздравление с событием которое сегодня произошло.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_008",
+      "text": "Включи фронтальную камеру и изобрази реакцию человека, который неожиданно увидел привидение.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_009",
+      "text": "Открой калькулятор, набери любое число и предложи компании угадать его по трём подсказкам.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_010",
+      "text": "Выбери любую фотографию из галереи и придумай ей название, как у картины в художественном музее.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_011",
+      "text": "Найди в телефоне приложение с самым смешным названием и объясни компании, зачем оно тебе нужно.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_012",
+      "text": "Открой прогноз погоды и представь, что ты ведущий, который сообщает о погоде на другой планете.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_013",
+      "text": "Открой переводчик, введи фразу «Сегодня отличный вечер», переведи её на три языка и прочитай результат с серьёзным видом.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_014",
+      "text": "Открой галерею, выбери случайную фотографию и придумай к ней рекламный слоган.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_015",
+      "text": "Сфотографируй любой предмет на столе так, чтобы он выглядел как дорогой товар из рекламного каталога.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_016",
+      "text": "Открой заметки и составь список на тему «идеальный выходной».",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_017",
+      "text": "Открой заметки и составь список на тему «нелепая покупка».",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_018",
+      "text": "Открой заметки и составь список на тему «путешествие мечты».",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_019",
+      "text": "Открой заметки и составь список на тему «неожиданный подарок».",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_020",
+      "text": "Открой заметки и составь список на тему «день без интернета».",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_021",
+      "text": "Запиши объявление о том, что идеальный выходной, голосом диктора.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_022",
+      "text": "Запиши объявление о том, что нелепая покупка, голосом диктора.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_023",
+      "text": "Запиши объявление о том, что путешествие мечты, голосом диктора.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_024",
+      "text": "Запиши объявление о том, что неожиданный подарок, голосом диктора.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_025",
+      "text": "Запиши объявление о том, что день без интернета, голосом диктора.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_026",
+      "text": "Сними короткий рекламный ролик про идеальный выходной.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_027",
+      "text": "Сними короткий рекламный ролик про нелепая покупка.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_028",
+      "text": "Сними короткий рекламный ролик про путешествие мечты.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_029",
+      "text": "Сними короткий рекламный ролик про неожиданный подарок.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_030",
+      "text": "Сними короткий рекламный ролик про день без интернета.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_031",
+      "text": "Найди эмодзи для ситуации «идеальный выходной» и объясни выбор.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_032",
+      "text": "Найди эмодзи для ситуации «нелепая покупка» и объясни выбор.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_033",
+      "text": "Найди эмодзи для ситуации «путешествие мечты» и объясни выбор.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_034",
+      "text": "Найди эмодзи для ситуации «неожиданный подарок» и объясни выбор.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_035",
+      "text": "Найди эмодзи для ситуации «день без интернета» и объясни выбор.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_036",
+      "text": "Создай заметку «идеальный выходной» и придумай к ней три пункта.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_037",
+      "text": "Создай заметку «нелепая покупка» и придумай к ней три пункта.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_038",
+      "text": "Создай заметку «путешествие мечты» и придумай к ней три пункта.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_039",
+      "text": "Создай заметку «неожиданный подарок» и придумай к ней три пункта.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_040",
+      "text": "Создай заметку «день без интернета» и придумай к ней три пункта.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_041",
+      "text": "Найди безопасный для показа пример того, как выглядит идеальный выходной.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_042",
+      "text": "Найди безопасный для показа пример того, как выглядит нелепая покупка.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_043",
+      "text": "Найди безопасный для показа пример того, как выглядит путешествие мечты.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_044",
+      "text": "Найди безопасный для показа пример того, как выглядит неожиданный подарок.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_045",
+      "text": "Найди безопасный для показа пример того, как выглядит день без интернета.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_046",
+      "text": "С помощью калькулятора придумай задачу на тему «идеальный выходной».",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_047",
+      "text": "С помощью калькулятора придумай задачу на тему «нелепая покупка».",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_048",
+      "text": "С помощью калькулятора придумай задачу на тему «путешествие мечты».",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_049",
+      "text": "С помощью калькулятора придумай задачу на тему «неожиданный подарок».",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_050",
+      "text": "С помощью калькулятора придумай задачу на тему «день без интернета».",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_051",
+      "text": "Найди в телефоне изображение по теме «идеальный выходной», не показывая личных данных.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_052",
+      "text": "Найди в телефоне изображение по теме «нелепая покупка», не показывая личных данных.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_053",
+      "text": "Найди в телефоне изображение по теме «путешествие мечты», не показывая личных данных.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_054",
+      "text": "Найди в телефоне изображение по теме «неожиданный подарок», не показывая личных данных.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_action_055",
+      "text": "Найди в телефоне изображение по теме «день без интернета», не показывая личных данных.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    }
+  ],
+  "truth": [
+    {
+      "id": "phone_truth_001",
+      "text": "Кого ты лайкаешь в соцсетях чаще всего?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_truth_002",
+      "text": "В каком приложении ты проводишь больше всего времени?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_truth_003",
+      "text": "Если бы тебе пришлось удалить все приложения с телефона, кроме одного, что бы ты оставил?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_truth_004",
+      "text": "Сколько селфи ты сделал за последнюю неделю?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_truth_005",
+      "text": "Какое фото ты ни за что и никогда не выложишь в социальные сети?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_truth_006",
+      "text": "Расскажи, как ты ретушируешь фотографии перед публикацией.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_truth_007",
+      "text": "Назови десять последних поисковых запросов в своём браузере.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_truth_008",
+      "text": "Какое последнее видео на YouTube ты смотрел?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_truth_009",
+      "text": "Ты когда-нибудь гуглил малознакомого человека, не знаменитость? Кто это был?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_truth_010",
+      "text": "Покажи историю своего калькулятора.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_truth_011",
+      "text": "Ты когда-нибудь отправлял эротичное или флиртующее сообщение не тому контакту?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_truth_012",
+      "text": "Ты когда-нибудь отправлял нюдсы?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_truth_013",
+      "text": "Ты когда-нибудь занимался виртуальным сексом?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_truth_014",
+      "text": "Ты следишь за бывшими в социальных сетях?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_truth_015",
+      "text": "Признавайся, какие сплетни о знаменитостях ты читаешь?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_truth_016",
+      "text": "Кто последний человек, который тебе звонил?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_truth_017",
+      "text": "Какое самое неловкое сообщение ты отправлял не тому человеку?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_truth_018",
+      "text": "Какое приложение открываешь первым утром?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_truth_019",
+      "text": "Какое уведомление чаще всего откладываешь?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_truth_020",
+      "text": "Какое приложение оказалось полезнее, чем ожидал?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_truth_021",
+      "text": "Какую фотографию чаще пересматриваешь?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_truth_022",
+      "text": "Отправлял сообщение не в тот чат?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_truth_023",
+      "text": "Какой контакт подписан необычнее остальных?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_truth_024",
+      "text": "Что чаще ищешь в интернете?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_truth_025",
+      "text": "Какое приложение давно собираешься удалить?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_truth_026",
+      "text": "Предпочитаешь звонки или сообщения?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_truth_027",
+      "text": "Какой странный поисковый запрос помнишь?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_truth_028",
+      "text": "Какой звук уведомления раздражает?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_truth_029",
+      "text": "Какую функцию телефона почти не используешь?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_truth_030",
+      "text": "Сколько снимков делаешь, прежде чем выбрать один?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_truth_031",
+      "text": "Какое приложение установил из любопытства и оставил?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_truth_032",
+      "text": "Что никогда не стал бы публиковать открыто?",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    }
+  ],
+  "penalty": [
+    {
+      "id": "phone_penalty_001",
+      "text": "Покажи компании последнее фото в галерее, которое не является личным или конфиденциальным.",
+      "description": "Последнее фото",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_penalty_002",
+      "text": "Запиши голосовое сообщение выбранному другу с максимально нелепым, но безобидным признанием.",
+      "description": "Голосовое послание",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_penalty_003",
+      "text": "Сделай селфи с самым серьёзным лицом и покажи результат компании.",
+      "description": "Случайный портрет",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_penalty_004",
+      "text": "Напиши выбранному добровольцу короткое сообщение, используя только подсказки автозамены.",
+      "description": "Автозамена",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_penalty_005",
+      "text": "Сними короткое видео, в котором любой предмет со стола становится главным героем драматического фильма.",
+      "description": "Режиссёр клипа",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_penalty_006",
+      "text": "Создай заметку о том, что телефон объявил забастовку, и прочитай как пресс-релиз.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_penalty_007",
+      "text": "Сними видео, будто зарядка стала предметом роскоши.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_penalty_008",
+      "text": "Запиши объявление от лица смартфона, уставшего от хозяина.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_penalty_009",
+      "text": "Найди эмодзи для своего настроения и объясни выбор.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_penalty_010",
+      "text": "Составь инструкцию для человека, впервые увидевшего смартфон.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_penalty_011",
+      "text": "Сними ролик о дне без интернета.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_penalty_012",
+      "text": "Придумай смешное название для нового приложения.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "phone_penalty_013",
+      "text": "Запиши прогноз погоды для вымышленной планеты.",
+      "description": "",
+      "forbidden": [],
+      "required": []
+    }
+  ]
 }
