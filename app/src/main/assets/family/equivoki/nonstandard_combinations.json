@@ -1,0 +1,909 @@
+{
+  "format_version": 1,
+  "game_id": "equivoki",
+  "category_id": "games",
+  "name": "Нестандартные словосочетания",
+  "description": "Колода из 150 карточек со стартовыми подсказками.",
+  "cards": [
+    {
+      "id": "crocodile_unusual_combinations_001",
+      "text": "карманный вулкан",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_002",
+      "text": "бумажная корона",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_003",
+      "text": "танцующий самовар",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_004",
+      "text": "призрачный пассажир",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_005",
+      "text": "сонный дирижёр",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_006",
+      "text": "космический дворник",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_007",
+      "text": "бархатный гром",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_008",
+      "text": "хрустальная паника",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_009",
+      "text": "резиновая совесть",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_010",
+      "text": "чугунная бабочка",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_011",
+      "text": "парадный хаос",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_012",
+      "text": "тихий переполох",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_013",
+      "text": "законная хитрость",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_014",
+      "text": "вежливый грабёж",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_015",
+      "text": "королевская прихоть",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_016",
+      "text": "сахарный заговор",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_017",
+      "text": "пыльная слава",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_018",
+      "text": "запасная личность",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_019",
+      "text": "случайный гений",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_020",
+      "text": "домашний ураган",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_021",
+      "text": "потерянный горизонт",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_022",
+      "text": "запоздалое чудо",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_023",
+      "text": "чужая удача",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_024",
+      "text": "неуместный оптимизм",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_025",
+      "text": "торжественная нелепость",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_026",
+      "text": "обиженный памятник",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_027",
+      "text": "сонная гроза",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_028",
+      "text": "хрупкое равновесие",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_029",
+      "text": "пластилиновый характер",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_030",
+      "text": "невидимая очередь",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_031",
+      "text": "секретный ингредиент",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_032",
+      "text": "последний аргумент",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_033",
+      "text": "лишний свидетель",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_034",
+      "text": "вечный двигатель",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_035",
+      "text": "пустая победа",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_036",
+      "text": "короткая память",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_037",
+      "text": "долгий разговор",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_038",
+      "text": "неожиданный финал",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_039",
+      "text": "второе дыхание",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_040",
+      "text": "третий лишний",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_041",
+      "text": "свадебный переполох",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_042",
+      "text": "театральная пыль",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_043",
+      "text": "музейная тишина",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_044",
+      "text": "цирковой медведь",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_045",
+      "text": "оперный призрак",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_046",
+      "text": "библиотечный скандал",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_047",
+      "text": "почтовый голубь",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_048",
+      "text": "карнавальная маска",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_049",
+      "text": "дворцовый переворот",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_050",
+      "text": "пиратская бухгалтерия",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_051",
+      "text": "рыцарский турнир",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_052",
+      "text": "ведьмин сундук",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_053",
+      "text": "пиратский этикет",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_054",
+      "text": "королевский капкан",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_055",
+      "text": "волшебная скатерть",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_056",
+      "text": "заколдованный будильник",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_057",
+      "text": "говорящий портрет",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_058",
+      "text": "капризный дракон",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_059",
+      "text": "сонный великан",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_060",
+      "text": "невидимый дирижёр",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_061",
+      "text": "чемодан без ручки",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_062",
+      "text": "зонт наоборот",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_063",
+      "text": "часы с характером",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_064",
+      "text": "письмо без адреса",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_065",
+      "text": "ключ от чердака",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_066",
+      "text": "карта чужих снов",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_067",
+      "text": "коробка воспоминаний",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_068",
+      "text": "бутылка терпения",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_069",
+      "text": "мешок неприятностей",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_070",
+      "text": "записка на холодильнике",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_071",
+      "text": "обед по расписанию",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_072",
+      "text": "побег из буфета",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_073",
+      "text": "путешествие в тапочках",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_074",
+      "text": "охота за тишиной",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_075",
+      "text": "погоня за ветром",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_076",
+      "text": "переговоры с зеркалом",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_077",
+      "text": "спор с будильником",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_078",
+      "text": "допрос попугая",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_079",
+      "text": "экзамен для робота",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_080",
+      "text": "отпуск на потолке",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_081",
+      "text": "медленный водопад",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_082",
+      "text": "колючий туман",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_083",
+      "text": "золотая пыльца",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_084",
+      "text": "ледяная улыбка",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_085",
+      "text": "солнечный зайчик",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_086",
+      "text": "шумная тишина",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_087",
+      "text": "кривое зеркало",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_088",
+      "text": "плавающий остров",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_089",
+      "text": "каменный цветок",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_090",
+      "text": "огненный дождь",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_091",
+      "text": "северное сияние",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_092",
+      "text": "подземный океан",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_093",
+      "text": "лунная дорожка",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_094",
+      "text": "ветер перемен",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_095",
+      "text": "эхо прошлого",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_096",
+      "text": "дыхание пустыни",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_097",
+      "text": "голос грозы",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_098",
+      "text": "танец теней",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_099",
+      "text": "песочные часы",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_100",
+      "text": "холодное пламя",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_101",
+      "text": "неуклюжий фокусник",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_102",
+      "text": "рассеянный профессор",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_103",
+      "text": "загадочный сосед",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_104",
+      "text": "самоуверенный сомелье",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_105",
+      "text": "скромный миллионер",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_106",
+      "text": "весёлый ворчун",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_107",
+      "text": "честный мошенник",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_108",
+      "text": "ленивый спасатель",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_109",
+      "text": "вредный гений",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_110",
+      "text": "забывчивый сыщик",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_111",
+      "text": "принципиальный болтун",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_112",
+      "text": "робкий хулиган",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_113",
+      "text": "строгий мечтатель",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_114",
+      "text": "везучий неудачник",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_115",
+      "text": "вечный студент",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_116",
+      "text": "начинающий пророк",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_117",
+      "text": "профессиональный мечтатель",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_118",
+      "text": "бывший король",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_119",
+      "text": "дежурный волшебник",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_120",
+      "text": "нештатный психолог",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_121",
+      "text": "билет в никуда",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_122",
+      "text": "подарок с подвохом",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_123",
+      "text": "дружба понарошку",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_124",
+      "text": "память на лица",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_125",
+      "text": "талант к опозданиям",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_126",
+      "text": "искусство притворства",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_127",
+      "text": "право на ошибку",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_128",
+      "text": "привычка удивляться",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_129",
+      "text": "синдром отличника",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_130",
+      "text": "эффект домино",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_131",
+      "text": "театр одного актёра",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_132",
+      "text": "праздник непослушания",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_133",
+      "text": "перерыв на подвиг",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_134",
+      "text": "урок бесполезной магии",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_135",
+      "text": "инструкция к счастью",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_136",
+      "text": "правила хорошего хаоса",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_137",
+      "text": "план побега улитки",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_138",
+      "text": "тайна пустого кресла",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_139",
+      "text": "легенда о тапке",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_140",
+      "text": "история одной пуговицы",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_141",
+      "text": "парад забытых вещей",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_142",
+      "text": "ярмарка тщеславия",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_143",
+      "text": "фестиваль случайностей",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_144",
+      "text": "конкурс нелепых идей",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_145",
+      "text": "общество молчунов",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_146",
+      "text": "клуб анонимных гениев",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_147",
+      "text": "комитет по чудесам",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_148",
+      "text": "школа плохих манер",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_149",
+      "text": "бюро добрых услуг",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_unusual_combinations_150",
+      "text": "служба потерянных носков",
+      "description": "Сочетание звучит непривычно, но обе части вполне реальные.",
+      "instruction": "Объясни без слов"
+    }
+  ]
+}
