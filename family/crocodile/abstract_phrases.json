@@ -3,1059 +3,1207 @@
   "level": 1,
   "title": "Крокодил — абстрактные фразы",
   "name": "Абстрактные фразы",
-  "description": "Колода из 150 абстрактных фраз.",
+  "description": "Колода из 150 карточек со стартовыми подсказками.",
   "cards": [
     {
       "id": "crocodile_abstract_phrases_001",
-      "text": "Время пошло вспять",
+      "text": "Держать слово",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_002",
-      "text": "Будущее уже наступило",
+      "text": "Играть по чужим правилам",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_003",
-      "text": "Прошлое мешает настоящему",
+      "text": "Идти против течения",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_004",
-      "text": "Настоящее ускользает незаметно",
+      "text": "Оказаться между двух огней",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_005",
-      "text": "Мгновение длится вечность",
+      "text": "Сжечь мосты",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_006",
-      "text": "Время остановилось внезапно",
+      "text": "Наступить на те же грабли",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_007",
-      "text": "История пошла по кругу",
+      "text": "Держать камень за пазухой",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_008",
-      "text": "Ожидание оказалось бесконечным",
+      "text": "Плыть по течению",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_009",
-      "text": "Будущее скрывает ответ",
+      "text": "Бросить тень на репутацию",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_010",
-      "text": "Прошлое догнало настоящее",
+      "text": "Выйти из зоны комфорта",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_011",
-      "text": "Случай изменил весь порядок",
+      "text": "Остаться у разбитого корыта",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_012",
-      "text": "Совпадение оказалось закономерностью",
+      "text": "Потерять нить разговора",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_013",
-      "text": "Причина нашлась позже",
+      "text": "Ходить вокруг да около",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_014",
-      "text": "Следствие опередило причину",
+      "text": "Смотреть сквозь пальцы",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_015",
-      "text": "Случайность всё решила за нас",
+      "text": "Делать из мухи слона",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_016",
-      "text": "Вероятность стала реальностью",
+      "text": "Переливать из пустого в порожнее",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_017",
-      "text": "Невозможное стало возможным",
+      "text": "Найти иголку в стоге сена",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_018",
-      "text": "Возможность исчезла бесследно",
+      "text": "Гнаться за двумя зайцами",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_019",
-      "text": "Шанс появился неожиданно",
+      "text": "Открыть ящик Пандоры",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_020",
-      "text": "Риск оказался оправданным",
+      "text": "Поставить точку в споре",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_021",
-      "text": "Выбор оказался сложнее ожиданий",
+      "text": "Сделать шаг навстречу",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_022",
-      "text": "Решение изменило направление",
+      "text": "Отступить на полпути",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_023",
-      "text": "Два пути пересеклись",
+      "text": "Поднять планку ожиданий",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_024",
-      "text": "Все дороги ведут в никуда",
+      "text": "Опустить руки раньше времени",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_025",
-      "text": "Выход оказался входом",
+      "text": "Взять себя в руки",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_026",
-      "text": "Граница внезапно исчезла",
+      "text": "Потерять самообладание",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_027",
-      "text": "Предел оказался условным",
+      "text": "Сохранить лицо",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_028",
-      "text": "Правила изменились посреди игры",
+      "text": "Ударить по самолюбию",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_029",
-      "text": "Исключение подтвердило правило",
+      "text": "Задеть за живое",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_030",
-      "text": "Порядок уступил место хаосу",
+      "text": "Настроиться на одну волну",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_031",
-      "text": "Хаос обрёл собственный порядок",
+      "text": "Принять желаемое за действительное",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_032",
-      "text": "Равновесие оказалось хрупким",
+      "text": "Выдать тайну случайно",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_033",
-      "text": "Баланс нарушился мгновенно",
+      "text": "Скрыть правду за шуткой",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_034",
-      "text": "Противоположности поменялись местами",
+      "text": "Уклониться от прямого ответа",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_035",
-      "text": "Крайности встретились посередине",
+      "text": "Сменить тему разговора",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_036",
-      "text": "Тишина заполнила пространство",
+      "text": "Перевести стрелки на другого",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_037",
-      "text": "Пустота заняла всё место",
+      "text": "Признать чужую правоту",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_038",
-      "text": "Отсутствие стало заметным",
+      "text": "Оспорить очевидный факт",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_039",
-      "text": "Невидимое повлияло на видимое",
+      "text": "Промолчать из вежливости",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_040",
-      "text": "Незаметное стало главным",
+      "text": "Сказать лишнее сгоряча",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_041",
-      "text": "Правда изменила форму",
+      "text": "Довериться первому впечатлению",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_042",
-      "text": "Истина осталась недоказанной",
+      "text": "Услышать то, что хочется",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_043",
-      "text": "Ложь стала убедительной",
+      "text": "Увидеть ситуацию иначе",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_044",
-      "text": "Очевидное потеряло смысл",
+      "text": "Понять намёк с полуслова",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_045",
-      "text": "Сомнение оказалось полезным",
+      "text": "Не заметить очевидного",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_046",
-      "text": "Уверенность сменилась растерянностью",
+      "text": "Ошибиться в собственных выводах",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_047",
-      "text": "Ответ породил новые вопросы",
+      "text": "Сделать поспешное заключение",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_048",
-      "text": "Вопрос остался без ответа",
+      "text": "Увидеть проблему там, где её нет",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_049",
-      "text": "Смысл потерял значение",
+      "text": "Искать виноватого вместо решения",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_050",
-      "text": "Значение оказалось другим",
+      "text": "Сомневаться в каждом шаге",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_051",
-      "text": "Память изменила прошлое",
+      "text": "Ждать подходящего момента",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_052",
-      "text": "Воспоминание стало реальностью",
+      "text": "Упустить благоприятный случай",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_053",
-      "text": "Забытое вернулось внезапно",
+      "text": "Оказаться не в то время не в том месте",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_054",
-      "text": "Будущее переписало воспоминания",
+      "text": "Вернуться к исходной точке",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_055",
-      "text": "Прошлое выглядит иначе",
+      "text": "Начать всё с чистого листа",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_056",
-      "text": "Ожидания столкнулись с реальностью",
+      "text": "Зайти в тупик",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_057",
-      "text": "Реальность превзошла ожидания",
+      "text": "Найти обходной путь",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_058",
-      "text": "Иллюзия рассыпалась на части",
+      "text": "Свернуть с намеченного пути",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_059",
-      "text": "Мечта обрела очертания",
+      "text": "Пойти на риск ради цели",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_060",
-      "text": "Фантазия стала убеждением",
+      "text": "Отложить решение на потом",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_061",
-      "text": "Надежда пережила разочарование",
+      "text": "Разменять мечту на удобство",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_062",
-      "text": "Страх уступил любопытству",
+      "text": "Пожертвовать малым ради большего",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_063",
-      "text": "Любопытство победило осторожность",
+      "text": "Выбрать между долгом и желанием",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_064",
-      "text": "Сомнение остановило движение",
+      "text": "Поставить принцип выше выгоды",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_065",
-      "text": "Решимость преодолела страх",
+      "text": "Пойти на компромисс против воли",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_066",
-      "text": "Разум спорит с чувствами",
+      "text": "Отказаться от заманчивого предложения",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_067",
-      "text": "Чувства нарушили расчёт",
+      "text": "Поторопиться с важным выбором",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_068",
-      "text": "Логика зашла в тупик",
+      "text": "Остаться верным своему решению",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_069",
-      "text": "Интуиция оказалась точнее",
+      "text": "Изменить мнение под давлением",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_070",
-      "text": "Эмоции взяли верх",
+      "text": "Пожалеть о сделанном выборе",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_071",
-      "text": "Внутренний голос замолчал",
+      "text": "Почувствовать себя лишним",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_072",
-      "text": "Совесть напомнила о себе",
+      "text": "Оказаться в центре внимания",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_073",
-      "text": "Самооценка потеряла устойчивость",
+      "text": "Остаться в тени чужого успеха",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_074",
-      "text": "Гордость помешала признанию",
+      "text": "Завоевать доверие с нуля",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_075",
-      "text": "Стыд сменился облегчением",
+      "text": "Потерять расположение друзей",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_076",
-      "text": "Свобода оказалась ограниченной",
+      "text": "Найти поддержку в неожиданном месте",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_077",
-      "text": "Ответственность стала тяжелее",
+      "text": "Оттолкнуть того, кто хотел помочь",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_078",
-      "text": "Власть изменила человека",
+      "text": "Простить старую обиду",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_079",
-      "text": "Контроль вышел из-под контроля",
+      "text": "Разорвать давнюю дружбу",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_080",
-      "text": "Зависимость стала незаметной",
+      "text": "Сохранить отношения вопреки разногласиям",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_081",
-      "text": "Доверие появилось не сразу",
+      "text": "Ревновать без повода",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_082",
-      "text": "Подозрение разрушило согласие",
+      "text": "Завидовать чужому успеху",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_083",
-      "text": "Верность прошла проверку",
+      "text": "Скрывать собственную неуверенность",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_084",
-      "text": "Предательство изменило отношения",
+      "text": "Пытаться произвести впечатление",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_085",
-      "text": "Одиночество стало привычным",
+      "text": "Жаждать всеобщего признания",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_086",
-      "text": "Близость сменилась дистанцией",
+      "text": "Бояться показаться смешным",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_087",
-      "text": "Расстояние перестало иметь значение",
+      "text": "Стыдиться собственного поступка",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_088",
-      "text": "Чужое стало почти родным",
+      "text": "Гордиться чужими достижениями",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_089",
-      "text": "Родное оказалось чужим",
+      "text": "Прятать разочарование за улыбкой",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_090",
-      "text": "Связь оборвалась внезапно",
+      "text": "Радоваться чужой неудаче",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_091",
-      "text": "Общее стало личным",
+      "text": "Потерять чувство времени",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_092",
-      "text": "Личное стало достоянием всех",
+      "text": "Жить сегодняшним днём",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_093",
-      "text": "Мнение изменилось под давлением",
+      "text": "Застрять в прошлом",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_094",
-      "text": "Убеждение пошатнулось впервые",
+      "text": "Забежать мыслями далеко вперёд",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_095",
-      "text": "Принцип оказался под вопросом",
+      "text": "Считать дни до перемен",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_096",
-      "text": "Компромисс устроил не каждого",
+      "text": "Бояться неизвестного будущего",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_097",
-      "text": "Согласие скрывало разногласия",
+      "text": "Ждать перемен и ничего не менять",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_098",
-      "text": "Спор закончился неожиданным согласием",
+      "text": "Пытаться вернуть ушедшее",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_099",
-      "text": "Молчание приняли за согласие",
+      "text": "Осознать ценность упущенного",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_100",
-      "text": "Несогласие стало началом диалога",
+      "text": "Понять, что время пришло",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_101",
-      "text": "Сила обернулась слабостью",
+      "text": "Надежда угасла в последний момент",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_102",
-      "text": "Слабость обнаружила силу",
+      "text": "Последний шанс оказался первым",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_103",
-      "text": "Победа изменила правила",
+      "text": "Терпение лопнуло неожиданно",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_104",
-      "text": "Поражение открыло новые возможности",
+      "text": "Молчание стало красноречивее слов",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_105",
-      "text": "Успех оказался случайным",
+      "text": "Случайная встреча изменила планы",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_106",
-      "text": "Неудача принесла пользу",
+      "text": "Маленькая уступка спасла отношения",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_107",
-      "text": "Цена оказалась слишком высокой",
+      "text": "Неожиданная правда всё расставила по местам",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_108",
-      "text": "Потери изменили приоритеты",
+      "text": "Старая обида всплыла снова",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_109",
-      "text": "Приоритеты поменялись местами",
+      "text": "Обещание повисло в воздухе",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_110",
-      "text": "Главное оказалось второстепенным",
+      "text": "Разговор оставил больше вопросов",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_111",
-      "text": "Второстепенное вышло на первый план",
+      "text": "Ситуация вышла из-под контроля",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_112",
-      "text": "Цель потеряла привлекательность",
+      "text": "План рассыпался на глазах",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_113",
-      "text": "Средство стало важнее цели",
+      "text": "Успех вскружил голову",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_114",
-      "text": "Путь оказался важнее результата",
+      "text": "Поражение пошатнуло уверенность",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_115",
-      "text": "Результат не оправдал ожиданий",
+      "text": "Победа досталась слишком дорогой ценой",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_116",
-      "text": "Начало напоминало завершение",
+      "text": "Удача отвернулась в самый нужный момент",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_117",
-      "text": "Конец оказался новым началом",
+      "text": "Риск оправдал ожидания",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_118",
-      "text": "Круг замкнулся неожиданно",
+      "text": "Случайность решила исход дела",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_119",
-      "text": "Развязка наступила слишком рано",
+      "text": "Препятствие оказалось полезным уроком",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_120",
-      "text": "Продолжение оказалось невозможным",
+      "text": "Неудача открыла новую возможность",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_121",
-      "text": "Предел терпения достигнут",
+      "text": "Чужое мнение перевесило собственное",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_122",
-      "text": "Терпение изменило ситуацию",
+      "text": "Правила оказались разными для всех",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_123",
-      "text": "Ожидание усилило напряжение",
+      "text": "Справедливость восторжествовала не сразу",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_124",
-      "text": "Напряжение сменилось покоем",
+      "text": "Договорённость нарушили в последний момент",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_125",
-      "text": "Покой оказался обманчивым",
+      "text": "Ответственность переложили на другого",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_126",
-      "text": "Равенство оказалось иллюзией",
+      "text": "Вина оказалась общей",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_127",
-      "text": "Разница стала очевидной",
+      "text": "Доверие пришлось заслужить заново",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_128",
-      "text": "Сходство скрыло различия",
+      "text": "Авторитет рассыпался после одной ошибки",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_129",
-      "text": "Различия объединили людей",
+      "text": "Репутация пострадала из-за слухов",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_130",
-      "text": "Единство оказалось непрочным",
+      "text": "Правда оказалась неудобной для всех",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_131",
-      "text": "Масштаб изменил восприятие",
+      "text": "Слова разошлись с поступками",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_132",
-      "text": "Перспектива перевернула картину",
+      "text": "Красивое обещание осталось пустым",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_133",
-      "text": "Точка зрения изменилась",
+      "text": "Добро вернулось неожиданным образом",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_134",
-      "text": "Целое потерялось среди деталей",
+      "text": "Месть не принесла облегчения",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_135",
-      "text": "Детали изменили общую картину",
+      "text": "Честность обошлась слишком дорого",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_136",
-      "text": "Наблюдатель повлиял на событие",
+      "text": "Щедрость приняли за слабость",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_137",
-      "text": "Присутствие изменило атмосферу",
+      "text": "Хитрость обернулась против автора",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_138",
-      "text": "Отсутствие изменило расстановку",
+      "text": "Упрямство помешало договориться",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_139",
-      "text": "Наблюдение стало вмешательством",
+      "text": "Гордость не позволила попросить помощи",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_140",
-      "text": "Граница между ними исчезла",
+      "text": "Страх оказался сильнее любопытства",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_141",
-      "text": "Возможное стало неизбежным",
+      "text": "Ожидание оказалось хуже неизвестности",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_142",
-      "text": "Неизбежное удалось отложить",
+      "text": "Тишина после ссоры затянулась",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_143",
-      "text": "Сомнение породило уверенность",
+      "text": "Секрет стал известен всем",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_144",
-      "text": "Уверенность скрывала незнание",
+      "text": "Слухи опередили правду",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_145",
-      "text": "Открытие изменило представление",
+      "text": "Недосказанность породила подозрения",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_146",
-      "text": "Ожидание оказалось ошибочным",
+      "text": "Случайная фраза изменила настроение",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_147",
-      "text": "Пустое место обрело значение",
+      "text": "Шутка перешла допустимую границу",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_148",
-      "text": "Скрытая причина стала явной",
+      "text": "Неловкость повисла в воздухе",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_149",
-      "text": "Событие изменило ход истории",
+      "text": "Намёк остался непонятым",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     },
     {
       "id": "crocodile_abstract_phrases_150",
-      "text": "Внешнее не совпало с внутренним",
+      "text": "Вежливость скрыла раздражение",
+      "description": "Попробуй передать изменение отношений или состояния.",
       "instruction": "Объясни без слов",
       "forbidden": [],
       "required": []
     }
-  ],
-  "format_version": 1,
-  "category_id": "games"
+  ]
 }

@@ -3,909 +3,907 @@
   "level": 1,
   "title": "Крокодил — простые словосочетания",
   "name": "Простые словосочетания",
-  "description": "Колода из 150 разнообразных простых словосочетаний со стартовыми подсказками.",
+  "description": "Колода из 150 карточек со стартовыми подсказками.",
   "cards": [
     {
       "id": "crocodile_simple_combinations_001",
-      "text": "Разбитая чашка",
+      "text": "красный шарф",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_002",
-      "text": "Потерянный ключ",
+      "text": "синяя тарелка",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_003",
-      "text": "Мокрый зонтик",
+      "text": "жёлтый чемодан",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_004",
-      "text": "Пустой чемодан",
+      "text": "зелёная лейка",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_005",
-      "text": "Скрипучая дверь",
+      "text": "белая скатерть",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_006",
-      "text": "Горящая свеча",
+      "text": "чёрный зонт",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_007",
-      "text": "Кривое зеркало",
+      "text": "полосатый носок",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_008",
-      "text": "Рваный носок",
+      "text": "шерстяная шапка",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_009",
-      "text": "Тяжёлый рюкзак",
+      "text": "кожаный ремень",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_010",
-      "text": "Сломанный будильник",
+      "text": "бумажный пакет",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_011",
-      "text": "Летающий шарик",
+      "text": "стеклянная бутылка",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_012",
-      "text": "Картонная коробка",
+      "text": "глиняный горшок",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_013",
-      "text": "Бумажный самолётик",
+      "text": "медная кружка",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_014",
-      "text": "Круглый стол",
+      "text": "деревянная ложка",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_015",
-      "text": "Грязные ботинки",
+      "text": "пластиковое ведро",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_016",
-      "text": "Мягкая подушка",
+      "text": "резиновый сапог",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_017",
-      "text": "Дырявое ведро",
+      "text": "железная сковорода",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_018",
-      "text": "Старый чемодан",
+      "text": "мягкая подушка",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_019",
-      "text": "Звонкий колокольчик",
+      "text": "пуховое одеяло",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_020",
-      "text": "Падающая вешалка",
+      "text": "махровое полотенце",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_021",
-      "text": "Горячий утюг",
+      "text": "круглое зеркало",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_022",
-      "text": "Холодная батарея",
+      "text": "квадратная коробка",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_023",
-      "text": "Пыльная полка",
+      "text": "узкая тропинка",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_024",
-      "text": "Длинная верёвка",
+      "text": "широкая лента",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_025",
-      "text": "Треснувшая тарелка",
+      "text": "длинная верёвка",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_026",
-      "text": "Мыльные пузыри",
+      "text": "короткая лестница",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_027",
-      "text": "Красивая открытка",
+      "text": "высокая полка",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_028",
-      "text": "Плюшевый медведь",
+      "text": "низкий табурет",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_029",
-      "text": "Полная корзина",
+      "text": "толстая книга",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_030",
-      "text": "Пустая бутылка",
+      "text": "тонкая тетрадь",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_031",
-      "text": "Завязанный пакет",
+      "text": "тяжёлый рюкзак",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_032",
-      "text": "Складной стул",
+      "text": "лёгкая сумка",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_033",
-      "text": "Настенные часы",
+      "text": "пустая банка",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_034",
-      "text": "Резиновая уточка",
+      "text": "полная корзина",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_035",
-      "text": "Мягкий ковёр",
+      "text": "мокрая губка",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_036",
-      "text": "Кухонная прихватка",
+      "text": "сухая ветка",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_037",
-      "text": "Электрический чайник",
+      "text": "горячий чайник",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_038",
-      "text": "Шариковая ручка",
+      "text": "холодный арбуз",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_039",
-      "text": "Цветной карандаш",
+      "text": "сладкая груша",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_040",
-      "text": "Мятая газета",
+      "text": "кислый лимон",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_041",
-      "text": "Снежный шар",
+      "text": "солёный огурец",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_042",
-      "text": "Музыкальная шкатулка",
+      "text": "горький шоколад",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_043",
-      "text": "Велосипедный звонок",
+      "text": "спелая вишня",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_044",
-      "text": "Большой чемодан",
+      "text": "зелёное яблоко",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_045",
-      "text": "Пластиковая ложка",
+      "text": "свежий батон",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_046",
-      "text": "Порванная фотография",
+      "text": "черствая булка",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_047",
-      "text": "Закрытый сундук",
+      "text": "крепкий кофе",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_048",
-      "text": "Кожаный ремень",
+      "text": "тёплое молоко",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_049",
-      "text": "Детский конструктор",
+      "text": "острый перец",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_050",
-      "text": "Лопнувший воздушный шар",
+      "text": "мягкий сыр",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_051",
-      "text": "Сонный кот",
+      "text": "быстрый лифт",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_052",
-      "text": "Голодная собака",
+      "text": "медленный эскалатор",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_053",
-      "text": "Хитрая лиса",
+      "text": "шумный вентилятор",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_054",
-      "text": "Пушистый кролик",
+      "text": "тихий будильник",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_055",
-      "text": "Маленький ёжик",
+      "text": "яркая лампа",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_056",
-      "text": "Упрямый осёл",
+      "text": "тусклая свеча",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_057",
-      "text": "Танцующий медведь",
+      "text": "мощный фонарик",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_058",
-      "text": "Прыгающая лягушка",
+      "text": "карманное радио",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_059",
-      "text": "Важный петух",
+      "text": "настенный календарь",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_060",
-      "text": "Испуганная мышь",
+      "text": "настольная игра",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_061",
-      "text": "Рыжая белка",
+      "text": "красивый веер",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_062",
-      "text": "Ленивый пёс",
+      "text": "старинная монета",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_063",
-      "text": "Весёлый клоун",
+      "text": "золотая цепочка",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_064",
-      "text": "Строгий учитель",
+      "text": "серебряная брошь",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_065",
-      "text": "Уставший повар",
+      "text": "жемчужная пуговица",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_066",
-      "text": "Молодой пират",
+      "text": "медная проволока",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_067",
-      "text": "Смешной фотограф",
+      "text": "цветная бумага",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_068",
-      "text": "Злой начальник",
+      "text": "клейкая лента",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_069",
-      "text": "Сонный охранник",
+      "text": "поролоновый матрас",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_070",
-      "text": "Храбрый пожарный",
+      "text": "складной стул",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_071",
-      "text": "Неуклюжий танцор",
+      "text": "плетёная корзина",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_072",
-      "text": "Быстрый курьер",
+      "text": "дорожная карта",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_073",
-      "text": "Уличный музыкант",
+      "text": "почтовая марка",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_074",
-      "text": "Рыбак с удочкой",
+      "text": "подарочная упаковка",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_075",
-      "text": "Девочка с косичками",
+      "text": "школьный пенал",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_076",
-      "text": "Мальчик на велосипеде",
+      "text": "спортивная форма",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_077",
-      "text": "Бородатый дедушка",
+      "text": "лыжная палка",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_078",
-      "text": "Улыбчивая продавщица",
+      "text": "теннисная ракетка",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_079",
-      "text": "Спортивный тренер",
+      "text": "футбольный свисток",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_080",
-      "text": "Рассеянный профессор",
+      "text": "боксёрская перчатка",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_081",
-      "text": "Капризный ребёнок",
+      "text": "садовая дорожка",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_082",
-      "text": "Удивлённый турист",
+      "text": "каменная ограда",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_083",
-      "text": "Усатый мужчина",
+      "text": "кирпичная труба",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_084",
-      "text": "Молодая балерина",
+      "text": "металлическая решётка",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_085",
-      "text": "Смешной щенок",
+      "text": "мраморная ступенька",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_086",
-      "text": "Серый волк",
+      "text": "песчаный берег",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_087",
-      "text": "Белый медведь",
+      "text": "глиняная чашка",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_088",
-      "text": "Говорящий попугай",
+      "text": "соломенная шляпа",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_089",
-      "text": "Маленький цыплёнок",
+      "text": "хлопковая рубашка",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_090",
-      "text": "Большая черепаха",
+      "text": "льняная салфетка",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_091",
-      "text": "Ловкий акробат",
+      "text": "клетчатая рубашка",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_092",
-      "text": "Уставший путешественник",
+      "text": "вязаный шарф",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_093",
-      "text": "Молчаливый сосед",
+      "text": "кружевная занавеска",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_094",
-      "text": "Весёлый ведущий",
+      "text": "бархатная лента",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_095",
-      "text": "Слепой музыкант",
+      "text": "кожаный кошелёк",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_096",
-      "text": "Заботливая мама",
+      "text": "замшевая куртка",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_097",
-      "text": "Сонный пассажир",
+      "text": "резиновая перчатка",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_098",
-      "text": "Бегущий спортсмен",
+      "text": "шерстяной носок",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_099",
-      "text": "Удивлённый ребёнок",
+      "text": "шёлковый платок",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_100",
-      "text": "Суровый капитан",
+      "text": "джинсовая юбка",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_101",
-      "text": "Летний дождь",
+      "text": "снежная горка",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_102",
-      "text": "Сильный ветер",
+      "text": "ледяная сосулька",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_103",
-      "text": "Густой туман",
+      "text": "дождевая капля",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_104",
-      "text": "Яркая радуга",
+      "text": "морская ракушка",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_105",
-      "text": "Лунная ночь",
+      "text": "речная галька",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_106",
-      "text": "Звёздное небо",
+      "text": "лесная поляна",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_107",
-      "text": "Горячий песок",
+      "text": "горная тропа",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_108",
-      "text": "Холодный снег",
+      "text": "полевой цветок",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_109",
-      "text": "Глубокая лужа",
+      "text": "садовая скамейка",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_110",
-      "text": "Горная река",
+      "text": "парковая аллея",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_111",
-      "text": "Морская волна",
+      "text": "птичье гнездо",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_112",
-      "text": "Лесная тропинка",
+      "text": "кошачья миска",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_113",
-      "text": "Падающий лист",
+      "text": "собачий поводок",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_114",
-      "text": "Цветочная поляна",
+      "text": "лошадиная подкова",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_115",
-      "text": "Грозовая туча",
+      "text": "рыбья чешуя",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_116",
-      "text": "Замёрзшее озеро",
+      "text": "пчелиный улей",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_117",
-      "text": "Высокая гора",
+      "text": "медвежья берлога",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_118",
-      "text": "Песчаный берег",
+      "text": "лисья нора",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_119",
-      "text": "Зелёная трава",
+      "text": "заячий след",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_120",
-      "text": "Осенний листопад",
+      "text": "беличье дупло",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_121",
-      "text": "Сладкая вата",
+      "text": "кухонный фартук",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_122",
-      "text": "Горячий бутерброд",
+      "text": "столовая салфетка",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_123",
-      "text": "Кислый лимон",
+      "text": "чайная ложка",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_124",
-      "text": "Жареная картошка",
+      "text": "десертная вилка",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_125",
-      "text": "Сладкий арбуз",
+      "text": "хлебная доска",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_126",
-      "text": "Солёный огурец",
+      "text": "сахарная пудра",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_127",
-      "text": "Большой торт",
+      "text": "перечная мельница",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_128",
-      "text": "Хрустящее печенье",
+      "text": "медовая банка",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_129",
-      "text": "Липкое варенье",
+      "text": "ягодный морс",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_130",
-      "text": "Горячий суп",
+      "text": "овощной суп",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_131",
-      "text": "Круглый блин",
+      "text": "книжная закладка",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_132",
-      "text": "Мороженое на палочке",
+      "text": "газетная полоса",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_133",
-      "text": "Чай с лимоном",
+      "text": "музыкальная шкатулка",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_134",
-      "text": "Пустая тарелка",
+      "text": "театральная маска",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_135",
-      "text": "Сгоревшая каша",
+      "text": "карнавальный костюм",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_136",
-      "text": "Упавший бутерброд",
+      "text": "цирковой билет",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_137",
-      "text": "Опоздавший автобус",
+      "text": "билетная касса",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_138",
-      "text": "Переполненный лифт",
+      "text": "багажная бирка",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_139",
-      "text": "Потерянный билет",
+      "text": "дорожный термос",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_140",
-      "text": "Закрытый магазин",
+      "text": "походный фонарь",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_141",
-      "text": "Неожиданный подарок",
+      "text": "рабочая перчатка",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_142",
-      "text": "Случайная встреча",
+      "text": "строительная каска",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_143",
-      "text": "Громкий будильник",
+      "text": "малярная кисть",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_144",
-      "text": "Разбитое окно",
+      "text": "слесарный ключ",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_145",
-      "text": "Падающий снеговик",
+      "text": "садовые ножницы",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_146",
-      "text": "Забытый телефон",
+      "text": "кухонная тёрка",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_147",
-      "text": "Долгая очередь",
+      "text": "перьевая ручка",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_148",
-      "text": "Внезапный звонок",
+      "text": "настенный крючок",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_149",
-      "text": "Неудачная стрижка",
+      "text": "дверная ручка",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     },
     {
       "id": "crocodile_simple_combinations_150",
-      "text": "Праздничный салют",
+      "text": "оконная рама",
       "description": "Образ складывается из двух знакомых деталей.",
       "instruction": "Объясни без слов"
     }
-  ],
-  "format_version": 1,
-  "category_id": "games"
+  ]
 }

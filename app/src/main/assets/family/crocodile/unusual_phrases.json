@@ -1,0 +1,1211 @@
+{
+  "game_id": "crocodile",
+  "level": 1,
+  "title": "Крокодил — нестандартные фразы",
+  "name": "Нестандартные фразы",
+  "description": "Колода из 150 нестандартных фраз.",
+  "cards": [
+    {
+      "id": "crocodile_unusual_phrases_001",
+      "text": "Мужчина продал Эйфелеву башню",
+      "instruction": "Объясни без слов",
+      "description": "История о доверчивости и большой сделке.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_002",
+      "text": "Полиция ловила сбежавшую свинью",
+      "instruction": "Объясни без слов",
+      "description": "Обычный день внезапно стал погоней.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_003",
+      "text": "Король объявил войну птицам",
+      "instruction": "Объясни без слов",
+      "description": "Когда пернатые стали государственной проблемой.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_004",
+      "text": "Суд признал спор из-за огорода",
+      "instruction": "Объясни без слов",
+      "description": "Соседство иногда доходит до официальных разбирательств.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_005",
+      "text": "Почтальон доставил письмо через окно",
+      "instruction": "Объясни без слов",
+      "description": "Маршрут оказался совсем не почтовым.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_006",
+      "text": "Коза остановила движение поездов",
+      "instruction": "Объясни без слов",
+      "description": "На пути возникло неожиданное препятствие.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_007",
+      "text": "Мэр запретил слишком громкие часы",
+      "instruction": "Объясни без слов",
+      "description": "Городской покой оказался важнее привычного звона.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_008",
+      "text": "Туристы заблудились в собственном отеле",
+      "instruction": "Объясни без слов",
+      "description": "Большое здание сыграло с гостями злую шутку.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_009",
+      "text": "Мужчина пришёл на работу в ластах",
+      "instruction": "Объясни без слов",
+      "description": "Дресс-код встретился с морским настроением.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_010",
+      "text": "Соседи поделили стену по сантиметрам",
+      "instruction": "Объясни без слов",
+      "description": "Мирный спор превратился в точную науку.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_011",
+      "text": "Пожарные спасли кота с крыши",
+      "instruction": "Объясни без слов",
+      "description": "Операция потребовала высоты и терпения.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_012",
+      "text": "Директор объявил выходной из-за жары",
+      "instruction": "Объясни без слов",
+      "description": "Погода вмешалась в расписание учреждения.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_013",
+      "text": "Покупатель вернул арбуз по гарантии",
+      "instruction": "Объясни без слов",
+      "description": "Необычная претензия оказалась предметом обсуждения.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_014",
+      "text": "Рыбак поймал ботинок вместо рыбы",
+      "instruction": "Объясни без слов",
+      "description": "Улов оказался совсем не тем, на что рассчитывали.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_015",
+      "text": "Мужчина искал клад под кухней",
+      "instruction": "Объясни без слов",
+      "description": "Домашний ремонт неожиданно стал приключением.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_016",
+      "text": "Город устроил парад домашних собак",
+      "instruction": "Объясни без слов",
+      "description": "На улицах собрались участники с хвостами.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_017",
+      "text": "Вор украл чужую табличку с именем",
+      "instruction": "Объясни без слов",
+      "description": "Добыча оказалась страннее самого поступка.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_018",
+      "text": "Пассажир проспал свою остановку",
+      "instruction": "Объясни без слов",
+      "description": "Поездка затянулась из-за крепкого сна.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_019",
+      "text": "Судья остановил матч из-за голубя",
+      "instruction": "Объясни без слов",
+      "description": "На поле появился незапланированный участник.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_020",
+      "text": "Магазин выставил на витрину пустую коробку",
+      "instruction": "Объясни без слов",
+      "description": "Покупателям предложили оценить отсутствие содержимого.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_021",
+      "text": "Мужчина пришёл в банк с мешком монет",
+      "instruction": "Объясни без слов",
+      "description": "Расчёт потребовал немалой физической силы.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_022",
+      "text": "В деревне выбрали главного петуха",
+      "instruction": "Объясни без слов",
+      "description": "Сельское самоуправление обрело необычный символ.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_023",
+      "text": "Полицейский помог черепахе перейти дорогу",
+      "instruction": "Объясни без слов",
+      "description": "Патрульная служба на время сменила задачу.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_024",
+      "text": "Сосед вызвал мастера из-за скрипучей двери",
+      "instruction": "Объясни без слов",
+      "description": "Звук оказался достаточно убедительным поводом.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_025",
+      "text": "Мужчина перепутал свадьбы и поздравил незнакомцев",
+      "instruction": "Объясни без слов",
+      "description": "Праздник получил неожиданного гостя.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_026",
+      "text": "В музее выставили обычную картофелину",
+      "instruction": "Объясни без слов",
+      "description": "Граница между искусством и бытом стала предметом спора.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_027",
+      "text": "Горожане искали пропавший памятник",
+      "instruction": "Объясни без слов",
+      "description": "Пустое место привлекло всеобщее внимание.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_028",
+      "text": "Пассажир привёз на вокзал шкаф",
+      "instruction": "Объясни без слов",
+      "description": "Багаж оказался больше привычных ожиданий.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_029",
+      "text": "Начальник запретил сотрудникам смотреть на часы",
+      "instruction": "Объясни без слов",
+      "description": "Рабочее время решили измерять иначе.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_030",
+      "text": "Курьер доставил пиццу на крышу",
+      "instruction": "Объясни без слов",
+      "description": "Адрес потребовал нестандартного подъёма.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_031",
+      "text": "Мужчина зарегистрировал имя своего велосипеда",
+      "instruction": "Объясни без слов",
+      "description": "Транспорт получил почти человеческий статус.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_032",
+      "text": "Соседи устроили суд над шумным попугаем",
+      "instruction": "Объясни без слов",
+      "description": "Пернатый свидетель не собирался молчать.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_033",
+      "text": "Городская улица исчезла под снегом",
+      "instruction": "Объясни без слов",
+      "description": "Знакомый маршрут внезапно перестал существовать.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_034",
+      "text": "Мужчина пытался оплатить штраф капустой",
+      "instruction": "Объясни без слов",
+      "description": "Форма расчёта не совпала с ожиданиями учреждения.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_035",
+      "text": "Владелец кафе нанял дегустатора воды",
+      "instruction": "Объясни без слов",
+      "description": "Привычный напиток получил отдельную профессию.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_036",
+      "text": "Покупатель принёс в магазин сломанный кактус",
+      "instruction": "Объясни без слов",
+      "description": "Возврат товара оказался колючим делом.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_037",
+      "text": "На аукцион выставили старый воздух",
+      "instruction": "Объясни без слов",
+      "description": "Покупателям предложили приобрести то, чего не видно.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_038",
+      "text": "Сотрудник перепутал кабинеты и провёл совещание",
+      "instruction": "Объясни без слов",
+      "description": "Ошибка с дверью привела к деловой встрече.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_039",
+      "text": "Мужчина построил мост к собственному сараю",
+      "instruction": "Объясни без слов",
+      "description": "Масштаб решения удивил окружающих.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_040",
+      "text": "В зоопарке обезьяна украла ключи смотрителя",
+      "instruction": "Объясни без слов",
+      "description": "Посетители увидели смену ролей.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_041",
+      "text": "Повар приготовил суп из одного горошка",
+      "instruction": "Объясни без слов",
+      "description": "Рецепт оказался упражнением в экономии.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_042",
+      "text": "Соседи спорили из-за падающей тени",
+      "instruction": "Объясни без слов",
+      "description": "Причина конфликта перемещалась вместе с солнцем.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_043",
+      "text": "Пассажир попросил остановить самолёт ради багажа",
+      "instruction": "Объясни без слов",
+      "description": "В пути обнаружилась очень важная забытая вещь.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_044",
+      "text": "Мужчина отправил чемодан без владельца",
+      "instruction": "Объясни без слов",
+      "description": "Путешествие началось у багажа, а не у человека.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_045",
+      "text": "В деревне часы перевели на полчаса",
+      "instruction": "Объясни без слов",
+      "description": "Местное время перестало совпадать с привычным.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_046",
+      "text": "Мэр открыл памятник самому себе",
+      "instruction": "Объясни без слов",
+      "description": "Торжество получилось весьма личным.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_047",
+      "text": "Покупатель заказал торт в форме холодильника",
+      "instruction": "Объясни без слов",
+      "description": "Кондитер получил необычный образец для работы.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_048",
+      "text": "Собака принесла домой чужой паспорт",
+      "instruction": "Объясни без слов",
+      "description": "Прогулка закончилась неожиданной находкой.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_049",
+      "text": "Рабочие нашли старую дверь посреди поля",
+      "instruction": "Объясни без слов",
+      "description": "Строительная площадка скрывала загадку.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_050",
+      "text": "Мужчина пришёл на собеседование верхом на осле",
+      "instruction": "Объясни без слов",
+      "description": "Первое впечатление оказалось незабываемым.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_051",
+      "text": "В магазине перепутали ценники на мебель",
+      "instruction": "Объясни без слов",
+      "description": "Покупатели получили шанс на странную выгоду.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_052",
+      "text": "Ресторан подал десерт в цветочном горшке",
+      "instruction": "Объясни без слов",
+      "description": "Граница между украшением и едой оказалась тонкой.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_053",
+      "text": "Сосед построил забор вокруг дерева",
+      "instruction": "Объясни без слов",
+      "description": "Границы участка приобрели причудливую форму.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_054",
+      "text": "Мужчина купил участок без дороги",
+      "instruction": "Объясни без слов",
+      "description": "Недвижимость оказалась отрезана от привычного мира.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_055",
+      "text": "Пожарная тревога прервала шахматную партию",
+      "instruction": "Объясни без слов",
+      "description": "Даже спокойная игра не защищает от неожиданностей.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_056",
+      "text": "Водитель остановился пропустить утку",
+      "instruction": "Объясни без слов",
+      "description": "На дороге возникло пернатое преимущество.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_057",
+      "text": "Секретарь отправил начальнику пустой документ",
+      "instruction": "Объясни без слов",
+      "description": "Важное сообщение оказалось без единого слова.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_058",
+      "text": "Мужчина принёс на экзамен домашнюю козу",
+      "instruction": "Объясни без слов",
+      "description": "Подготовка к испытанию вышла за рамки учебников.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_059",
+      "text": "Город запретил кормить голубей на площади",
+      "instruction": "Объясни без слов",
+      "description": "Привычная городская забота стала нарушением.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_060",
+      "text": "Покупатель потребовал вернуть запах духов",
+      "instruction": "Объясни без слов",
+      "description": "Претензия касалась того, что нельзя положить на весы.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_061",
+      "text": "Владелец дома поселил лодку в гостиной",
+      "instruction": "Объясни без слов",
+      "description": "Интерьер пришлось подчинить необычному предмету.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_062",
+      "text": "Мужчина искал работу по объявлению на заборе",
+      "instruction": "Объясни без слов",
+      "description": "Карьера началась с случайной надписи.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_063",
+      "text": "Суд разбирал спор из-за громкого петуха",
+      "instruction": "Объясни без слов",
+      "description": "Раннее пробуждение стало юридическим вопросом.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_064",
+      "text": "На почте потеряли посылку размером с холодильник",
+      "instruction": "Объясни без слов",
+      "description": "Небольшая оплошность оказалась заметной.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_065",
+      "text": "Мужчина пытался продать снег зимой",
+      "instruction": "Объясни без слов",
+      "description": "Товар был доступен буквально повсюду.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_066",
+      "text": "В гостинице поселили гостей в бывшем маяке",
+      "instruction": "Объясни без слов",
+      "description": "Ночь прошла под светом морского ориентира.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_067",
+      "text": "Садовник вырастил тыкву размером с телегу",
+      "instruction": "Объясни без слов",
+      "description": "Огородный рекорд потребовал отдельного места.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_068",
+      "text": "Пассажир взял в автобус лестницу",
+      "instruction": "Объясни без слов",
+      "description": "Поездка стала похожа на перевозку стройматериалов.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_069",
+      "text": "Мужчина пришёл за паспортом в костюме пирата",
+      "instruction": "Объясни без слов",
+      "description": "Официальная процедура получила театральное оформление.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_070",
+      "text": "Владелец магазина поставил кассу на улице",
+      "instruction": "Объясни без слов",
+      "description": "Покупки вышли за пределы торгового зала.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_071",
+      "text": "Соседи объявили конкурс на самый тихий ремонт",
+      "instruction": "Объясни без слов",
+      "description": "Соревнование потребовало необычного мастерства.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_072",
+      "text": "Мужчина перепутал соль с сахаром на свадьбе",
+      "instruction": "Объясни без слов",
+      "description": "Праздничное угощение запомнилось надолго.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_073",
+      "text": "В деревне назначили козла сторожем",
+      "instruction": "Объясни без слов",
+      "description": "Охрана получила рогатого сотрудника.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_074",
+      "text": "Горожане искали источник странного запаха",
+      "instruction": "Объясни без слов",
+      "description": "Расследование началось с общего недовольства.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_075",
+      "text": "Мужчина поставил палатку в офисе",
+      "instruction": "Объясни без слов",
+      "description": "Рабочее место превратилось в туристическую стоянку.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_076",
+      "text": "Покупатель попросил чек за бесплатный воздух",
+      "instruction": "Объясни без слов",
+      "description": "Даже отсутствие цены потребовало подтверждения.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_077",
+      "text": "В музее охранник уснул внутри экспозиции",
+      "instruction": "Объясни без слов",
+      "description": "Посетители не сразу поняли, где заканчивается выставка.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_078",
+      "text": "Сосед повесил зеркало на общий забор",
+      "instruction": "Объясни без слов",
+      "description": "Участок неожиданно стал отражать чужую жизнь.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_079",
+      "text": "Мужчина заказал такси для своей собаки",
+      "instruction": "Объясни без слов",
+      "description": "Питомцу понадобился отдельный маршрут.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_080",
+      "text": "Городской автобус застрял под низким мостом",
+      "instruction": "Объясни без слов",
+      "description": "Высота конструкции оказалась важнее расписания.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_081",
+      "text": "Повар перепутал свадебный торт с реквизитом",
+      "instruction": "Объясни без слов",
+      "description": "Главное украшение праздника едва не исчезло со сцены.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_082",
+      "text": "Мужчина принёс в библиотеку просроченную книгу через двадцать лет",
+      "instruction": "Объясни без слов",
+      "description": "Возвращение затянулось на целую эпоху.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_083",
+      "text": "Сторож запер ключи внутри склада",
+      "instruction": "Объясни без слов",
+      "description": "Охрана столкнулась с собственной системой безопасности.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_084",
+      "text": "На рынке продавали квадратные арбузы",
+      "instruction": "Объясни без слов",
+      "description": "Овощам и фруктам придали геометрическую форму.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_085",
+      "text": "Соседи спорили, кому принадлежит радуга",
+      "instruction": "Объясни без слов",
+      "description": "Красивое явление стало поводом для претензий.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_086",
+      "text": "Мужчина построил гараж вокруг автомобиля",
+      "instruction": "Объясни без слов",
+      "description": "Машина оказалась внутри готового сооружения.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_087",
+      "text": "Пассажир забыл на остановке собственный велосипед",
+      "instruction": "Объясни без слов",
+      "description": "Транспорт остался ждать хозяина.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_088",
+      "text": "Врач пришёл на приём с игрушечным молотком",
+      "instruction": "Объясни без слов",
+      "description": "Медицинский осмотр получил неожиданное дополнение.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_089",
+      "text": "Директор школы отменил звонок ради тишины",
+      "instruction": "Объясни без слов",
+      "description": "Учебный распорядок лишился привычного сигнала.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_090",
+      "text": "В деревне устроили выборы лучшего огорода",
+      "instruction": "Объясни без слов",
+      "description": "Грядки стали участниками соревнования.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_091",
+      "text": "Мужчина искал клад по старой квитанции",
+      "instruction": "Объясни без слов",
+      "description": "Бумажка превратилась в карту сокровищ.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_092",
+      "text": "Собака сорвала городской концерт",
+      "instruction": "Объясни без слов",
+      "description": "На сцене появился участник без репетиции.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_093",
+      "text": "Покупатель принёс в магазин собственную полку",
+      "instruction": "Объясни без слов",
+      "description": "Товар пришлось сравнивать с личным образцом.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_094",
+      "text": "Водитель попросил навигатор выбрать красивую дорогу",
+      "instruction": "Объясни без слов",
+      "description": "Маршрут оценивали не только по расстоянию.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_095",
+      "text": "Мужчина поселил курицу на балконе многоэтажки",
+      "instruction": "Объясни без слов",
+      "description": "Сельский быт поднялся на городской этаж.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_096",
+      "text": "На площади установили памятник потерянной варежке",
+      "instruction": "Объясни без слов",
+      "description": "Небольшая вещь получила монументальный масштаб.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_097",
+      "text": "Соседи вызвали полицию из-за слишком тихой вечеринки",
+      "instruction": "Объясни без слов",
+      "description": "Подозрение возникло из-за непривычного спокойствия.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_098",
+      "text": "Пассажир перепутал поезд и уехал в другой город",
+      "instruction": "Объясни без слов",
+      "description": "Ошибка обнаружилась уже после отправления.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_099",
+      "text": "Мужчина открыл музей старых кнопок",
+      "instruction": "Объясни без слов",
+      "description": "Коллекция состояла из почти незаметных вещей.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_100",
+      "text": "Владелец кафе запретил вилки по четвергам",
+      "instruction": "Объясни без слов",
+      "description": "Посетителям пришлось менять привычный способ еды.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_101",
+      "text": "Город провёл чемпионат по переноске чемоданов",
+      "instruction": "Объясни без слов",
+      "description": "Обычная дорожная вещь стала спортивным инвентарём.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_102",
+      "text": "Покупатель попросил обменять левый ботинок",
+      "instruction": "Объясни без слов",
+      "description": "Пара оказалась неполной по важной причине.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_103",
+      "text": "Мужчина пришёл на пляж в зимней шапке",
+      "instruction": "Объясни без слов",
+      "description": "Одежда не соответствовала месту и сезону.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_104",
+      "text": "Пожарные приехали тушить дым от мангала",
+      "instruction": "Объясни без слов",
+      "description": "Сигнал тревоги оказался слишком убедительным.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_105",
+      "text": "Сосед поставил будильник на дереве",
+      "instruction": "Объясни без слов",
+      "description": "Утренний звон раздавался над двором.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_106",
+      "text": "В магазине продали тележку вместе с покупателем",
+      "instruction": "Объясни без слов",
+      "description": "Покупка неожиданно включила средство перевозки.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_107",
+      "text": "Мужчина перепутал дверь суда с дверью театра",
+      "instruction": "Объясни без слов",
+      "description": "Важное выступление началось не на той сцене.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_108",
+      "text": "Почтальон нашёл письмо в бутылке",
+      "instruction": "Объясни без слов",
+      "description": "Послание прошло необычный путь до адресата.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_109",
+      "text": "В деревне запретили свистеть после полуночи",
+      "instruction": "Объясни без слов",
+      "description": "Ночная привычка стала местным правилом.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_110",
+      "text": "Мужчина привёл на работу живую ламу",
+      "instruction": "Объясни без слов",
+      "description": "Офисный день получил необычного посетителя.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_111",
+      "text": "Суд обязал соседа убрать слишком высокий забор",
+      "instruction": "Объясни без слов",
+      "description": "Граница участка оказалась выше терпения окружающих.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_112",
+      "text": "Пассажир занял два места для огромной плюшевой игрушки",
+      "instruction": "Объясни без слов",
+      "description": "Багаж получил почти человеческие привилегии.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_113",
+      "text": "В кафе перепутали столики и поздравили чужую пару",
+      "instruction": "Объясни без слов",
+      "description": "Романтический вечер начался с ошибки персонала.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_114",
+      "text": "Мужчина пытался припарковать лодку у подъезда",
+      "instruction": "Объясни без слов",
+      "description": "Водный транспорт оказался не к месту.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_115",
+      "text": "Горожане устроили похороны старому трамваю",
+      "instruction": "Объясни без слов",
+      "description": "Транспортное средство проводили как живого.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_116",
+      "text": "Мэр открыл фонтан с газировкой",
+      "instruction": "Объясни без слов",
+      "description": "Городская вода приобрела праздничный характер.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_117",
+      "text": "Владелец дома нанял сторожа для огорода",
+      "instruction": "Объясни без слов",
+      "description": "Овощи получили персональную охрану.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_118",
+      "text": "На вокзале объявили потерянный чемодан пассажиром",
+      "instruction": "Объясни без слов",
+      "description": "Объявление перепутало хозяина и багаж.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_119",
+      "text": "Мужчина отправил жалобу на собственную подпись",
+      "instruction": "Объясни без слов",
+      "description": "Бумажная волокита замкнулась на авторе.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_120",
+      "text": "Покупатель вернул часы из-за слишком точного хода",
+      "instruction": "Объясни без слов",
+      "description": "Качество товара стало причиной недовольства.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_121",
+      "text": "В деревне провели гонку на офисных стульях",
+      "instruction": "Объясни без слов",
+      "description": "Рабочая мебель вышла на спортивную трассу.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_122",
+      "text": "Сосед посадил картошку на крыше гаража",
+      "instruction": "Объясни без слов",
+      "description": "Огород разместился на неожиданной высоте.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_123",
+      "text": "Мужчина пришёл в парикмахерскую с фотографией лысого актёра",
+      "instruction": "Объясни без слов",
+      "description": "Мастер получил весьма непростое пожелание.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_124",
+      "text": "Полиция искала владельца найденной короны",
+      "instruction": "Объясни без слов",
+      "description": "Обычная находка выглядела слишком торжественно.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_125",
+      "text": "В школе провели урок наоборот",
+      "instruction": "Объясни без слов",
+      "description": "Привычные роли учителя и учеников поменялись.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_126",
+      "text": "Ресторан объявил конкурс на самый длинный чек",
+      "instruction": "Объясни без слов",
+      "description": "Посетители соревновались в количестве строк.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_127",
+      "text": "Мужчина пытался зарегистрировать облако как собственность",
+      "instruction": "Объясни без слов",
+      "description": "Небо оказалось вне привычных границ владения.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_128",
+      "text": "На площади поставили огромный будильник",
+      "instruction": "Объясни без слов",
+      "description": "Город получил общий сигнал к пробуждению.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_129",
+      "text": "Соседи поделили дерево по веткам",
+      "instruction": "Объясни без слов",
+      "description": "Общий ствол стал предметом сложного соглашения.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_130",
+      "text": "В автобусе ехал пассажир с живым гусём",
+      "instruction": "Объясни без слов",
+      "description": "Поездка получила шумного попутчика.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_131",
+      "text": "Мужчина купил билет на поезд для манекена",
+      "instruction": "Объясни без слов",
+      "description": "Пассажир выглядел вполне готовым к путешествию.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_132",
+      "text": "Город объявил конкурс на самый странный памятник",
+      "instruction": "Объясни без слов",
+      "description": "Участникам предложили удивить прохожих.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_133",
+      "text": "Повар случайно испёк хлеб в форме ботинка",
+      "instruction": "Объясни без слов",
+      "description": "Выпечка стала похожа на предмет гардероба.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_134",
+      "text": "Владелец магазина закрыл магазин на ключ изнутри и ушёл",
+      "instruction": "Объясни без слов",
+      "description": "Рабочий день закончился загадкой для прохожих.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_135",
+      "text": "Мужчина попросил суд запретить соседу петь",
+      "instruction": "Объясни без слов",
+      "description": "Музыкальные разногласия вышли за пределы квартиры.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_136",
+      "text": "На пляже нашли старинный почтовый ящик",
+      "instruction": "Объясни без слов",
+      "description": "Берег неожиданно напомнил о другой эпохе.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_137",
+      "text": "Пассажир потребовал у автобуса извинений",
+      "instruction": "Объясни без слов",
+      "description": "Общественный транспорт стал участником личного конфликта.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_138",
+      "text": "В деревне выбрали самую важную курицу",
+      "instruction": "Объясни без слов",
+      "description": "Птичий двор получил собственную знаменитость.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_139",
+      "text": "Мужчина открыл выставку своих потерянных носков",
+      "instruction": "Объясни без слов",
+      "description": "Пропажи обрели новую жизнь в экспозиции.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_140",
+      "text": "Соседи построили общий мост через лужу",
+      "instruction": "Объясни без слов",
+      "description": "Небольшая преграда потребовала инженерного решения.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_141",
+      "text": "В кафе подавали чай в строительных касках",
+      "instruction": "Объясни без слов",
+      "description": "Посуда напоминала рабочую экипировку.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_142",
+      "text": "Мужчина принёс в администрацию мешок опавших листьев",
+      "instruction": "Объясни без слов",
+      "description": "Осенний мусор стал официальным обращением.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_143",
+      "text": "Суд рассматривал спор из-за чужого отражения",
+      "instruction": "Объясни без слов",
+      "description": "Даже зеркало может стать причиной разногласий.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_144",
+      "text": "На рынке устроили распродажу невидимых товаров",
+      "instruction": "Объясни без слов",
+      "description": "Покупателям предлагали довериться воображению.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_145",
+      "text": "Пожарные спасли застрявший на дереве воздушный шар",
+      "instruction": "Объясни без слов",
+      "description": "Лёгкий предмет потребовал серьёзной операции.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_146",
+      "text": "Мужчина пришёл на свидание с домашним кактусом",
+      "instruction": "Объясни без слов",
+      "description": "Романтическая встреча получила колючего спутника.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_147",
+      "text": "В городе появился пешеходный переход для уток",
+      "instruction": "Объясни без слов",
+      "description": "Дорожная инфраструктура учла местных обитателей.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_148",
+      "text": "Покупатель попросил взвесить собственную тень",
+      "instruction": "Объясни без слов",
+      "description": "Продавцу пришлось столкнуться с невозможной мерой.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_149",
+      "text": "Сосед установил дверной звонок на заборе",
+      "instruction": "Объясни без слов",
+      "description": "Гости должны были искать вход по-новому.",
+      "forbidden": [],
+      "required": []
+    },
+    {
+      "id": "crocodile_unusual_phrases_150",
+      "text": "Мужчина пытался вернуть билет на вчерашний концерт",
+      "instruction": "Объясни без слов",
+      "description": "Время оказалось важнее кассового правила.",
+      "forbidden": [],
+      "required": []
+    }
+  ],
+  "format_version": 1,
+  "category_id": "games"
+}
