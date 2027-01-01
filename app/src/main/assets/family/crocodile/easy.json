@@ -1,131 +1,908 @@
 {
   "game_id": "crocodile",
   "level": 1,
-  "title": "Крокодил — уровень 1",
+  "title": "Крокодил — простые слова",
+  "name": "Простые слова",
+  "description": "Колода из 150 карточек со стартовыми подсказками.",
   "cards": [
     {
-      "id": "crocodile_easy_001",
-      "text": "Канатоходец",
+      "id": "crocodile_simple_words_001",
+      "text": "самолёт",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
       "instruction": "Объясни без слов"
     },
     {
-      "id": "crocodile_easy_002",
-      "text": "Домовой",
+      "id": "crocodile_simple_words_002",
+      "text": "кофемолка",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
       "instruction": "Объясни без слов"
     },
     {
-      "id": "crocodile_easy_003",
-      "text": "Балерина",
+      "id": "crocodile_simple_words_003",
+      "text": "зонт",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
       "instruction": "Объясни без слов"
     },
     {
-      "id": "crocodile_easy_004",
-      "text": "Рыбак",
+      "id": "crocodile_simple_words_004",
+      "text": "пылесос",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
       "instruction": "Объясни без слов"
     },
     {
-      "id": "crocodile_easy_005",
-      "text": "Свадебный фотограф",
+      "id": "crocodile_simple_words_005",
+      "text": "бабочка",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
       "instruction": "Объясни без слов"
     },
     {
-      "id": "crocodile_easy_006",
-      "text": "Сёрфер",
+      "id": "crocodile_simple_words_006",
+      "text": "пельмени",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
       "instruction": "Объясни без слов"
     },
     {
-      "id": "crocodile_easy_007",
-      "text": "Гадалка",
+      "id": "crocodile_simple_words_007",
+      "text": "карусель",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
       "instruction": "Объясни без слов"
     },
     {
-      "id": "crocodile_easy_008",
-      "text": "Дирижёр",
+      "id": "crocodile_simple_words_008",
+      "text": "будильник",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
       "instruction": "Объясни без слов"
     },
     {
-      "id": "crocodile_easy_009",
-      "text": "Доярка",
+      "id": "crocodile_simple_words_009",
+      "text": "подводная лодка",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
       "instruction": "Объясни без слов"
     },
     {
-      "id": "crocodile_easy_010",
-      "text": "Парашютист",
+      "id": "crocodile_simple_words_010",
+      "text": "торшер",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
       "instruction": "Объясни без слов"
     },
     {
-      "id": "crocodile_easy_011",
-      "text": "Стоматолог",
+      "id": "crocodile_simple_words_011",
+      "text": "термос",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
       "instruction": "Объясни без слов"
     },
     {
-      "id": "crocodile_easy_012",
-      "text": "Фокусник",
+      "id": "crocodile_simple_words_012",
+      "text": "скейтборд",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
       "instruction": "Объясни без слов"
     },
     {
-      "id": "crocodile_easy_013",
-      "text": "Дрессировщик",
+      "id": "crocodile_simple_words_013",
+      "text": "компас",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
       "instruction": "Объясни без слов"
     },
     {
-      "id": "crocodile_easy_014",
-      "text": "Сапёр",
+      "id": "crocodile_simple_words_014",
+      "text": "грабли",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
       "instruction": "Объясни без слов"
     },
     {
-      "id": "crocodile_easy_015",
-      "text": "Дворник",
+      "id": "crocodile_simple_words_015",
+      "text": "микроскоп",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
       "instruction": "Объясни без слов"
     },
     {
-      "id": "crocodile_easy_016",
-      "text": "Прачка",
+      "id": "crocodile_simple_words_016",
+      "text": "глобус",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
       "instruction": "Объясни без слов"
     },
     {
-      "id": "crocodile_easy_017",
-      "text": "Шахматист",
+      "id": "crocodile_simple_words_017",
+      "text": "самовар",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
       "instruction": "Объясни без слов"
     },
     {
-      "id": "crocodile_easy_018",
-      "text": "Охотник",
+      "id": "crocodile_simple_words_018",
+      "text": "качели",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
       "instruction": "Объясни без слов"
     },
     {
-      "id": "crocodile_easy_019",
-      "text": "Клоун",
+      "id": "crocodile_simple_words_019",
+      "text": "фонарь",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
       "instruction": "Объясни без слов"
     },
     {
-      "id": "crocodile_easy_020",
-      "text": "Тамада",
+      "id": "crocodile_simple_words_020",
+      "text": "аккордеон",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
       "instruction": "Объясни без слов"
     },
     {
-      "id": "crocodile_easy_021",
-      "text": "Космонавт",
+      "id": "crocodile_simple_words_021",
+      "text": "снегоуборщик",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
       "instruction": "Объясни без слов"
     },
     {
-      "id": "crocodile_easy_022",
-      "text": "Фехтовальщик",
+      "id": "crocodile_simple_words_022",
+      "text": "штопор",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
       "instruction": "Объясни без слов"
     },
     {
-      "id": "crocodile_easy_023",
-      "text": "Пчеловод",
+      "id": "crocodile_simple_words_023",
+      "text": "дуршлаг",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
       "instruction": "Объясни без слов"
     },
     {
-      "id": "crocodile_easy_024",
-      "text": "Официант",
+      "id": "crocodile_simple_words_024",
+      "text": "телескоп",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
       "instruction": "Объясни без слов"
     },
     {
-      "id": "crocodile_easy_025",
-      "text": "Сноубордист",
+      "id": "crocodile_simple_words_025",
+      "text": "чемодан",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_026",
+      "text": "рояль",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_027",
+      "text": "велосипед",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_028",
+      "text": "пароход",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_029",
+      "text": "трамвай",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_030",
+      "text": "вертолёт",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_031",
+      "text": "парашют",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_032",
+      "text": "калькулятор",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_033",
+      "text": "противень",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_034",
+      "text": "штатив",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_035",
+      "text": "бинокль",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_036",
+      "text": "молоток",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_037",
+      "text": "рубанок",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_038",
+      "text": "дрель",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_039",
+      "text": "пила",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_040",
+      "text": "лопата",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_041",
+      "text": "лейка",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_042",
+      "text": "шланг",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_043",
+      "text": "тачка",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_044",
+      "text": "газонокосилка",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_045",
+      "text": "швейная машина",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_046",
+      "text": "утюг",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_047",
+      "text": "фен",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_048",
+      "text": "миксер",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_049",
+      "text": "тостер",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_050",
+      "text": "холодильник",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_051",
+      "text": "морозильник",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_052",
+      "text": "стиральная машина",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_053",
+      "text": "посудомойка",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_054",
+      "text": "кофеварка",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_055",
+      "text": "мясорубка",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_056",
+      "text": "соковыжималка",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_057",
+      "text": "блендер",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_058",
+      "text": "радиоприёмник",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_059",
+      "text": "наушники",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_060",
+      "text": "граммофон",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_061",
+      "text": "фотоаппарат",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_062",
+      "text": "видеокамера",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_063",
+      "text": "принтер",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_064",
+      "text": "сканер",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_065",
+      "text": "клавиатура",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_066",
+      "text": "джойстик",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_067",
+      "text": "роутер",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_068",
+      "text": "флешка",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_069",
+      "text": "дискета",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_070",
+      "text": "кассета",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_071",
+      "text": "компакт-диск",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_072",
+      "text": "телефон",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_073",
+      "text": "почтовый ящик",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_074",
+      "text": "конверт",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_075",
+      "text": "марка",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_076",
+      "text": "скрепка",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_077",
+      "text": "степлер",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_078",
+      "text": "дырокол",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_079",
+      "text": "папка",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_080",
+      "text": "ежедневник",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_081",
+      "text": "линейка",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_082",
+      "text": "циркуль",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_083",
+      "text": "транспортир",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_084",
+      "text": "мел",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_085",
+      "text": "губка",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_086",
+      "text": "ластик",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_087",
+      "text": "точилка",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_088",
+      "text": "кисть",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_089",
+      "text": "палитра",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_090",
+      "text": "мольберт",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_091",
+      "text": "манекен",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_092",
+      "text": "вешалка",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_093",
+      "text": "зеркало",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_094",
+      "text": "расчёска",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_095",
+      "text": "бритва",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_096",
+      "text": "зубная щётка",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_097",
+      "text": "мочалка",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_098",
+      "text": "мыльница",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_099",
+      "text": "ведро",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_100",
+      "text": "таз",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_101",
+      "text": "совок",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_102",
+      "text": "швабра",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_103",
+      "text": "коврик",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_104",
+      "text": "занавеска",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_105",
+      "text": "подушка",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_106",
+      "text": "гамак",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_107",
+      "text": "палатка",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_108",
+      "text": "спальник",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_109",
+      "text": "рюкзак",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_110",
+      "text": "фонарик",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_111",
+      "text": "котелок",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_112",
+      "text": "удочка",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_113",
+      "text": "сачок",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_114",
+      "text": "аквариум",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_115",
+      "text": "террариум",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_116",
+      "text": "скворечник",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_117",
+      "text": "кормушка",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_118",
+      "text": "улей",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_119",
+      "text": "подкова",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_120",
+      "text": "седло",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_121",
+      "text": "якорь",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_122",
+      "text": "штурвал",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_123",
+      "text": "весло",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_124",
+      "text": "парус",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_125",
+      "text": "буй",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_126",
+      "text": "маяк",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_127",
+      "text": "ракушка",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_128",
+      "text": "морская звезда",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_129",
+      "text": "осьминог",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_130",
+      "text": "ёж",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_131",
+      "text": "барсук",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_132",
+      "text": "выдра",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_133",
+      "text": "енот",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_134",
+      "text": "сурок",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_135",
+      "text": "дикобраз",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_136",
+      "text": "фламинго",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_137",
+      "text": "пеликан",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_138",
+      "text": "страус",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_139",
+      "text": "павлин",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_140",
+      "text": "хамелеон",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_141",
+      "text": "игуана",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_142",
+      "text": "черепаха",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_143",
+      "text": "саламандра",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_144",
+      "text": "пиявка",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_145",
+      "text": "стрекоза",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_146",
+      "text": "кузнечик",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_147",
+      "text": "богомол",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_148",
+      "text": "светлячок",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_149",
+      "text": "медуза",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
+      "instruction": "Объясни без слов"
+    },
+    {
+      "id": "crocodile_simple_words_150",
+      "text": "скат",
+      "description": "Зацепись за неожиданную деталь, а не за прямое назначение.",
       "instruction": "Объясни без слов"
     }
   ]
